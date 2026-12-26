@@ -1,0 +1,273 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Button } from "std-widgets.slint";
+
+export struct FbRow { name: string, is-dir: bool }
+export struct FbPlace { label: string, here: bool }
+export struct FileBrowserData {
+    title: string,
+    path: string,
+    save-mode: bool,
+    name: string,
+    error: string,
+    confirm: string,
+    ok-text: string,
+    selected: int,
+    rows: [FbRow],
+    places: [FbPlace],
+}
+
+export component FileBrowser inherits Rectangle {
+    in property <FileBrowserData> d;
+    callback select(int);
+    callback open(int);
+    callback up();
+    callback place(int);
+    callback navigate(int);
+    callback activate();
+    callback choose();
+    callback name-edited(string);
+    callback cancel();
+    callback confirm-yes();
+    callback confirm-no();
+    out property <length> row-height: 28px;
+    in property <length> foot: 0px;
+    in property <length> extras-h: 0px;
+    property <bool> list-focus: !d.save-mode;
+    out property <int> sel: d.selected;
+    out property <string> shown-name: d.name;
+    out property <bool> asking: d.confirm != "";
+
+    background: #00000070;
+    public function take-focus() {
+        list-focus = !d.save-mode;
+        if (d.save-mode) { name-input.focus(); name-input.select-all(); } else { scope.focus(); }
+    }
+    init => { root.take-focus(); }
+    out property <bool> save-mode: d.save-mode;
+    changed save-mode => { root.take-focus(); }
+    changed shown-name => { if (name-input.text != d.name) { name-input.text = d.name; } }
+    changed sel => {
+        if (root.sel >= 0) {
+            let top = root.sel * root.row-height;
+            if (top + flick.content-y < 0px) {
+                flick.content-y = -top;
+            } else if (top + root.row-height + flick.content-y > flick.height) {
+                flick.content-y = flick.height - top - root.row-height;
+            }
+        }
+    }
+
+    TouchArea { }
+
+    panel := Rectangle {
+        width: min(860px, root.width - 40px);
+        height: min(560px, root.height - root.foot - 40px);
+        x: (root.width - self.width) / 2;
+        y: (root.height - root.foot - self.height) / 2;
+        background: #efefef;
+        border-color: #808080;
+        border-width: 1px;
+        border-radius: 6px;
+
+        scope := FocusScope {
+            width: parent.width;
+            height: parent.height;
+            capture-key-pressed(e) => {
+                if (root.asking) {
+                    if (e.text == Key.Return || e.text == "y" || e.text == "Y") { root.confirm-yes(); }
+                    if (e.text == Key.Escape || e.text == "n" || e.text == "N") { root.confirm-no(); }
+                    return accept;
+                }
+                if (e.text == Key.Escape) { root.cancel(); return accept; }
+                if (e.text == Key.UpArrow && e.modifiers.alt) { root.up(); return accept; }
+                if (e.text == Key.UpArrow) { root.list-focus = true; root.navigate(-1); return accept; }
+                if (e.text == Key.DownArrow) { root.list-focus = true; root.navigate(1); return accept; }
+                if (e.text == Key.PageUp) { root.list-focus = true; root.navigate(-10); return accept; }
+                if (e.text == Key.PageDown) { root.list-focus = true; root.navigate(10); return accept; }
+                if (e.text == Key.Return) {
+                    if (root.list-focus) { root.activate(); } else { root.choose(); }
+                    return accept;
+                }
+                if (e.text == Key.Backspace && (!d.save-mode || name-input.text == "")) { root.up(); return accept; }
+                return reject;
+            }
+
+            Text { x: 14px; y: 8px; height: 24px; text: d.title; font-weight: 700; font-size: 15px; color: #202020; vertical-alignment: center; }
+
+            @children
+
+            Rectangle {
+                x: 14px;
+                y: 38px;
+                width: parent.width - 28px;
+                height: 30px;
+                background: #ffffff;
+                border-color: #808080;
+                border-width: 1px;
+                Rectangle {
+                    x: 0px;
+                    width: 64px;
+                    background: upta.has-hover ? #dfe6ee : #f4f4f4;
+                    border-color: #808080;
+                    border-width: 1px;
+                    Text { text: "▲ Up"; color: #202020; horizontal-alignment: center; vertical-alignment: center; }
+                    upta := TouchArea { clicked => { root.up(); } }
+                }
+                Text { x: 74px; width: parent.width - 82px; height: parent.height; text: d.path; color: #202020; vertical-alignment: center; overflow: elide; }
+            }
+
+            Rectangle {
+                x: 14px;
+                y: 78px;
+                width: 168px;
+                height: parent.height - 78px - (d.save-mode ? 138px + root.extras-h : 104px + root.extras-h);
+                background: #f7f7f7;
+                border-color: #a0a0a0;
+                border-width: 1px;
+                Text { x: 8px; y: 4px; text: "Places"; color: #707070; font-size: 12px; }
+                for p[i] in d.places: Rectangle {
+                    x: 2px;
+                    y: 24px + i * 28px;
+                    width: parent.width - 4px;
+                    height: 28px;
+                    background: p.here ? #cfe0f7 : (pta.has-hover ? #e6edf5 : transparent);
+                    Text { x: 8px; width: parent.width - 12px; height: parent.height; text: p.label; color: #202020; vertical-alignment: center; overflow: elide; }
+                    pta := TouchArea { clicked => { root.place(i); } }
+                }
+            }
+
+            Rectangle {
+                x: 192px;
+                y: 78px;
+                width: parent.width - 192px - 14px;
+                height: parent.height - 78px - (d.save-mode ? 138px + root.extras-h : 104px + root.extras-h);
+                background: #ffffff;
+                border-color: #a0a0a0;
+                border-width: 1px;
+                clip: true;
+                flick := Flickable {
+                    x: 1px;
+                    y: 1px;
+                    width: parent.width - 2px;
+                    height: parent.height - 2px;
+                    content-width: self.width;
+                    content-height: max(self.height, d.rows.length * root.row-height);
+                    for r[i] in d.rows: Rectangle {
+                        y: i * root.row-height;
+                        height: root.row-height;
+                        width: flick.width;
+                        background: i == d.selected ? #2f6fb3 : (rta.has-hover && floor(rta.mouse-y / root.row-height) == i ? #eef3f9 : transparent);
+                        if r.is-dir: Rectangle {
+                            x: 10px;
+                            y: 8px;
+                            width: 18px;
+                            height: 12px;
+                            background: #e0b84a;
+                            border-radius: 2px;
+                            Rectangle { x: 0px; y: -3px; width: 8px; height: 4px; background: #e0b84a; border-radius: 1px; }
+                        }
+                        if !r.is-dir: Rectangle {
+                            x: 13px;
+                            y: 6px;
+                            width: 12px;
+                            height: 16px;
+                            background: #ffffff;
+                            border-color: #8a8a8a;
+                            border-width: 1px;
+                        }
+                        Text {
+                            x: 38px;
+                            width: parent.width - 46px;
+                            height: parent.height;
+                            text: r.is-dir ? r.name + "/" : r.name;
+                            color: i == d.selected ? #ffffff : #202020;
+                            font-weight: r.is-dir ? 700 : 400;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                    rta := TouchArea {
+                        width: flick.width;
+                        height: max(flick.height, d.rows.length * root.row-height);
+                        clicked => {
+                            let i = floor(self.mouse-y / root.row-height);
+                            if (i >= 0 && i < d.rows.length) { root.list-focus = true; root.select(i); }
+                        }
+                        double-clicked => {
+                            let i = floor(self.mouse-y / root.row-height);
+                            if (i >= 0 && i < d.rows.length) { root.list-focus = true; root.open(i); }
+                        }
+                    }
+                }
+                if d.rows.length == 0: Text {
+                    width: parent.width;
+                    height: parent.height;
+                    text: "Nothing here";
+                    color: #808080;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+
+            Text { visible: d.save-mode; x: 14px; y: parent.height - 126px; height: 32px; text: "Name"; color: #202020; vertical-alignment: center; }
+            Rectangle {
+                visible: d.save-mode;
+                x: 70px;
+                y: parent.height - 126px;
+                width: parent.width - 84px;
+                height: 32px;
+                background: #ffffff;
+                border-color: name-input.has-focus ? #2f6fb3 : #808080;
+                border-width: 1px;
+                name-input := TextInput {
+                    x: 6px;
+                    width: parent.width - 12px;
+                    height: parent.height;
+                    text: d.name;
+                    color: #202020;
+                    font-size: 14px;
+                    vertical-alignment: center;
+                    single-line: true;
+                    edited => { root.list-focus = false; root.name-edited(self.text); }
+                }
+            }
+
+            Text { x: 14px; y: parent.height - (d.save-mode ? 88px : 94px); width: parent.width - 28px; height: 36px; text: d.error; color: #c03030; wrap: word-wrap; vertical-alignment: center; }
+            Text {
+                x: 14px;
+                y: parent.height - 46px;
+                width: parent.width - 2 * 100px - 40px;
+                height: 32px;
+                text: d.save-mode ? "↑ ↓ choose    Enter save / open folder    Alt+↑ up    Esc cancel" : "↑ ↓ choose    Enter open    Backspace up    Esc cancel";
+                color: #707070;
+                font-size: 12px;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            Button { x: parent.width - 2 * 100px - 20px; y: parent.height - 46px; width: 94px; text: d.ok-text; accessible-description: "Enter"; clicked => { root.choose(); } }
+            Button { x: parent.width - 100px - 14px; y: parent.height - 46px; width: 94px; text: "Cancel"; accessible-description: "Esc"; clicked => { root.cancel(); } }
+        }
+
+        if root.asking: Rectangle {
+            background: #00000050;
+            border-radius: 6px;
+            TouchArea { }
+            Rectangle {
+                width: min(440px, parent.width - 40px);
+                height: 130px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                background: #f8f8f8;
+                border-color: #606060;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 16px; y: 14px; width: parent.width - 32px; height: 44px; text: d.confirm; color: #202020; wrap: word-wrap; font-weight: 700; vertical-alignment: center; }
+                Text { x: 16px; y: parent.height - 48px; width: parent.width - 2 * 100px - 40px; height: 32px; text: "Enter or Y replace    Esc or N keep it"; color: #707070; font-size: 12px; vertical-alignment: center; overflow: elide; }
+                Button { x: parent.width - 2 * 100px - 20px; y: parent.height - 48px; width: 94px; text: "Replace"; accessible-description: "Enter or Y"; clicked => { root.confirm-yes(); } }
+                Button { x: parent.width - 100px - 14px; y: parent.height - 48px; width: 94px; text: "Keep it"; accessible-description: "Esc or N"; clicked => { root.confirm-no(); } }
+            }
+        }
+    }
+}

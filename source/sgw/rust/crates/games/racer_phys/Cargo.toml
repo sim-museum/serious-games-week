@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_phys"
+description = "The Rust racer's physics core: the vehicle equations generated from the julia racer's ModelingToolkit model, bit-identical to Julia (spec 6.7 R2)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]

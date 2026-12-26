@@ -1,0 +1,241 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# BUILD: the source folder of each package (AppImage, Windows zip, Mac) is made by packaging/tools/source_ship.py from this list.
+# BUILD: PO 12-17: only the source we wrote (or ported, bob) ships, comments stripped; third-party code is named in BUILD.txt.
+
+rust_manifests = ["rust/Cargo.toml", "TUE/ultimate_rust/rust/Cargo.toml", "FRI/bridgeIQ/rust/Cargo.toml"]
+
+[settings]
+zstd_level = 19
+offer_contact = "see the download page this package came from"
+our_holders = ["Empire Interactive", "Rowan Software", "RowanSoftware", "Rowan's", "Vancouver Ultimate Authors", "Serious Games Week"]
+
+[packages]
+appimage = "linux"
+windows = "windows"
+mac = "mac"
+
+[[repo]]
+name = "packaging"
+path = "${SGW_PACKAGING_REPO:-.}"
+layout = "."
+
+[[repo]]
+name = "rust"
+path = "rust"
+layout = "rust"
+
+[[repo]]
+name = "TUE_ultimate_rust"
+path = "TUE/ultimate_rust"
+layout = "TUE/ultimate_rust"
+
+[[repo]]
+name = "FRI_bridgeIQ"
+path = "FRI/bridgeIQ"
+layout = "FRI/bridgeIQ"
+
+[[repo]]
+name = "WED_kramnikChess"
+path = "WED/kramnikChess"
+layout = "WED/kramnikChess"
+
+[[repo]]
+name = "THU_katrain-fork"
+path = "THU/katrain-fork"
+layout = "THU"
+changes_since = "f4981cf905cece90085ce4e3967415d0c16d525f"
+upstream = "https://github.com/sanderland/katrain"
+patch_name = "katrain-fork-changes.patch"
+
+[[repo]]
+name = "bob"
+path = "${BOB_REPO:-~/bob}"
+branch = "${BOB_BRANCH:-linux-port}"
+paths = ["SRC", "CMakeLists.txt", "LICENSE.md", "README.md", "packaging", "tools"]
+detect_third_party = true
+unmodified = ["SRC/compat/detmath/musl/*"]
+layout = "bob"
+
+[platform_files]
+linux = [
+  "packaging:packaging/AppRun", "packaging:packaging/bob-AppRun", "packaging:packaging/audit_appdir.sh",
+  "packaging:packaging/build_sgw_appimage.sh", "packaging:packaging/clean_run.sh", "packaging:packaging/fresh_test.sh",
+  "packaging:packaging/smoke_image.sh", "packaging:packaging/net_pair.sh", "packaging:packaging/mkicon.py",
+  "packaging:packaging/player_data_allow.txt", "packaging:packaging/requirements.txt", "packaging:packaging/README.md",
+  "packaging:packaging/headtracker_build.sh", "packaging:packaging/headtracker/*", "packaging:packaging/opentrack/*",
+  "packaging:packaging/ref/*", "packaging:packaging/source_ship/BUILD-appimage.txt", "packaging:docs/SETUP.md",
+  "packaging:packaging/release_checks/pack-*.sh",
+  "FRI_bridgeIQ:rust/pack_appdir.sh",
+  "bob:packaging/build-appdir.sh", "bob:packaging/install.sh",
+]
+windows = [
+  "packaging:packaging/build_sgw_windows.sh", "packaging:packaging/windows/*", "packaging:docs/WINDOWS.md",
+  "packaging:packaging/tools/repack_windows.sh",
+  "packaging:packaging/source_ship/BUILD-windows.txt",
+  "TUE_ultimate_rust:rust/tools/package_windows.sh",
+  "bob:packaging/windows/*",
+]
+mac = [
+  "packaging:packaging/build_sgw_mac.sh", "packaging:packaging/source_ship/BUILD-mac.txt", "packaging:packaging/macos/*",
+  "bob:packaging/macos/*",
+]
+
+[exclude]
+globs = ["*/__pycache__/*", "__pycache__/*", "*.pyc",
+         "CLAUDE.md", "**/CLAUDE.md", "claude.md", "**/claude.md", ".agent-notes/*", "*/.agent-notes/*",
+         "PRODUCT_BACKLOG.md", "*/PRODUCT_BACKLOG.md", "BACKLOG.md", "*/BACKLOG.md"]
+
+[unmodified]
+globs = []
+
+[[rewrite]]
+repo = "TUE_ultimate_rust"
+path = "rust/.cargo/config.toml"
+from_re = 'PKG_CONFIG_PATH = \{ value = "/home/[^/"]+/\.local/lib/vu-syslibs/pkgconfig", relative = false, force = false \}'
+to = 'PKG_CONFIG_PATH = { value = "../../../rust/tools/linkshim", relative = true, force = false }'
+why = "the build PC's own pkg-config folder for libudev; the suite's rust/tools/linkshim holds the same libudev.pc"
+
+[[patch_upstream]]
+patch = "WED_kramnikChess:engine/kramnik-selfcapture.patch"
+git = "WED/kramnikChess/engine/Fairy-Stockfish"
+rev = "9f778da667f6e07dae1e85d3e2ea204fc6dee94d"
+
+[[patch_upstream]]
+patch = "WED_kramnikChess:engine/lc0-kramnik.patch"
+git = "WED/kramnikChess/engine/lc0"
+rev = "v0.32.1"
+
+[[patch_upstream]]
+patch = "packaging:packaging/headtracker/linuxtrack-headless.patch"
+git = "out/headtrack-src"
+rev = "205f8d65107059061645f9c1a3c7a2c5828383d5"
+
+[[patch_upstream]]
+patch = "packaging:packaging/opentrack/sgw-opentrack.patch"
+git = "out/opentrack/src/opentrack"
+rev = "225c98bab109872e5cd0687a1564c1531744c3cb"
+
+[[patch_upstream]]
+patch = "THU_katrain-fork:katrain-fork-changes.patch"
+git = "THU/katrain-fork"
+rev = "f4981cf905cece90085ce4e3967415d0c16d525f"
+
+[[offer]]
+name = "Fairy-Stockfish"
+version = "commit 9f778da667f6e07dae1e85d3e2ea204fc6dee94d"
+licence = "GPL-3.0"
+url = "https://github.com/fairy-stockfish/Fairy-Stockfish"
+ours = "WED/kramnikChess/engine/kramnik-selfcapture.patch"
+packages = ["appimage", "windows", "mac"]
+
+[[offer]]
+name = "Leela Chess Zero (lc0)"
+version = "v0.32.1 (commit fd71a2d921b689c5f479d3227c3806c8e272d9c5), submodule libs/lczero-common b326b154221a6eb91977bdccf11d6f89e8547875"
+licence = "GPL-3.0 with the lc0 additional permission"
+url = "https://github.com/LeelaChessZero/lc0"
+ours = "WED/kramnikChess/engine/lc0-kramnik.patch"
+packages = ["appimage", "windows", "mac"]
+
+[[offer]]
+name = "Maia Chess networks (maia-*.pb.gz)"
+version = "as released in maia-chess (the network files themselves are the shipped form)"
+licence = "GPL-3.0"
+url = "https://github.com/CSSLab/maia-chess"
+packages = ["appimage", "windows", "mac"]
+
+[[offer]]
+name = "Eigen (header-only, in KataGo and lc0)"
+version = "3.4.0"
+licence = "MPL-2.0"
+url = "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.bz2"
+packages = ["appimage", "windows", "mac"]
+
+[[offer]]
+name = "The flight sim's libraries on macOS (SUN/libs: SDL2, OpenAL Soft, FluidSynth and the libraries they use)"
+version = "as listed in SUN/doc/third-party/README.txt (the Homebrew versions of the Mac that built the release)"
+licence = "per library: zlib (SDL2), LGPL-2.0-or-later (OpenAL Soft), LGPL-2.1-or-later (FluidSynth, libsndfile, GLib) and others"
+url = "each library's source address in SUN/doc/third-party/README.txt"
+packages = ["mac"]
+
+[[offer]]
+name = "OpenAL Soft (SUN\\OpenAL32.dll)"
+version = "1.24.3"
+licence = "LGPL-2.0-or-later"
+url = "https://github.com/kcat/openal-soft/archive/refs/tags/1.24.3.tar.gz (also in SUN\\doc\\third-party\\source)"
+packages = ["windows"]
+
+[[offer]]
+name = "FluidSynth (SUN\\libfluidsynth-3.dll)"
+version = "2.6.4"
+licence = "LGPL-2.1-or-later"
+url = "https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.6.4.tar.gz (also in SUN\\doc\\third-party\\source)"
+packages = ["windows"]
+
+[[offer]]
+name = "libsndfile (SUN\\sndfile.dll)"
+version = "1.2.2"
+licence = "LGPL-2.1-or-later"
+url = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz (also in SUN\\doc\\third-party\\source)"
+packages = ["windows"]
+
+[[scrub]]
+re = '''/tmp/claude-[0-9]+/[^\s"'`]*?/scratchpad'''
+to = "/tmp/scratchpad"
+why = "an agent's scratch folder on the build PC (developer tools' default output folders)"
+
+[[scrub]]
+re = '/home/{user}\b'
+to = "/home/user"
+why = "the build PC's home folder: tests, test oracles and developer tools that read data there (they skip or fail where it is missing, as on any other PC)"
+
+[[scrub]]
+re = '/run/media/{user}\b'
+to = "/run/media/user"
+why = "the PO's external disk (notes on where footage came from)"
+
+[[scrub]]
+re = '-home-{user}\b'
+to = "-home-user"
+why = "an agent tool's project folder name"
+
+[[scrub]]
+re = '(?<![\w\\]){user}-([0-9a-z]{2,3})\b'
+to = 'agent-\1'
+why = "the build PC's coding-agent session nicknames in notes"
+
+[[scrub]]
+re = '(?<![\w\\.-]){user}(?![\w\\])'
+to = "user"
+why = "the build PC's login name used as a test value (USER=<login> in the login-name test, a lobby test's player list) and in notes"
+
+[[scrub]]
+re = '(?<![\w])\.agent-notes(?![\w])'
+to = ".agent-notes"
+why = "the coding agents' folder on the build PC, named by dev-tree exclusions and worktree detection (it never exists in a tree built from this source)"
+
+[[scrub]]
+re = 'agent-a[0-9a-f]{15,17}'
+to = "agent-worktree"
+why = "coding-agent worktree ids"
+
+[deny]
+patterns = [
+  '/home/{user}\b', '/run/media/{user}\b', '-home-{user}\b', '[Uu]sers[\\/]{user}\b', '(?<![\w\\.-]){user}(?![\w\\])',
+  '(?<![\w])\.agent-notes(?![\w])', 'agent-a[0-9a-f]{15,17}', '/tmp/claude-[0-9]+',
+  '[A-Za-z0-9-]+\.tail[0-9a-f]{4,}\.ts\.net',
+]
+allow = ["tail1234.ts.net",
+         "{user}.google.com", "{user}.fedoraproject.org", "{user}@youtubespeedup.com", "{user}@youtubeplayer.com", "{user}/MS",
+         "{user}.stg.fedoraproject.org", "system {user} executables",
+         "{user}-guide/", 'w!("{user}")', 'user_name: "{user}"', "contrib/{user}/views/main.py", "`{user}` or `_developer`",
+         "the Windows {user} user", "debugging and {user}", "rustls/main/{user}/", "`{user}/capture-certdata`",
+         "cce init\n.claude/settings.local.json"]
+
+[mpl]
+licence_file = "packaging/LICENSE-MPL-2.0.txt"
+summary_file = "packaging/LICENCE.txt"
+repos = ["packaging", "rust", "TUE_ultimate_rust", "FRI_bridgeIQ", "WED_kramnikChess", "bob"]
+langs = ["rust", "c", "python", "shell", "slint", "toml", "yaml", "cmake", "gdscript", "julia", "wgsl", "meson"]
+bob_original = "ab87c6c9"

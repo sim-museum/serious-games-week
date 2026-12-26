@@ -1,0 +1,5 @@
+# throw bundle practice (--practice=ttb): RB held, LT half way, D-pad left held: the backhand outside-in hooked high band (VB-16)
+0 set show_path 0
+800 pad 0 rb down
+804 pad 0 axis lt 0.5
+810 pad 0 left down

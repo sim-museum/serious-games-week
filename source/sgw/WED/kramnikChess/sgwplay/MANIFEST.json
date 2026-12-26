@@ -1,0 +1,15 @@
+{
+ "files": {
+  "__init__.py": "90de8a51cbb384e4c8c3b882acab8c0ee91b2bb95abf2e38d0b0569e61c8b4d1",
+  "beacon.py": "01bc1117eb12f3ccaf169d76a04957da08c5fb09e528d62ea1ded1a8af5ac34f",
+  "discovery.py": "7e04c69b2917dc124490b17e1d2028c784e4428ffaaf8746aca2325907c5294e",
+  "lobby.py": "bd406c93863f473006c44a65e0647d0c5375e53e7e39bbe1fcff0cbce33836f1",
+  "local.py": "a19ab8a518f51e733e66f8c83889e06685bf577a30144f8445502d74f1f465b2",
+  "padnav.py": "f97aa92df9ac56f2732800a6d7dee3a70aaf3555032c1b358ab0bc096908e866",
+  "pads.py": "315c421212aa3062ba2673738e0c0102138616cae0817a5c67750094e19c2115",
+  "padscreens.py": "e55f6b80cb0586fbfd3ab828fab2dcf7808a2cf987db5910eda4227d19c0639f",
+  "screens.py": "166e8b9c6779f36e576a5da7e4519582a887dbc1a8de5165e7bf3c990e01d8b6",
+  "seats.py": "efb69451fbebac4d3b1e38d785cca59606dfb446d7e06415e53d12abd21ab65c"
+ },
+ "from": "serious-games-week/sgwplay"
+}

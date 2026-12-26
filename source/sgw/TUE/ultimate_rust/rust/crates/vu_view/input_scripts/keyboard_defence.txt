@@ -1,0 +1,10 @@
+0 set keyboard 1
+10 key Enter tap
+60 key Enter tap
+300 log before_D
+300 key D down
+450 key D up
+455 log after_D
+460 key W down
+560 key W up
+565 log after_W

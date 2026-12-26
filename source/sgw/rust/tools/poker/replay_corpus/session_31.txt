@@ -1,0 +1,96 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #367 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Exploit Eli: Ah Qs
+  Sharkey Steve: 6c 5c
+  Tight Tim: 4c 3c
+Exploit Eli posts $3
+Sharkey Steve posts $6
+Tight Tim: Folds
+Exploit Eli: Raises to $12
+Sharkey Steve: Calls $6
+--- Flop ---
+Board: Jc 6s 4s
+Exploit Eli: Checks
+Sharkey Steve: Checks
+--- Turn ---
+Board: Jc 6s 4s 2s
+Exploit Eli: Checks
+Sharkey Steve: Checks
+--- River ---
+Board: Jc 6s 4s 2s 5d
+Exploit Eli: Checks
+Sharkey Steve: Checks
+Exploit Eli: High Card
+Sharkey Steve: Two Pair
+  Main pot: $24 -> Sharkey Steve
+WINNER: Sharkey Steve ($12)!
+Final Stacks:
+  Exploit Eli: $884
+  Sharkey Steve: $63
+  Fluid Fiona: $0
+  Tight Tim: $253
+  Aggro Angela: $0
+  Loose Bruce: $0
+Hand Results (Gain/Loss):
+  Exploit Eli: -$12
+  Sharkey Steve: +$12
+  Fluid Fiona: $0 (broke even)
+  Tight Tim: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+
+============================================================
+HAND #368 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 5c 5h
+  Sharkey Steve: 8h 7s
+  Tight Tim: 6h Qc
+Sharkey Steve posts $3
+Tight Tim posts $6
+Exploit Eli: Raises to $12
+Sharkey Steve: Folds
+Tight Tim: Calls $6
+--- Flop ---
+Board: Qs Jh 7c
+Tight Tim: Raises to $20
+Exploit Eli: Calls $20
+--- Turn ---
+Board: Qs Jh 7c 9h
+Tight Tim: Raises to $50
+Exploit Eli: Calls $50
+--- River ---
+Board: Qs Jh 7c 9h Kh
+Tight Tim: Checks
+Exploit Eli: Checks
+Exploit Eli: Pair
+Tight Tim: Pair
+  Main pot: $167 -> Tight Tim
+WINNER: Tight Tim ($85)!
+Final Stacks:
+  Exploit Eli: $802
+  Sharkey Steve: $60
+  Fluid Fiona: $0
+  Tight Tim: $338
+  Aggro Angela: $0
+  Loose Bruce: $0
+Hand Results (Gain/Loss):
+  Exploit Eli: -$82
+  Sharkey Steve: -$3
+  Fluid Fiona: $0 (broke even)
+  Tight Tim: +$85
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)

@@ -1,0 +1,145 @@
+Annotated session
+
+============================================================
+HAND #393 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  ICM Ian: Qs 4d
+  Station Stan: Kh 3s
+ICM Ian posts $25
+Station Stan posts $50
+*** BLINDS INCREASE: $50/$100 (next hand) ***
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #394 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: Ah 3s
+  Station Stan: 5h 4s
+Station Stan posts $50
+ICM Ian posts $100
+Station Stan: Calls $50
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #395 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  ICM Ian: 6s 8c
+  Station Stan: 7s 5c
+ICM Ian posts $50
+Station Stan posts $100
+ICM Ian: Calls $50
+nothing special here
+
+============================================================
+HAND #396 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: Kd 2s
+  Station Stan: 5h 6c
+Station Stan posts $50
+ICM Ian posts $100
+Station Stan: Calls $50
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #397 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  ICM Ian: 5h Kh
+  Station Stan: Js Qd
+ICM Ian posts $50
+Station Stan posts $100
+ICM Ian: Calls $50
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #398 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: 9s Td
+  Aggro Angela: Jd As
+  Fluid Fiona: 7c 3d
+  Loose Bruce: 9c Ac
+  Optimal Olivia: 3h 7s
+nothing special here
+
+============================================================
+HAND #399 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  ICM Ian: 4s Td
+  Fluid Fiona: 7h 3h
+  Loose Bruce: 8d Ac
+  Optimal Olivia: 2d Kd
+  Station Stan: Ks Js
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #400 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  ICM Ian: 8s 7h
+  Fluid Fiona: 8c Jd
+  Loose Bruce: 2s As
+  Optimal Olivia: 4d Ks
+  Station Stan: 4c 6h
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #401 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  ICM Ian: 3h 4c
+  Loose Bruce: Th 8h
+  Optimal Olivia: Td 5d
+  Station Stan: 5h Ah
+Station Stan posts $1
+nothing special here

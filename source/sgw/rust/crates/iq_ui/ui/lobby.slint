@@ -1,0 +1,453 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Button, CheckBox, LineEdit, ScrollView } from "std-widgets.slint";
+import { LetterBoard, LetterBoardData } from "letterboard.slint";
+export { LetterBoard, LetterBoardData }
+
+export struct LobbyRow { seat: string, who: string, name: string, screen: string, colour: color, focus: bool, pad: bool }
+
+component PadFrame inherits Rectangle {
+    in property <bool> on: false;
+    border-color: root.on ? #ffcc33 : transparent;
+    border-width: 3px;
+    border-radius: 6px;
+}
+
+component ModeChip inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    in property <bool> focus-ring;
+    callback clicked;
+    min-width: min(label.preferred-width + 28px, 140px);
+    preferred-width: label.preferred-width + 28px;
+    height: 40px;
+    border-radius: 6px;
+    background: root.selected ? #1e88e5 : (ta.has-hover ? #dfe6ee : #f7f7f7);
+    border-color: root.selected ? #1565c0 : #b0b0b0;
+    border-width: 1px;
+    label := Text { x: 6px; width: parent.width - 12px; height: parent.height; text: root.text; wrap: word-wrap; overflow: elide; color: root.selected ? #ffffff : #202020; font-weight: root.selected ? 700 : 400; horizontal-alignment: center; vertical-alignment: center; }
+    PadFrame { on: root.focus-ring; width: parent.width; height: parent.height; }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+component Chooser inherits Rectangle {
+    in property <string> text;
+    in property <bool> focus-ring;
+    callback step(int);
+    out property <length> need: ct.preferred-width + 64px;
+    height: 34px;
+    background: #ffffff;
+    border-color: #909090;
+    border-width: 1px;
+    border-radius: 4px;
+    Text { x: 10px; text: "◀"; color: #606060; vertical-alignment: center; height: parent.height; }
+    Text { x: parent.width - 22px; text: "▶"; color: #606060; vertical-alignment: center; height: parent.height; }
+    ct := Text { x: 28px; width: parent.width - 56px; text: root.text; color: #202020; horizontal-alignment: center; vertical-alignment: center; height: parent.height; overflow: elide; }
+    PadFrame { on: root.focus-ring; width: parent.width; height: parent.height; }
+    ta := TouchArea { clicked => { root.step(self.mouse-x < 30px ? -1 : 1); } }
+}
+
+export global PlayerColours {
+    out property <[color]> palette: [#e69f00, #56b4e9, #f0e442, #9173ff, #be0ab4, #cc79a7, #d55e00];
+}
+
+component ColourPick inherits HorizontalLayout {
+    in property <[int]> states;
+    in property <int> base;
+    callback picked(int);
+    spacing: 3px;
+    for c[k] in PlayerColours.palette: sw := Rectangle {
+        property <int> st: root.base + k < root.states.length ? root.states[root.base + k] : -1;
+        visible: self.st >= 0;
+        width: self.st >= 0 ? 22px : 0px;
+        height: 22px;
+        border-radius: 11px;
+        background: self.st == 2 ? #c8c8c8 : c;
+        opacity: self.st == 2 ? 0.45 : 1.0;
+        border-color: self.st == 1 || self.st == 3 ? #000000 : #707070;
+        border-width: self.st == 1 || self.st == 3 ? 3px : 1px;
+        if sw.st == 2: Text { text: "×"; color: #404040; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+        TouchArea { enabled: sw.st == 0; clicked => { root.picked(k); } }
+    }
+}
+
+component SeatRow inherits Rectangle {
+    in property <LobbyRow> r;
+    in property <bool> show-screen: true;
+    in property <string> sound;
+    callback sound-step(int);
+    callback step(int);
+    callback name-edited(string);
+    in property <[int]> pstates;
+    in property <int> pbase: -100;
+    callback colour-picked(int);
+    in property <int> nstate: 8;
+    in property <string> typing;
+    property <bool> has-box: root.nstate >= 0;
+    property <bool> blank: root.has-box && Math.mod(root.nstate, 2) == 1;
+    property <bool> first: root.has-box && Math.mod(Math.floor(root.nstate / 2), 2) == 1;
+    property <bool> no-colour: root.has-box && Math.mod(Math.floor(root.nstate / 4), 2) == 1;
+    visible: root.nstate != -2;
+    height: root.nstate == -2 ? 0px : 40px;
+    init => { if (root.first && root.blank) { le.focus(); } }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: stretch;
+        Rectangle {
+            width: 118px;
+            Rectangle { x: 0px; y: (parent.height - self.height) / 2; width: 18px; height: 18px; border-radius: 9px; background: root.r.colour; border-color: #606060; border-width: 1px; }
+            Text { x: 26px; width: parent.width - 26px; text: root.r.seat; vertical-alignment: center; height: parent.height; font-weight: 700; overflow: elide; }
+        }
+        Chooser { min-width: 180px; preferred-width: 280px; horizontal-stretch: 2; text: root.r.who; focus-ring: root.r.focus; step(d) => { root.step(d); } }
+        Rectangle {
+            width: 170px;
+            background: root.blank ? #fff3b0 : transparent;
+            border-color: root.blank ? (root.first ? #e08a00 : #e0b800) : transparent;
+            border-width: root.first ? 3px : 2px;
+            border-radius: 5px;
+            le := LineEdit { x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px; visible: root.has-box; text: root.r.name; placeholder-text: root.blank ? "Type a name here" : "name"; accessible-label: root.r.seat + " name"; edited(t) => { root.name-edited(t); } }
+            if root.typing != "": Rectangle {
+                x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px;
+                background: #ffffff;
+                border-color: #ffcc33;
+                border-width: 2px;
+                border-radius: 4px;
+                Text { x: 8px; text: root.typing; font-size: 15px; font-weight: 700; vertical-alignment: center; height: parent.height; }
+            }
+        }
+        if root.pbase >= 0 && root.pbase < root.pstates.length && root.pstates[root.pbase] >= 0: Rectangle {
+            width: cp.preferred-width + 8px;
+            background: root.no-colour ? #fff3b0 : transparent;
+            border-color: root.no-colour ? #e0b800 : transparent;
+            border-width: 2px;
+            border-radius: 13px;
+            cp := ColourPick { x: 4px; y: (parent.height - 22px) / 2; height: 22px; states: root.pstates; base: root.pbase; picked(k) => { root.colour-picked(k); } }
+        }
+        if root.show-screen: Text { width: 92px; text: root.r.screen; vertical-alignment: center; color: #606060; }
+        if root.sound != "": Chooser { min-width: 150px; preferred-width: 300px; horizontal-stretch: 1; text: root.sound; step(d) => { root.sound-step(d); } }
+    }
+}
+
+export struct SetupRowData {
+    kind: int, label: string, name: string, nstate: int, device: string, screen: string, count: string, colours: [int],
+    focus: bool, remove-focus: bool, typing: string, removable: bool,
+}
+export struct SetupData {
+    on: bool, rows: [SetupRowData], add-here: string, add-net: string, add-focus: int, note: string, back: bool, summary: string,
+    add-here-hint: string, undo: string,
+    watch: string, watch-on: bool,
+    choose: bool, choose-focus: int, host-words: string, join-words: string,
+}
+
+component BigChoice inherits Rectangle {
+    in property <string> text;
+    in property <string> words;
+    in property <bool> focus-ring;
+    callback clicked;
+    min-width: 220px;
+    preferred-width: 300px;
+    height: 120px;
+    border-radius: 10px;
+    background: ta.has-hover ? #1565c0 : #1e88e5;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 6px;
+        alignment: center;
+        Text { text: root.text; font-size: 30px; font-weight: 700; color: #ffffff; horizontal-alignment: center; }
+        Text { text: root.words; color: #ffffff; horizontal-alignment: center; wrap: word-wrap; }
+    }
+    PadFrame { on: root.focus-ring; width: parent.width; height: parent.height; }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+component SetupRowItem inherits Rectangle {
+    in property <SetupRowData> r;
+    callback act(string, int, string);
+    property <bool> blank: root.r.nstate >= 0 && Math.mod(root.r.nstate, 2) == 1;
+    property <bool> first: root.r.nstate >= 0 && Math.mod(Math.floor(root.r.nstate / 2), 2) == 1;
+    property <bool> no-colour: root.r.nstate >= 0 && Math.mod(Math.floor(root.r.nstate / 4), 2) == 1;
+    height: 40px;
+    init => { if (root.first && root.blank) { le.focus(); } }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: stretch;
+        Text { width: 76px; text: root.r.label; font-weight: 700; vertical-alignment: center; overflow: elide; }
+        Rectangle {
+            visible: root.r.kind != 2;
+            width: root.r.kind != 2 ? 150px : 0px;
+            background: root.blank ? #fff3b0 : transparent;
+            border-color: root.blank ? (root.first ? #e08a00 : #e0b800) : transparent;
+            border-width: root.first ? 3px : 2px;
+            border-radius: 5px;
+            le := LineEdit { x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px; text: root.r.name; placeholder-text: root.blank ? "Type a name here" : "name"; accessible-label: root.r.label + " name"; edited(t) => { root.act("name", 0, t); } }
+            if root.r.typing != "": Rectangle {
+                x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px;
+                background: #ffffff;
+                border-color: #ffcc33;
+                border-width: 2px;
+                border-radius: 4px;
+                Text { x: 8px; text: root.r.typing; font-size: 15px; font-weight: 700; vertical-alignment: center; height: parent.height; }
+            }
+        }
+        if root.r.kind != 2 && root.r.colours.length > 0: Rectangle {
+            width: cp.preferred-width + 8px;
+            background: root.no-colour ? #fff3b0 : transparent;
+            border-color: root.no-colour ? #e0b800 : transparent;
+            border-width: 2px;
+            border-radius: 13px;
+            cp := ColourPick { x: 4px; y: (parent.height - 22px) / 2; height: 22px; states: root.r.colours; base: 0; picked(k) => { root.act("colour", k, ""); } }
+        }
+        if root.r.kind != 2: Chooser { min-width: 120px; preferred-width: 220px; horizontal-stretch: 1; text: root.r.device; focus-ring: root.r.focus; step(d) => { root.act("device", d, ""); } }
+        if root.r.kind != 2 && root.r.screen != "": Chooser { min-width: 110px; preferred-width: 140px; horizontal-stretch: 0; text: root.r.screen; step(d) => { root.act("screen", d, ""); } }
+        if root.r.kind == 2: Chooser { width: max(200px, self.need); text: root.r.count; focus-ring: root.r.focus; step(d) => { root.act("net", d, ""); } }
+        if root.r.kind == 2: Text { horizontal-stretch: 1; text: "on the local network or over Tailscale"; color: #505050; vertical-alignment: center; overflow: elide; }
+        if !root.r.removable: Rectangle { width: 92px; }
+        if root.r.removable: Rectangle {
+            width: 92px;
+            rb := Button { x: 3px; y: 2px; width: parent.width - 6px; height: parent.height - 4px; text: "Remove"; accessible-label: "Remove " + root.r.label; clicked => { root.act("remove", 0, ""); } }
+            PadFrame { on: root.r.remove-focus; width: parent.width; height: parent.height; }
+        }
+    }
+}
+
+component AddButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> focus-ring;
+    callback clicked;
+    visible: root.text != "";
+    width: root.text != "" ? ab.preferred-width + 6px : 0px;
+    height: root.text != "" ? 40px : 0px;
+    ab := Button { x: 3px; y: 2px; height: parent.height - 4px; text: root.text; clicked => { root.clicked(); } }
+    PadFrame { on: root.focus-ring; width: parent.width; height: parent.height; }
+}
+
+export struct LobbyData {
+    title: string, head: string, mode: int, modes: [string], rows: [LobbyRow], extras: [LobbyRow], join: bool, host: bool,
+    addresses: string, found: [string], found-sel: int, found-focus: int, seek-note: string, trouble: string, hint: string,
+    pad-seen: string, ok-text: string, ok-enabled: bool, mode-focus: bool, buttons-focus: bool, ok-focus: bool,
+}
+
+export component LobbyPanel inherits Rectangle {
+    in property <LobbyData> d;
+    in-out property <string> port;
+    in-out property <string> password;
+    in-out property <string> address;
+    in-out property <string> join-name;
+    in-out property <string> join-password;
+    callback mode-picked(int);
+    callback who-step(int, int);
+    in property <[string]> sounds;
+    callback sound-step(int, int);
+    in property <string> layout-text: "";
+    in property <bool> layout-focus: false;
+    callback layout-step(int);
+    in property <string> table-text: "";
+    in property <bool> table-focus: false;
+    callback table-step(int);
+    callback name-edited(int, string);
+    in property <[int]> pcolour-states;
+    in property <[int]> extra-pcolour-states;
+    in property <[int]> join-pcolour-states;
+    callback colour-picked(int, int);
+    callback extra-colour-picked(int, int);
+    callback join-colour-picked(int);
+    callback extra-name-edited(int, string);
+    in property <[int]> name-states;
+    in property <[int]> extra-name-states;
+    in property <[string]> name-typing;
+    in property <[string]> extra-name-typing;
+    in property <bool> join-name-need;
+    in property <string> ok-why;
+    in property <LetterBoardData> board;
+    callback board-pick(int);
+    callback extra-step(int, int);
+    callback found-picked(int);
+    callback fields-changed();
+    callback ok();
+    callback cancel();
+    in property <bool> keys: false;
+    callback key-nav(string);
+    in property <string> mode-words: "";
+    in property <string> tell: "";
+    in property <SetupData> setup;
+    callback setup-act(string, int, int, string);
+
+    background: #efefef;
+    border-color: #808080;
+    border-width: 1px;
+    border-radius: 6px;
+
+    FocusScope {
+    width: 100%;
+    height: 100%;
+    focus-on-click: false;
+    focus-on-tab-navigation: false;
+    capture-key-pressed(e) => {
+        if (e.text == Key.Escape && !e.modifiers.control && !e.modifiers.alt) { root.cancel(); return accept; }
+        if (root.keys && e.text == Key.Return && !e.modifiers.control && !e.modifiers.alt) { root.key-nav("start"); return accept; }
+        if (root.keys && e.text == Key.UpArrow && !e.modifiers.control && !e.modifiers.alt) { root.key-nav("up"); return accept; }
+        if (root.keys && e.text == Key.DownArrow && !e.modifiers.control && !e.modifiers.alt) { root.key-nav("down"); return accept; }
+        return reject;
+    }
+    key-pressed(e) => {
+        if (!root.keys || e.modifiers.control || e.modifiers.alt) { return reject; }
+        if (e.text == Key.LeftArrow) { root.key-nav("left"); return accept; }
+        if (e.text == Key.Delete) { root.key-nav("delete"); return accept; }
+        if (e.text == Key.RightArrow) { root.key-nav("right"); return accept; }
+        return reject;
+    }
+    VerticalLayout {
+        padding: 14px;
+        spacing: 8px;
+        Text { text: root.d.title; font-size: 17px; font-weight: 700; }
+        Text { text: root.d.head; color: #404040; wrap: word-wrap; }
+        if root.d.modes.length > 0: HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            for m[i] in root.d.modes: ModeChip { min-width: 110px; text: m; selected: i == root.d.mode; focus-ring: root.d.mode-focus && i == root.d.mode; clicked => { root.mode-picked(i); } }
+            if root.mode-words != "": Text { text: root.mode-words; color: #404040; vertical-alignment: center; wrap: word-wrap; }
+        }
+        if root.setup.summary != "": Text { text: root.setup.summary; font-weight: 700; color: #1b5e20; wrap: word-wrap; }
+        if root.setup.watch != "": CheckBox { text: root.setup.watch; checked: root.setup.watch-on; toggled => { root.setup-act("watch", -1, 0, ""); } }
+        if root.layout-text != "" && !root.d.join && !root.d.host && !root.setup.on: Chooser { width: min(root.width - 28px, max(340px, self.need)); text: root.layout-text; focus-ring: root.layout-focus; step(d) => { root.layout-step(d); } }
+        if root.table-text != "" && !root.d.join && !root.d.host && !root.setup.on: Chooser { width: min(root.width - 28px, max(420px, self.need)); text: root.table-text; focus-ring: root.table-focus; step(d) => { root.table-step(d); } }
+        middle := ScrollView {
+          vertical-stretch: 1;
+          min-height: 120px;
+          viewport-width: self.visible-width;
+          viewport-height: inner.preferred-height;
+          inner := VerticalLayout {
+          width: middle.visible-width;
+          height: self.preferred-height;
+          alignment: start;
+          spacing: 8px;
+        if root.setup.choose: HorizontalLayout {
+            spacing: 24px;
+            padding-top: 16px;
+            alignment: center;
+            BigChoice { text: "Host"; words: root.setup.host-words; focus-ring: root.setup.choose-focus == 0; clicked => { root.setup-act("host", -1, 0, ""); } }
+            BigChoice { text: "Join"; words: root.setup.join-words; focus-ring: root.setup.choose-focus == 1; clicked => { root.setup-act("join", -1, 0, ""); } }
+        }
+        if root.setup.on: VerticalLayout {
+            spacing: 4px;
+            for r[i] in root.setup.rows: SetupRowItem { r: r; act(a, v, t) => { root.setup-act(a, i, v, t); } }
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                AddButton { text: root.setup.add-here; focus-ring: root.setup.add-focus == 0; clicked => { root.setup-act("add-here", -1, 0, ""); } }
+                AddButton { text: root.setup.add-net; focus-ring: root.setup.add-focus == 1; clicked => { root.setup-act("add-net", -1, 0, ""); } }
+                AddButton { text: root.setup.undo; focus-ring: false; clicked => { root.setup-act("undo", -1, 0, ""); } }
+            }
+            if root.setup.add-here-hint != "": Text { text: root.setup.add-here-hint; color: #505050; wrap: word-wrap; }
+            if root.setup.note != "": Text { text: root.setup.note; color: #606060; wrap: word-wrap; }
+            if root.layout-text != "": Chooser { width: min(middle.visible-width, max(340px, self.need)); text: root.layout-text; focus-ring: root.layout-focus; step(d) => { root.layout-step(d); } }
+            if root.table-text != "": Chooser { width: min(middle.visible-width, max(420px, self.need)); text: root.table-text; focus-ring: root.table-focus; step(d) => { root.table-step(d); } }
+        }
+        if !root.d.join: VerticalLayout {
+            spacing: 4px;
+            for r[i] in root.d.rows: SeatRow { r: r; sound: i < root.sounds.length ? root.sounds[i] : ""; sound-step(d) => { root.sound-step(i, d); } step(d) => { root.who-step(i, d); } name-edited(t) => { root.name-edited(i, t); } pstates: root.pcolour-states; pbase: i * 7; colour-picked(k) => { root.colour-picked(i, k); } nstate: i < root.name-states.length ? root.name-states[i] : 8; typing: i < root.name-typing.length ? root.name-typing[i] : ""; }
+            if root.d.host && root.layout-text != "": Chooser { width: min(middle.visible-width, max(520px, self.need)); text: root.layout-text; focus-ring: root.layout-focus; step(d) => { root.layout-step(d); } }
+            if root.d.host && root.table-text != "": Chooser { width: min(middle.visible-width, max(520px, self.need)); text: root.table-text; focus-ring: root.table-focus; step(d) => { root.table-step(d); } }
+            if root.d.host: Rectangle {
+                background: #e6eef6;
+                border-radius: 6px;
+                VerticalLayout {
+                    padding: 10px;
+                    spacing: 6px;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: "Password (optional)"; vertical-alignment: center; font-weight: 700; }
+                        LineEdit { text <=> root.password; input-type: InputType.password; placeholder-text: "none: anyone may join"; edited(t) => { root.fields-changed(); } }
+                        Text { text: "Port"; vertical-alignment: center; color: #606060; }
+                        LineEdit { width: 80px; text <=> root.port; edited(t) => { root.fields-changed(); } }
+                    }
+                    if root.tell == "": Text { text: "The others find the game in their list; over Tailscale, or if it is not listed, they type this address:"; color: #404040; wrap: word-wrap; }
+                    if root.tell == "": Text { text: root.d.addresses; font-size: 20px; font-weight: 700; color: #0d47a1; wrap: word-wrap; }
+                    if root.tell != "": Text { text: root.tell; font-size: 15px; font-weight: 700; color: #0d47a1; wrap: word-wrap; }
+                }
+            }
+        }
+        if root.d.join: VerticalLayout {
+            spacing: 6px;
+            Text { text: root.mode-words != "" ? "Games on this local network, and addresses typed before:" : "Games on this local network (a game over Tailscale is joined by its address):"; }
+            Rectangle {
+                height: max(112px, min(196px, root.d.found.length * 28px));
+                clip: true;
+                background: #ffffff;
+                border-color: #909090;
+                border-width: 1px;
+                VerticalLayout {
+                    alignment: start;
+                    for g[i] in root.d.found: Rectangle {
+                        height: 28px;
+                        background: i == root.d.found-sel ? #cfe3f7 : (ta.has-hover ? #eef3f8 : transparent);
+                        Text { x: 8px; width: parent.width - 16px; text: g; vertical-alignment: center; overflow: elide; }
+                        PadFrame { on: i == root.d.found-focus; width: parent.width; height: parent.height; }
+                        ta := TouchArea { clicked => { root.found-picked(i); } }
+                    }
+                }
+            }
+            Text { text: root.d.seek-note; color: #808080; }
+            HorizontalLayout {
+                spacing: 8px;
+                Text { text: root.mode-words != "" ? "Or type the host's address" : "Address"; vertical-alignment: center; }
+                LineEdit { text <=> root.address; placeholder-text: "192.168.1.20, a Tailscale name like my-desk, or 100.101.102.103"; accessible-label: "Host address"; edited(t) => { root.fields-changed(); } }
+            }
+            if root.setup.back: HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Text { text: "Password"; vertical-alignment: center; }
+                LineEdit { width: 300px; text <=> root.join-password; input-type: InputType.password; placeholder-text: "only if the host set one"; edited(t) => { root.fields-changed(); } }
+            }
+            if !root.setup.back: HorizontalLayout {
+                spacing: 8px;
+                Text { text: "Your name"; min-width: 80px; vertical-alignment: center; }
+                Rectangle {
+                    width: 180px;
+                    background: root.join-name-need ? #fff3b0 : transparent;
+                    border-color: root.join-name-need ? #e08a00 : transparent;
+                    border-width: 3px;
+                    border-radius: 5px;
+                    LineEdit { x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px; text <=> root.join-name; placeholder-text: root.join-name-need ? "Type a name here" : "name"; edited(t) => { root.fields-changed(); } }
+                }
+                if root.join-pcolour-states.length > 0: ColourPick { states: root.join-pcolour-states; base: 0; picked(k) => { root.join-colour-picked(k); } }
+                Text { text: "Password"; vertical-alignment: center; }
+                LineEdit { text <=> root.join-password; input-type: InputType.password; placeholder-text: "only if the host set one"; edited(t) => { root.fields-changed(); } }
+            }
+            for r[i] in root.d.extras: SeatRow { r: r; show-screen: true; step(d) => { root.extra-step(i, d); } name-edited(t) => { root.extra-name-edited(i, t); } pstates: root.extra-pcolour-states; pbase: i * 7; colour-picked(k) => { root.extra-colour-picked(i, k); } nstate: i < root.extra-name-states.length ? root.extra-name-states[i] : 8; typing: i < root.extra-name-typing.length ? root.extra-name-typing[i] : ""; }
+        }
+          }
+        }
+        Text { text: root.d.trouble; color: #b3261e; wrap: word-wrap; }
+        Text { text: root.d.hint; color: #808080; wrap: word-wrap; }
+        if root.keys: Text { text: root.d.ok-text == "" ? "Keys: Left / Right frame Host or Join, Enter chooses it, Esc Cancel." : (root.setup.on ? "Keys: Up / Down choose a row (the framed one), Left / Right change it, Delete removes it, Tab the next box, Enter " : "Keys: Up / Down choose a row (the framed one), Left / Right change it, Tab the next box, Enter ") + root.d.ok-text + ", Esc Cancel."; color: #808080; wrap: word-wrap; }
+        Text { text: root.d.pad-seen; color: #b07800; font-weight: 700; wrap: word-wrap; }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: stretch;
+            if root.setup.back: Rectangle {
+                width: max(100px, bb.preferred-width);
+                height: root.keys ? 50px : 36px;
+                bb := Button { width: parent.width; height: 36px; text: "Back"; clicked => { root.setup-act("back", -1, 0, ""); } }
+            }
+            Text { horizontal-stretch: 1; text: root.ok-why; color: #b3261e; font-weight: 700; horizontal-alignment: right; vertical-alignment: center; wrap: word-wrap; }
+            if root.d.ok-text != "": Rectangle {
+                width: max(100px, okb.preferred-width);
+                height: root.keys ? 50px : 36px;
+                okb := Button { width: parent.width; height: 36px; text: root.d.ok-text; enabled: root.d.ok-enabled; accessible-description: root.keys ? "Enter" : ""; clicked => { root.ok(); } }
+                PadFrame { on: root.d.ok-focus; width: parent.width; height: 36px; }
+                if root.keys: Text { y: 37px; width: parent.width; height: 13px; text: "Enter"; color: #606060; font-size: 11px; font-weight: 700; horizontal-alignment: center; }
+            }
+            Rectangle {
+                width: max(100px, cb.preferred-width);
+                height: root.keys ? 50px : 36px;
+                cb := Button { width: parent.width; height: 36px; text: "Cancel"; accessible-description: root.keys ? "Esc" : ""; clicked => { root.cancel(); } }
+                PadFrame { on: root.d.buttons-focus && !root.d.ok-focus; width: parent.width; height: 36px; }
+                if root.keys: Text { y: 37px; width: parent.width; height: 13px; text: "Esc"; color: #606060; font-size: 11px; font-weight: 700; horizontal-alignment: center; }
+            }
+        }
+    }
+    }
+    LetterBoard { x: 0px; y: 0px; width: root.width; height: root.height; d: root.board; pick(i) => { root.board-pick(i); } }
+}

@@ -1,0 +1,210 @@
+county,unit_id,year,table,measure,acres,url,note
+Kent,10073870,1931,AGCEN_FARM,permanent_grass,401923,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Kent,10073870,1931,AGCEN_FARM,arable,262731,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Kent,10073870,1941,AGCEN_FARM,permanent_grass,293592,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Kent,10073870,1941,AGCEN_FARM,arable,347520,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Kent,10073870,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,664654,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Kent,10073870,1931,AGCEN_LAND,rough_grazing,34968,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Kent,10073870,1931,AGCEN_LAND,orchards,60959,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_LAND,
+Kent,10073870,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,641112,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Kent,10073870,1941,AGCEN_LAND,rough_grazing,37106,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Kent,10073870,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_LAND,Site shows missing for this year
+Kent,10073870,1931,AGCEN_CROP_GEN,wheat,25039,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,barley,20820,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,oats,30127,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,potatoes,15008,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,turnips_and_swedes,7790,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,mangolds,7570,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,hops,11494,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,25030,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+Kent,10073870,1931,AGCEN_CROP_GEN,bare_fallow,9571,https://test.visionofbritain.org.uk/unit/10073870/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_FARM,permanent_grass,248845,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Sussex,10186109,1931,AGCEN_FARM,arable,64216,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Sussex,10186109,1941,AGCEN_FARM,permanent_grass,203297,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Sussex,10186109,1941,AGCEN_FARM,arable,109150,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Sussex,10186109,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,313061,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+East Sussex,10186109,1931,AGCEN_LAND,rough_grazing,52656,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+East Sussex,10186109,1931,AGCEN_LAND,orchards,3118,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_LAND,
+East Sussex,10186109,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,312447,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+East Sussex,10186109,1941,AGCEN_LAND,rough_grazing,46902,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+East Sussex,10186109,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_LAND,Site shows missing for this year
+East Sussex,10186109,1931,AGCEN_CROP_GEN,wheat,9795,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,barley,1119,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,oats,15235,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,potatoes,1880,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,turnips_and_swedes,2024,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,mangolds,3497,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,hops,1453,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,12903,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+East Sussex,10186109,1931,AGCEN_CROP_GEN,bare_fallow,3753,https://test.visionofbritain.org.uk/unit/10186109/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_FARM,permanent_grass,154926,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Sussex,10001201,1931,AGCEN_FARM,arable,89451,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Sussex,10001201,1941,AGCEN_FARM,permanent_grass,124638,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Sussex,10001201,1941,AGCEN_FARM,arable,113194,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Sussex,10001201,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,244377,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+West Sussex,10001201,1931,AGCEN_LAND,rough_grazing,37035,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+West Sussex,10001201,1931,AGCEN_LAND,orchards,2023,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_LAND,
+West Sussex,10001201,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,237832,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+West Sussex,10001201,1941,AGCEN_LAND,rough_grazing,32159,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+West Sussex,10001201,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_LAND,Site shows missing for this year
+West Sussex,10001201,1931,AGCEN_CROP_GEN,wheat,16559,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,barley,4464,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,oats,19178,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,potatoes,1588,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,turnips_and_swedes,6517,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,mangolds,4964,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,hops,0,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,Page reader returned 0; could be a true zero or a blank shown as 0
+West Sussex,10001201,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,17824,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+West Sussex,10001201,1931,AGCEN_CROP_GEN,bare_fallow,4534,https://test.visionofbritain.org.uk/unit/10001201/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_FARM,permanent_grass,136372,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Surrey,10152902,1931,AGCEN_FARM,arable,54875,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Surrey,10152902,1941,AGCEN_FARM,permanent_grass,103396,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Surrey,10152902,1941,AGCEN_FARM,arable,75562,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Surrey,10152902,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,191247,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Surrey,10152902,1931,AGCEN_LAND,rough_grazing,23759,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Surrey,10152902,1931,AGCEN_LAND,orchards,1670,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_LAND,
+Surrey,10152902,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,178958,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Surrey,10152902,1941,AGCEN_LAND,rough_grazing,24611,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Surrey,10152902,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_LAND,Site shows missing for this year
+Surrey,10152902,1931,AGCEN_CROP_GEN,wheat,6677,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,barley,1785,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,oats,10669,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,potatoes,3146,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,turnips_and_swedes,2499,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,mangolds,2634,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,hops,146,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,11558,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Surrey,10152902,1931,AGCEN_CROP_GEN,bare_fallow,4059,https://test.visionofbritain.org.uk/unit/10152902/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_FARM,permanent_grass,315788,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Essex,10186092,1931,AGCEN_FARM,arable,408686,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Essex,10186092,1941,AGCEN_FARM,permanent_grass,232799,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Essex,10186092,1941,AGCEN_FARM,arable,466187,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Essex,10186092,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,724474,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Essex,10186092,1931,AGCEN_LAND,rough_grazing,30512,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Essex,10186092,1931,AGCEN_LAND,orchards,4877,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_LAND,
+Essex,10186092,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,698986,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Essex,10186092,1941,AGCEN_LAND,rough_grazing,31926,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Essex,10186092,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_LAND,Site shows missing for this year
+Essex,10186092,1931,AGCEN_CROP_GEN,wheat,77471,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,barley,66077,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,oats,45347,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,potatoes,13438,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,turnips_and_swedes,4627,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,mangolds,9349,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,hops,0,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,Page reader returned 0; could be a true zero or a blank shown as 0
+Essex,10186092,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,78683,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Essex,10186092,1931,AGCEN_CROP_GEN,bare_fallow,29832,https://test.visionofbritain.org.uk/unit/10186092/cube/AGCEN_CROP_GEN,
+Middlesex,12799196,1931,AGCEN_FARM,permanent_grass,34824,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates); Unit is Middlesex and London combined
+Middlesex,12799196,1931,AGCEN_FARM,arable,17150,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates); Unit is Middlesex and London combined
+Middlesex,12799196,1941,AGCEN_FARM,permanent_grass,18512,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates); Unit is Middlesex and London combined
+Middlesex,12799196,1941,AGCEN_FARM,arable,15023,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates); Unit is Middlesex and London combined
+Middlesex,12799196,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,51974,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland; Unit is Middlesex and London combined
+Middlesex,12799196,1931,AGCEN_LAND,rough_grazing,3998,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_LAND,"Separate figure, not part of farmland total; Unit is Middlesex and London combined"
+Middlesex,12799196,1931,AGCEN_LAND,orchards,2664,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_LAND,Unit is Middlesex and London combined
+Middlesex,12799196,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,33535,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland; Unit is Middlesex and London combined
+Middlesex,12799196,1941,AGCEN_LAND,rough_grazing,3928,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_LAND,"Separate figure, not part of farmland total; Unit is Middlesex and London combined"
+Middlesex,12799196,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_LAND,Site shows missing for this year; Unit is Middlesex and London combined
+Middlesex,12799196,1931,AGCEN_CROP_GEN,wheat,1150,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,barley,180,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,oats,1257,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,potatoes,1491,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,turnips_and_swedes,249,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,mangolds,378,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,hops,0,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+; Page reader returned 0; could be a true zero or a blank shown as 0
+Middlesex,12799196,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,1078,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Middlesex,12799196,1931,AGCEN_CROP_GEN,bare_fallow,777,https://test.visionofbritain.org.uk/unit/12799196/cube/AGCEN_CROP_GEN,Unit 12799196 is Middlesex and London combined; Middlesex alone not given for 1931+
+Hertfordshire,10001158,1931,AGCEN_FARM,permanent_grass,138075,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hertfordshire,10001158,1931,AGCEN_FARM,arable,158620,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hertfordshire,10001158,1941,AGCEN_FARM,permanent_grass,106458,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hertfordshire,10001158,1941,AGCEN_FARM,arable,180915,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hertfordshire,10001158,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,296695,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Hertfordshire,10001158,1931,AGCEN_LAND,rough_grazing,9844,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Hertfordshire,10001158,1931,AGCEN_LAND,orchards,1487,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_LAND,
+Hertfordshire,10001158,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,287373,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Hertfordshire,10001158,1941,AGCEN_LAND,rough_grazing,9609,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Hertfordshire,10001158,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_LAND,Site shows missing for this year
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,wheat,32323,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,barley,15263,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,oats,29022,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,potatoes,3710,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,turnips_and_swedes,2635,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,mangolds,3488,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,hops,0,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,Page reader returned 0; could be a true zero or a blank shown as 0
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,42897,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+Hertfordshire,10001158,1931,AGCEN_CROP_GEN,bare_fallow,11603,https://test.visionofbritain.org.uk/unit/10001158/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_FARM,permanent_grass,140854,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Suffolk,10001160,1931,AGCEN_FARM,arable,294622,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Suffolk,10001160,1941,AGCEN_FARM,permanent_grass,118305,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Suffolk,10001160,1941,AGCEN_FARM,arable,313903,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+East Suffolk,10001160,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,435476,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+East Suffolk,10001160,1931,AGCEN_LAND,rough_grazing,27013,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+East Suffolk,10001160,1931,AGCEN_LAND,orchards,2212,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_LAND,
+East Suffolk,10001160,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,432208,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+East Suffolk,10001160,1941,AGCEN_LAND,rough_grazing,24262,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+East Suffolk,10001160,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_LAND,Site shows missing for this year
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,wheat,42227,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,barley,68897,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,oats,27255,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,potatoes,2201,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,turnips_and_swedes,9445,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,mangolds,13257,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,hops,0,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,Page reader returned 0; could be a true zero or a blank shown as 0
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,48885,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+East Suffolk,10001160,1931,AGCEN_CROP_GEN,bare_fallow,18864,https://test.visionofbritain.org.uk/unit/10001160/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_FARM,permanent_grass,73024,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Suffolk,10025011,1931,AGCEN_FARM,arable,219913,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Suffolk,10025011,1941,AGCEN_FARM,permanent_grass,51638,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Suffolk,10025011,1941,AGCEN_FARM,arable,239617,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+West Suffolk,10025011,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,292937,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+West Suffolk,10025011,1931,AGCEN_LAND,rough_grazing,22603,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+West Suffolk,10025011,1931,AGCEN_LAND,orchards,1383,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_LAND,
+West Suffolk,10025011,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,291255,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+West Suffolk,10025011,1941,AGCEN_LAND,rough_grazing,19788,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+West Suffolk,10025011,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_LAND,Site shows missing for this year
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,wheat,35154,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,barley,45633,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,oats,22294,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,potatoes,1890,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,turnips_and_swedes,7564,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,mangolds,5364,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,hops,0,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,Page reader returned 0; could be a true zero or a blank shown as 0
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,40507,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+West Suffolk,10025011,1931,AGCEN_CROP_GEN,bare_fallow,16199,https://test.visionofbritain.org.uk/unit/10025011/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_FARM,permanent_grass,279152,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hampshire,10134870,1931,AGCEN_FARM,arable,264394,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hampshire,10134870,1941,AGCEN_FARM,permanent_grass,226924,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hampshire,10134870,1941,AGCEN_FARM,arable,309935,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Hampshire,10134870,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,543546,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Hampshire,10134870,1931,AGCEN_LAND,rough_grazing,117709,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Hampshire,10134870,1931,AGCEN_LAND,orchards,1994,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_LAND,
+Hampshire,10134870,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,536859,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Hampshire,10134870,1941,AGCEN_LAND,rough_grazing,119118,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Hampshire,10134870,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_LAND,Site shows missing for this year
+Hampshire,10134870,1931,AGCEN_CROP_GEN,wheat,34612,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,barley,19367,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,oats,52151,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,potatoes,3790,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,turnips_and_swedes,20365,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,mangolds,8489,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,hops,751,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,69558,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Hampshire,10134870,1931,AGCEN_CROP_GEN,bare_fallow,22489,https://test.visionofbritain.org.uk/unit/10134870/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_FARM,permanent_grass,189617,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Berkshire,10025084,1931,AGCEN_FARM,arable,132050,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Berkshire,10025084,1941,AGCEN_FARM,permanent_grass,152523,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Berkshire,10025084,1941,AGCEN_FARM,arable,161003,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_FARM,Rough grazing not included in these two figures (site: not recorded for all dates)
+Berkshire,10025084,1931,AGCEN_LAND,farmland_total_excl_rough_grazing,321667,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Berkshire,10025084,1931,AGCEN_LAND,rough_grazing,27226,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Berkshire,10025084,1931,AGCEN_LAND,orchards,2238,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_LAND,
+Berkshire,10025084,1941,AGCEN_LAND,farmland_total_excl_rough_grazing,313526,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_LAND,Farmland apparently excludes rough grazings (site wording); orchards apparently included within farmland
+Berkshire,10025084,1941,AGCEN_LAND,rough_grazing,25403,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_LAND,"Separate figure, not part of farmland total"
+Berkshire,10025084,1941,AGCEN_LAND,orchards,,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_LAND,Site shows missing for this year
+Berkshire,10025084,1931,AGCEN_CROP_GEN,wheat,25169,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,barley,13140,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,oats,25002,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,potatoes,1814,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,turnips_and_swedes,6023,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,mangolds,3771,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,hops,38,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,clover_and_rotation_grass,29763,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,
+Berkshire,10025084,1931,AGCEN_CROP_GEN,bare_fallow,12935,https://test.visionofbritain.org.uk/unit/10025084/cube/AGCEN_CROP_GEN,

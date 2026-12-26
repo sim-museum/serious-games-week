@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_telem"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = ".ld log/.ldx writer and reader, session text and the drive log, ported byte for byte from the julia racer"
+
+[dependencies]
+racer_data = { path = "../racer_data" }

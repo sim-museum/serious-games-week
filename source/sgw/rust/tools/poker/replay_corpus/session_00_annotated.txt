@@ -1,0 +1,83 @@
+Annotated session
+
+============================================================
+HAND #414 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: Ts Th
+  Loose Bruce: 6h 8s
+  Aggro Angela: Jh Kd
+  Sharkey Steve: 4s 4d
+  Fluid Fiona: 8c Qc
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #415 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Tight Tim: 9c 4s
+  Loose Bruce: Qs 6d
+  Sharkey Steve: 2s 7h
+  Fluid Fiona: 5h 5d
+  Exploit Eli: Ac Qh
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #416 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: Kc Tc
+  Loose Bruce: 8d Qd
+  Sharkey Steve: 2s 2h
+  Fluid Fiona: 6c Kd
+  Exploit Eli: Jh 4h
+nothing special here
+
+============================================================
+HAND #417 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Tight Tim: Kd Qd
+  Loose Bruce: 4d Ac
+  Sharkey Steve: 6d 7d
+  Fluid Fiona: 9d 3d
+  Exploit Eli: Qc Kh
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #418 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 2c 7d
+  Loose Bruce: Qd 9h
+  Sharkey Steve: Ad 4c
+  Fluid Fiona: 8h 7h
+  Exploit Eli: 6c Jd
+commentary: fold earlier
+Second line
+

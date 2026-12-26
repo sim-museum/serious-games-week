@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+import { MnLine } from "mn.slint";
+export struct WBtn { text: string, color: color, note: string, notecol: color, id: int }
+export struct WSeat { name: string, lines: [string], suits: [string], ranks: [string], cols: [color], mine: bool, turn: bool }
+export struct WData {
+    title: string, head: string, trick-label: string, trick: [string], trick-col: [color],
+    status: string, log: [string], seats: [WSeat], buttons: [WBtn], buttons-title: string,
+    others: string, auto: string, can-undo: bool, can-auto: bool, can-play-out: bool, busy: bool, bid-mode: bool,
+}
+
+component WiBtn inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> primary: false;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    height: 30px;
+    width: t.preferred-width + 24px;
+    background: !root.enabled ? #2a3642 : (ta.has-hover ? (root.primary ? #4a8ad0 : #3a5068) : (root.primary ? #3a78bd : #2c4258));
+    border-radius: 4px;
+    t := Text { text: root.text; color: root.enabled ? #f0f4f8 : #7a8794; font-size: 13px; horizontal-alignment: center; vertical-alignment: center; }
+    MnLine { on: root.enabled; width: parent.width; height: parent.height; text: root.text; font-size: 13px; font-weight: 400; line-color: root.enabled ? #f0f4f8 : #7a8794; full: t.preferred-width; }
+    ta := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+component SeatBox inherits Rectangle {
+    in property <WSeat> seat;
+    in property <float> f: 1.0;
+    background: #14212e;
+    border-radius: 6px;
+    border-width: root.seat.turn ? 3px : 1px;
+    border-color: root.seat.turn ? #ffd54a : (root.seat.mine ? #3fb950 : #2c3e50);
+    VerticalLayout {
+        padding: 6px * root.f; spacing: 1px;
+        Text { text: root.seat.name; color: root.seat.mine ? #7ad17a : #c8d4e0; font-size: 13px * root.f; font-weight: 700; }
+        for l[i] in root.seat.ranks: HorizontalLayout {
+            spacing: 6px * root.f; alignment: start;
+            wisuit := Text { text: root.seat.suits[i]; color: root.seat.cols[i]; font-size: 15px * root.f; font-weight: 700; }
+            Text { text: l; color: #e8eef4; font-size: 15px * root.f; }
+        }
+    }
+}
+
+export component WhatIfScreen inherits Rectangle {
+    in property <WData> d;
+    callback pick(int);
+    callback others();
+    callback auto();
+    callback undo();
+    callback restart();
+    callback play-out();
+    callback close();
+    in property <float> f: 1.0;
+    callback text-size(int);
+    background: #0e1a26;
+    TouchArea { }
+    property <int> per-row: max(1, floor((root.width - (24px * root.f)) / (74px * root.f)));
+    property <int> btn-rows: max(1, ceil(root.d.buttons.length / root.per-row));
+    property <length> need: (90px * root.f) + 3 * (root.bh + (6px * root.f)) + (4px * root.f) + (18px * root.f) + root.btn-rows * (36px * root.f) + (8px * root.f) + (156px * root.f);
+    property <length> vh: max(root.height - 40px, root.need);
+    changed vh => { fl.viewport-y = max(min(fl.viewport-y, 0px), root.height - 40px - root.vh); }
+    changed height => { fl.viewport-y = max(min(fl.viewport-y, 0px), root.height - 40px - root.vh); }
+    property <length> bw: min((250px * root.f), (root.width - (40px * root.f)) / 3);
+    property <length> bh: (112px * root.f);
+    property <length> by: (90px * root.f) + 3 * (root.bh + (6px * root.f)) + (4px * root.f);
+    property <length> sy: root.vh - (156px * root.f);
+    fl := Flickable {
+    x: 0px; y: 0px; width: root.width; height: root.height - 40px; viewport-width: root.width; viewport-height: root.vh;
+    SuitText { x: (12px * root.f); y: (6px * root.f); width: root.width - (24px * root.f) - tsz.preferred-width - 8px; plain: root.d.title; default-color: #e8eef4; default-font-size: (17px * root.f); bold: true; max-lines: 1; dark: true; }
+    Rectangle {
+        x: (8px * root.f); y: (32px * root.f); width: root.width - (16px * root.f); height: (50px * root.f); background: #1b2c3c; border-radius: (4px * root.f);
+        SuitText { x: (8px * root.f); y: (4px * root.f); width: parent.width - (16px * root.f); height: parent.height - (8px * root.f); plain: root.d.head; default-color: #dde8f2; default-font-size: (13px * root.f); vertical-alignment: center; dark: true; }
+    }
+    SeatBox { x: root.width / 2 - root.bw / 2; y: (90px * root.f); width: root.bw; height: root.bh; f: root.f; seat: root.d.seats[0]; }
+    SeatBox { x: (12px * root.f); y: (90px * root.f) + root.bh + (6px * root.f); width: root.bw; height: root.bh; f: root.f; seat: root.d.seats[3]; }
+    SeatBox { x: root.width - root.bw - (12px * root.f); y: (90px * root.f) + root.bh + (6px * root.f); width: root.bw; height: root.bh; f: root.f; seat: root.d.seats[1]; }
+    SeatBox { x: root.width / 2 - root.bw / 2; y: (90px * root.f) + 2 * (root.bh + (6px * root.f)); width: root.bw; height: root.bh; f: root.f; seat: root.d.seats[2]; }
+    Rectangle {
+        x: root.width / 2 - (100px * root.f); y: (90px * root.f) + root.bh + (6px * root.f); width: (200px * root.f); height: root.bh; background: #1a3a2a; border-radius: (6px * root.f);
+        SuitText { y: (4px * root.f); width: parent.width; horizontal-alignment: center; plain: root.d.trick-label; default-color: #c8e0c8; default-font-size: (12px * root.f); bold: true; dark: true; }
+        wtrick0 := Text { y: (22px * root.f); width: parent.width; horizontal-alignment: center; text: root.d.trick[0]; color: root.d.trick-col[0]; font-size: (15px * root.f); font-weight: 700; }
+        wtrick3 := Text { x: (6px * root.f); y: (48px * root.f); width: (94px * root.f); horizontal-alignment: left; text: root.d.trick[3]; color: root.d.trick-col[3]; font-size: (15px * root.f); font-weight: 700; }
+        wtrick1 := Text { x: parent.width - (100px * root.f); y: (48px * root.f); width: (94px * root.f); horizontal-alignment: right; text: root.d.trick[1]; color: root.d.trick-col[1]; font-size: (15px * root.f); font-weight: 700; }
+        wtrick2 := Text { y: (80px * root.f); width: parent.width; horizontal-alignment: center; text: root.d.trick[2]; color: root.d.trick-col[2]; font-size: (15px * root.f); font-weight: 700; }
+    }
+    SuitText { x: (12px * root.f); y: root.by; plain: root.d.buttons-title; default-color: #9fb6cc; default-font-size: (12px * root.f); dark: true; }
+    for b[i] in root.d.buttons: Rectangle {
+        x: (12px * root.f) + mod(i, root.per-row) * (74px * root.f);
+        y: root.by + (18px * root.f) + floor(i / root.per-row) * (36px * root.f);
+        width: (70px * root.f); height: (32px * root.f);
+        background: ta.has-hover ? #3a5068 : #243648;
+        border-radius: (4px * root.f); border-width: (1px * root.f); border-color: #3a526a;
+        wisuitbtn := Text { x: (4px * root.f); y: (2px * root.f); width: parent.width - (8px * root.f); text: b.text; color: b.color; font-size: (14px * root.f); font-weight: 700; horizontal-alignment: center; }
+        SuitText { x: (4px * root.f); y: (18px * root.f); width: parent.width - (8px * root.f); plain: b.note; default-color: b.notecol; default-font-size: (11px * root.f); bold: true; horizontal-alignment: center; dark: true; }
+        ta := TouchArea { clicked => { root.pick(b.id); } }
+    }
+    Rectangle {
+        x: (8px * root.f); y: root.sy; width: root.width - (16px * root.f); height: (108px * root.f); background: #121f2c; border-radius: (4px * root.f); clip: true;
+        VerticalLayout {
+            padding: (6px * root.f); spacing: (1px * root.f);
+            for l in root.d.log: SuitText { plain: l; default-color: #b8c8d8; default-font-size: (12px * root.f); dark: true; }
+        }
+    }
+    SuitText { x: (12px * root.f); y: root.sy + (112px * root.f); width: root.width - (24px * root.f); height: (44px * root.f); plain: root.d.status; default-color: #f0d890; default-font-size: (13px * root.f); bold: true; vertical-alignment: center; dark: true; }
+    }
+    tsz := HorizontalLayout {
+        x: root.width - self.preferred-width - 8px; y: 2px; height: 26px; spacing: 4px;
+        WiBtn { text: "Text \u{2212}"; enabled: root.f > 0.71; clicked => { root.text-size(-1); } }
+        WiBtn { text: "Text +"; enabled: root.f < 1.99; clicked => { root.text-size(1); } }
+    }
+    HorizontalLayout {
+        x: 8px; y: root.height - 36px; width: root.width - 16px; height: 30px; spacing: 6px; alignment: start;
+        WiBtn { text: root.d.others; clicked => { root.others(); } }
+        if !root.d.bid-mode: WiBtn { text: root.d.auto; enabled: root.d.can-auto; clicked => { root.auto(); } }
+        if root.d.bid-mode: WiBtn { text: "Play it out ..."; enabled: root.d.can-play-out; clicked => { root.play-out(); } }
+        WiBtn { text: root.d.bid-mode ? "Undo my last call" : "Undo my last card"; enabled: root.d.can-undo; clicked => { root.undo(); } }
+        WiBtn { text: "Restart"; clicked => { root.restart(); } }
+        Rectangle { horizontal-stretch: 1; }
+        WiBtn { text: "Close"; primary: true; clicked => { root.close(); } }
+    }
+}

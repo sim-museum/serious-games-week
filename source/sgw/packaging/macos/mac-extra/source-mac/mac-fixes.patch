@@ -1,0 +1,438 @@
+diff -ruN src-orig/sgw/bob/CMakeLists.txt src/sgw/bob/CMakeLists.txt
+--- src-orig/sgw/bob/CMakeLists.txt	2026-12-24 06:21:00
++++ src/sgw/bob/CMakeLists.txt	2026-12-25 18:22:41
+@@ -71,6 +71,7 @@
+     set(BOB_BREW_PREFIX "/opt/homebrew" CACHE PATH "Homebrew prefix (macOS)")
+     set(BOB_OPENAL_PREFIX "${BOB_BREW_PREFIX}/opt/openal-soft" CACHE PATH "openal-soft prefix (macOS)")
+     if(APPLE)
++        include_directories(AFTER ${CMAKE_SOURCE_DIR}/SRC/compat/mac)
+         include_directories(${BOB_OPENAL_PREFIX}/include ${BOB_BREW_PREFIX}/include ${BOB_BREW_PREFIX}/include/SDL2)
+     endif()
+ endif()
+@@ -194,6 +195,8 @@
+     endif()
+ endif()
+ if(APPLE)
++    # the game's packed (#pragma pack) tables hold pointers that are not on 8-byte boundaries; chained fixups refuse them
++    target_link_libraries(bob -Wl,-no_fixup_chains)
+     foreach(l ${BOB_MODULE_LIBS})
+         target_link_libraries(bob -Wl,-force_load,$<TARGET_FILE:${l}> ${l})
+     endforeach()
+diff -ruN src-orig/sgw/bob/SRC/MFC/FULLPSYS.CPP src/sgw/bob/SRC/MFC/FULLPSYS.CPP
+--- src-orig/sgw/bob/SRC/MFC/FULLPSYS.CPP	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/MFC/FULLPSYS.CPP	2026-12-25 18:18:32
+@@ -2434,7 +2434,7 @@
+ 	bob_scr_cd_tick();
+ 	bob_scr_debrief_tick();
+ 	bob_scr_map_test_tick();
+-	{ extern void bob_scr_msgbox_test_tick(void); bob_scr_msgbox_test_tick(); }
++	bob_scr_msgbox_test_tick();
+ 	bob_scr_maptools_test_tick();
+ 	bob_scr_strip_tick(g_bob_map_active && RDialog::m_pView && RDialog::m_pView->m_currentpage == 0 && !g_scr_orders_armed && !g_scr_cd_open
+ 	                   && !g_scr_cd_deferred && MMC.currtime > 0 && !Inst3d::InThe3D(), RFullPanelDial::gameside == RFullPanelDial::SIDE_RAF,
+@@ -3212,7 +3212,7 @@
+ 				else fprintf(stderr,"[frontend] autoclick step #%d:%d.%d -- control not drawn yet (or no such row), retrying\n", cid, ccol, crow);
+ 			}
+ 			else if (p && (*p=='H' || *p=='G')) {
+-				extern int bob_mpcamp_hostpack, bob_mpcamp_guest_hostpack;
++				extern int bob_mpcamp_hostpack;
+ 				static unsigned long hg_log = 0;
+ 				bool ok = (*p=='H') ? bob_mpcamp_hostpack >= 0 : bob_mpcamp_guest_hostpack >= 0;
+ 				if (ok) { seq++; fprintf(stderr,"[frontend] autoclick step %c: done\n", *p); }
+@@ -3220,7 +3220,6 @@
+ 					fprintf(stderr,"[frontend] autoclick step %c: waiting for the host's flight\n", *p); }
+ 			}
+ 			else if (p && *p=='S') {
+-				extern int bob_mpcamp_guest_hostpack;
+ 				static unsigned long s_try = 0, s_log = 0;
+ 				unsigned long now = timeGetTime();
+ 				FullScreen* cs = g_bobActiveFP ? g_bobActiveFP->m_currentscreen : 0;
+diff -ruN src-orig/sgw/bob/SRC/MOVECODE/MOVEALL.CPP src/sgw/bob/SRC/MOVECODE/MOVEALL.CPP
+--- src-orig/sgw/bob/SRC/MOVECODE/MOVEALL.CPP	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/MOVECODE/MOVEALL.CPP	2026-12-25 18:18:32
+@@ -1165,7 +1165,7 @@
+ static void bdg_mb_pull(AirStrucPtr me, BdgGdef& m, SWord dr, float t)
+ {
+ 	ACMMODEL& ACM = *me->fly.pAcmModel; PMODEL pm = me->fly.pModel;
+-	me->ai.desiredroll = ANGLES(UWord(dr));
++	me->ai.desiredroll = ANGLES(Angles(UWord(dr)));
+ 	ACM.FastRoll(FP(UWord(dr)));
+ 	ACM.Thrust(100);
+ 	ACM.SetRudder(0);
+@@ -2147,7 +2147,7 @@
+ 					if (!o->classtype || o->classtype->aerobaticfactor == AEROBATIC_LOW) continue;
+ 					const double dx = double(o->World.X - entry->World.X), dy = double(o->World.Y - entry->World.Y), dz = double(o->World.Z - entry->World.Z);
+ 					const double d2 = dx * dx + dy * dy + dz * dz;
+-					if (d2 < bd && d2 < 1000000.0 * 1000000.0 && bob_ai_los(entry, o, NULL, NULL) == 0) { bd = d2; best = o; }
++					if (d2 < bd && d2 < 1000000.0 * 1000000.0 && bob_ai_los(AirStrucPtr(entry), o, NULL, NULL) == 0) { bd = d2; best = o; }
+ 				}
+ 				if (best) {
+ 					AirStrucPtr me_ = AirStrucPtr(entry);
+diff -ruN src-orig/sgw/bob/SRC/compat/bob_controls.cpp src/sgw/bob/SRC/compat/bob_controls.cpp
+--- src-orig/sgw/bob/SRC/compat/bob_controls.cpp	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/compat/bob_controls.cpp	2026-12-25 18:18:32
+@@ -53,7 +53,7 @@
+ 	std::vector<Axis> axes;
+ 	unsigned char down[KEY_CNT / 8 + 1] = {0};
+ 	int live = -1;
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__APPLE__)
+ 	SDL_Joystick* sdl = NULL; SDL_GameController* sdlgc = NULL;
+ #endif
+ };
+@@ -190,7 +190,7 @@
+ 	return nm;
+ }
+ 
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__APPLE__)
+ const int kSdlPadKeys[10][2] = {{0, 0x130}, {1, 0x131}, {2, 0x133}, {3, 0x134}, {9, 0x136}, {10, 0x137}, {4, 0x13a}, {6, 0x13b}, {7, 0x13d}, {8, 0x13e}};
+ const int kSdlPadAxes[6][2] = {{0, 0}, {1, 1}, {2, 3}, {3, 4}, {4, 2}, {5, 5}};
+ const int kSdlJoyAxis[22] = {0, 1, 2, 3, 4, 5, 6, 7, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x20, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f};
+@@ -278,7 +278,7 @@
+ 			}
+ 		return;
+ 	}
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__APPLE__)
+ 	for (size_t k = 0; k < g_fdev.size(); k++) {
+ 		const std::string& id = g_fdev[k].id;
+ 		if (id.compare(0, 4, "sdl:") != 0) continue;
+@@ -327,7 +327,7 @@
+ }
+ 
+ void poll_locked() {
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__APPLE__)
+ 	SDL_JoystickUpdate();
+ 	for (auto& d : g_live) read_sdl(d);
+ #endif
+@@ -409,7 +409,7 @@
+ 	return nm.empty() ? NULL : nm.c_str();
+ }
+ extern "C" void* bob_ctl_sdl_joystick(void) {
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__APPLE__)
+ 	if (!bob_ctl_active()) return NULL;
+ 	pthread_mutex_lock(&g_mu);
+ 	void* j = NULL;
+diff -ruN src-orig/sgw/bob/SRC/compat/bob_live_replaylab.cpp src/sgw/bob/SRC/compat/bob_live_replaylab.cpp
+--- src-orig/sgw/bob/SRC/compat/bob_live_replaylab.cpp	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/compat/bob_live_replaylab.cpp	2026-12-25 18:18:32
+@@ -21,6 +21,9 @@
+ #include <mach-o/dyld.h>
+ #include <libproc.h>
+ #include <sys/proc_info.h>
++#ifndef SZOMB
++#define SZOMB 5
++#endif
+ #endif
+ 
+ extern char** environ;
+diff -ruN src-orig/sgw/bob/SRC/compat/bob_replaylab_pane.cpp src/sgw/bob/SRC/compat/bob_replaylab_pane.cpp
+--- src-orig/sgw/bob/SRC/compat/bob_replaylab_pane.cpp	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/compat/bob_replaylab_pane.cpp	2026-12-25 18:18:32
+@@ -16,7 +16,11 @@
+ 
+ #include "../replaylab/rl_pane.h"
+ 
++#ifdef __APPLE__
++#include <OpenGL/gl.h>
++#else
+ #include <GL/gl.h>
++#endif
+ 
+ extern "C" {
+ unsigned* bob_gdi_dc_bits(int* w, int* h);
+diff -ruN src-orig/sgw/bob/SRC/compat/bob_video.cpp src/sgw/bob/SRC/compat/bob_video.cpp
+--- src-orig/sgw/bob/SRC/compat/bob_video.cpp	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/compat/bob_video.cpp	2026-12-25 18:30:38
+@@ -527,6 +527,9 @@
+ 		return;
+ 	}
+ 	g_traceVid = getenv("BOB_TRACE_VID") ? 1 : 0;
++#if defined(__APPLE__)
++	SDL_SetHint(SDL_HINT_MAC_OPENGL_ASYNC_DISPATCH, "1");	/* the drawing thread must not wait for the main thread */
++#endif
+ 	if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+ 		fprintf(stderr, "[vid] SDL_Init failed: %s\n", SDL_GetError());
+ 		return;
+@@ -899,6 +902,10 @@
+ 	if (bob_ctl_active()) bob_ctl_keys_tick();
+ 	bob_ffb_frame();
+ 	if (!g_win) return;
++#if defined(__APPLE__)
++	/* Mac: only the main thread may read events or touch the window; the Run loop does it during a flight. */
++	if (g_mainThread && (unsigned long)SDL_ThreadID() != g_mainThread) return;
++#endif
+ 	focus_guard_tick();
+ 	if (g_pageHidden && g_glOwner && g_glOwner != g_mainThread) bob_video_page_hidden(0);
+ 	{
+@@ -1518,6 +1525,12 @@
+ 
+ static int panelwin_create(void)
+ {
++#if defined(__APPLE__)
++	if (g_mainThread && (unsigned long)SDL_ThreadID() != g_mainThread) {
++		fprintf(stderr, "[panelwin] not available on the Mac yet (a window can only be made on the main thread)\n");
++		return 0;
++	}
++#endif
+ 	const int n = SDL_GetNumVideoDisplays();
+ 	int d = g_panelDisp;
+ 	if (d >= n) { fprintf(stderr, "[panelwin] display %d does not exist (%d display(s)); using display %d\n", d, n, n - 1); d = n - 1; }
+diff -ruN src-orig/sgw/bob/SRC/compat/mac/features.h src/sgw/bob/SRC/compat/mac/features.h
+--- src-orig/sgw/bob/SRC/compat/mac/features.h	1969-12-31 16:00:00
++++ src/sgw/bob/SRC/compat/mac/features.h	2026-12-25 18:18:32
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: MPL-2.0
++// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
++// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
++// macOS has no <features.h>; nothing in it is needed.
+diff -ruN src-orig/sgw/bob/SRC/compat/mac/linux/input.h src/sgw/bob/SRC/compat/mac/linux/input.h
+--- src-orig/sgw/bob/SRC/compat/mac/linux/input.h	1969-12-31 16:00:00
++++ src/sgw/bob/SRC/compat/mac/linux/input.h	2026-12-25 18:18:32
+@@ -0,0 +1,20 @@
++// SPDX-License-Identifier: MPL-2.0
++// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
++// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
++#ifndef PORT_MAC_LINUX_INPUT_H
++#define PORT_MAC_LINUX_INPUT_H
++// macOS has no <linux/input.h>. Joysticks come from SDL there (as on Windows); these names only let the shared code compile.
++struct input_event { struct { long tv_sec, tv_usec; } time; unsigned short type, code; int value; };
++struct input_absinfo { int value, minimum, maximum, fuzz, flat, resolution; };
++#define EV_SYN 0x00
++#define EV_KEY 0x01
++#define EV_ABS 0x03
++#define SYN_REPORT 0
++#define SYN_DROPPED 3
++#define KEY_CNT 0x300
++#define ABS_CNT 0x40
++#define EVIOCGNAME(len) (0x1000 + (len))
++#define EVIOCGBIT(ev, len) (0x2000 + (ev) * 0x100 + (len))
++#define EVIOCGKEY(len) (0x3000 + (len))
++#define EVIOCGABS(abs) (0x4000 + (abs))
++#endif
+diff -ruN src-orig/sgw/bob/SRC/compat/mac/malloc.h src/sgw/bob/SRC/compat/mac/malloc.h
+--- src-orig/sgw/bob/SRC/compat/mac/malloc.h	1969-12-31 16:00:00
++++ src/sgw/bob/SRC/compat/mac/malloc.h	2026-12-25 18:18:32
+@@ -0,0 +1,6 @@
++// SPDX-License-Identifier: MPL-2.0
++// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
++// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
++// macOS keeps this header in <malloc/malloc.h>.
++#include <stdlib.h>
++#include <malloc/malloc.h>
+diff -ruN src-orig/sgw/bob/SRC/replaylab/owner_watch.h src/sgw/bob/SRC/replaylab/owner_watch.h
+--- src-orig/sgw/bob/SRC/replaylab/owner_watch.h	2026-12-24 06:21:00
++++ src/sgw/bob/SRC/replaylab/owner_watch.h	2026-12-25 18:18:32
+@@ -10,6 +10,9 @@
+ #elif defined(__APPLE__)
+ #include <libproc.h>
+ #include <sys/proc_info.h>
++#ifndef SZOMB
++#define SZOMB 5
++#endif
+ #endif
+ 
+ namespace rl_owner {
+File src-orig/sgw/rust/tools/linkshim/libfontconfig.so is a unknown type while file src/sgw/rust/tools/linkshim/libfontconfig.so is a unknown type
+File src-orig/sgw/rust/tools/linkshim/libudev.so is a unknown type while file src/sgw/rust/tools/linkshim/libudev.so is a unknown type
+diff -ruN src-orig/sgw/FRI/bridgeIQ/rust/biq_ui/src/fontscale.rs src/sgw/FRI/bridgeIQ/rust/biq_ui/src/fontscale.rs
+--- src-orig/sgw/FRI/bridgeIQ/rust/biq_ui/src/fontscale.rs	2026-12-25 19:15:33
++++ src/sgw/FRI/bridgeIQ/rust/biq_ui/src/fontscale.rs	2026-12-25 19:15:33
+@@ -110,6 +110,9 @@
+ 
+     pub fn apply_font_scale(&self, win: &MainWindow) {
+         let phys = win.window().size();
++        if phys.width == 0 || phys.height == 0 {
++            return; // no window yet: a size of 0 would ask for the smallest text and a window 2000 wide
++        }
+         let cur = win.window().scale_factor();
+         let (choice, base) = {
+             let mut s = self.shared.lock().unwrap();
+@@ -187,6 +190,9 @@
+     pub fn window_start(&self, win: &MainWindow) {
+         let mut wm = self.shared.lock().unwrap().wm.clone();
+         wm.start(win.window());
++        if !wm.is_full && wm.seat.is_none() && wm.tile.is_none() {
++            iq_ui::monitor::fit_on_screen(win.window());
++        }
+         self.shared.lock().unwrap().wm = wm;
+         self.apply_font_scale(win);
+         self.show();
+diff -ruN src-orig/sgw/FRI/bridgeIQ/rust/biq_ui/ui/main.slint src/sgw/FRI/bridgeIQ/rust/biq_ui/ui/main.slint
+--- src-orig/sgw/FRI/bridgeIQ/rust/biq_ui/ui/main.slint	2026-12-25 19:15:33
++++ src/sgw/FRI/bridgeIQ/rust/biq_ui/ui/main.slint	2026-12-25 19:15:33
+@@ -1450,8 +1450,9 @@
+     preferred-width: 1400px;
+     preferred-height: 860px;
+     in property <float> zk: 1.0;
+-    min-width: 1000px / root.zk;
+-    min-height: 700px / root.zk;
++    // Below 1000 x 700 the text shrinks with the window (fontscale.rs), so small screens can show it all.
++    min-width: 600px / root.zk;
++    min-height: 420px / root.zk;
+     background: #0e1a26;
+     default-font-size: 14px;
+ 
+diff -ruN src-orig/sgw/rust/crates/games/poker_ui/src/lib.rs src/sgw/rust/crates/games/poker_ui/src/lib.rs
+--- src-orig/sgw/rust/crates/games/poker_ui/src/lib.rs	2026-12-25 19:15:33
++++ src/sgw/rust/crates/games/poker_ui/src/lib.rs	2026-12-25 19:18:24
+@@ -54,6 +54,7 @@
+ const C_FULL_SCREEN: usize = 183;
+ const C_WINDOW_SIZE: usize = 184;
+ pub const POKER_MIN_LAYOUT: (f32, f32) = (1100.0, 600.0);
++pub const POKER_FULL_LAYOUT: (f32, f32) = (1200.0, 850.0);
+ 
+ fn text_command(win: &MainWindow, a: &mut App, id: usize) -> bool {
+     match id {
+@@ -252,7 +253,7 @@
+             timer_armed: false,
+             btn_text: ("Call".into(), "Raise".into()),
+             zoom: NumpadZoom::new(true),
+-            text_zoom: iq_ui::textzoom::TextZoom::load("poker", POKER_MIN_LAYOUT),
++            text_zoom: iq_ui::textzoom::TextZoom::load("poker", POKER_MIN_LAYOUT).with_full(POKER_FULL_LAYOUT),
+             win_mode: iq_ui::winmode::WinMode::load("poker"),
+             palette: None,
+             board2: false,
+@@ -3293,9 +3294,21 @@
+                     a.win_mode.set_seat(screen);
+                 }
+                 a.win_mode.start(win.window());
++                if !a.win_mode.is_full && a.win_mode.seat.is_none() && a.win_mode.tile.is_none() {
++                    iq_ui::monitor::fit_on_screen(win.window());
++                }
+                 a.text_zoom.apply(win.window());
+                 drop(a);
+                 sync(&win, &s);
++            }
++        });
++    }
++    let refit = slint::Timer::default();
++    {
++        let (w, s) = (win.as_weak(), st.clone());
++        refit.start(slint::TimerMode::Repeated, Duration::from_millis(250), move || {
++            if let (Some(win), Ok(mut a)) = (w.upgrade(), s.try_borrow_mut()) {
++                a.text_zoom.refit(win.window());
+             }
+         });
+     }
+diff -ruN src-orig/sgw/rust/crates/games/poker_ui/ui/main.slint src/sgw/rust/crates/games/poker_ui/ui/main.slint
+--- src-orig/sgw/rust/crates/games/poker_ui/ui/main.slint	2026-12-25 19:15:33
++++ src/sgw/rust/crates/games/poker_ui/ui/main.slint	2026-12-25 19:15:33
+@@ -741,8 +741,9 @@
+     background: #353535;
+     preferred-width: 1800px;
+     preferred-height: 1000px;
+-    min-width: 1200px;
+-    min-height: 850px;
++    // Below 1200 x 850 the text shrinks with the window (textzoom.rs, POKER_FULL_LAYOUT).
++    min-width: 600px;
++    min-height: 425px;
+ 
+     in property <[Seat]> seats;
+     in property <[int]> place-seat: [0, 1, 2, 3, 4, 5];
+diff -ruN src-orig/sgw/rust/crates/iq_ui/src/monitor.rs src/sgw/rust/crates/iq_ui/src/monitor.rs
+--- src-orig/sgw/rust/crates/iq_ui/src/monitor.rs	2026-12-25 19:15:33
++++ src/sgw/rust/crates/iq_ui/src/monitor.rs	2026-12-25 19:18:24
+@@ -66,6 +66,12 @@
+     (x, y, w, h)
+ }
+ 
++// macOS: the monitor size includes the menu bar (top) and the Dock (bottom), and the size asked for excludes the title bar.
++#[cfg(target_os = "macos")]
++const MAC_TOP: f64 = 38.0;
++#[cfg(target_os = "macos")]
++const MAC_TITLE_AND_DOCK: f64 = 100.0;
++
+ pub fn fit_on_screen(w: &slint::Window) -> bool {
+     use slint::winit_030::{winit, WinitWindowAccessor};
+     let size = w.size();
+@@ -77,6 +83,12 @@
+             if s.width < 320 || s.height < 240 {
+                 return None;
+             }
++            #[cfg(target_os = "macos")]
++            let (p, s, reserve) = {
++                let sf = ww.scale_factor();
++                let top = (MAC_TOP * sf).round() as u32;
++                (winit::dpi::PhysicalPosition::new(p.x, p.y + top as i32), winit::dpi::PhysicalSize::new(s.width, s.height.saturating_sub(top)), reserve.max((MAC_TITLE_AND_DOCK * sf).round() as u32))
++            };
+             let pos = ww.outer_position().ok();
+             let (x0, y0) = pos.map_or((p.x, p.y), |q| (q.x, q.y));
+             Some((pos.is_some(), (x0, y0), fit_rect((x0, y0, size.width, size.height), (p.x, p.y, s.width, s.height), reserve)))
+diff -ruN src-orig/sgw/rust/crates/iq_ui/src/textzoom.rs src/sgw/rust/crates/iq_ui/src/textzoom.rs
+--- src-orig/sgw/rust/crates/iq_ui/src/textzoom.rs	2026-12-25 19:15:33
++++ src/sgw/rust/crates/iq_ui/src/textzoom.rs	2026-12-25 19:18:24
+@@ -13,6 +13,10 @@
+     pub min_logical: (f32, f32),
+     pub note: String,
+     pub max: f32,
++    /// The size the layout needs at 100 percent: in a smaller window the text shrinks so that all of it shows.
++    pub full: Option<(f32, f32)>,
++    last: f32,
++    shrunk: bool,
+ }
+ 
+ fn file(game: &str) -> PathBuf {
+@@ -50,7 +54,7 @@
+ impl TextZoom {
+     pub fn load(game: &str, min_logical: (f32, f32)) -> TextZoom {
+         let zoom = std::fs::read_to_string(file(game)).ok().and_then(|t| t.trim().parse::<f32>().ok()).filter(|z| STEPS.contains(z)).unwrap_or(1.0);
+-        TextZoom { game: game.into(), base: None, zoom, min_logical, note: String::new(), max: 2.0 }
++        TextZoom { game: game.into(), base: None, zoom, min_logical, note: String::new(), max: 2.0, full: None, last: 0.0, shrunk: false }
+     }
+ 
+     fn save(&self) {
+@@ -69,10 +73,47 @@
+         if fit.is_finite() && fit > 0.0 { fit } else { 1.0 }
+     }
+ 
+-    pub fn apply(&mut self, w: &slint::Window) {
+-        let base = *self.base.get_or_insert_with(|| w.scale_factor());
++    pub fn with_full(mut self, full: (f32, f32)) -> TextZoom {
++        self.full = Some(full);
++        self
++    }
++
++    fn shrink(&self, w: &slint::Window) -> f32 {
++        let Some((fw, fh)) = self.full else { return 1.0 };
++        let base = self.base.unwrap_or_else(|| w.scale_factor());
++        let phys = w.size();
++        let s = (phys.width as f32 / (base * fw)).min(phys.height as f32 / (base * fh));
++        if s.is_finite() && s > 0.0 { s.clamp(0.4, 1.0) } else { 1.0 }
++    }
++
++    /// Call now and then: follows a small window's size. Does nothing while the window is large enough.
++    pub fn refit(&mut self, w: &slint::Window) {
++        if self.last <= 0.0 || self.full.is_none() {
++            return;
++        }
++        let cur = w.scale_factor();
++        let moved = (cur - self.last).abs() > 1e-3;
++        if moved && self.shrunk {
++            self.base = Some(cur);
++        }
++        let s = self.shrink(w);
++        if (s < 1.0 || self.shrunk) && (moved || (self.wanted(w) - self.last).abs() > 1e-3) {
++            self.apply(w);
++        }
++    }
++
++    fn wanted(&self, w: &slint::Window) -> f32 {
++        let base = self.base.unwrap_or_else(|| w.scale_factor());
+         let z = self.zoom.min(self.max_for(w).max(STEPS[0]));
+-        w.dispatch_event(slint::platform::WindowEvent::ScaleFactorChanged { scale_factor: base * z });
++        let s = self.shrink(w);
++        base * if s < 1.0 { z.min(s) } else { z }
++    }
++
++    pub fn apply(&mut self, w: &slint::Window) {
++        self.base.get_or_insert_with(|| w.scale_factor());
++        self.shrunk = self.shrink(w) < 1.0;
++        self.last = self.wanted(w);
++        w.dispatch_event(slint::platform::WindowEvent::ScaleFactorChanged { scale_factor: self.last });
+         let logical = w.size().to_logical(w.scale_factor());
+         w.dispatch_event(slint::platform::WindowEvent::Resized { size: logical });
+     }

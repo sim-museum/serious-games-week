@@ -1,0 +1,35 @@
+Annotated session
+
+============================================================
+HAND #603 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Tight Tim: 2h 8d
+  Exploit Eli: 6d Jc
+Tight Tim posts $10
+Exploit Eli posts $20
+Tight Tim: Folds
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #604 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 3c 6d
+  Exploit Eli: 2h Kd
+Exploit Eli posts $10
+Tight Tim posts $20
+Exploit Eli: Calls $10
+commentary: fold earlier
+Second line
+

@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export component PadHintLine inherits Rectangle {
+    in property <string> text;
+    in property <length> font-size: 14px;
+    out property <length> foot-h: root.text == "" ? 0px : max(28px, t.preferred-height + 8px);
+    height: root.foot-h;
+    visible: root.text != "";
+    background: #222222e6;
+    t := Text {
+        x: 12px;
+        y: (parent.height - self.height) / 2;
+        width: parent.width - 24px;
+        height: self.preferred-height;
+        text: root.text;
+        color: #ffffff;
+        font-size: root.font-size;
+        wrap: word-wrap;
+        vertical-alignment: center;
+    }
+}

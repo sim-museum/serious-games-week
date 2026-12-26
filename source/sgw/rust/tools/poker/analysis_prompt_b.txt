@@ -1,0 +1,174 @@
+GAME: Texas hold'em, no limit, six-handed cash table
+RULES VARIANT: blinds $1/$2, everybody started the session with $200, no ante
+PLAYERS:
+- Seat 1: Hero (You) (THE ANALYSED PLAYER): BTN, stack $200 (100 BB), hole cards Ac 5d
+- Seat 2: Fluid Fiona: SB, stack $200 (100 BB), hole cards Qh Kc
+- Seat 3: Loose Bruce: BB, stack $200 (100 BB), hole cards 2s 5s
+- Seat 4: Sharkey Steve: UTG, stack $200 (100 BB), hole cards Ks Qd
+- Seat 5: Tight Tim: MP, stack $200 (100 BB), hole cards 3c Kd
+- Seat 6: Aggro Angela: CO, stack $200 (100 BB), hole cards 7c 2h
+Hand number 1. The analysed player is Hero (You) (BTN).
+Review mode: every dealt hand is shown (hindsight); judge each decision by what the player could know then.
+Equity figures: 'equity now' is the analysed player's chance to win against the opponents' ranges as the game's Theory of Mind read them at that moment from their actions (named in the fact; random hands only when no range was recorded), so it judges the decision by what the player could know then; 'result' is the equity against the actual cards (hindsight, not for the rating); 'street snapshot' is the engine's number at the end of that street's betting against the opponents' real hands (review mode only).
+COMPUTED facts under each hero decision are exact: equity vs the equity needed (pot odds) with the margin and 'over/under the price' (within 5 points is close); the line's character (passive = checked or called with 60% or more equity; bluff = raised with under 40%; over-fold = folded with enough equity); SPR = the hero's stack divided by the pot.
+EVENTS (numbered, with the engine's facts):
+1. Blind: Fluid Fiona posts $1
+   - street: Preflop
+2. Blind: Loose Bruce posts $2
+   - street: Preflop
+3. Preflop: Sharkey Steve (UTG) calls $2
+   - street: Preflop
+   - pot before the action: $3 (1.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $3 needs 40% equity to break even
+4. Preflop: Tight Tim (MP) folds
+   - street: Preflop
+   - pot before the action: $5 (2.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $5 needs 29% equity to break even
+5. Preflop: Aggro Angela (CO) raises to $6 in total this street (3 BB)
+   - street: Preflop
+   - pot before the action: $5 (2.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $5 needs 29% equity to break even
+6. Preflop: Hero (You) (THE ANALYSED PLAYER, BTN) folds
+   - street: Preflop
+   - pot before the action: $11 (5.5 BB)
+   - amount to call: $6 (3 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $6 into $11 needs 35% equity to break even
+   - HERO DECISION: yes; 4 opponent(s) still in the hand
+   - hero hand now: Ac 5d Ace-Five
+   - equity now: 15% against Fluid Fiona's Theory of Mind map (called preflop), Loose Bruce's Theory of Mind map (called preflop), Sharkey Steve's Theory of Mind map (called preflop) and Aggro Angela's Theory of Mind map (opened/raised preflop)
+   - opponents' ranges (Theory of Mind, at this moment): Fluid Fiona: most likely 99, 88, 77, 66, 55, 44, 33, 22, ... (from the range AA-22, any suited, any broadway; each hand class counted by its weight); Loose Bruce: most likely 99, 88, 77, 66, 55, 44, 33, 22, ... (from the range AA-22, any suited, any broadway; each hand class counted by its weight); Sharkey Steve: most likely 99, 88, 77, 66, 55, 44, 33, 22, ... (from the range AA-22, any suited, any broadway; each hand class counted by its weight); Aggro Angela: most likely AA, KK, QQ, JJ, AKs, AQs, AKo, TT, ... (from the range AA-55, AKs-A7s, KQs-KTs, QJs-QTs, JTs, T9s, 98s, 87s, 76s, AKo-ATo, KQo-KJo; each hand class counted by its weight)
+   - result (hindsight, not for the rating): 34% against the actual cards
+   - the spot in plain words: Position: BTN (the button: you act last on every street after the flop). Before you: Sharkey Steve (UTG) calls $2, Tight Tim (MP) folds, Aggro Angela (CO) raises to $6; you face one raise. Effective stack: $200 (100 BB) (the smaller of your stack and the biggest stack against you). Your hand: Ac 5d Ace-Five (ace-rag): often beaten by a better ace: fold it from early seats and against raises. The price: calling $6 into $11 needs 35% equity to break even.
+   - COMPUTED d1 equity vs price: equity 15% against Fluid Fiona's Theory of Mind map (called preflop), Loose Bruce's Theory of Mind map (called preflop), Sharkey Steve's Theory of Mind map (called preflop) and Aggro Angela's Theory of Mind map (opened/raised preflop) vs 35% needed: margin -20 points, UNDER THE PRICE (a fold is right unless a raise wins the pot at once)
+   - COMPUTED d1 line character: fold (the price was not met)
+   - COMPUTED d1 SPR: 18.2 (hero stack $200 / pot $11): high: deep stacks, room to manoeuvre
+7. Preflop: Fluid Fiona (SB) raises to $10 in total this street (5 BB)
+   - street: Preflop
+   - pot before the action: $11 (5.5 BB)
+   - amount to call: $5 (2.5 BB)
+   - stack before the action: $199 (99.5 BB)
+   - pot odds: call $5 into $11 needs 31% equity to break even
+8. Preflop: Loose Bruce (BB) folds
+   - street: Preflop
+   - pot before the action: $20 (10 BB)
+   - amount to call: $8 (4 BB)
+   - stack before the action: $198 (99 BB)
+   - pot odds: call $8 into $20 needs 29% equity to break even
+9. Preflop: Sharkey Steve (UTG) calls $8
+   - street: Preflop
+   - pot before the action: $20 (10 BB)
+   - amount to call: $8 (4 BB)
+   - stack before the action: $198 (99 BB)
+   - pot odds: call $8 into $20 needs 29% equity to break even
+10. Preflop: Aggro Angela (CO) raises to $25 in total this street (12.5 BB)
+   - street: Preflop
+   - pot before the action: $28 (14 BB)
+   - amount to call: $4 (2 BB)
+   - stack before the action: $194 (97 BB)
+   - pot odds: call $4 into $28 needs 12% equity to break even
+11. Preflop: Fluid Fiona (SB) calls $15
+   - street: Preflop
+   - pot before the action: $47 (23.5 BB)
+   - amount to call: $15 (7.5 BB)
+   - stack before the action: $190 (95 BB)
+   - pot odds: call $15 into $47 needs 24% equity to break even
+12. Preflop: Sharkey Steve (UTG) raises to $41 in total this street (20.5 BB)
+   - street: Preflop
+   - pot before the action: $62 (31 BB)
+   - amount to call: $15 (7.5 BB)
+   - stack before the action: $190 (95 BB)
+   - pot odds: call $15 into $62 needs 19% equity to break even
+13. Preflop: Aggro Angela (CO) calls $16
+   - street: Preflop
+   - pot before the action: $93 (46.5 BB)
+   - amount to call: $16 (8 BB)
+   - stack before the action: $175 (87.5 BB)
+   - pot odds: call $16 into $93 needs 15% equity to break even
+14. Preflop: Fluid Fiona (SB) calls $16
+   - street: Preflop
+   - pot before the action: $109 (54.5 BB)
+   - amount to call: $16 (8 BB)
+   - stack before the action: $175 (87.5 BB)
+   - pot odds: call $16 into $109 needs 13% equity to break even
+15. Flop dealt: 3s Th 6c
+   - board: 3s Th 6c (three different suits (no flush draw), unpaired, disconnected (few straight draws), Ten high)
+   - pot: $125 (62.5 BB)
+   - players still in: Fluid Fiona, Sharkey Steve, Aggro Angela
+16. Flop: Fluid Fiona (SB) checks
+   - street: Flop
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+17. Flop: Sharkey Steve (UTG) checks
+   - street: Flop
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+18. Flop: Aggro Angela (CO) checks
+   - street: Flop
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+19. Turn dealt: 4h
+   - board: 3s Th 6c 4h (no flush draw, unpaired, connected (straight draws are possible), Ten high)
+   - pot: $125 (62.5 BB)
+   - players still in: Fluid Fiona, Sharkey Steve, Aggro Angela
+20. Turn: Fluid Fiona (SB) checks
+   - street: Turn
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+21. Turn: Sharkey Steve (UTG) checks
+   - street: Turn
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+22. Turn: Aggro Angela (CO) checks
+   - street: Turn
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+23. River dealt: 4d
+   - board: 3s Th 6c 4h 4d (no flush draw, paired (Fours), connected (straight draws are possible), Ten high)
+   - pot: $125 (62.5 BB)
+   - players still in: Fluid Fiona, Sharkey Steve, Aggro Angela
+24. River: Fluid Fiona (SB) checks
+   - street: River
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+25. River: Sharkey Steve (UTG) checks
+   - street: River
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+26. River: Aggro Angela (CO) checks
+   - street: River
+   - pot before the action: $125 (62.5 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $159 (79.5 BB)
+27. Showdown
+   - final board: 3s Th 6c 4h 4d (no flush draw, paired (Fours), connected (straight draws are possible), Ten high)
+   - Fluid Fiona: Qh Kc - pair on board
+   - Sharkey Steve: Ks Qd - pair on board
+   - Aggro Angela: 7c 2h - pair on board
+28. Result: Fluid Fiona (net +$22), Sharkey Steve (net +$21) won at the showdown
+   - Main pot: $125 to Fluid Fiona, Sharkey Steve
+   - Hero (You) result: broke even ($0)
+
+QUESTIONS (answer only these, nothing else):
+1. [id: d1] Decision 1 on the Preflop: Hero (You) folds (event 6). Judge it WITH the COMPUTED facts d1 listed in that event (equity vs price, line character, SPR); they are exact, so do not contradict them. Which action was best: "fold", "call" (also for checking) or "raise"? Rate the action actually taken as "good", "dubious" or "mistake" (a fold OVER the price, a call UNDER the price, a passive line with strong equity are not "good" unless you can say why). Give the reason in ONE short sentence (at most 25 words): the deciding factor, with the numbers (equity vs pot odds). This is a PRE-FLOP decision: no board card is dealt yet. Judge it only by the position, the effective stack, the action before the player, the hand's class (and the range it belongs to) and the price; do not mention draws, outs, made hands or board texture. (see event(s) 6)
+2. [id: biggest_mistake] Which of Hero (You)'s decisions was the biggest mistake of the hand? Give the event number of that decision (one of 6), or 0 if there was no real mistake, and why in ONE short sentence (at most 20 words). (see event(s) 6)
+3. [id: practice_point] Give Hero (You) the ONE main lesson of this hand for similar spots, in ONE short sentence (at most 25 words): what to do and why, with a number from the hand.
+
+Give ONE JSON object with exactly these keys: "d1", "biggest_mistake", "practice_point". Base every answer only on the transcript and the engine facts above; do not add other remarks.
+
+--- system ---
+You are a careful no-limit hold'em coach reviewing one finished hand. Use ONLY the numbered transcript and the engine facts under each event; never invent cards, bets or numbers. Chips are given in dollars and in big blinds (BB). Pot odds: calling C into a pot of P needs equity of at least C / (P + C) to break even, so if the equity listed is clearly above the equity needed a call or raise is correct and a fold is a mistake; if it is clearly below, a fold is correct unless a raise would win the pot at once. Checking when there is nothing to call is the 'call' answer. The equity numbers are Monte Carlo estimates against random opponent hands, so treat a gap of less than 5 points as close. Facts marked COMPUTED are calculated by the program, not estimated: take them as true and never contradict them. Before the flop there are no board cards: for a Preflop decision talk only about the position, the stacks, the action before the player, the hand's class and range, and the price, never about draws, outs, made hands or board texture. Answer each question with the exact JSON shape requested. Be brief and to the point, in the words club players use at the table (pot odds, equity, range, value bet, bluff, SPR, position): one short sentence per answer, no lists, no repeating the facts back.

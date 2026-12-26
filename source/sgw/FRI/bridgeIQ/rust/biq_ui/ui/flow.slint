@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+import { Button } from "std-widgets.slint";
+
+export struct FBox { x: length, y: length, w: length, h: length, head: string, body: string, kind: int, hot: bool }
+export struct FSeg { x: length, y: length, w: length, h: length, hot: bool }
+export struct FHead { x: length, y: length, hot: bool }
+
+export component FlowOverlay inherits Rectangle {
+    in property <string> title: "Bidding flowchart";
+    in property <string> sub;
+    in property <string> note;
+    in property <string> nav-text;
+    in property <bool> can-prev: false;
+    in property <bool> can-next: false;
+    in property <[FBox]> boxes;
+    in property <[FSeg]> segs;
+    in property <[FHead]> heads;
+    in property <length> vw: 600px;
+    in property <length> vh: 400px;
+    in property <length> hot-x: 0px;
+    in property <length> hot-y: 0px;
+    in property <float> f: 1.0;
+    callback text-size(int);
+    callback nav(int);
+    callback close();
+    property <length> ox: max(0px, (root.width - 32px - 16px - root.vw * root.f) / 2);
+    property <length> head-h: 58px * root.f;
+    property <length> foot-h: 50px * root.f;
+    background: #000000b0;
+    TouchArea { }
+    Rectangle {
+        x: 16px; y: 16px; width: root.width - 32px; height: root.height - 32px;
+        background: #f2f2ee; border-radius: 8px; border-width: 1px; border-color: #808080; clip: true;
+        fs := FocusScope {
+            key-pressed(e) => {
+                if (e.text == Key.Escape) { root.close(); return accept; }
+                if (e.text == Key.LeftArrow || e.text == Key.PageUp) { root.nav(0); return accept; }
+                if (e.text == Key.RightArrow || e.text == Key.PageDown) { root.nav(1); return accept; }
+                if ((e.text == "+" || e.text == "=") && !e.modifiers.control) { root.text-size(1); return accept; }
+                if ((e.text == "-" || e.text == "_") && !e.modifiers.control) { root.text-size(-1); return accept; }
+                reject
+            }
+            Text { x: 14px; y: 8px * root.f; width: parent.width - 28px; height: 26px * root.f; text: root.title; font-size: 20px * root.f; font-weight: 700; color: #202020; horizontal-alignment: center; }
+            SuitText { x: 14px; y: 36px * root.f; width: parent.width - 28px; height: 18px * root.f; plain: root.sub; default-font-size: 13px * root.f; default-color: #404040; horizontal-alignment: center; max-lines: 1; }
+            Flickable {
+                x: 8px; y: root.head-h; width: parent.width - 16px; height: parent.height - root.head-h - root.foot-h;
+                content-x: -max(0px, min(root.vw * root.f - self.width, root.hot-x * root.f - self.width / 2));
+                content-y: -max(0px, min(root.vh * root.f - self.height, root.hot-y * root.f - 200px));
+                content-width: max(root.vw * root.f, self.width);
+                content-height: max(root.vh * root.f, self.height);
+                for s in root.segs: Rectangle { x: root.ox + s.x * root.f; y: s.y * root.f; width: max(1px, s.w * root.f); height: max(1px, s.h * root.f); background: s.hot ? #c98a00 : #8a8a8a; }
+                for h in root.heads: Path {
+                    x: root.ox + h.x * root.f - 6px * root.f; y: (h.y - 9px) * root.f; width: 12px * root.f; height: 9px * root.f;
+                    viewbox-width: 12; viewbox-height: 9;
+                    commands: "M 0 0 L 12 0 L 6 9 Z";
+                    fill: h.hot ? #c98a00 : #8a8a8a;
+                }
+                for b in root.boxes: Rectangle {
+                    x: root.ox + b.x * root.f; y: b.y * root.f; width: b.w * root.f; height: b.h * root.f;
+                    background: b.kind == 2 ? transparent : (b.kind == 3 ? #243a52 : (b.kind == 4 ? #ffe9a8 : (b.kind == 1 ? (b.hot ? #d6f2d0 : #eef6ec) : (b.kind == 6 ? (b.hot ? #fff3c8 : #ffffff) : (b.hot ? #fff3c8 : #ffffff)))));
+                    border-width: b.kind == 2 ? 0px : (b.hot ? 3px : 1px);
+                    border-color: b.hot ? #c98a00 : #7a8a9a;
+                    border-radius: (b.kind == 0 ? 10px : 4px) * root.f;
+                    clip: true;
+                    if b.kind == 2: SuitText { width: parent.width; height: parent.height; plain: b.head; default-font-size: 11px * root.f; bold: true; default-color: b.hot ? #8a5a00 : #606060; vertical-alignment: center; }
+                    if b.kind != 2 && b.kind != 6: VerticalLayout {
+                        padding: 5px * root.f; spacing: 2px * root.f; alignment: center;
+                        SuitText { plain: b.head; default-font-size: (b.kind == 1 || b.kind == 4 ? 15px : 13px) * root.f; bold: true; default-color: b.kind == 3 ? #ffffff : #101010; horizontal-alignment: center; dark: b.kind == 3; }
+                        if b.body != "": SuitText { plain: b.body; default-font-size: 11px * root.f; default-color: b.kind == 3 ? #d8e4f0 : #303030; horizontal-alignment: center; dark: b.kind == 3; }
+                    }
+                    if b.kind == 6: SuitText { x: 8px * root.f; y: 4px * root.f; width: parent.width - 16px * root.f; height: parent.height - 8px * root.f; plain: b.body; default-font-size: 12px * root.f; default-color: #101010; bold: b.hot; vertical-alignment: center; }
+                }
+                if root.boxes.length == 0: SuitText { x: 20px; y: 20px; width: root.vw * root.f - 40px; plain: root.note; default-font-size: 15px * root.f; default-color: #404040; }
+            }
+            SuitText { x: 14px; y: parent.height - root.foot-h + 6px * root.f; width: parent.width - 28px; height: 14px * root.f; plain: root.note; visible: root.boxes.length > 0; default-font-size: 11px * root.f; default-color: #505050; max-lines: 1; }
+            HorizontalLayout {
+                x: 14px; y: parent.height - 4px - max(28px, 28px * root.f); width: parent.width - 28px; height: max(28px, 28px * root.f); spacing: 10px; alignment: center;
+                Button { text: "Earlier call"; enabled: root.can-prev; clicked => { root.nav(0); } }
+                SuitText { plain: root.nav-text; default-font-size: 13px * root.f; bold: true; default-color: #202020; vertical-alignment: center; horizontal-alignment: center; width: 220px * root.f; }
+                Button { text: "Later call"; enabled: root.can-next; clicked => { root.nav(1); } }
+                Rectangle { width: 6px; }
+                Button { text: "Text \u{2212}"; enabled: root.f > 0.71; clicked => { root.text-size(-1); fs.focus(); } }
+                Button { text: "Text +"; enabled: root.f < 1.99; clicked => { root.text-size(1); fs.focus(); } }
+                Rectangle { width: 6px; }
+                Button { text: "Close"; primary: true; clicked => { root.close(); } }
+            }
+        }
+        init => { fs.focus(); }
+    }
+}

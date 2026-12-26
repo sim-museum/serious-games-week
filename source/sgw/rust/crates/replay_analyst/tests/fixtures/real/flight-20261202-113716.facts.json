@@ -1,0 +1,27 @@
+{
+"schema":1,
+"recording":{"file":"flight-20261202-113716.acmi","game":"bob","date":"1940-07-10","duration_s":190.0,"player_id":"16ff"},
+"window":{"from_s":0.0,"to_s":190.0},
+"combatants":[
+{"id":"1300","call":"Bf-109","side":"Luftwaffe","aircraft":"Bf 109","type_role":"fighter","flight":"UNKNOWN","role":"UNKNOWN","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":189.9,"removed_at_s":"UNKNOWN"},
+{"id":"16ff","call":"Spitfire","side":"RAF","aircraft":"Spitfire","type_role":"fighter","flight":"UNKNOWN","role":"UNKNOWN","player":true,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":190.0,"removed_at_s":"UNKNOWN"}],
+"formations":[],
+"engagements":[
+{"id":"E1","t0":0.0,"t1":189.0,"combatants":["1300","16ff"],"start_state":{"1300":{"alt_m":3658,"tas_ms":161,"energy_m":4986,"ata_to_nearest_opponent_deg":35},"16ff":{"alt_m":3658,"tas_ms":135,"energy_m":4592,"ata_to_nearest_opponent_deg":21}},"advantage_at_start":{"altitude":"even","speed":"Luftwaffe","energy":"Luftwaffe","position":"even"},"events":[{"t":0.0,"what":"merge","ref":"P1"},{"t":0.0,"what":"energy_fight","ref":"P2"},{"t":62.0,"what":"energy_fight","ref":"P3"},{"t":81.0,"what":"merge","ref":"P4"}]}],
+"phases":[
+{"id":"P1","t0":0.0,"t1":4.0,"kind":"merge","between":["1300","16ff"],"confidence":"low","range_m_start":985,"closure_ms":"UNKNOWN","range_min_m":143,"t_closest_s":4.0,"geometry":"crossing","heading_diff_deg":124,"alt_m":3626,"alt_diff_m_first_minus_second":0,"tas_ms":{"1300":161,"16ff":135},"note":"the pair was already inside merge range when the engagement started; the approach is not in the recording window"},
+{"id":"P2","t0":0.0,"t1":44.0,"kind":"energy_fight","between":["1300","16ff"],"confidence":"high","e_m_start":{"1300":4986,"16ff":4592},"e_m_merge":{"1300":4915,"16ff":4419},"e_m_end":{"1300":4812,"16ff":4569},"advantage_at_merge":"1300","delta_m_merge_first_minus_second":496,"delta_m_end_first_minus_second":243,"evolution":"shrank","t_merge_s":4.0},
+{"id":"P3","t0":62.0,"t1":122.0,"kind":"energy_fight","between":["1300","16ff"],"confidence":"high","e_m_start":{"1300":4816,"16ff":4526},"e_m_merge":{"1300":4709,"16ff":4539},"e_m_end":{"1300":4678,"16ff":4823},"advantage_at_merge":"1300","delta_m_merge_first_minus_second":170,"delta_m_end_first_minus_second":-146,"evolution":"lost","t_merge_s":82.0},
+{"id":"P4","t0":81.0,"t1":82.0,"kind":"merge","between":["1300","16ff"],"confidence":"high","range_m_start":1614,"closure_ms":16,"range_min_m":1481,"t_closest_s":82.0,"geometry":"crossing","heading_diff_deg":61,"alt_m":3755,"alt_diff_m_first_minus_second":189,"tas_ms":{"1300":135,"16ff":134}}],
+"shots":[],
+"outcomes":[],
+"telemetry_summary":{
+"1300":{"max_g":6.1,"min_ias_ms":116,"alt_m":[2229,3865],"energy_loss_m":1070},
+"16ff":{"max_g":7.4,"min_ias_ms":71,"alt_m":[2247,4232],"energy_loss_m":884}},
+"flags":[
+"29 object(s) with fewer than 3 samples were ignored (damaged or partial lines in the recording)",
+"16ff entered the merge at 4 s 496 m of specific energy below 1300",
+"16ff entered the merge at 82 s 170 m of specific energy below 1300",
+"no gunfire recorded in the window"],
+"unknown":["fuel and ammunition remaining","damage state of any aircraft (only hit events are recorded)","kill confirmation (the recording has no kill event)","pilot intent and radio calls","gun-line aim error of each shot"]
+}

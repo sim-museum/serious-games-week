@@ -1,0 +1,39 @@
+======================================================================
+                         POKERIQ - Text Mode                          
+======================================================================
+  Active modes: God Mode
+
+  A poker training application with AI opponents.
+
+  Players:
+    - Hero (You): You
+    - Tight Tim: Only plays premium hands
+    - Aggro Angela: Bets and raises frequently
+    - Fluid Fiona: Adapts to opponents
+    - Sharkey Steve: Solid, well-sized value betting
+    - Loose Bruce: Plays many hands
+
+======================================================================
+
+Press Enter to start...======================================================================
+                         POKERIQ - Text Mode                          
+Hand #0  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      200
+  Tight Tim            $      200
+  Aggro Angela         $      200
+  Fluid Fiona          $      200
+  Sharkey Steve        $      200
+  Loose Bruce          $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > 
+
+Thanks for playing PokerIQ!

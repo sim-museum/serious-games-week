@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+camera = "/dev/video1"
+width_mm = 500.0
+height_mm = 500.0
+camera_height_mm = 1000.0
+to_table = [0.5590586023907793, 0.3993660965206816, -312.6271861569818, -0.500069533678637, 0.8382221776700979, 236.19108782530432, 0.00006525880351210404, 0.00012830220333617933, 1.0]
+to_picture = [1.2088683895676084, -0.657578432342505, 533.2392883300781, 0.7713046865742768, 0.8670321967105311, 36.34553611278533, -0.0001778493954377871, -0.00006832935949133187, 1.0]
+
+[surface]
+kind = "card_table"
+north = 0
+
+[[corners_px]]
+x = 533.2392883300781
+y = 36.34553611278534
+
+[[corners_px]]
+x = 1248.7150955200195
+y = 463.18660855293274
+
+[[corners_px]]
+x = 922.4249839782715
+y = 975.5999708175659
+
+[[corners_px]]
+x = 211.68212413787842
+y = 486.4821410179138

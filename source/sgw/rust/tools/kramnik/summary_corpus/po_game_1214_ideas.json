@@ -1,0 +1,45 @@
+{
+ "note": "The online model's answers (analysis cache of test run 261214-160722), keyed by cache file name; ply is the key moment each answers.",
+ "answers": [
+  {
+   "cache": "d2510df18fdfe5f5",
+   "ply": 16,
+   "idea": "The line moves the bishop away from the attack of the white pawn on g4 to the central square e4. From there it gains time, because it hits the undefended white rook on h1 along the open long diagonal while the material stays level."
+  },
+  {
+   "cache": "af729f0755232eaf",
+   "ply": 17,
+   "idea": "With Qb3 the white queen attacks the undefended pawn on b7. If Black takes the knight with Bxe5, the bishop on e5 is left attacked and undefended, so White can win the piece back while b7 is still under attack. Black is left with problems on the queenside."
+  },
+  {
+   "cache": "154ee7d42e572910",
+   "ply": 18,
+   "idea": "The engine's line 9... Nc6 develops the queenside knight and adds pressure on White's advanced central knight, so Black gets ready to exchange or drive away the piece that attacks Black's bishop while White's kingside pawns advance. Black brings another piece into play instead of spending time on a pawn move like 9... h6."
+  },
+  {
+   "cache": "cbaf556441970df6",
+   "ply": 19,
+   "idea": "The push 10. h5 attacks the bishop on g6 with a pawn, while the knight on e5 keeps that bishop under pressure. After Bxe5 and 11. dxe5, two white pawns attack two black pieces at once: the pawn on e5 hits the knight on f6 and the pawn on h5 still hits the bishop on g6, so Black cannot save both."
+  },
+  {
+   "cache": "38e73216ea3420ac",
+   "ply": 30,
+   "idea": "Black's king steps from f7 to g8, off the f-file, so the black knight on that file is no longer pinned against the king by the white queen and can move away if a white pawn attacks it. White then turns to the queenside with the knight jump from c3 to b5, which attacks the undefended pawn on a7, while material stays level."
+  },
+  {
+   "cache": "8e78e74a08614abb",
+   "ply": 34,
+   "idea": "In the engine's line, 17...Qxf6 removes the advanced white pawn that was pressing close to Black's king. This wins back a pawn and puts the queen on an active square where it also guards the kingside. With 18.Rag1, White answers by bringing the rook from a1 to g1 to prepare play on the g-file against Black's king."
+  },
+  {
+   "cache": "c841a2eadf12fb5a",
+   "ply": 35,
+   "idea": "By taking the knight on f5 first, White removes a strong defender of Black's kingside, and 19. h5 then strikes at the pawn on g6 to open lines toward the black king. When Black's queen takes the pawn on f6, 20. Nxd5 wins the central pawn and hits the queen, which escapes by capturing its own pawn on f5, so White keeps a large material lead."
+  },
+  {
+   "cache": "196318230b5ed6f1",
+   "ply": 36,
+   "idea": "With 18...Kxg7 the king removes the advanced pawn that was attacking the rook on f8 and threatening to promote, so Black wins a pawn and ends the immediate danger. White answers by doubling on the g-file with Qg2 and Rag1 to press against the king, while Qf6 guards the king's side and f4 fixes the pawn structure in front of the knight on f5."
+  }
+ ]
+}

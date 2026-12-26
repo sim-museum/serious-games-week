@@ -1,0 +1,4081 @@
+======================================================================
+                         POKERIQ - Text Mode                          
+======================================================================
+  Active modes: Tells Visible
+
+  A poker training application with AI opponents.
+
+  Players:
+    - Hero (You): You
+    - Fluid Fiona: Adapts to opponents
+    - Loose Bruce: Plays many hands
+    - Aggro Angela: Bets and raises frequently
+    - Sharkey Steve: Solid, well-sized value betting
+    - Tight Tim: Only plays premium hands
+
+======================================================================
+
+Press Enter to start...======================================================================
+                         POKERIQ - Text Mode                          
+Hand #0  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      200
+  Fluid Fiona          $      200
+  Loose Bruce          $      200
+  Aggro Angela         $      200
+  Sharkey Steve        $      200
+  Tight Tim            $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #1  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    200 $   0  [2c] [6s]    << YOUR TURN
+  BT   Fluid Fiona        $    200 $   0  [??] [??]    
+  SB   Loose Bruce        $    199 $   1  [??] [??]    
+  BB   Aggro Angela       $    198 $   2  [??] [??]    
+  UTG  Sharkey Steve      $    200 $   0  [??] [??]    Folded
+  MP   Tight Tim          $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 14.5%   |   Pot Odds: 40.0%   |   To Call: $2
+  Implied Odds: 99.5:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $1
+    Aggro Angela posts $2
+    Sharkey Steve: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [2c] [6s]
+    >> MARGINAL - Play cautiously or fold to raises
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$200]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #1  |  Flop  |  Blinds: $1/$2
+======================================================================
+  Board: [Jd] [Ts] [8d] [  ] [  ]
+  Pot: $401
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $      0 $   0  [2c] [6s]    All-in
+  BT   Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    199 $   0  [??] [??]    Folded
+  BB   Aggro Angela       $      0 $   0  [??] [??]    All-in
+  UTG  Sharkey Steve      $    200 $   0  [??] [??]    Folded
+  MP   Tight Tim          $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 15.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Hero (You): Raises to $200 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Aggro Angela: Raises to $200 (ALL-IN)
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #1  |  Turn  |  Blinds: $1/$2
+======================================================================
+  Board: [Jd] [Ts] [8d] [8s] [  ]
+  Pot: $401
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $      0 $   0  [2c] [6s]    All-in
+  BT   Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    199 $   0  [??] [??]    Folded
+  BB   Aggro Angela       $      0 $   0  [??] [??]    All-in
+  UTG  Sharkey Steve      $    200 $   0  [??] [??]    Folded
+  MP   Tight Tim          $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 14.2%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Raises to $200 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Aggro Angela: Raises to $200 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+----------------------------------------------------------------------
+
+  --- Turn dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #1  |  River  |  Blinds: $1/$2
+======================================================================
+  Board: [Jd] [Ts] [8d] [8s] [6c]
+  Pot: $401
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $      0 $   0  [2c] [6s]    All-in
+  BT   Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    199 $   0  [??] [??]    Folded
+  BB   Aggro Angela       $      0 $   0  [??] [??]    All-in
+  UTG  Sharkey Steve      $    200 $   0  [??] [??]    Folded
+  MP   Tight Tim          $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 55.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Aggro Angela: Raises to $200 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+    --- River ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+----------------------------------------------------------------------
+
+  --- River dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #1  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [Jd] [Ts] [8d] [8s] [6c]
+  Pot: $401
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    401 $   0  [2c] [6s]    
+  BT   Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    199 $   0  [??] [??]    Folded
+  BB   Aggro Angela       $      0 $   0  [Kc] [Ac]    All-in
+  UTG  Sharkey Steve      $    200 $   0  [??] [??]    Folded
+  MP   Tight Tim          $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 59.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Aggro Angela: Raises to $200 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+    --- River ---
+    Hero (You): Two Pair
+    Aggro Angela: Pair
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+
+  Final Board: [Jd] [Ts] [8d] [8s] [6c]
+
+  SHOWDOWN:
+    Hero (You): [2c] [6s] - Two Pair
+    Aggro Angela: [Kc] [Ac] - Pair
+
+
+  >>> Winner: Hero (You) ($201) <<<
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #1  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      401
+  Fluid Fiona          $      200
+  Loose Bruce          $      199
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      200
+  Tight Tim            $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #2  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    401 $   0  [Qc] [Jc]    << YOUR TURN
+  CO   Fluid Fiona        $    200 $   0  [??] [??]    
+  BT   Loose Bruce        $    199 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  SB   Sharkey Steve      $    199 $   1  [??] [??]    
+  BB   Tight Tim          $    198 $   2  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 29.2%   |   Pot Odds: 40.0%   |   To Call: $2
+  Implied Odds: 99.5:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve posts $1
+    Tight Tim posts $2
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Qc] [Jc]
+    >> SUITED CONNECTOR - Play for straights/flushes
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$401]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #2  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $404
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    404 $ 401  [Qc] [Jc]    
+  CO   Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    199 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  SB   Sharkey Steve      $    199 $   1  [??] [??]    Folded
+  BB   Tight Tim          $    198 $   2  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 64.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Raises to $401 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Tight Tim: Folds
+    Hero (You) wins $3!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $3 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #2  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      404
+  Fluid Fiona          $      200
+  Loose Bruce          $      199
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      199
+  Tight Tim            $      198
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #3  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $5
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    402 $   2  [Ah] [Qd]    << YOUR TURN
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  CO   Loose Bruce        $    199 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  BT   Sharkey Steve      $    197 $   2  [??] [??]    
+  SB   Tight Tim          $    197 $   1  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 62.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $1
+    Hero (You) posts $2
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Ah] [Qd]
+    >> ACE HIGH - Kicker matters, be careful postflop
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$4-$404]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #3  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $407
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    407 $ 404  [Ah] [Qd]    
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  CO   Loose Bruce        $    199 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  BT   Sharkey Steve      $    197 $   2  [??] [??]    Folded
+  SB   Tight Tim          $    197 $   1  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 66.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Folds
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+    Hero (You): Raises to $404 (ALL-IN)
+    Sharkey Steve: Folds
+    Hero (You) wins $3!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $3 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #3  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      407
+  Fluid Fiona          $      200
+  Loose Bruce          $      199
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      197
+  Tight Tim            $      197
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #4  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $5
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    406 $   1  [Qs] [Qc]    << YOUR TURN
+  BB   Fluid Fiona        $    198 $   2  [??] [??]    
+  UTG  Loose Bruce        $    199 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  CO   Sharkey Steve      $    195 $   2  [??] [??]    
+  BT   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 62.6%   |   Pot Odds: 16.7%   |   To Call: $1
+  Implied Odds: 196.5:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $1
+    Fluid Fiona posts $2
+    Loose Bruce: Folds
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Qs] [Qc]
+    >> PREMIUM PAIR - Raise for value, 3-bet if raised
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $1  (R)aise to [$4-$407]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #4  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $411
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    411 $ 407  [Qs] [Qc]    
+  BB   Fluid Fiona        $    198 $   2  [??] [??]    Folded
+  UTG  Loose Bruce        $    199 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  CO   Sharkey Steve      $    195 $   2  [??] [??]    Folded
+  BT   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 76.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+    Hero (You): Raises to $407 (ALL-IN)
+    Fluid Fiona: Folds
+    Sharkey Steve: Folds
+    Hero (You) wins $4!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> OVERPAIR - Strong, bet for value and protection
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $4 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #4  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      411
+  Fluid Fiona          $      198
+  Loose Bruce          $      199
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      195
+  Tight Tim            $      197
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #5  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $5
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    411 $   0  [Kd] [2s]    << YOUR TURN
+  SB   Fluid Fiona        $    197 $   1  [??] [??]    
+  BB   Loose Bruce        $    197 $   2  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   2  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 19.8%   |   Pot Odds: 28.6%   |   To Call: $2
+  Implied Odds: 97.8:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $1
+    Loose Bruce posts $2
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Kd] [2s]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$411]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #5  |  Flop  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [  ] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    409 $   0  [Kd] [2s]    
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    
+  BB   Loose Bruce        $    197 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 60.2%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+    Hero (You): Calls $2
+    Fluid Fiona: Calls $1
+    Loose Bruce: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #5  |  Flop  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [  ] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    409 $   0  [Kd] [2s]    << YOUR TURN
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    
+  BB   Loose Bruce        $    197 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 58.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Calls $1
+    Loose Bruce: Checks
+    --- Flop ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Sharkey Steve: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$2-$409]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #5  |  Turn  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [Jd] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    409 $   0  [Kd] [2s]    << YOUR TURN
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    
+  BB   Loose Bruce        $    197 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 56.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    --- Flop ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Sharkey Steve: Checks
+    Hero (You): Checks
+    --- Turn ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- Turn dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #5  |  Turn  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [Jd] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    409 $   0  [Kd] [2s]    << YOUR TURN
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    
+  BB   Loose Bruce        $    197 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 59.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Checks
+    Hero (You): Checks
+    --- Turn ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Sharkey Steve: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$2-$409]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #5  |  River  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [Jd] [6h]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    409 $   0  [Kd] [2s]    << YOUR TURN
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    
+  BB   Loose Bruce        $    197 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 64.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    --- Turn ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Sharkey Steve: Checks
+    Hero (You): Checks
+    --- River ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- River dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #5  |  River  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [Jd] [6h]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    409 $   0  [Kd] [2s]    << YOUR TURN
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    
+  BB   Loose Bruce        $    197 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 60.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Checks
+    Hero (You): Checks
+    --- River ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Sharkey Steve: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$2-$409]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #5  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [8h] [Ks] [3c] [Jd] [6h]
+  Pot: $417
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    417 $ 409  [Kd] [2s]    
+  SB   Fluid Fiona        $    196 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    197 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    193 $   0  [??] [??]    Folded
+  CO   Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 85.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Checks
+    Hero (You): Raises to $409 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #5  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      417
+  Fluid Fiona          $      196
+  Loose Bruce          $      197
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      193
+  Tight Tim            $      197
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #6  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    417 $   0  [Jc] [Kc]    << YOUR TURN
+  BT   Fluid Fiona        $    196 $   0  [??] [??]    
+  SB   Loose Bruce        $    196 $   1  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  BB   Sharkey Steve      $    191 $   2  [??] [??]    
+  UTG  Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 37.8%   |   Pot Odds: 40.0%   |   To Call: $2
+  Implied Odds: 97.2:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $1
+    Sharkey Steve posts $2
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Jc] [Kc]
+    >> SUITED CONNECTOR - Play for straights/flushes
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$417]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #6  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $420
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    420 $ 417  [Jc] [Kc]    
+  BT   Fluid Fiona        $    196 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    196 $   1  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  BB   Sharkey Steve      $    191 $   2  [??] [??]    Folded
+  UTG  Tight Tim          $    197 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 65.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Hero (You): Raises to $417 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Hero (You) wins $3!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $3 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #6  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      420
+  Fluid Fiona          $      196
+  Loose Bruce          $      196
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      191
+  Tight Tim            $      197
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #7  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    420 $   0  [4s] [3s]    << YOUR TURN
+  CO   Fluid Fiona        $    196 $   0  [??] [??]    
+  BT   Loose Bruce        $    196 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  SB   Sharkey Steve      $    190 $   1  [??] [??]    
+  BB   Tight Tim          $    195 $   2  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 18.5%   |   Pot Odds: 40.0%   |   To Call: $2
+  Implied Odds: 97.1:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve posts $1
+    Tight Tim posts $2
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [4s] [3s]
+    >> SUITED CONNECTOR - Play for straights/flushes
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$420]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #7  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $423
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    423 $ 420  [4s] [3s]    
+  CO   Fluid Fiona        $    196 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    196 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  SB   Sharkey Steve      $    190 $   1  [??] [??]    Folded
+  BB   Tight Tim          $    195 $   2  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 35.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Raises to $420 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Tight Tim: Folds
+    Hero (You) wins $3!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $3 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #7  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      423
+  Fluid Fiona          $      196
+  Loose Bruce          $      196
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      190
+  Tight Tim            $      195
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #8  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $4
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    421 $   2  [Ah] [Qc]    << YOUR TURN
+  UTG  Fluid Fiona        $    196 $   0  [??] [??]    Folded
+  CO   Loose Bruce        $    196 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  BT   Sharkey Steve      $    190 $   0  [??] [??]    Folded
+  SB   Tight Tim          $    193 $   2  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 65.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $1
+    Hero (You) posts $2
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Tight Tim: Calls $1
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Ah] [Qc]
+    >> ACE HIGH - Kicker matters, be careful postflop
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$4-$423]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #8  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $425
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    425 $ 423  [Ah] [Qc]    
+  UTG  Fluid Fiona        $    196 $   0  [??] [??]    Folded
+  CO   Loose Bruce        $    196 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  BT   Sharkey Steve      $    190 $   0  [??] [??]    Folded
+  SB   Tight Tim          $    193 $   2  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 66.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Tight Tim: Calls $1
+    Hero (You): Raises to $423 (ALL-IN)
+    Tight Tim: Folds
+    Hero (You) wins $2!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $2 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #8  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      425
+  Fluid Fiona          $      196
+  Loose Bruce          $      196
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      190
+  Tight Tim            $      193
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #9  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    424 $   1  [Kd] [7d]    << YOUR TURN
+  BB   Fluid Fiona        $    194 $   2  [??] [??]    
+  UTG  Loose Bruce        $    196 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  CO   Sharkey Steve      $    190 $   0  [??] [??]    Folded
+  BT   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 55.6%   |   Pot Odds: 25.0%   |   To Call: $1
+  Implied Odds: 194.0:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $1
+    Fluid Fiona posts $2
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Kd] [7d]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $1  (R)aise to [$4-$425]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #9  |  Showdown  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $427
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    427 $ 425  [Kd] [7d]    
+  BB   Fluid Fiona        $    194 $   2  [??] [??]    Folded
+  UTG  Loose Bruce        $    196 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  CO   Sharkey Steve      $    190 $   0  [??] [??]    Folded
+  BT   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 57.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Folds
+    Sharkey Steve: Folds
+    Tight Tim: Folds
+    Hero (You): Raises to $425 (ALL-IN)
+    Fluid Fiona: Folds
+    Hero (You) wins $2!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $2 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #9  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      427
+  Fluid Fiona          $      194
+  Loose Bruce          $      196
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $      190
+  Tight Tim            $      193
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #10  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $5
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    427 $   0  [Td] [5d]    << YOUR TURN
+  SB   Fluid Fiona        $    193 $   1  [??] [??]    
+  BB   Loose Bruce        $    194 $   2  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $    188 $   2  [??] [??]    
+  CO   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 25.4%   |   Pot Odds: 28.6%   |   To Call: $2
+  Implied Odds: 95.8:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $1
+    Loose Bruce posts $2
+    *** BLINDS INCREASE: $2/$4 (next hand) ***
+    Sharkey Steve: Calls $2
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Td] [5d]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$6-$427]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #10  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [5c] [9h] [2s] [  ] [  ]
+  Pot: $620
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $      0 $   0  [Td] [5d]    All-in
+  SB   Fluid Fiona        $    193 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    194 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $      0 $   0  [??] [??]    All-in
+  CO   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 62.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Hero (You): Raises to $427 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Calls $188 (ALL-IN)
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #10  |  Turn  |  Blinds: $2/$4
+======================================================================
+  Board: [5c] [9h] [2s] [Tc] [  ]
+  Pot: $620
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $      0 $   0  [Td] [5d]    All-in
+  SB   Fluid Fiona        $    193 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    194 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $      0 $   0  [??] [??]    All-in
+  CO   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 92.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Raises to $427 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Calls $188 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- Turn dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #10  |  River  |  Blinds: $2/$4
+======================================================================
+  Board: [5c] [9h] [2s] [Tc] [9s]
+  Pot: $620
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $      0 $   0  [Td] [5d]    All-in
+  SB   Fluid Fiona        $    193 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    194 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $      0 $   0  [??] [??]    All-in
+  CO   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 79.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Sharkey Steve: Calls $188 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+    --- River ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- River dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #10  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [5c] [9h] [2s] [Tc] [9s]
+  Pot: $620
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    620 $   0  [Td] [5d]    
+  SB   Fluid Fiona        $    193 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    194 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+  UTG  Sharkey Steve      $      0 $   0  [As] [Qd]    All-in
+  CO   Tight Tim          $    193 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 80.2%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Calls $188 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+    --- River ---
+    Hero (You): Two Pair
+    Sharkey Steve: Pair
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+
+  Final Board: [5c] [9h] [2s] [Tc] [9s]
+
+  SHOWDOWN:
+    Hero (You): [Td] [5d] - Two Pair
+    Sharkey Steve: [As] [Qd] - Pair
+
+  Main pot: $383 -> Hero (You)
+  Side pot 1: $237 returned to Hero (You) (uncalled)
+
+  >>> Winner: Hero (You) ($193) <<<
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #10  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      620
+  Fluid Fiona          $      193
+  Loose Bruce          $      194
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      193
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #11  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    620 $   0  [7c] [3c]    << YOUR TURN
+  BT   Fluid Fiona        $    193 $   0  [??] [??]    
+  SB   Loose Bruce        $    192 $   2  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    189 $   4  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 18.2%   |   Pot Odds: 40.0%   |   To Call: $4
+  Implied Odds: 47.8:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $2
+    Tight Tim posts $4
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [7c] [3c]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$8-$620]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #11  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $24
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    616 $   4  [7c] [3c]    << YOUR TURN
+  BT   Fluid Fiona        $    185 $   8  [??] [??]    
+  SB   Loose Bruce        $    186 $   8  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    189 $   4  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 26.0%   |   Pot Odds: 14.3%   |   To Call: $4
+  Implied Odds: 46.4:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $2
+    Tight Tim posts $4
+    Hero (You): Calls $4
+    Fluid Fiona: Raises to $8
+    Loose Bruce: Calls $6
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [7c] [3c]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$12-$620]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #11  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $640
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    640 $ 620  [7c] [3c]    
+  BT   Fluid Fiona        $    185 $   8  [??] [??]    Folded
+  SB   Loose Bruce        $    186 $   8  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    189 $   4  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 39.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Calls $6
+    Tight Tim: Folds
+    Hero (You): Raises to $620 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $20!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $20 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #11  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      640
+  Fluid Fiona          $      185
+  Loose Bruce          $      186
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      189
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #12  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    642 $   4  [Ad] [9h]    
+  UTG  Fluid Fiona        $    185 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    186 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    187 $   2  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 57.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $2
+    Hero (You) posts $4
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You) wins $2!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $2 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #12  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      642
+  Fluid Fiona          $      185
+  Loose Bruce          $      186
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      187
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #13  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    640 $   2  [6c] [Js]    << YOUR TURN
+  BB   Fluid Fiona        $    181 $   4  [??] [??]    
+  UTG  Loose Bruce        $    186 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 46.8%   |   Pot Odds: 25.0%   |   To Call: $2
+  Implied Odds: 90.5:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $2
+    Fluid Fiona posts $4
+    Loose Bruce: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [6c] [Js]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$8-$642]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #13  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [7c] [Th] [Qc] [  ] [  ]
+  Pot: $827
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $      0 $   0  [6c] [Js]    All-in
+  BB   Fluid Fiona        $      0 $   0  [??] [??]    All-in
+  UTG  Loose Bruce        $    186 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 35.9%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $4
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You): Raises to $642 (ALL-IN)
+    Fluid Fiona: Raises to $185 (ALL-IN)
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #13  |  Turn  |  Blinds: $2/$4
+======================================================================
+  Board: [7c] [Th] [Qc] [7s] [  ]
+  Pot: $827
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $      0 $   0  [6c] [Js]    All-in
+  BB   Fluid Fiona        $      0 $   0  [??] [??]    All-in
+  UTG  Loose Bruce        $    186 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 30.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You): Raises to $642 (ALL-IN)
+    Fluid Fiona: Raises to $185 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- Turn dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #13  |  River  |  Blinds: $2/$4
+======================================================================
+  Board: [7c] [Th] [Qc] [7s] [7h]
+  Pot: $827
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $      0 $   0  [6c] [Js]    All-in
+  BB   Fluid Fiona        $      0 $   0  [??] [??]    All-in
+  UTG  Loose Bruce        $    186 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 37.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Hero (You): Raises to $642 (ALL-IN)
+    Fluid Fiona: Raises to $185 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+    --- River ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- River dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #13  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [7c] [Th] [Qc] [7s] [7h]
+  Pot: $827
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    457 $   0  [6c] [Js]    
+  BB   Fluid Fiona        $    370 $   0  [Ah] [Jd]    
+  UTG  Loose Bruce        $    186 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 35.9%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Raises to $185 (ALL-IN)
+    --- Flop ---
+    --- Turn ---
+    --- River ---
+    Hero (You): Trips
+    Fluid Fiona: Trips
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+
+  Final Board: [7c] [Th] [Qc] [7s] [7h]
+
+  SHOWDOWN:
+    Hero (You): [6c] [Js] - Trips
+    Fluid Fiona: [Ah] [Jd] - Trips
+
+  Main pot: $370 -> Fluid Fiona
+  Side pot 1: $457 returned to Hero (You) (uncalled)
+
+  >>> Winner: Fluid Fiona ($185) <<<
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #13  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      457
+  Fluid Fiona          $      370
+  Loose Bruce          $      186
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      187
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #14  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    457 $   0  [7c] [Ac]    << YOUR TURN
+  SB   Fluid Fiona        $    368 $   2  [??] [??]    
+  BB   Loose Bruce        $    182 $   4  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 43.8%   |   Pot Odds: 40.0%   |   To Call: $4
+  Implied Odds: 68.8:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $2
+    Loose Bruce posts $4
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [7c] [Ac]
+    >> SUITED ACE - Good for flush draws, can open wide
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$8-$457]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #14  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [3s] [4h] [3d] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    453 $   0  [7c] [Ac]    
+  SB   Fluid Fiona        $    366 $   0  [??] [??]    
+  BB   Loose Bruce        $    182 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 31.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $4
+    Tight Tim: Folds
+    Hero (You): Calls $4
+    Fluid Fiona: Calls $2
+    Loose Bruce: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #14  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [3s] [4h] [3d] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    453 $   0  [7c] [Ac]    << YOUR TURN
+  SB   Fluid Fiona        $    366 $   0  [??] [??]    
+  BB   Loose Bruce        $    182 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 33.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Calls $4
+    Fluid Fiona: Calls $2
+    Loose Bruce: Checks
+    --- Flop ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$4-$453]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #14  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [3s] [4h] [3d] [  ] [  ]
+  Pot: $465
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    465 $ 453  [7c] [Ac]    
+  SB   Fluid Fiona        $    366 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    182 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    187 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 58.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Hero (You): Raises to $453 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $8!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $8 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #14  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      465
+  Fluid Fiona          $      366
+  Loose Bruce          $      182
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      187
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #15  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    465 $   0  [9d] [8d]    << YOUR TURN
+  BT   Fluid Fiona        $    366 $   0  [??] [??]    
+  SB   Loose Bruce        $    180 $   2  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    183 $   4  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 31.0%   |   Pot Odds: 40.0%   |   To Call: $4
+  Implied Odds: 60.8:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $2
+    Tight Tim posts $4
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [9d] [8d]
+    >> SUITED CONNECTOR - Play for straights/flushes
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$8-$465]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #15  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [Qc] [4d] [5c] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    461 $   0  [9d] [8d]    
+  BT   Fluid Fiona        $    366 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    178 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    183 $   0  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 16.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $4
+    Hero (You): Calls $4
+    Fluid Fiona: Folds
+    Loose Bruce: Calls $2
+    Tight Tim: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #15  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [Qc] [4d] [5c] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    461 $   0  [9d] [8d]    << YOUR TURN
+  BT   Fluid Fiona        $    366 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    178 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    183 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 29.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Folds
+    Loose Bruce: Calls $2
+    Tight Tim: Checks
+    --- Flop ---
+    Loose Bruce: Checks
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$4-$461]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #15  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [Qc] [4d] [5c] [  ] [  ]
+  Pot: $473
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    473 $ 461  [9d] [8d]    
+  BT   Fluid Fiona        $    366 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    183 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 34.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    --- Flop ---
+    Loose Bruce: Checks
+    Tight Tim: Folds
+    Hero (You): Raises to $461 (ALL-IN)
+    Loose Bruce: Folds
+    Hero (You) wins $8!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $8 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #15  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      473
+  Fluid Fiona          $      366
+  Loose Bruce          $      178
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      183
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #16  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    469 $   4  [5c] [8s]    << YOUR TURN
+  UTG  Fluid Fiona        $    366 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    179 $   4  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 42.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $2
+    Hero (You) posts $4
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Calls $2
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [5c] [8s]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$8-$473]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #16  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $477
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    477 $ 473  [5c] [8s]    
+  UTG  Fluid Fiona        $    366 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    179 $   4  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 36.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Calls $2
+    Hero (You): Raises to $473 (ALL-IN)
+    Tight Tim: Folds
+    Hero (You) wins $4!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $4 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #16  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      477
+  Fluid Fiona          $      366
+  Loose Bruce          $      178
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      179
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #17  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    475 $   2  [2d] [Qh]    << YOUR TURN
+  BB   Fluid Fiona        $    362 $   4  [??] [??]    
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 46.5%   |   Pot Odds: 25.0%   |   To Call: $2
+  Implied Odds: 181.0:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $2
+    Fluid Fiona posts $4
+    Loose Bruce: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [2d] [Qh]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$8-$477]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #17  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [9c] [Ks] [Kc] [  ] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    473 $   0  [2d] [Qh]    
+  BB   Fluid Fiona        $    362 $   0  [??] [??]    
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 43.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $4
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You): Calls $2
+    Fluid Fiona: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #17  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [9c] [Ks] [Kc] [  ] [  ]
+  Pot: $8
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    473 $   0  [2d] [Qh]    << YOUR TURN
+  BB   Fluid Fiona        $    362 $   0  [??] [??]    
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 43.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $4
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You): Calls $2
+    Fluid Fiona: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$4-$473]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #17  |  Flop  |  Blinds: $2/$4
+======================================================================
+  Board: [9c] [Ks] [Kc] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    473 $   0  [2d] [Qh]    << YOUR TURN
+  BB   Fluid Fiona        $    358 $   4  [??] [??]    
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 50.2%   |   Pot Odds: 25.0%   |   To Call: $4
+  Implied Odds: 89.5:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Hero (You): Calls $2
+    Fluid Fiona: Checks
+    --- Flop ---
+    Hero (You): Checks
+    Fluid Fiona: Raises to $4
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$8-$473]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #17  |  Turn  |  Blinds: $2/$4
+======================================================================
+  Board: [9c] [Ks] [Kc] [9s] [  ]
+  Pot: $843
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $      0 $   0  [2d] [Qh]    All-in
+  BB   Fluid Fiona        $      0 $   0  [??] [??]    All-in
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 51.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    --- Flop ---
+    Hero (You): Checks
+    Fluid Fiona: Raises to $4
+    Hero (You): Raises to $473 (ALL-IN)
+    Fluid Fiona: Calls $358 (ALL-IN)
+    --- Turn ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- Turn dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #17  |  River  |  Blinds: $2/$4
+======================================================================
+  Board: [9c] [Ks] [Kc] [9s] [Kh]
+  Pot: $843
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $      0 $   0  [2d] [Qh]    All-in
+  BB   Fluid Fiona        $      0 $   0  [??] [??]    All-in
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 46.4%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Checks
+    Fluid Fiona: Raises to $4
+    Hero (You): Raises to $473 (ALL-IN)
+    Fluid Fiona: Calls $358 (ALL-IN)
+    --- Turn ---
+    --- River ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- River dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #17  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [9c] [Ks] [Kc] [9s] [Kh]
+  Pot: $843
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    477 $   0  [2d] [Qh]    
+  BB   Fluid Fiona        $    366 $   0  [Js] [Ac]    
+  UTG  Loose Bruce        $    178 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 47.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Raises to $473 (ALL-IN)
+    Fluid Fiona: Calls $358 (ALL-IN)
+    --- Turn ---
+    --- River ---
+    Hero (You): Full House
+    Fluid Fiona: Full House
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+
+  Final Board: [9c] [Ks] [Kc] [9s] [Kh]
+
+  SHOWDOWN:
+    Hero (You): [2d] [Qh] - Full House
+    Fluid Fiona: [Js] [Ac] - Full House
+
+  Main pot: $732 -> Hero (You), Fluid Fiona (split)
+  Side pot 1: $111 returned to Hero (You) (uncalled)
+
+  >>> Winner: Hero (You) ($0), Fluid Fiona ($0) <<<
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #17  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      477
+  Fluid Fiona          $      366
+  Loose Bruce          $      178
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      179
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #18  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    477 $   0  [9d] [2c]    << YOUR TURN
+  SB   Fluid Fiona        $    364 $   2  [??] [??]    
+  BB   Loose Bruce        $    174 $   4  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 23.5%   |   Pot Odds: 40.0%   |   To Call: $4
+  Implied Odds: 67.2:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $2
+    Loose Bruce posts $4
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [9d] [2c]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$8-$477]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #18  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $483
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    483 $ 477  [9d] [2c]    
+  SB   Fluid Fiona        $    364 $   2  [??] [??]    Folded
+  BB   Loose Bruce        $    174 $   4  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    179 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 40.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $4
+    Tight Tim: Folds
+    Hero (You): Raises to $477 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #18  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      483
+  Fluid Fiona          $      364
+  Loose Bruce          $      174
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      179
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #19  |  Preflop  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    483 $   0  [3s] [7d]    << YOUR TURN
+  BT   Fluid Fiona        $    364 $   0  [??] [??]    
+  SB   Loose Bruce        $    172 $   2  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    175 $   4  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 19.2%   |   Pot Odds: 40.0%   |   To Call: $4
+  Implied Odds: 59.2:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $2
+    Tight Tim posts $4
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [3s] [7d]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $4  (R)aise to [$8-$483]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #19  |  Showdown  |  Blinds: $2/$4
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $489
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    489 $ 483  [3s] [7d]    
+  BT   Fluid Fiona        $    364 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    172 $   2  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    175 $   4  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 34.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $4
+    Hero (You): Raises to $483 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #19  |  Blinds: $2/$4
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      489
+  Fluid Fiona          $      364
+  Loose Bruce          $      172
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      175
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #20  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $10
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    485 $   4  [7s] [2s]    << YOUR TURN
+  UTG  Fluid Fiona        $    364 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    168 $   4  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    173 $   2  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 38.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $2
+    Hero (You) posts $4
+    *** BLINDS INCREASE: $3/$6 (next hand) ***
+    Fluid Fiona: Folds
+    Loose Bruce: Calls $4
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [7s] [2s]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$10-$489]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #20  |  Flop  |  Blinds: $3/$6
+======================================================================
+  Board: [6c] [7c] [5d] [  ] [  ]
+  Pot: $10
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    485 $   0  [7s] [2s]    << YOUR TURN
+  UTG  Fluid Fiona        $    364 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    168 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 55.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    *** BLINDS INCREASE: $3/$6 (next hand) ***
+    Fluid Fiona: Folds
+    Loose Bruce: Calls $4
+    Tight Tim: Folds
+    Hero (You): Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #20  |  Flop  |  Blinds: $3/$6
+======================================================================
+  Board: [6c] [7c] [5d] [  ] [  ]
+  Pot: $10
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    485 $   0  [7s] [2s]    << YOUR TURN
+  UTG  Fluid Fiona        $    364 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    168 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 56.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    *** BLINDS INCREASE: $3/$6 (next hand) ***
+    Fluid Fiona: Folds
+    Loose Bruce: Calls $4
+    Tight Tim: Folds
+    Hero (You): Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$6-$485]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #20  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [6c] [7c] [5d] [  ] [  ]
+  Pot: $495
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    495 $ 485  [7s] [2s]    
+  UTG  Fluid Fiona        $    364 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    168 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 52.9%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Hero (You): Checks
+    --- Flop ---
+    Hero (You): Raises to $485 (ALL-IN)
+    Loose Bruce: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> TOP PAIR - Bet for value, watch for raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #20  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      495
+  Fluid Fiona          $      364
+  Loose Bruce          $      168
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      173
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #21  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $15
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    492 $   3  [3s] [Qs]    << YOUR TURN
+  BB   Fluid Fiona        $    358 $   6  [??] [??]    
+  UTG  Loose Bruce        $    162 $   6  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 29.6%   |   Pot Odds: 16.7%   |   To Call: $3
+  Implied Odds: 86.7:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $3
+    Fluid Fiona posts $6
+    Loose Bruce: Calls $6
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [3s] [Qs]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $3  (R)aise to [$12-$495]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  >   Raise to between $12 and $495
+  > ======================================================================
+                               POKERIQ                                
+Hand #21  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $507
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    507 $ 495  [3s] [Qs]    
+  BB   Fluid Fiona        $    358 $   6  [??] [??]    Folded
+  UTG  Loose Bruce        $    162 $   6  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 49.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Calls $6
+    Tight Tim: Folds
+    Hero (You): Raises to $495 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $12!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $12 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #21  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      507
+  Fluid Fiona          $      358
+  Loose Bruce          $      162
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      173
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #22  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    507 $   0  [8h] [Ks]    << YOUR TURN
+  SB   Fluid Fiona        $    355 $   3  [??] [??]    
+  BB   Loose Bruce        $    156 $   6  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 35.6%   |   Pot Odds: 40.0%   |   To Call: $6
+  Implied Odds: 42.6:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $3
+    Loose Bruce posts $6
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [8h] [Ks]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $6  (R)aise to [$12-$507]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #22  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $516
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    516 $ 507  [8h] [Ks]    
+  SB   Fluid Fiona        $    355 $   3  [??] [??]    Folded
+  BB   Loose Bruce        $    156 $   6  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    173 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 60.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $6
+    Tight Tim: Folds
+    Hero (You): Raises to $507 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $9!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $9 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #22  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      516
+  Fluid Fiona          $      355
+  Loose Bruce          $      156
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      173
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #23  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    516 $   0  [Jc] [9h]    << YOUR TURN
+  BT   Fluid Fiona        $    355 $   0  [??] [??]    
+  SB   Loose Bruce        $    153 $   3  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    167 $   6  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 25.2%   |   Pot Odds: 40.0%   |   To Call: $6
+  Implied Odds: 37.5:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $3
+    Tight Tim posts $6
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Jc] [9h]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $6  (R)aise to [$12-$516]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #23  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $525
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    525 $ 516  [Jc] [9h]    
+  BT   Fluid Fiona        $    355 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    153 $   3  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    167 $   6  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 52.6%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $6
+    Hero (You): Raises to $516 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You) wins $9!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $9 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #23  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      525
+  Fluid Fiona          $      355
+  Loose Bruce          $      153
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      167
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #24  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    519 $   6  [4s] [9d]    << YOUR TURN
+  UTG  Fluid Fiona        $    355 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    153 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    161 $   6  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 44.1%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $3
+    Hero (You) posts $6
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Calls $3
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [4s] [9d]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$12-$525]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #24  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $531
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    531 $ 525  [4s] [9d]    
+  UTG  Fluid Fiona        $    355 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    153 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    161 $   6  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 42.2%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Calls $3
+    Hero (You): Raises to $525 (ALL-IN)
+    Tight Tim: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #24  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      531
+  Fluid Fiona          $      355
+  Loose Bruce          $      153
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      161
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #25  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    528 $   3  [Ah] [Qc]    << YOUR TURN
+  BB   Fluid Fiona        $    349 $   6  [??] [??]    
+  UTG  Loose Bruce        $    153 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    161 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 66.2%   |   Pot Odds: 25.0%   |   To Call: $3
+  Implied Odds: 116.3:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $3
+    Fluid Fiona posts $6
+    Loose Bruce: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Ah] [Qc]
+    >> ACE HIGH - Kicker matters, be careful postflop
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $3  (R)aise to [$12-$531]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #25  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $537
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    537 $ 531  [Ah] [Qc]    
+  BB   Fluid Fiona        $    349 $   6  [??] [??]    Folded
+  UTG  Loose Bruce        $    153 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    161 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 66.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $6
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You): Raises to $531 (ALL-IN)
+    Fluid Fiona: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #25  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      537
+  Fluid Fiona          $      349
+  Loose Bruce          $      153
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      161
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #26  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    537 $   0  [Kc] [5d]    << YOUR TURN
+  SB   Fluid Fiona        $    346 $   3  [??] [??]    
+  BB   Loose Bruce        $    147 $   6  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    161 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 32.8%   |   Pot Odds: 40.0%   |   To Call: $6
+  Implied Odds: 41.1:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $3
+    Loose Bruce posts $6
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Kc] [5d]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $6  (R)aise to [$12-$537]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #26  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $546
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    546 $ 537  [Kc] [5d]    
+  SB   Fluid Fiona        $    346 $   3  [??] [??]    Folded
+  BB   Loose Bruce        $    147 $   6  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    161 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 53.2%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $6
+    Tight Tim: Folds
+    Hero (You): Raises to $537 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $9!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $9 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #26  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      546
+  Fluid Fiona          $      346
+  Loose Bruce          $      147
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      161
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #27  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    546 $   0  [Ah] [2d]    << YOUR TURN
+  BT   Fluid Fiona        $    346 $   0  [??] [??]    
+  SB   Loose Bruce        $    144 $   3  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    155 $   6  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 23.9%   |   Pot Odds: 40.0%   |   To Call: $6
+  Implied Odds: 35.8:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $3
+    Tight Tim posts $6
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Ah] [2d]
+    >> ACE HIGH - Kicker matters, be careful postflop
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $6  (R)aise to [$12-$546]  (A)ll-in  (Q)uit
+  >   Invalid action. Use F, C, R <total>, A or Q
+  > ======================================================================
+                               POKERIQ                                
+Hand #27  |  Flop  |  Blinds: $3/$6
+======================================================================
+  Board: [9s] [Tc] [9c] [  ] [  ]
+  Pot: $24
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    540 $   0  [Ah] [2d]    
+  BT   Fluid Fiona        $    340 $   0  [??] [??]    
+  SB   Loose Bruce        $    141 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    155 $   0  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 18.9%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $6
+    Hero (You): Calls $6
+    Fluid Fiona: Calls $6
+    Loose Bruce: Calls $3
+    Tight Tim: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #27  |  Flop  |  Blinds: $3/$6
+======================================================================
+  Board: [9s] [Tc] [9c] [  ] [  ]
+  Pot: $24
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    540 $   0  [Ah] [2d]    << YOUR TURN
+  BT   Fluid Fiona        $    340 $   0  [??] [??]    
+  SB   Loose Bruce        $    141 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    155 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 29.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Calls $6
+    Loose Bruce: Calls $3
+    Tight Tim: Checks
+    --- Flop ---
+    Loose Bruce: Checks
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$6-$540]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #27  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [9s] [Tc] [9c] [  ] [  ]
+  Pot: $564
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    564 $ 540  [Ah] [2d]    
+  BT   Fluid Fiona        $    340 $   0  [??] [??]    Folded
+  SB   Loose Bruce        $    141 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    155 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 50.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Checks
+    Tight Tim: Folds
+    Hero (You): Raises to $540 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $18!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $18 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #27  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      564
+  Fluid Fiona          $      340
+  Loose Bruce          $      141
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      155
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #28  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $12
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    558 $   6  [2s] [Tc]    << YOUR TURN
+  UTG  Fluid Fiona        $    340 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    141 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    149 $   6  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 45.2%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim posts $3
+    Hero (You) posts $6
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Calls $3
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [2s] [Tc]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$12-$564]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #28  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $570
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BB   Hero (You)         $    570 $ 564  [2s] [Tc]    
+  UTG  Fluid Fiona        $    340 $   0  [??] [??]    Folded
+  BT   Loose Bruce        $    141 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  SB   Tight Tim          $    149 $   6  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 45.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Tight Tim: Calls $3
+    Hero (You): Raises to $564 (ALL-IN)
+    Tight Tim: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #28  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      570
+  Fluid Fiona          $      340
+  Loose Bruce          $      141
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      149
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #29  |  Preflop  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    567 $   3  [2s] [Jd]    << YOUR TURN
+  BB   Fluid Fiona        $    334 $   6  [??] [??]    
+  UTG  Loose Bruce        $    141 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    149 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 44.0%   |   Pot Odds: 25.0%   |   To Call: $3
+  Implied Odds: 111.3:1
+  >>> POSITIVE EV - Equity beats pot odds <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You) posts $3
+    Fluid Fiona posts $6
+    Loose Bruce: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [2s] [Jd]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $3  (R)aise to [$12-$570]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #29  |  Showdown  |  Blinds: $3/$6
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $576
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  SB   Hero (You)         $    576 $ 570  [2s] [Jd]    
+  BB   Fluid Fiona        $    334 $   6  [??] [??]    Folded
+  UTG  Loose Bruce        $    141 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BT   Tight Tim          $    149 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 48.8%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $6
+    Loose Bruce: Folds
+    Tight Tim: Folds
+    Hero (You): Raises to $570 (ALL-IN)
+    Fluid Fiona: Folds
+    Hero (You) wins $6!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MISSED - Check or fold unless you can bluff
+    Position: BLINDS - Defend appropriately
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $6 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #29  |  Blinds: $3/$6
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      576
+  Fluid Fiona          $      334
+  Loose Bruce          $      141
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      149
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #30  |  Preflop  |  Blinds: $5/$10
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $9
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    576 $   0  [5h] [Tc]    << YOUR TURN
+  SB   Fluid Fiona        $    331 $   3  [??] [??]    
+  BB   Loose Bruce        $    135 $   6  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    149 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 27.4%   |   Pot Odds: 40.0%   |   To Call: $6
+  Implied Odds: 38.8:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona posts $3
+    Loose Bruce posts $6
+    *** BLINDS INCREASE: $5/$10 (next hand) ***
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [5h] [Tc]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $6  (R)aise to [$16-$576]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #30  |  Flop  |  Blinds: $5/$10
+======================================================================
+  Board: [Qd] [8h] [5d] [  ] [  ]
+  Pot: $18
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    570 $   0  [5h] [Tc]    
+  SB   Fluid Fiona        $    328 $   0  [??] [??]    
+  BB   Loose Bruce        $    135 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    149 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 36.5%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    *** BLINDS INCREASE: $5/$10 (next hand) ***
+    Tight Tim: Folds
+    Hero (You): Calls $6
+    Fluid Fiona: Calls $3
+    Loose Bruce: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #30  |  Flop  |  Blinds: $5/$10
+======================================================================
+  Board: [Qd] [8h] [5d] [  ] [  ]
+  Pot: $18
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    570 $   0  [5h] [Tc]    << YOUR TURN
+  SB   Fluid Fiona        $    328 $   0  [??] [??]    
+  BB   Loose Bruce        $    135 $   0  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    149 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 35.0%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Hero (You): Calls $6
+    Fluid Fiona: Calls $3
+    Loose Bruce: Checks
+    --- Flop ---
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$10-$570]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #30  |  Showdown  |  Blinds: $5/$10
+======================================================================
+  Board: [Qd] [8h] [5d] [  ] [  ]
+  Pot: $588
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  BT   Hero (You)         $    588 $ 570  [5h] [Tc]    
+  SB   Fluid Fiona        $    328 $   0  [??] [??]    Folded
+  BB   Loose Bruce        $    135 $   0  [??] [??]    Folded
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  UTG  Tight Tim          $    149 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 58.9%   |   Pot Odds: 0.0%   |   To Call: $0
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Fluid Fiona: Checks
+    Loose Bruce: Checks
+    Hero (You): Raises to $570 (ALL-IN)
+    Fluid Fiona: Folds
+    Loose Bruce: Folds
+    Hero (You) wins $12!
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+    Position: BUTTON - Best position, can play wider
+----------------------------------------------------------------------
+
+======================================================================
+                            HAND COMPLETE                             
+======================================================================
+  Hero (You) wins $12 (others folded)
+======================================================================
+
+  --- Press Enter to continue ---======================================================================
+                         POKERIQ - Text Mode                          
+Hand #30  |  Blinds: $5/$10
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      588
+  Fluid Fiona          $      328
+  Loose Bruce          $      135
+  Aggro Angela         $        0 (BUST)
+  Sharkey Steve        $        0 (BUST)
+  Tight Tim            $      149
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  >   Unknown command. Type 'h' for help.
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #31  |  Preflop  |  Blinds: $5/$10
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $15
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  UTG  Hero (You)         $    588 $   0  [8d] [2d]    << YOUR TURN
+  BT   Fluid Fiona        $    328 $   0  [??] [??]    
+  SB   Loose Bruce        $    130 $   5  [??] [??]    
+       Aggro Angela       $      0 $   0  (out)        Folded
+       Sharkey Steve      $      0 $   0  (out)        Folded
+  BB   Tight Tim          $    139 $  10  [??] [??]    
+----------------------------------------------------------------------
+  STATISTICS:
+  Your Equity: 18.8%   |   Pot Odds: 40.0%   |   To Call: $10
+  Implied Odds: 19.9:1
+  >>> NEGATIVE EV - Pot odds exceed equity <<<
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce posts $5
+    Tight Tim posts $10
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [8d] [2d]
+    >> MARGINAL - Play cautiously or fold to raises
+    Position: UTG - Tightest, only play premium hands
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $10  (R)aise to [$20-$588]  (A)ll-in  (Q)uit
+  > 
+Thanks for playing PokerIQ!
+Session log: @DIR@/poker_log_20260102_030405.txt

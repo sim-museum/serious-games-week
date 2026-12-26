@@ -1,0 +1,27 @@
+# VB-20: two synthetic pads pick their players (VU_PICK_TEST=match opens the pick at frame 1).
+#   VU_PICK_TEST=match VU_INPUT_SCRIPT=pick_two_pads.txt VU_SHOT=<png> VU_SHOT_FRAME=45   -> the pick screen
+#   ... VU_SHOT_FRAME=330                                                                  -> the match, each pad on her player
+# Both pads point at the same player first (D-pad down: the one nearest the middle); pad 1 takes it; pad 2's A is
+# refused ("is taken"); pad 2 moves its ring right and takes another; pad 1's Start begins.
+5 pad 0 down tap
+5 pad 1 down tap
+12 log both point at the same player
+15 pad 0 a tap
+20 log pad 1 took it
+25 pad 1 a tap
+30 log pad 2 refused: taken
+33 pad 1 right tap
+39 pad 1 a tap
+45 log pad 2 took another
+60 pad 0 start tap
+66 log started: seats set
+# the huddle (a line-up opens it): both pads' A is ready
+68 pad 0 a tap
+72 pad 1 a tap
+75 log huddle answered
+# pad 1's left stick right, pad 2's left stick left: each steers only her own player
+90 pad 0 axis lx 1.0
+90 pad 1 axis lx -1.0
+310 pad 0 axis lx 0
+310 pad 1 axis lx 0
+312 log after the run

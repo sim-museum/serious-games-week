@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export component VScrollBar inherits Rectangle {
+    in property <length> content-h;
+    in property <length> view-h;
+    in property <length> offset;
+    callback drag-to(length);
+    callback page(int);
+    callback wheel(length);
+    out property <bool> needed: root.content-h > root.view-h + 0.5px;
+    out property <length> max-off: max(0px, root.content-h - root.view-h);
+    out property <length> thumb-h: min(root.height, max(32px, root.height * root.view-h / max(1px, root.content-h)));
+    out property <length> thumb-y: root.max-off > 0px ? (root.height - root.thumb-h) * clamp(root.offset / root.max-off, 0, 1) : 0px;
+    property <length> start-off;
+    property <bool> dragging;
+    width: 12px;
+    border-radius: 4px;
+    background: root.needed ? #d6d6d6 : transparent;
+    if root.needed: Rectangle {
+        x: 2px;
+        y: root.thumb-y;
+        width: parent.width - 4px;
+        height: root.thumb-h;
+        border-radius: 4px;
+        background: root.dragging ? #4a4a4a : ta.has-hover ? #6e6e6e : #8c8c8c;
+    }
+    ta := TouchArea {
+        enabled: root.needed;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                if (self.mouse-y >= root.thumb-y && self.mouse-y <= root.thumb-y + root.thumb-h) {
+                    root.dragging = true;
+                    root.start-off = root.offset;
+                } else if (self.mouse-y < root.thumb-y) {
+                    root.page(-1);
+                } else {
+                    root.page(1);
+                }
+            } else if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                root.dragging = false;
+            }
+        }
+        moved => {
+            if (root.dragging && root.height > root.thumb-h) {
+                root.drag-to(root.start-off + (self.mouse-y - self.pressed-y) * (root.max-off / (root.height - root.thumb-h)));
+            }
+        }
+        scroll-event(e) => {
+            root.wheel(e.delta-y);
+            accept
+        }
+    }
+}

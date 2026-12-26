@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_llm"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Shared blocking local-LLM client (OpenAI-compatible) for the Serious Games Week Rust games"
+
+[dependencies]
+ureq = { version = "2", features = ["json"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = "1"

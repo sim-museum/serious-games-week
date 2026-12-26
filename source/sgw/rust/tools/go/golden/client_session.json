@@ -1,0 +1,56 @@
+{
+ "stdin": "{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [0], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:1\"}\n{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [5], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"], [\"B\", \"Q4\"], [\"W\", \"D17\"], [\"B\", \"P17\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:2\"}\n{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [6], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"], [\"B\", \"Q4\"], [\"W\", \"D17\"], [\"B\", \"P17\"], [\"W\", \"C15\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:3\"}\n{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [3], \"maxVisits\": 10000000, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"], [\"B\", \"Q4\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 0.25, \"id\": \"QUERY:4\"}\n{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [4], \"maxVisits\": 10000000, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"], [\"B\", \"Q4\"], [\"W\", \"D17\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 0.25, \"id\": \"QUERY:6\"}\n{\"action\": \"terminate\", \"terminateId\": \"QUERY:4\", \"id\": \"QUERY:7\"}\n{\"action\": \"terminate\", \"terminateId\": \"QUERY:6\", \"id\": \"QUERY:8\"}\n{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [2], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:9\"}\n{\"rules\": \"japanese\", \"priority\": 100, \"analyzeTurns\": [7], \"maxVisits\": 10000000, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"], [\"B\", \"Q4\"], [\"W\", \"D17\"], [\"B\", \"P17\"], [\"W\", \"C15\"], [\"B\", \"R10\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 0.25, \"id\": \"QUERY:10\"}\n{\"action\": \"terminate\", \"terminateId\": \"QUERY:10\", \"id\": \"QUERY:11\"}\n{\"rules\": \"japanese\", \"priority\": 101, \"analyzeTurns\": [1], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:12\"}\n{\"rules\": \"japanese\", \"priority\": 101, \"analyzeTurns\": [2], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:13\"}\n{\"rules\": \"japanese\", \"priority\": 101, \"analyzeTurns\": [3], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": false, \"includeMovesOwnership\": false, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"], [\"W\", \"D4\"], [\"B\", \"D4\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:14\"}\n{\"rules\": \"japanese\", \"priority\": 101, \"analyzeTurns\": [0], \"maxVisits\": 50, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"avoidMoves\": [{\"moves\": [\"D4\", \"R16\"], \"player\": \"B\", \"untilDepth\": 1}], \"id\": \"QUERY:15\"}\n{\"rules\": \"japanese\", \"priority\": 101, \"analyzeTurns\": [1], \"maxVisits\": 5, \"komi\": 6.5, \"boardXSize\": 19, \"boardYSize\": 19, \"includeOwnership\": true, \"includeMovesOwnership\": true, \"includePolicy\": true, \"initialStones\": [], \"initialPlayer\": \"B\", \"moves\": [[\"B\", \"R16\"]], \"overrideSettings\": {\"reportAnalysisWinratesAs\": \"BLACK\", \"wideRootNoise\": 0.04, \"maxTime\": 8.0}, \"reportDuringSearchEvery\": 1, \"id\": \"QUERY:16\"}\n",
+ "events": [
+  "0|QUERY:1|True|3",
+  "0|QUERY:1|False|50",
+  "5|QUERY:2|True|3",
+  "5|QUERY:2|False|50",
+  "6|ERR|QUERY:3|Illegal move 5: D4",
+  "3|QUERY:4|True|5",
+  "3|QUERY:4|True|9",
+  "4|QUERY:6|True|5",
+  "4|QUERY:6|True|9",
+  "2|QUERY:9|True|3",
+  "2|QUERY:9|False|50",
+  "7|QUERY:10|True|5",
+  "7|QUERY:10|True|9",
+  "1|QUERY:12|True|3",
+  "1|QUERY:12|False|50",
+  "2|QUERY:13|True|3",
+  "2|QUERY:13|False|50",
+  "2|QUERY:14|True|3",
+  "2|QUERY:14|False|50",
+  "0|QUERY:15|True|3",
+  "0|QUERY:15|False|50",
+  "1|QUERY:16|True|3",
+  "1|QUERY:16|False|5"
+ ],
+ "stats": {
+  "queries": 0,
+  "idle": true,
+  "ponder": false,
+  "counter": 16,
+  "base_priority": 1,
+  "generation": 2,
+  "visits_requested": [
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50
+  ],
+  "ana": [
+   "64e14cd41f56e73c",
+   "1cd9bb851fba6643",
+   "689c405058a0f3d0",
+   "ed98b25ace993eb3",
+   "dff06240bc1a5814",
+   "abd18ec220975230",
+   "283536f55f230fb7",
+   "ec377f4a41b4a47a"
+  ]
+ }
+}

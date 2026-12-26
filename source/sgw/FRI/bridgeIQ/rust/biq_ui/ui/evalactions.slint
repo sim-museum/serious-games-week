@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+import { MnLine } from "mn.slint";
+export struct EaRow { label: string, detail: string, kind: int }
+
+component EaBtn inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    in property <float> f: 1.0;
+    in property <bool> enabled: true;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    height: 30px * root.f;
+    width: max(70px * root.f, lbl.preferred-width + 24px);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: primary ? #2f6fb0 : #9a9a9a;
+    background: !enabled ? #e4e4e4 : (primary ? (ta.has-hover ? #3f84cc : #3a78bd) : (ta.has-hover ? #e2e8ee : #f4f4f4));
+    lbl := Text { text: root.text; color: !enabled ? #a0a0a0 : (primary ? #ffffff : #202020); font-size: 13px * root.f; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+    MnLine { on: root.enabled; width: parent.width; height: parent.height; text: root.text; font-size: 13px * root.f; font-weight: 700; line-color: !enabled ? #a0a0a0 : (primary ? #ffffff : #202020); full: lbl.preferred-width; }
+    ta := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+component EaCheck inherits Rectangle {
+    in property <string> text;
+    in property <bool> on;
+    in property <bool> radio: false;
+    in property <float> f: 1.0;
+    callback clicked();
+    height: 26px * root.f;
+    width: lbl.preferred-width + 30px * root.f;
+    Rectangle {
+        x: 0px; y: (parent.height - self.height) / 2; width: 18px * root.f; height: 18px * root.f;
+        border-radius: root.radio ? self.width / 2 : 3px; border-width: 1px; border-color: #606060; background: #ffffff;
+        if root.on: Rectangle { x: 4px * root.f; y: 4px * root.f; width: 10px * root.f; height: 10px * root.f; border-radius: root.radio ? self.width / 2 : 2px; background: #2f6fb0; }
+    }
+    lbl := Text { x: 26px * root.f; text: root.text; font-size: 14px * root.f; color: #202020; vertical-alignment: center; height: parent.height; }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+export component EvalActionsScreen inherits Rectangle {
+    in property <int> page: 0;
+    in property <bool> auction-on;
+    in property <bool> cards-on;
+    in property <int> seat;
+    in property <string> progress: "finished";
+    in property <string> note;
+    in property <[EaRow]> rows;
+    in property <bool> can-start: true;
+    in property <float> f: 1.0;
+    callback text-size(int);
+    callback toggle(int);
+    callback pick-seat(int);
+    callback begin();
+    callback back();
+    callback close();
+    background: #00000070;
+    TouchArea { }
+    if root.page == 0: pg0 := Rectangle {
+        property <bool> seats-2: (4 * 90px + 40px) * root.f > self.width - 28px;
+        width: min(parent.width - 40px, 440px * max(1.0, root.f));
+        height: min(parent.height - 40px, sv0l.preferred-height + 4px);
+        x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+        background: #f2f2f2; border-radius: 8px; border-width: 1px; border-color: #808080;
+        Flickable {
+            width: parent.width; height: parent.height;
+            viewport-height: sv0l.preferred-height;
+            sv0l := VerticalLayout {
+                padding: 14px; spacing: 8px * root.f;
+                HorizontalLayout {
+                    spacing: 6px;
+                    Text { text: "Deal Analysis"; font-size: 18px * root.f; font-weight: 700; color: #202020; horizontal-stretch: 1; vertical-alignment: center; }
+                    EaBtn { text: "Text \u{2212}"; enabled: root.f > 0.71; clicked => { root.text-size(-1); } }
+                    EaBtn { text: "Text +"; enabled: root.f < 1.99; clicked => { root.text-size(1); } }
+                }
+                HorizontalLayout {
+                    spacing: 14px * root.f; alignment: start;
+                    Text { text: "analyse:"; font-size: 14px * root.f; color: #202020; vertical-alignment: center; }
+                    EaCheck { f: root.f; text: "auction"; on: root.auction-on; clicked => { root.toggle(0); } }
+                    EaCheck { f: root.f; text: "card play"; on: root.cards-on; clicked => { root.toggle(1); } }
+                }
+                HorizontalLayout {
+                    spacing: 14px * root.f; alignment: start;
+                    Text { text: "of:"; font-size: 14px * root.f; color: #202020; vertical-alignment: center; }
+                    EaCheck { f: root.f; text: "North"; radio: true; on: root.seat == 0; clicked => { root.pick-seat(0); } }
+                    EaCheck { f: root.f; text: "East"; radio: true; on: root.seat == 1; clicked => { root.pick-seat(1); } }
+                    if !pg0.seats-2: EaCheck { f: root.f; text: "South"; radio: true; on: root.seat == 2; clicked => { root.pick-seat(2); } }
+                    if !pg0.seats-2: EaCheck { f: root.f; text: "West"; radio: true; on: root.seat == 3; clicked => { root.pick-seat(3); } }
+                }
+                if pg0.seats-2: HorizontalLayout {
+                    spacing: 14px * root.f; alignment: start;
+                    Text { text: "of:"; font-size: 14px * root.f; color: transparent; vertical-alignment: center; }
+                    EaCheck { f: root.f; text: "South"; radio: true; on: root.seat == 2; clicked => { root.pick-seat(2); } }
+                    EaCheck { f: root.f; text: "West"; radio: true; on: root.seat == 3; clicked => { root.pick-seat(3); } }
+                }
+                HorizontalLayout {
+                    spacing: 8px; alignment: start;
+                    Text { text: "progress:"; font-size: 14px * root.f; color: #202020; vertical-alignment: center; }
+                    Rectangle { width: 160px * root.f; height: 24px * root.f; background: #ffffff; border-width: 1px; border-color: #aaaaaa; SuitText { x: 6px; plain: root.progress; default-font-size: 13px * root.f; default-color: #202020; vertical-alignment: center; height: parent.height; } }
+                }
+                HorizontalLayout {
+                    spacing: 8px; alignment: start;
+                    EaBtn { f: root.f; text: "Start"; primary: true; enabled: root.can-start; clicked => { root.begin(); } }
+                    EaBtn { f: root.f; text: "Close"; clicked => { root.close(); } }
+                }
+            }
+        }
+    }
+    if root.page == 1: pg1 := Rectangle {
+        width: min(parent.width - 40px, 640px * max(1.0, root.f));
+        height: min(parent.height - 40px, 620px * max(1.0, root.f));
+        x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+        background: #f2f2f2; border-radius: 8px; border-width: 1px; border-color: #808080;
+        property <length> colw: min(150px * root.f, (self.width - 24px) / 3);
+        VerticalLayout {
+            padding: 12px; spacing: 6px;
+            HorizontalLayout {
+                spacing: 6px;
+                Text { text: "Evaluation of actions"; font-size: 18px * root.f; font-weight: 700; color: #202020; horizontal-stretch: 1; vertical-alignment: center; wrap: word-wrap; }
+                EaBtn { text: "Text \u{2212}"; enabled: root.f > 0.71; clicked => { root.text-size(-1); } }
+                EaBtn { text: "Text +"; enabled: root.f < 1.99; clicked => { root.text-size(1); } }
+            }
+            Rectangle {
+                vertical-stretch: 1; background: #ffffff; border-width: 1px; border-color: #b0b0b0; clip: true;
+                VerticalLayout {
+                    Rectangle {
+                        height: 26px * root.f; background: #e6e6e6;
+                        Text { x: 8px; text: "Action"; font-size: 13px * root.f; font-weight: 700; color: #202020; vertical-alignment: center; height: parent.height; }
+                        Text { x: pg1.colw; text: "Evaluation"; font-size: 13px * root.f; font-weight: 700; color: #202020; vertical-alignment: center; height: parent.height; }
+                    }
+                    Flickable {
+                        viewport-height: lv.preferred-height;
+                        lv := VerticalLayout {
+                            alignment: start;
+                            if root.rows.length == 0: SuitText { plain: root.note; default-font-size: 14px * root.f; default-color: #404040; }
+                            for r in root.rows: Rectangle {
+                                height: max(26px * root.f, max(lt.preferred-height, dt.preferred-height) + 8px);
+                                border-width: 0px;
+                                lt := SuitText { x: 8px; width: pg1.colw - 12px; plain: r.label; default-font-size: 13px * root.f; default-color: #202020; vertical-alignment: center; height: parent.height; }
+                                dt := SuitText {
+                                    x: pg1.colw; width: parent.width - pg1.colw - 8px; vertical-alignment: center; height: parent.height;
+                                    plain: "\u{25cf}  " + r.detail; default-font-size: 13px * root.f; bold: true;
+                                    default-color: r.kind == 0 ? #00a032 : (r.kind == 1 ? #c00000 : (r.kind == 2 ? #b48c00 : #8c8c8c));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                spacing: 8px; alignment: end;
+                EaBtn { f: root.f; text: "Back"; clicked => { root.back(); } }
+                EaBtn { f: root.f; text: "Close"; primary: true; clicked => { root.close(); } }
+            }
+        }
+    }
+}

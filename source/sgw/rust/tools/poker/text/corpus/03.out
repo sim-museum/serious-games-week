@@ -1,0 +1,73 @@
+======================================================================
+                         POKERIQ - Text Mode                          
+======================================================================
+  Active modes: Theory of Mind
+
+  A poker training application with AI opponents.
+
+  Players:
+    - Hero (You): You
+    - Fluid Fiona: Adapts to opponents
+    - Sharkey Steve: Solid, well-sized value betting
+    - Aggro Angela: Bets and raises frequently
+    - Loose Bruce: Plays many hands
+    - Tight Tim: Only plays premium hands
+
+======================================================================
+
+Press Enter to start...======================================================================
+                         POKERIQ - Text Mode                          
+Hand #0  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      200
+  Fluid Fiona          $      200
+  Sharkey Steve        $      200
+  Aggro Angela         $      200
+  Loose Bruce          $      200
+  Tight Tim            $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #1  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    200 $   0  [Jd] [3h]    << YOUR TURN
+  BT   Fluid Fiona        $    200 $   0  [??] [??]    
+  SB   Sharkey Steve      $    199 $   1  [??] [??]    
+  BB   Aggro Angela       $    198 $   2  [??] [??]    
+  UTG  Loose Bruce        $    200 $   0  [??] [??]    Folded
+  MP   Tight Tim          $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve posts $1
+    Aggro Angela posts $2
+    Loose Bruce: Folds
+    Tight Tim: Folds
+----------------------------------------------------------------------
+  THEORY OF MIND - Opponent Range Estimates:
+    Fluid Fiona: Adapts to table
+    Sharkey Steve: 66+, A9s+, KTs+, QJs, AJo+, KQo
+    Aggro Angela: 55+, A2s+, K9s+, QTs+, JTs, T9s, A9o+, KTo+, QJo
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [Jd] [3h]
+    >> MARGINAL - Play cautiously or fold to raises
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$200]  (A)ll-in  (Q)uit
+  > 
+Thanks for playing PokerIQ!
+Session log: @DIR@/poker_log_20260102_030405.txt

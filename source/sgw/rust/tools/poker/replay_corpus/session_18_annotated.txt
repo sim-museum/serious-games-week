@@ -1,0 +1,145 @@
+Annotated session
+
+============================================================
+HAND #184 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  ICM Ian: Ah 3d
+  Aggro Angela: Jd Th
+  Fluid Fiona: Ks Ac
+  Loose Bruce: 9s Kh
+  Optimal Olivia: 8h 3h
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #185 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: 8c 2c
+  Aggro Angela: Kh Kc
+  Fluid Fiona: 5d Js
+  Loose Bruce: Qs 4d
+  Optimal Olivia: Ad 3h
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #186 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  ICM Ian: 4c Kc
+  Aggro Angela: 3s 9s
+  Fluid Fiona: Kh Ts
+  Loose Bruce: 8h 4d
+  Optimal Olivia: 5h 9h
+nothing special here
+
+============================================================
+HAND #187 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  ICM Ian: 2h Ks
+  Aggro Angela: Th Kd
+  Fluid Fiona: 2c Jh
+  Loose Bruce: 4d 3h
+  Optimal Olivia: 9c 6c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #188 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  ICM Ian: Ad 3c
+  Aggro Angela: 5d 7d
+  Fluid Fiona: 9c 8s
+  Loose Bruce: Jd 4d
+  Optimal Olivia: 9d Ac
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #189 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  ICM Ian: 9d 6d
+  Aggro Angela: 4h Ah
+  Fluid Fiona: Td 6c
+  Optimal Olivia: 7c 3d
+  Station Stan: Ac 9c
+nothing special here
+
+============================================================
+HAND #190 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  ICM Ian: 8h 2h
+  Aggro Angela: As 8c
+  Fluid Fiona: Kh 6c
+  Optimal Olivia: Jh 7h
+  Station Stan: 3d 9s
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #191 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: 4h 9h
+  Aggro Angela: 9s Qd
+  Fluid Fiona: 8s 7h
+  Optimal Olivia: Kh 5s
+  Station Stan: 7s 3s
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #192 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  ICM Ian: 9h 2h
+  Aggro Angela: 3d 8c
+  Fluid Fiona: Jh 2c
+  Optimal Olivia: Jc Tc
+  Station Stan: 9s 8d
+nothing special here

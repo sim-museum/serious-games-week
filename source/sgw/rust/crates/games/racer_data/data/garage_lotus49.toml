@@ -1,0 +1,294 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[params]
+L = [149.157, 88.6348]
+MR = [0.814256, 0.693304]
+MRq = [0.0, 0.0]
+MRk = [0.809881, 0.668786]
+bar_shown = 1.0
+rh_mix = [0.0159551, 0.000744332]
+s0 = [61.3077, 59.1718]
+R0 = [87.008, 114.448]
+unsprung = [225.952, 225.843]
+kt = [362.393, 168.749]
+kt_p = -0.00107309
+rp = [-0.0350197, 0.0288892]
+karb = [13.2411, 18.8832]
+arm_beta = [0.0791486, 0.0907786]
+kbump = [328.012, 190.027]
+bump_gap = [18.4645, 14.0535]
+trackratio = 0.989648
+track_f = 1530.0
+scrub = [0.0, 0.0]
+cam_patch = 14.0976
+cam_jack = 1.5132
+cam_jack2 = 0.0024
+cam_ref = [-0.4, -0.5]
+W0 = 5617.92
+front0 = 0.438952
+fuel_kgL = 0.750876
+fuel_front = 0.659651
+cam_gain = [0.0258845, 0.0238293]
+cam_roll = [-1.30643, -1.12973]
+toe_gain = 0.016
+rpm_r = 3144.95
+
+[[knob]]
+key = "pressure"
+page = "Tires"
+label = "Cold pressure"
+unit = "kPa"
+per = "corner"
+min = 151.68
+max = 179.26
+step = 3.4474
+known = true
+seen = [152, 179, 207]
+
+[[knob]]
+key = "farb_arm"
+page = "Chassis"
+group = "Front"
+label = "ARB arms"
+options = ["soft", "2", "3", "4", "5", "6", "firm"]
+known = true
+[[knob]]
+key = "farb_dia"
+page = "Chassis"
+group = "Front"
+label = "ARB diameter"
+options = ["Disconnected", "0.375\"", "0.4375\""]
+values = [0.0, 0.375, 0.4375]
+known = true
+[[knob]]
+key = "brake_bias"
+page = "Chassis"
+group = "Front"
+label = "Brake bias"
+unit = "%"
+min = 30.0
+max = 70.0
+step = 0.5
+known = true
+seen = [30.0, 50.0, 53.5, 54.0, 58.0, 70.0]
+[[knob]]
+key = "toe_front"
+page = "Chassis"
+group = "Front"
+label = "Toe-in"
+unit = "mm"
+min = -45.0
+max = 53.0
+step = 1.0
+known = true
+seen = [-45, -6, -2, -1, 53]
+[[knob]]
+key = "steering_ratio"
+page = "Chassis"
+group = "Front"
+label = "Steering ratio"
+options = ["8:1", "10:1", "16:1"]
+values = [8.0, 10.0, 16.0]
+known = false
+
+[[knob]]
+key = "perch"
+page = "Chassis"
+per = "corner"
+label = "Spring perch offset"
+unit = "mm"
+step = 0.396875
+min_front = -36.909
+max_front = 309.166
+min_rear = 41.672
+max_rear = 305.197
+known = true
+[[knob]]
+key = "spring"
+page = "Chassis"
+per = "corner"
+label = "Spring rate"
+unit = "N/mm"
+step = 1.0
+min_front = 18.0
+max_front = 35.0
+min_rear = 30.0
+max_rear = 70.0
+known = true
+[[knob]]
+key = "packer"
+page = "Chassis"
+per = "corner"
+label = "Packer"
+unit = "mm"
+min = 0.0
+max = 19.05
+step = 0.396875
+known = true
+[[knob]]
+key = "bump"
+page = "Chassis"
+per = "corner"
+label = "Bump stiffness"
+unit = "clicks"
+min = 0
+max = 12
+step = 1
+known = true
+[[knob]]
+key = "rebound"
+page = "Chassis"
+per = "corner"
+label = "Rebound stiffness"
+unit = "clicks"
+min = 0
+max = 12
+step = 1
+known = true
+[[knob]]
+key = "camber"
+page = "Chassis"
+per = "corner"
+label = "Camber"
+unit = "deg"
+min = -2.5
+max = 4.0
+step = 0.1
+known = false
+seen = [-2.5, 4.0]
+[[knob]]
+key = "fuel"
+page = "Chassis"
+group = "Rear"
+label = "Fuel level"
+unit = "L"
+min = 4.5
+max = 179.5
+step = 0.1
+known = true
+[[knob]]
+key = "rarb_dia"
+page = "Chassis"
+group = "Rear"
+label = "ARB diameter"
+options = ["Disconnected", "0.625\"", "0.6875\""]
+values = [0.0, 0.625, 0.6875]
+known = true
+[[knob]]
+key = "rarb_arm"
+page = "Chassis"
+group = "Rear"
+label = "ARB arms"
+options = ["soft", "2", "3", "4", "5", "6", "firm"]
+known = true
+[[knob]]
+key = "toe_rear"
+page = "Chassis"
+group = "Rear"
+label = "Toe-in"
+unit = "mm"
+min = -6.0
+max = 17.0
+step = 1.0
+known = true
+seen = [-6, 1, 3, 17]
+
+[[knob]]
+key = "final_drive"
+page = "Drivetrain"
+group = "Transmission"
+label = "Final drive"
+options = ["3.20", "3.44", "3.56", "3.78", "4.00", "4.11", "4.22", "4.50", "4.63", "4.87", "5.14"]
+values = [3.20, 3.44, 3.56, 3.78, 4.00, 4.11, 4.22, 4.50, 4.63, 4.87, 5.14]
+known = true
+[[knob]]
+key = "gear1"
+page = "Drivetrain"
+group = "Transmission"
+label = "First Gear"
+options = ["2.23", "2.42", "2.58", "2.86"]
+values = [2.23, 2.42, 2.58, 2.86]
+known = true
+[[knob]]
+key = "gear2"
+page = "Drivetrain"
+group = "Transmission"
+label = "Second Gear"
+options = ["1.40", "1.47", "1.53", "1.61", "1.72"]
+values = [1.40, 1.47, 1.53, 1.61, 1.72]
+known = true
+[[knob]]
+key = "gear3"
+page = "Drivetrain"
+group = "Transmission"
+label = "Third Gear"
+options = ["1.04", "1.09", "1.14", "1.21", "1.32"]
+values = [1.04, 1.09, 1.14, 1.21, 1.32]
+known = true
+[[knob]]
+key = "gear4"
+page = "Drivetrain"
+group = "Transmission"
+label = "Fourth Gear"
+options = ["0.826", "0.846", "0.958", "1.00", "1.04", "1.09"]
+values = [0.826, 0.846, 0.958, 1.00, 1.04, 1.09]
+known = true
+[[knob]]
+key = "gear5"
+page = "Drivetrain"
+group = "Transmission"
+label = "Fifth Gear"
+options = ["0.620", "0.642", "0.655", "0.704", "0.740", "0.846", "0.880", "0.916", "0.958"]
+values = [0.620, 0.642, 0.655, 0.704, 0.740, 0.846, 0.880, 0.916, 0.958]
+known = true
+[[knob]]
+key = "diff_plates"
+page = "Drivetrain"
+group = "Differential"
+label = "Clutch plates"
+min = 2
+max = 6
+step = 1
+known = false
+seen = [4, 6]
+[[knob]]
+key = "diff_preload"
+page = "Drivetrain"
+group = "Differential"
+label = "Preload"
+unit = "Nm"
+min = 0
+max = 150
+step = 1
+known = false
+seen = [41]
+[[knob]]
+key = "diff_drive"
+page = "Drivetrain"
+group = "Differential"
+label = "Drive ramp angle"
+unit = "deg"
+min = 35
+max = 85
+step = 5
+known = false
+seen = [35, 50, 55, 65, 75]
+[[knob]]
+key = "diff_coast"
+page = "Drivetrain"
+group = "Differential"
+label = "Coast ramp angle"
+unit = "deg"
+min = 35
+max = 85
+step = 5
+known = false
+seen = [60, 80, 85]
+
+[julia_setup.ww103]
+steering_ratio = 16.0
+
+[classic]
+arb_median = [160.0, 150.0]
+wheel_rate_median = [75.0, 95.0]

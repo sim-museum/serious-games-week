@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_sgwplay"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+iq_pad = { path = "../iq_pad" }
+iq_common = { path = "../iq_common" }
+libc = "0.2"
+iq_joinauth = { path = "../iq_joinauth" }
+iq_lobby = { path = "../iq_lobby" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Networking_WinSock", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis"] }

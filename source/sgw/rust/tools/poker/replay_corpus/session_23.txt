@@ -1,0 +1,41 @@
+
+============================================================
+HAND #413 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Exploit Eli: 6c 2s
+  Fluid Fiona: Ah 3c
+  Tight Tim: 9h 4h
+  Aggro Angela: Qs 4s
+  Loose Bruce: 2c 5d
+Loose Bruce posts $2
+Exploit Eli posts $4
+Fluid Fiona: Folds
+Tight Tim: Folds
+Aggro Angela: Raises to $12
+Loose Bruce: Folds
+Exploit Eli: Calls $8
+--- Flop ---
+Board: 5s Th 8s
+Exploit Eli: Checks
+Aggro Angela: Raises to $19
+Exploit Eli: Folds
+Aggro Angela wins $14!
+Winner: Aggro Angela - $14 (others folded)
+Final Stacks:
+  Exploit Eli: $454
+  Sharkey Steve: $0
+  Fluid Fiona: $246
+  Tight Tim: $187
+  Aggro Angela: $189
+  Loose Bruce: $124
+Hand Results (Gain/Loss):
+  Exploit Eli: -$12
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Tight Tim: $0 (broke even)
+  Aggro Angela: +$14
+  Loose Bruce: -$2

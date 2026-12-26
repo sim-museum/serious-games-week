@@ -1,0 +1,78 @@
+
+============================================================
+HAND #1 - 03:04:05
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Hero (You): Ks 5s
+  Fluid Fiona: 3s 2s
+  Loose Bruce: Td 3d
+  Sharkey Steve: 6h Jh
+  Tight Tim: 7s 2d
+  Aggro Angela: Ts Jc
+Loose Bruce posts $1
+Sharkey Steve posts $2
+Tight Tim: Folds
+Aggro Angela: Raises to $6
+Hero (You): Raises to $50
+Fluid Fiona: Folds
+Loose Bruce: Folds
+Sharkey Steve: Folds
+Aggro Angela: Raises to $94
+Hero (You): Calls $44
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Ks 5s  Equity: 52.2%  PotOdds: 0.0%
+    Aggro Angela    Cards: Ts Jc  Equity: 58.9%  PotOdds: 0.0%
+Board: 9s Qd 5c
+Aggro Angela: Raises to $106 (ALL-IN)
+Hero (You): Calls $106 (ALL-IN)
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: Ks 5s  Equity: 19.4%  PotOdds: 0.0%
+    Aggro Angela    Cards: Ts Jc  Equity: 97.8%  PotOdds: 0.0%
+Board: 9s Qd 5c 8s
+--- River ---
+  [STATS]
+    Hero (You)      Cards: Ks 5s  Equity: 0.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: Ts Jc  Equity: 99.6%  PotOdds: 0.0%
+Board: 9s Qd 5c 8s Kc
+Hero (You): Two Pair
+Aggro Angela: Straight
+  Main pot: $403 -> Aggro Angela
+WINNER: Aggro Angela ($203)!
+Final Stacks:
+  Hero (You): $0
+  Fluid Fiona: $200
+  Loose Bruce: $199
+  Sharkey Steve: $198
+  Tight Tim: $200
+  Aggro Angela: $403
+Hand Results (Gain/Loss):
+  Hero (You): -$200
+  Fluid Fiona: $0 (broke even)
+  Loose Bruce: -$1
+  Sharkey Steve: -$2
+  Tight Tim: $0 (broke even)
+  Aggro Angela: +$203
+
+============================================================
+HAND #1 - 03:04:05
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Hero (You): Jd 8d
+  Fluid Fiona: As 5s
+  Loose Bruce: 3s 4h
+  Sharkey Steve: Tc 7c
+  Tight Tim: 5d 7s
+  Aggro Angela: Th 9c
+Sharkey Steve posts $1
+Tight Tim posts $2
+Aggro Angela: Raises to $6
+Hero (You): Raises to $50
+Fluid Fiona: Folds
+Loose Bruce: Folds
+Sharkey Steve: Folds
+Tight Tim: Folds
+Aggro Angela: Raises to $94

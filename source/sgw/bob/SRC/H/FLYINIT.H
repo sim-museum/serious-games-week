@@ -1,0 +1,308 @@
+#ifndef	FLYINIT_Included
+#define	FLYINIT_Included
+
+#define	DEFAULT_FLYINIT 0
+
+enum	QuitGameConditions {ALT_X = 0,STANDARDQUIT,SEENBYLEADER , COMECLOSETOLEADER, LEADERREACHEDDESTINATION,ACMTRAININGTIMEUP,
+							CRASHED_DEAD,CRASHED_ALIVE,CRASHED_BENTWING,CRASH_TOOFAST,LANDED_OK,LANDED_ONSQUARE,
+							SPRINGOFFENSIVELOST,SPRINGOFFENSIVEWON,
+							EVACUATESUCCESS,EVACUATEFAILURE, COMMSQUIT
+							
+							
+							};
+enum	PlaneTypeSelect : int
+		{
+			PT_BRIT_FLYABLE,PT_RAF_FLYABLE=PT_BRIT_FLYABLE,
+			PT_SPIT_A=PT_BRIT_FLYABLE,PT_SPIT_B, PT_HURR_A,PT_HURR_B,
+
+			PT_BRIT_NONFLY,PT_RAF_NONFLY=PT_BRIT_NONFLY,
+			PT_DEFIANT=PT_BRIT_NONFLY,PT_BLEN,
+
+			PT_GER_FLYABLE,
+			PT_ME109=PT_GER_FLYABLE,
+			PT_ME110,PT_JU87, PT_LW_BOMBERS = PT_JU87,
+			PT_GER_NONFLY,
+			PT_DO17=PT_GER_NONFLY,PT_JU88,PT_HE111,
+			PT_HE59,
+	
+			PT_VEHICLES,
+			PT_ATruck=PT_VEHICLES,
+			PT_ATank,
+			PT_ATroop,
+			PT_ATrain,
+			PT_ATransportShip,
+			PT_BADMAX,
+	
+		PT_BRITCOUNT=+PT_GER_FLYABLE- +PT_BRIT_FLYABLE,
+		PT_GERMCOUNT=+PT_VEHICLES- +PT_GER_FLYABLE,
+		PT_GERMFCOUNT=+PT_GER_NONFLY- +PT_GER_FLYABLE,
+		PT_VEHCOUNT=+PT_BADMAX- +PT_VEHICLES,
+
+		};
+#define SquadSelect PlaneTypeSelect
+
+enum	tThreatLevel {
+		BANDITNEVER,
+		BANDITINENGAGERANGEOFFRIENDLY,
+		BANDITFIRING,
+		BANDITINWEAPONSRANGE,
+		BANDITINDANGERRANGE,
+		BANDITINENGAGERANGE,
+		BANDITINCOMBATRANGE,
+		BANDITANYWHERE
+		};
+enum	tAggressionLevel {
+		AL_STOODDOWN,
+		AL_MIN = AL_STOODDOWN,
+		AL_TRAINING,
+		AL_DEFENSIVE,
+		AL_ATTACKBOMBERSONLY,
+		AL_SPLITFORCE,
+		AL_ATTACKWEAKNESSES,
+		AL_ATTACKANYTHING,
+		AL_MAX=AL_ATTACKANYTHING,
+		AL_STAGE = 1
+				};
+
+enum AcTactics {WELDEDWING, TOPCOVER, SWORDANDSHIELD, LOOSEDEUCE};
+
+#define	MAX_NUM_AC_IN_SQUADRON 19
+
+enum	tFirstEncounterTactics {
+				TACTIC_NULL,
+				TACTIC_DIVEANDZOOM,
+				TACTIC_HEADONATTACK,
+				TACTIC_LINEABREAST,
+				TACTIC_LINEASTERN,		
+				TACTIC_VICATTACK,		
+				TACTIC_INDIVIDUAL		
+			};
+
+enum	PackageAttackMethodAliases {
+	PACK_AM_RAF=0,
+	PACK_AM_LWSTART=8,
+		PACK_AM_DECOYPATROL,
+		PACK_AM_RECON,
+		PACK_AM_DIVEBOMB,
+		PACK_AM_LEVELBOMB,
+		PACK_AM_CHAINBOMB,
+
+	PACK_AM_ESCORT=16,
+	PACK_AM_ATTACHED=24,
+	PACK_AM_RETURN=32,
+	PACK_AM_MASK=-8,
+
+	PACK_AM_SUBMETHOD_SHIFT	=8,
+	PACK_AM_SUBMETHOD_MASK	=0x0ff00,
+	PACK_AM_MAINMETHOD_MASK	=0x000ff,	
+
+	PACK_AM_SM_NOTBOMBERS	=0x00100,
+	PACK_AM_SM_NOTFIGHTERS	=0x00200,
+	PACK_AM_SM_STRAFFE		=0x00400
+
+};
+
+enum	InFormation
+{
+	IF_ALLBAD=0,
+	IF_NOCLIMB=1,
+	IF_NOTURN=2,
+	IF_NOACCEL=4,
+	IF_ALLGOOD=7,
+	IF_ALLGOODLEADER=32,
+
+	IF_OUT_POS  = 0,
+	IF_IN_POS   = 7,
+	IF_NEAR_POS = 1
+};
+
+enum	FormationTypeIndex : int {
+		FTT_BIGV		=	0,
+		FTT_LONGLINE	=	1,
+		FTT_SHIPCONVOY1	=	2,
+
+
+		FORMTYPE_WING	=	0x0007,	FORMTYPE_WING_SH=0,
+			FTW_RAFVIC	=	0x0000,
+			FTW_LWVIC	=	0x0001,
+			FTW_FLAT5	=	0x0002,
+			FTW_SCWARM	=	0x0003,
+			FTW_BSCRWARM=	0x0004,
+			FTW_FINGER	=	0x0005,
+			FTW_RAFTAIL	=	0x0006,
+			FTW_MAL		=	0x0007,
+
+		FORMTYPE_SQUAD	=	0x0038,	FORMTYPE_SQUAD_SH=3,
+			FTS_VIC		=	0x0000,
+			FTS_ECHL	=	0x0008,
+			FTS_ECHR	=	0x0010,
+			FTS_ABREST	=	0x0018,
+			FTS_ASTERN	=	0x0020,
+			FTS_DIAMOND	=	0x0028,
+			FTS_BOX		=	0x0030,
+			FTS_WEAVE	=	0x0038,
+
+		FORMTYPE_WINGSQUAD=	0x003f,	FORMTYPE_WINGSQUAD_SH=0,
+
+		FORMTYPE_INTERCHILD	=	0x0040,	FORMTYPE_INTERCHILD_SH=6,
+
+		FORMTYPE_INTER	=	0x0180,	FORMTYPE_INTER_SH=7,
+			FTI_SAME	=	0x0000,
+			FTI_DEFAULT	=	0x0000,
+			FTI_ASTERN	=	0x0080,
+			FTI_ABREST	=	0x0100,
+			FTI_ABOVE	=	0x0180,
+			FTI_SCWARM_SWAPPING_FLAG=FTI_ABREST,
+
+		FORMTYPE_INTERPAIR=	0x01c0,	FORMTYPE_INTERPAIR_SH=6,
+			FTIP_GRUPII	=	0x0000,
+			FTIP_GRUPIII=	0x0040,	
+			FTIP_ASTERN	=	0x0080,
+			FTIP_AHEAD	=	0x00c0,	FTIP_ASTERN2=	0x00c0,
+			FTIP_LEFT	=	0x0100,
+			FTIP_RIGHT	=	0x0140,	FTIP_LEFTBACK=	0x0140,
+			FTIP_ABOVE	=	0x0180,
+			FTIP_BELOW	=	0x01c0,
+
+
+		FORMTYPE_COURSESEL=	0x0e00,	FORMTYPE_COURSESEL_SH=9,
+			FTC_MAINFL	=	0x0000,
+			FTC_RAF		=	0x0200,
+			FTC_CEILING	=	0x0400,
+			FTC_HIGH	=	0x0600,
+			FTC_FWDHIGH	=	0x0800,
+			FTC_FWDLVL	=	0x0A00,
+			FTC_FWDLOW	=	0x0C00,
+ 			FTC_LATE	=	0x0E00,
+
+		FORMTYPE_COURSEPOS=	0xf000,	FORMTYPE_COURSEPOS_SH=12,
+			FTC_POSMUL	=	0x1000,
+
+		FORMTYPE_COURSEPAIR=0xfe00,
+			
+		};
+inline	FormationTypeIndex	operator|(FormationTypeIndex a,FormationTypeIndex b)	{return FormationTypeIndex(int(a)|int(b));}					
+inline	FormationTypeIndex	operator+(FormationTypeIndex a,FormationTypeIndex b)	{return a|b;}					
+inline	FormationTypeIndex	operator&(FormationTypeIndex a,FormationTypeIndex b)	{return FormationTypeIndex(int(a)&int(b));}					
+inline	FormationTypeIndex	operator%(FormationTypeIndex a,FormationTypeIndex b)	{return FormationTypeIndex(int(a)&~int(b));}					
+inline	FormationTypeIndex	operator|=(FormationTypeIndex& a,FormationTypeIndex b)	{return a=a|b;}					
+inline	FormationTypeIndex	operator+=(FormationTypeIndex& a,FormationTypeIndex b)	{return a=a+b;}					
+inline	FormationTypeIndex	operator&=(FormationTypeIndex& a,FormationTypeIndex b)	{return a=a&b;}					
+inline	FormationTypeIndex	operator%=(FormationTypeIndex& a,FormationTypeIndex b)	{return a=a%b;}					
+struct	FormationType;
+FormationType*	GetEscortTable(FormationTypeIndex fi);
+MINMAX(FormationIndex,0,255);
+MINMAX(InWing,0,15);
+MINMAX(InForm,0,15);
+inline	FormationIndex	operator	+	(InWing W,InForm F)			{return (FormationIndex) (((int)W<<4)+(int)F);}
+inline	FormationIndex	operator	+	(InForm F,InWing W)			{return (FormationIndex) (((int)W<<4)+(int)F);}
+inline	FormationIndex	operator	*	(InForm	F)					{return (FormationIndex)(F);}
+
+inline	FormationIndex	operator	+=	(FormationIndex& I,InForm F){return (  I=(FormationIndex)  ( ((int)I&15) + (int)F )  );}
+inline	FormationIndex	operator	+=	(FormationIndex& I,InWing W){return (  I=(FormationIndex)  ( (int)I + ((int)W<<4) )  );}
+inline	FormationIndex	operator	+	(FormationIndex I,InWing W)	{return (  (FormationIndex)  ( (int)I + ((int)W<<4) )  );}
+inline	FormationIndex	operator	+	(FormationIndex I,InForm F)	{return (  (FormationIndex)  ( ((int)I&15) + (int)F )  );}
+
+inline	FormationIndex	operator	&	(FormationIndex I,InWing W)	{return   (FormationIndex)  ( ((int)I>>4) & (int)W  );}
+inline	FormationIndex	operator	&	(FormationIndex I,InForm F)	{return (  (FormationIndex)  ( (int)I & (int)F )  );}
+
+enum	CharacterType {CHAR_TACTICIAN = 0,CHAR_MRAVERAGE,CHAR_CAVALIER,CHAR_TIMID,CHAR_align=255};		
+enum	SkillType {	SKILL_NOVICE = 0,	SKILL_NOVICE1=15,SKILL_NOVICE2=30,
+			SKILL_POOR = 45,	SKILL_POOR1 = 60,SKILL_POOR2 = 75,
+			SKILL_REGULAR=90,	SKILL_REGULAR1=105,SKILL_REGULAR2=120,
+			SKILL_VETERAN=135,	SKILL_VETERAN1=150,SKILL_VETERAN2=165,
+			SKILL_ACE=180,		SKILL_ACE1=195,SKILL_ACE2=210,
+			SKILL_HERO=225,		SKILL_HERO1=240,SKILL_HERO2=255,
+			SKILL_STAGE=45,		SKILL_SUBSTAGE=15,
+			SKILL_LOSSPERNEWPILOT=5,SKILL_GAINNEWPILOTSPERDAY=30,
+			SKILL_MAX=255};
+
+enum	MoraleType {MORALE_ROCKBOTTOM = 0,MORALE_VERYPOOR = 40,MORALE_STAGE = 40,MORALE_HALFSTAGE = 20,
+		MORALEINC_STEP = 120,
+		MORALE_POOR =80,MORALE_MEDIUM = 120,MORALE_GOOD =160,MORALE_VERYGOOD = 200,MORALE_EXCELLENT = 240,MORALE_TOPMORALE = 255 };
+#define			MORALE_MINUSHALFSTAGE (-MORALE_HALFSTAGE)
+
+enum	MeritType {MERIT_ROCKBOTTOM = 0,MERIT_INITIAL = 1000,MERIT_2LFTEXPERIENCED =5000,
+		MERIT_LFT = 8000,
+		MERIT_CAPTAIN = 12000,MERIT_MAJOR =18000,MERIT_MAJORHONOUR = 27000,
+		MERIT_MAJORHONOURPLUS = 30000,MERIT_TOP = 65534,MERIT_IMPOSSIBLE = 65535,
+		
+		MERIT_OPERATIONAL = 3000
+			
+
+		};
+enum	DeltaMeritType {
+		MERIT_TARGET_DESTROYED = 2000,
+		MERIT_KILL = 750,
+		MERIT_VIS_MSN_SUCCESS =4000,
+		MERIT_OP_CRASHLAND = -300,
+		MERIT_OP_BENTGEAR = -100,
+		MERIT_OP_GOODLANDING = 100,
+		MERIT_OP_LANDEDONSQUARE = 500,
+		MERIT_OP_STAYEDVCLOSETOCO = 3000,
+		MERIT_OP_STAYEDCLOSETOCO = 1500,
+		MERIT_OP_STAYEDINVICINITYOFCO = 1000,
+		MERIT_OP_MILESFROMCO = -1000,
+		MERIT_OP_SEENBYCO = -1000,
+		MERIT_OP_NOTSEENBYCO =1000,
+		MERIT_OP_HITSNEARCO = 3000
+
+		};
+
+enum 	AerobaticFactor {AEROBATIC_LOW,
+						AEROBATIC_MEDIUM,
+						AEROBATIC_HIGH,
+						AEROBATIC_FIGHTER,
+						AEROBATIC_HIGHEST
+						};
+ 
+enum	Nationality : int {NAT_RED=1,NAT_BLUE=2,NAT_GREEN=0,NAT_AMBER=3,NAT_ALIGN=255, NAT_RAF = NAT_RED, NAT_LUF = NAT_BLUE};
+enum FuelTankType {FT_FIXED=0, FT_DROPTANK=1};
+
+enum	QuickMissDamageTypes {
+	QMD_RANDOMTYPE,
+
+	QMD_LEFTWINGOUT,
+	QMD_LEFTWINGIN,
+	QMD_RIGHTWINGOUT,
+	QMD_RIGHTWINGIN,
+	QMD_ENGINELEFT,
+	QMD_ENGINERIGHT,
+	QMD_TAIL,
+	QMD_FINLEFT,
+	QMD_FINRIGHT,
+	QMD_FRONT,
+	QMD_LEFTWHEEL,
+	QMD_RIGHTWHEEL,
+	QMD_FUELTANK,
+	QMD_CANOPY,
+	QMD_OTHER,
+	QMD_TOTAL_DAMAGE_LOCATIONS,
+
+	QMD_FUELKILOS=0x00020,
+	QMD_FUELPERCENT,
+	QMD_ENGINEPHASE,
+	QMD_TOTAL_ALL_LOCATIONS,
+	QMD_LOCATIONS_MASK=0xff,
+
+	QMD_FUELKILOS_10	=0x00A20,
+	QMD_FUELKILOS_100	=0x06420,
+	QMD_FUELKILOS_TON	=0x40020,
+	QMD_ENGINEPHASE_OFF	=0x00021,
+	QMD_ENGINEPHASE_ON	=0x0ff21,
+
+
+	QMD_LEVEL		=0x00100,
+	QMD_NORMAL		=0x00000,
+	QMD_LOW			=0x03300,
+	QMD_MED			=0x06600,
+	QMD_HIGH		=0x09900,
+	QMD_DANGER		=0x0CC00,
+	QMD_DEAD		=0x0ff00,
+	QMD_LOCSHIFT	=	8,
+	QMD_RANDOMLEVEL	=0x10000
+};
+
+#endif
+
+

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "kramnik"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+iq_common = { path = "../../iq_common" }
+iq_joinauth = { path = "../../iq_joinauth" }
+iq_engine = { path = "../../iq_engine" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_llm = { path = "../../iq_llm" }
+iq_books = { path = "../../iq_books" }
+iq_report = { path = "../../iq_report" }
+indexmap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+
+[dev-dependencies]
+serde_json = { workspace = true, features = ["float_roundtrip"] }

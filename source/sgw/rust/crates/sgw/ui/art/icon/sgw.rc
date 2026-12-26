@@ -1,0 +1,2 @@
+// PO 12-18: the suite's icon in a Windows exe (Explorer, the taskbar, a desktop shortcut). Made by tools/icon_art.py.
+1 ICON "SeriousGamesWeek.ico"

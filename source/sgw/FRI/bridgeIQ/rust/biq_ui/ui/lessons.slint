@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+import { MnLine } from "mn.slint";
+export struct LRow { text: string, head: bool, kind: int, idx: int, a: string, b: string }
+
+component LBtn inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    in property <bool> enabled: true;
+    in property <float> f: 1.0;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    height: 30px * root.f;
+    width: max(70px * root.f, lbl.preferred-width + 24px);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: primary ? #2f6fb0 : #9a9a9a;
+    background: !enabled ? #e4e4e4 : (primary ? (ta.has-hover ? #3f84cc : #3a78bd) : (ta.has-hover ? #e2e8ee : #f4f4f4));
+    lbl := Text { text: root.text; color: !enabled ? #a0a0a0 : (primary ? #ffffff : #202020); font-size: 13px * root.f; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+    MnLine { on: root.enabled; width: parent.width; height: parent.height; text: root.text; font-size: 13px * root.f; font-weight: 700; line-color: !enabled ? #a0a0a0 : (primary ? #ffffff : #202020); full: lbl.preferred-width; }
+    ta := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+export component LessonsScreen inherits Rectangle {
+    in property <string> intro;
+    in property <string> wait;
+    in property <[LRow]> rows;
+    in property <float> f: 1.0;
+    callback text-size(int);
+    callback act(int, int, int);
+    callback close();
+    background: #00000070;
+    TouchArea { }
+    Rectangle {
+        width: min(parent.width - 40px, 940px * max(1.0, root.f));
+        height: min(parent.height - 40px, 700px * max(1.0, root.f));
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        background: #f2f2f2;
+        border-radius: 8px;
+        border-width: 1px;
+        border-color: #808080;
+        VerticalLayout {
+            padding: 14px;
+            spacing: 8px;
+            HorizontalLayout {
+                spacing: 6px;
+                Text { text: "Session lessons"; font-size: 18px * root.f; font-weight: 700; color: #202020; horizontal-stretch: 1; vertical-alignment: center; }
+                LBtn { text: "Text \u{2212}"; enabled: root.f > 0.71; clicked => { root.text-size(-1); } }
+                LBtn { text: "Text +"; enabled: root.f < 1.99; clicked => { root.text-size(1); } }
+            }
+            SuitText { plain: root.intro; default-font-size: 13px * root.f; default-color: #303030; }
+            Rectangle {
+                vertical-stretch: 1;
+                background: #ffffff;
+                border-width: 1px;
+                border-color: #b0b0b0;
+                clip: true;
+                if root.wait != "": Text { x: 12px; y: 10px; width: parent.width - 24px; text: root.wait; font-size: 14px * root.f; color: #404040; wrap: word-wrap; }
+                Flickable {
+                    viewport-height: lv.preferred-height;
+                    lv := VerticalLayout {
+                        padding: 6px;
+                        spacing: 6px;
+                        alignment: start;
+                        for r in root.rows: Rectangle {
+                            min-height: (r.head || r.kind < 0) ? 30px * root.f : 54px * root.f;
+                            background: (r.head || r.kind < 0) ? transparent : #ffffff;
+                            border-width: (r.head || r.kind < 0) ? 0px : 1px;
+                            border-color: #c8c8c8;
+                            border-radius: 4px;
+                            VerticalLayout {
+                                padding: (r.head || r.kind < 0) ? 4px : 6px;
+                                alignment: center;
+                                if (r.head || r.kind < 0): SuitText { plain: r.text; default-font-size: (r.head ? 16px : 14px) * root.f; bold: r.head; default-color: #202020; vertical-alignment: center; }
+                                if (!r.head && r.kind >= 0): HorizontalLayout {
+                                    spacing: 6px;
+                                    SuitText { plain: r.text; default-font-size: 14px * root.f; default-color: #202020; vertical-alignment: center; horizontal-stretch: 1; }
+                                    LBtn { f: root.f; text: r.a; clicked => { root.act(r.kind, r.idx, 0); } }
+                                    LBtn { f: root.f; text: r.b; clicked => { root.act(r.kind, r.idx, 1); } }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                alignment: end;
+                LBtn { f: root.f; text: "Close"; primary: true; clicked => { root.close(); } }
+            }
+        }
+    }
+}

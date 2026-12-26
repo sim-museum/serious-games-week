@@ -1,0 +1,109 @@
+DOCTYPE: BDL 17.1
+.description.eng = "Board 947 from the log of Dec/05/2026, both rooms, with commentary"
+
+Scoring      :  Team (IMP)
+.Bidding cnv :  N/S: biq
+.            :  E/W: biq
+.Lead cnv.   :  N/S.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  N/S.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.Signal cnv. :  N/S: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.            :  E/W: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.Strength    :  72,c18,q7,r0,t1  Bs auto  E QPR  Mm 5
+.Cheating    :  Never
+
+Deal         :   xiRSEGKC15Lu9Zt
+Deal-text    :   Board #947
+Dealer       :   South
+Vuln         :   E/W  
+Cards        :                  A K J T 7 2 
+             :                  - 
+             :                  7 6 4 2 
+             :                  Q T 9 
+             :   8 5 3                         9 6 4 
+             :   A 7 5                         Q J 9 4 3 
+             :   A K J 9                       T 8 5 
+             :   8 5 2                         6 3 
+             :                  Q 
+             :                  K T 8 6 2 
+             :                  Q 3 
+             :                  A K J 7 4 
+
+Trick-prep   : E 
+Contract     :  4s   North     +0
+
+Tricks       :  1  E    c6   cA+  c2   c9       C 
+             :  2  S    sQ+  s3   s2   s4       S 
+             :  3  S    h2   hA   s7+  h3       S 
+             :  4  N    sA+  s6   h6   s5       S 
+             :  5  N    sK+  s9   h8   s8       S 
+             :  6  N    cQ+  c3   c4   c5       C 
+             :  7  N    cT   dT   cJ+  c8       C 
+             :  8  S    cK+  h7   d2   d8       C 
+             :  9  S    c7+  h5   d4   d5       C 
+             : 10  S    hK+  d9   d6   h4       H 
+             : 11  S    dQ   dK-  d7   h9           D 
+
+Result       :  4s   North    +2      480      xiRSEGKC15Lu9Zt
+
+Commentary   :  Coach - Board 947, open room (your table): 4S by North, 12 tricks, N/S +480. The closed room played 3NT
+.            :  by South, one down (-50): an 11 IMP swing to N/S.
+.            :  The deal: N/S have 25 points, a self-sufficient spade suit and a misfit in hearts. Diamonds is the suit
+.            :  nobody bid, and N/S have no diamond stopper (Q-3 opposite 7-6-4-2, with West's A-K-J-9 over them). So 4S
+.            :  is the right game and 3NT is doomed by a diamond attack.
+.            :  Bidding (1H - 1S - 2H - 4S, Precision: 1H = five or more hearts, 11-15): South's 2H normally promises
+.            :  six hearts; with 5-5 the descriptive rebid is 2C. North's jump to 4S is a good practical bid: a heart
+.            :  void opposite partner's suit warns against hearts and notrump, and A-K-J-10-x-x plays opposite a
+.            :  singleton.
+.            :  Lead: East led the c6. The double-dummy best lead was the d10: two suits were unbid (clubs and
+.            :  diamonds), and a lead through dummy's d Q-3 towards partner is attractive. On a diamond lead the defence
+.            :  takes two diamonds and the hA, and declarer makes 11.
+.            :  Play: after the club lead declarer draws trumps and runs the clubs, discarding diamonds: 12 tricks. The
+.            :  solver marks the sQ from dummy at trick 2 as costing a trick; West's hA at trick 3 gave it back. Plan at
+.            :  trick 1: draw trumps, run the long side suit, discard the losers, then count.
+
+************************************************************
+
+Deal         :   xiRSEGKC15Lu9Zt
+Deal-text    :   Board #947 (closed room: the computer at all four seats)
+Dealer       :   South
+Vuln         :   E/W  
+Cards        :                  A K J T 7 2 
+             :                  - 
+             :                  7 6 4 2 
+             :                  Q T 9 
+             :   8 5 3                         9 6 4 
+             :   A 7 5                         Q J 9 4 3 
+             :   A K J 9                       T 8 5 
+             :   8 5 2                         6 3 
+             :                  Q 
+             :                  K T 8 6 2 
+             :                  Q 3 
+             :                  A K J 7 4 
+
+Trick-prep   : W 
+Contract     :  3n   South     +0
+
+Result       :  3n   South    -1      -50      xiRSEGKC15Lu9Zt
+
+Commentary   :  Coach - Board 947, closed room: 3NT by South, one down, N/S -50 (the closed room's play was not recorded
+.            :  card by card).
+.            :  Bidding (1H - 1S - 2C - 3S - 3NT): 2C and the invitational 3S (six good spades, about 10-12) were right.
+.            :  3NT is the losing call. South had a maximum (15) and should accept in spades with 4S: the singleton sQ
+.            :  is real support for a suit headed by A-K-J, and the clubs give North discards. Bidding 3NT with Q-3 in
+.            :  the unbid suit invites the defence to run it. Rule of thumb: before 3NT, ask who stops the suit nobody
+.            :  has bid. Here, nobody does.
+.            :  Play: a diamond attack takes four diamond tricks (A, K and the J-9 over North's small cards) plus the
+.            :  hA, and the singleton sQ blocks the spades from South's side.
+.            :  Why not slam? 6S makes only if East does not lead a diamond: on the d10 lead the defence cashes the dA
+.            :  and dK at once. N/S have at most 25 points and no first- or second-round diamond control (South's
+.            :  doubleton cannot ruff with a singleton trump), so cue bids or a key-card ask would stop in game.
+.            :  Score: +480 against -50 is 530 points, 11 IMPs to N/S. 4S in the closed room would have scored +450 or
+.            :  +480 and the swing would have been 0.
+.            :  Takeaways: 1. Count stoppers in the unbid suit before 3NT. 2. With a maximum and a good fit, accept the
+.            :  invitation; a singleton honour opposite a strong six-card suit is support. 3. With 5-5, rebid the second
+.            :  suit. 4. On lead against a suit contract, prefer the unbid suit that leads through dummy's weakness. 5.
+.            :  As declarer, plan at trick 1.
+
+************************************************************

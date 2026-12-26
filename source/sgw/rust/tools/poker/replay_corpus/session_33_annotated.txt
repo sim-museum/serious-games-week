@@ -1,0 +1,323 @@
+Annotated session
+
+============================================================
+HAND #165 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Station Stan: Qs 8s
+  ICM Ian: 2d Jd
+  Tight Tim: 7d 6d
+  Exploit Eli: 4d 6h
+Station Stan posts $15
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #166 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  Station Stan: Tc 5c
+  ICM Ian: Ac 9s
+  Tight Tim: 9c Qc
+  Exploit Eli: 4h 9d
+ICM Ian posts $15
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #167 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  Station Stan: 3h 5h
+  ICM Ian: Qd 2c
+  Tight Tim: Jc 6d
+  Exploit Eli: 7d Qh
+Tight Tim posts $15
+nothing special here
+
+============================================================
+HAND #168 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Station Stan: 6c Qs
+  ICM Ian: 8h Qh
+  Tight Tim: 7c Td
+  Exploit Eli: 8d 9d
+Exploit Eli posts $15
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #169 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Station Stan: Jc 5h
+  Optimal Olivia: 8c 8s
+  ICM Ian: 3s 4c
+  Tight Tim: 8d 4d
+  Sharkey Steve: Jd 7h
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #170 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Station Stan: 5s Ah
+  Optimal Olivia: Ks 3h
+  ICM Ian: Jh 4s
+  Tight Tim: 5h 2d
+  Sharkey Steve: Qh 8s
+nothing special here
+
+============================================================
+HAND #171 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  Station Stan: 4c Ks
+  Optimal Olivia: 3d As
+  ICM Ian: Qd 5d
+  Tight Tim: 7c Jd
+  Sharkey Steve: 4d 4s
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #172 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  Station Stan: 2c Ah
+  Optimal Olivia: 2d 2h
+  ICM Ian: Qc Kd
+  Tight Tim: 7s 3d
+  Sharkey Steve: 9c 8s
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #173 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  Station Stan: Th 8h
+  Optimal Olivia: 4s 2h
+  ICM Ian: 6c 8d
+  Tight Tim: Ah 3d
+  Sharkey Steve: Jc Ad
+nothing special here
+
+============================================================
+HAND #174 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Station Stan: 4c Kh
+  Optimal Olivia: Td 2d
+  ICM Ian: 6s 2h
+  Tight Tim: Jd 8d
+  Sharkey Steve: Qc 8c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #175 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Station Stan: 2c 6c
+  Optimal Olivia: 8d 7s
+  ICM Ian: Ah 3d
+  Tight Tim: 9h Ts
+  Sharkey Steve: Jc Qs
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #176 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Station Stan: 7c 3s
+  Optimal Olivia: 3c Td
+  ICM Ian: 2h 9s
+  Tight Tim: Ks Kh
+  Sharkey Steve: 4c 9h
+nothing special here
+
+============================================================
+HAND #177 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  Station Stan: 3d 6h
+  Optimal Olivia: 3c 5c
+  ICM Ian: 4h 3s
+  Tight Tim: 4d 8s
+  Sharkey Steve: 5d 7c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #178 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  Station Stan: 9d Ts
+  Optimal Olivia: 9c 2s
+  ICM Ian: 4c Kc
+  Tight Tim: 7h 5c
+  Sharkey Steve: 2d 7d
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #179 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  Station Stan: 8h 6s
+  Optimal Olivia: Ac 7d
+  ICM Ian: Kh Js
+  Tight Tim: 4s 6h
+  Sharkey Steve: 5d 2d
+nothing special here
+
+============================================================
+HAND #180 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Station Stan: 5d Tc
+  Optimal Olivia: Jd 5s
+  ICM Ian: 3h Ts
+  Tight Tim: 6h Qd
+  Sharkey Steve: Ad 9c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #181 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Station Stan: Kc 6d
+  Optimal Olivia: 3d 8c
+  ICM Ian: Kh Jc
+  Tight Tim: 4c 3s
+  Sharkey Steve: 7d 4d
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #182 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Station Stan: Kh Kc
+  Optimal Olivia: 6h Jd
+  ICM Ian: Tc Qd
+  Tight Tim: 4d 3s
+  Sharkey Steve: 6s 9h
+nothing special here
+
+============================================================
+HAND #183 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  Station Stan: 7d Jc
+  Optimal Olivia: 6h 2s
+  ICM Ian: 2d Tc
+  Tight Tim: Kc 3c
+  Sharkey Steve: Ad 5c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #184 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  Station Stan: Ac Kc
+  Optimal Olivia: Qc Td
+  ICM Ian: 6c 6h
+  Tight Tim: 6s 3h
+  Sharkey Steve: 4c 7d
+commentary: fold earlier
+Second line
+

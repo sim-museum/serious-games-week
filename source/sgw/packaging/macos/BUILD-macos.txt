@@ -1,0 +1,90 @@
+Serious Games Week @RELEASE@: building the Mac version (Apple silicon, macOS 14 or later)
+========================================================================================
+
+This kit holds everything needed to build Serious Games Week for macOS on a Mac with Apple silicon: our source code
+(source/, the same archives as in the Windows and Linux releases), the Rust crates it uses (vendor/, so the Rust part
+builds offline), the build script build_macos.sh and the check verify_macos.sh. It makes SGW-macos-@RELEASE@.zip, which
+is unzipped into the same folder as the game data file SGW-data-@RELEASE@.zip, exactly as the Windows zip is.
+
+NOT TESTED ON A MAC: the kit was made on Linux, where no Mac was available. The Rust programs were checked to compile
+for aarch64-apple-darwin there (cargo check); nothing was linked or run on macOS. Expect to fix small Mac-specific build
+errors on the first run (the build script stops at the first error and shows it).
+
+Everything is written inside this folder (build/, out/, and tools/ when Rust is installed here). Nothing is installed
+by the scripts; step 1 lists what to install yourself.
+
+1. What the Mac needs (installed once, by you)
+   a. Xcode command line tools (the compilers, git, python3):   xcode-select --install
+      (the full Xcode is not needed)
+   b. Homebrew (https://brew.sh), then:
+        brew install cmake ninja meson pkg-config zstd eigen sdl2 openal-soft fluid-synth dylibbundler
+   c. Rust through rustup, toolchain 1.100.1 (named by the source's rust-toolchain.toml):
+        either the usual way into your home folder (https://rustup.rs), then
+          rustup toolchain install 1.100.1 --profile minimal
+        or into this folder only, so nothing else on the Mac changes:
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o tools/rustup-init.sh
+          RUSTUP_HOME="$PWD/tools/rustup" CARGO_HOME="$PWD/tools/cargo" sh tools/rustup-init.sh -y --no-modify-path \
+              --profile minimal --default-toolchain 1.100.1
+        (build_macos.sh uses tools/ when it is there). The host target aarch64-apple-darwin comes with the toolchain.
+   d. About 40 GB free disk space.
+   e. A network connection for the build steps katago and chess: they download the engines' source from GitHub at the
+      exact versions below (the Rust crates and DDS are in vendor/, no download).
+   Check it all:   ./build_macos.sh check
+
+2. Build, step by step (each step can be run again on its own; logs in build/logs/<name>.log)
+     ./build_macos.sh unpack    our source into build/src/sgw, the crates into build/vendor (checks every checksum)
+     ./build_macos.sh rust      sgw (week menu, Poker, Go, Kramnik Chess, the flight sim's launcher), racer_launcher and
+                                racer (Sim Racing), replay-analyst, biq (Bridge), vancouver-ultimate (Ultimate)
+     ./build_macos.sh dds       libdds.dylib, Bridge's double-dummy solver (from vendor/dds-bridge-sys-3.4.0.crate)
+     ./build_macos.sh katago    KataGo v1.16.4 (commit 4b8de63bea2bd8790db96cd6f8daf86dc87be6f7): Eigen and OpenCL builds
+     ./build_macos.sh chess     Fairy-Stockfish (commit 9f778da667f6e07dae1e85d3e2ea204fc6dee94d) + kramnik-selfcapture.patch,
+                                lc0 v0.32.1 (commit fd71a2d921b689c5f479d3227c3806c8e272d9c5) + lc0-kramnik.patch:
+                                Accelerate (processor) and OpenCL builds
+     ./build_macos.sh sun       the flight sim engine bob and its Replay Lab windows (CMake, Apple clang, SDL2, OpenAL,
+                                FluidSynth, the OpenGL framework)
+     ./build_macos.sh stage     out/SGW-@RELEASE@/: the programs in the layout of the Windows folder, the Homebrew libraries
+                                of the flight sim copied into SUN/libs (dylibbundler), books, licences, source/
+     ./build_macos.sh app       "Serious Games Week.app" (a small launcher that starts ./sgw beside it, Info.plist, the
+                                suite's icon as sgw.icns) and ad-hoc signing of every program and library
+                                (codesign --sign -): no Apple developer account, no notarisation
+     ./build_macos.sh zip       MANIFEST-macos.txt, the personal-data scan (packaging/tools/personal_scan.py: this
+                                Mac's login name, home paths and the like; it reads only file names outside the kit),
+                                out/SGW-macos-@RELEASE@.zip (+ .sha256), the
+                                size gate (< 2,000,000,000 bytes) and the path gate with the data zip when it is beside
+                                the kit (SGW-data-@RELEASE@.zip in this folder or the one above, or SGW_DATA_ZIP=<path>)
+   Or all of them in order:   ./build_macos.sh
+
+3. Check the result
+     ./verify_macos.sh          unzips the Mac zip and the data zip into out/verify/SGW-@RELEASE@ and checks the
+                                checksums, the layout and stamp, the signatures, that every program needs only macOS's
+                                own libraries and those beside it, sgw doctor, sgw data verify, the engines and sgw pads
+     ./verify_macos.sh smoke    the same, then each day's game opens its window for a few seconds and closes
+   HOME is out/verify/home during the check, so the settings, logs and saved games it makes stay in the kit folder.
+   The report: out/verify/REPORT.txt (PASS, FAIL, SKIP per check).
+
+4. Gatekeeper and the quarantine mark
+   The programs are signed ad hoc (codesign -s -), not with a developer certificate, and not notarised. A Mac that gets
+   the zip through a web browser marks the files with com.apple.quarantine and then refuses to open them. The player
+   removes the mark once (README.txt in the zip, step 3):
+       xattr -dr com.apple.quarantine SGW-@RELEASE@
+   A build made on this Mac carries no mark. Notarisation would need an Apple developer account (not used).
+
+5. What the zip holds (the same layout as the Windows zip; no file is also in the data zip)
+     sgw, biq, libdds.dylib, racer_launcher, racer        the programs (sgw is the week menu and starts the others)
+     Serious Games Week.app                               double-click it: it starts ./sgw with this folder as SGW_ROOT
+     sgw-macos.txt                                        marks the release folder (first line: the release)
+     DATA_PARTS.txt, MANIFEST-macos.txt, README.txt
+     data/books, TUE/vancouver-ultimate, TUE/data/books, THU/katago-cpu/katago, THU/katago/katago and its .cfg files,
+     WED/kramnikChess/engine/{fairy-stockfish-kramnik, lc0-kramnik, lc0-kramnik-opencl, kramnik.ini, README.txt},
+     SUN/{bob, replaylab-live, replaylab-facts, replay-analyst, libs/, doc/}, doc/ (licences), source/
+
+6. Where the Mac version keeps its files (iq_common::platform)
+     settings, logs, the flight sim's installed data: ~/Library/Application Support/sgw
+     caches: ~/Library/Caches;  saved games: ~/sgw/<Game> (as on the other systems)
+   Keep-awake during a game: /usr/bin/caffeinate. Game pads: SDL2 (SUN/libs/libSDL2-2.0.0.dylib), seen as "sdl:N" as
+   on Windows; SGW_PADS=gilrs reads them with gilrs instead. No evdev, uinput, Wine or gamescope on the Mac; the head
+   trackers and the table camera are not in the Mac version.
+
+7. Publishing
+   The zip and its .sha256 are the Mac release file, beside SGW-data-@RELEASE@.zip, SGW-windows-@RELEASE@.zip and
+   SGW-linux-@RELEASE@.AppImage of the same release. This kit uploads nothing; whoever publishes the release does that.

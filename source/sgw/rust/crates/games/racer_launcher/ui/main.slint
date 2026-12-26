@@ -1,0 +1,975 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { GroupBox, ScrollView } from "std-widgets.slint";
+import { PadState, PadSpot, PCombo, PSpin, PCheck, PButton, PEdit, PSwatch, PKey, PadOverlay } from "padspot.slint";
+export { PadState, PadRing } from "padspot.slint";
+import { AboutDialog } from "about.slint";
+import { RoomDialog, RoomRow, RoomButton, DisplayLine } from "iq_lobby.slint";
+export { RoomRow, DisplayLine }
+import { AnalysePage, EnginePage, DashPage } from "analyse.slint";
+export { AnalyseState, EngineState, DashState, SRow } from "analyse.slint";
+export { SScene, SFill, SPath, SLabel } from "charts.slint";
+import { HelpView, HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow } from "help.slint";
+export { HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow }
+
+component Field inherits Rectangle {
+    in property <string> label;
+    in property <bool> shown: true;
+    visible: shown;
+    height: shown ? row.preferred-height : 0px;
+    row := HorizontalLayout {
+        spacing: 8px;
+        Text { text: root.label; width: 150px; vertical-alignment: center; wrap: word-wrap; }
+        @children
+    }
+}
+
+export struct LetterKey { id: string, label: string }
+
+export global DriveState {
+    in property <[string]> tracks;
+    in-out property <int> track;
+    in-out property <int> mode;
+    in-out property <int> laps: 3;
+    in-out property <int> ai: 6;
+    in property <int> ai-max: 6;
+    in-out property <int> ai-pct: 60;
+    in-out property <bool> qual;
+    in property <bool> has-radial: true;
+    in-out property <int> wet;
+    in-out property <int> ai-style;
+    in-out property <int> aggression: 50;
+    in-out property <int> inc-limit: 15;
+    in-out property <int> inc-max: 35;
+    in-out property <int> pit-repairs;
+    in property <bool> has-carset;
+    in-out property <int> carset;
+    in property <[string]> cars;
+    in-out property <int> car;
+    in property <int> seats;
+    in-out property <int> car2;
+    in property <string> car1-label: "Drive:";
+    in property <string> car2-label;
+    in property <[string]> setups;
+    in-out property <int> setup;
+    in-out property <int> gearbox;
+    in-out property <int> fuel;
+    in property <bool> has-tyre-choice;
+    in-out property <int> tyre;
+    in-out property <bool> telemetry;
+    in-out property <bool> mute;
+    in-out property <bool> noffb;
+    in-out property <bool> drivelog: true;
+    in-out property <bool> replay: true;
+    in-out property <bool> d2;
+    in property <[string]> resolutions;
+    in-out property <int> res;
+    in-out property <bool> fullscreen: true;
+    in-out property <int> msaa;
+    in-out property <int> gfx-preset;
+    in-out property <bool> segnames: true;
+    in-out property <bool> show-fps: false;
+    in-out property <int> mirror-detail: 0;
+    in-out property <bool> head-tracker: false;
+    in-out property <int> head-sens: 100;
+    in-out property <bool> hud-delta: true;
+    in-out property <bool> hud-timing: true;
+    in-out property <bool> hud-map: true;
+    in-out property <bool> spectators;
+    in-out property <int> net-mode;
+    in-out property <string> net-host;
+    in-out property <int> net-port: 47700;
+    in-out property <string> net-pw;
+    in property <bool> locked;
+    in property <string> net-info;
+    in property <bool> in-room;
+    callback to-room();
+    in property <bool> host-set;
+    in property <string> status;
+    in property <bool> running;
+    in property <bool> ask-names;
+    in property <[string]> player-who;
+    in property <[string]> player-names;
+    in property <[int]> player-states;
+    in property <[int]> player-colours;
+    in property <[string]> player-given-words;
+    in property <[string]> player-notes;
+    in property <int> letters-for;
+    in property <[[LetterKey]]> letter-rows;
+    in property <string> start-why;
+    in property <[color]> palette: [#e69f00, #56b4e9, #f0e442, #9173ff, #be0ab4, #cc79a7, #d55e00];
+    in property <[string]> palette-words: ["Orange", "Sky blue", "Yellow", "Violet", "Magenta", "Pink", "Red"];
+    callback int-edited(string, int);
+    callback bool-edited(string, bool);
+    callback text-edited(string, string);
+    callback start();
+    callback stop();
+}
+
+export component DrivePage inherits Rectangle {
+    ScrollView {
+        content-y <=> PadState.scroll-y;
+        VerticalLayout {
+            padding: 12px;
+            spacing: 10px;
+            alignment: start;
+            HorizontalLayout {
+                spacing: 12px;
+                alignment: start;
+                GroupBox {
+                    title: "Session";
+                    min-width: 440px;
+                    VerticalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        Field {
+                            label: "Track:";
+                            PCombo { sid: "drive:track"; enabled: !DriveState.host-set; label: "Track"; model: DriveState.tracks; current-index <=> DriveState.track; picked(i) => { DriveState.int-edited("track", i); } }
+                        }
+                        Field {
+                            label: "Session:";
+                            PCombo { sid: "drive:mode"; enabled: !DriveState.host-set; label: "Session"; model: ["Practice", "Race"]; current-index <=> DriveState.mode; picked(i) => { DriveState.int-edited("mode", i); } }
+                        }
+                        Field {
+                            label: "Laps:";
+                            shown: DriveState.mode == 1;
+                            PSpin { shown: parent.shown; sid: "drive:laps"; enabled: !DriveState.host-set; label: "Laps"; minimum: 1; maximum: 99; value <=> DriveState.laps; edited(v) => { DriveState.int-edited("laps", v); } }
+                        }
+                        Field {
+                            label: "Opponents:";
+                            PSpin { sid: "drive:ai"; enabled: !DriveState.host-set; label: "Opponents"; minimum: 0; maximum: DriveState.ai-max; value <=> DriveState.ai; edited(v) => { DriveState.int-edited("ai", v); } }
+                        }
+                        Field {
+                            label: "Opponent pace (%):";
+                            PSpin { sid: "drive:ai-pct"; enabled: !DriveState.host-set; label: "Opponent pace"; minimum: 30; maximum: 200; value <=> DriveState.ai-pct; edited(v) => { DriveState.int-edited("ai-pct", v); } }
+                        }
+                        Field {
+                            label: "";
+                            shown: DriveState.mode == 1;
+                            PCheck { shown: parent.shown; sid: "drive:qual"; enabled: !DriveState.host-set; label: "Qualifying first"; text: "Qualifying session first (your hot lap sets the grid)"; checked <=> DriveState.qual; toggled(v) => { DriveState.bool-edited("qual", v); } }
+                        }
+                        Field {
+                            label: "Track condition:";
+                            shown: DriveState.has-radial;
+                            PCombo { shown: parent.shown; sid: "drive:wet"; label: "Track condition"; model: ["Dry", "Wet"]; current-index <=> DriveState.wet; enabled: DriveState.track != 1 && !DriveState.host-set; picked(i) => { DriveState.int-edited("wet", i); } }
+                        }
+                        Field {
+                            label: "AI driving style:";
+                            PCombo { sid: "drive:ai-style"; enabled: !DriveState.host-set; label: "AI driving style"; model: ["full", "simple"]; current-index <=> DriveState.ai-style; picked(i) => { DriveState.int-edited("ai-style", i); } }
+                        }
+                        Field {
+                            label: "AI aggression (%):";
+                            shown: DriveState.ai-style == 0;
+                            PSpin { shown: parent.shown; sid: "drive:aggression"; enabled: !DriveState.host-set; label: "AI aggression"; minimum: 0; maximum: 100; value <=> DriveState.aggression; edited(v) => { DriveState.int-edited("aggression", v); } }
+                        }
+                        Field {
+                            label: "Incidents: black flag at / disqualified at:";
+                            PSpin { sid: "drive:inc-limit"; enabled: !DriveState.host-set; label: "Black flag at"; minimum: 0; maximum: 99; value <=> DriveState.inc-limit; edited(v) => { DriveState.int-edited("inc-limit", v); } }
+                            PSpin { sid: "drive:inc-max"; enabled: !DriveState.host-set; label: "Disqualified at"; minimum: 0; maximum: 199; value <=> DriveState.inc-max; edited(v) => { DriveState.int-edited("inc-max", v); } }
+                        }
+                        Field {
+                            label: "Pit repairs:";
+                            PCombo { sid: "drive:pit-repairs"; enabled: !DriveState.host-set; label: "Pit repairs"; model: ["Realistic (10 to 90 s)", "Quick (5 to 25 s)"]; current-index <=> DriveState.pit-repairs; picked(i) => { DriveState.int-edited("pit-repairs", i); } }
+                        }
+                    }
+                }
+                GroupBox {
+                    title: "Car";
+                    min-width: 340px;
+                    VerticalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        Field {
+                            label: "Cars:";
+                            shown: DriveState.has-carset;
+                            PCombo { shown: parent.shown; sid: "drive:carset"; enabled: !DriveState.host-set; label: "Cars"; model: ["1967", "1955"]; current-index <=> DriveState.carset; picked(i) => { DriveState.int-edited("carset", i); } }
+                        }
+                        Field {
+                            label: DriveState.seats > 1 ? DriveState.car1-label : "Drive:";
+                            PCombo { sid: "drive:car"; label: "Drive"; model: DriveState.cars; current-index <=> DriveState.car; picked(i) => { DriveState.int-edited("car", i); } }
+                        }
+                        Field {
+                            label: DriveState.car2-label;
+                            shown: DriveState.seats > 1;
+                            PCombo { shown: parent.shown; sid: "drive:car2"; label: DriveState.car2-label; model: DriveState.cars; current-index <=> DriveState.car2; picked(i) => { DriveState.int-edited("car2", i); } }
+                        }
+                        Field {
+                            label: "Setup:";
+                            PCombo { sid: "drive:setup"; label: "Setup"; model: DriveState.setups; current-index <=> DriveState.setup; picked(i) => { DriveState.int-edited("setup", i); } }
+                        }
+                        Field {
+                            label: "Gearbox:";
+                            PCombo { sid: "drive:gearbox"; label: "Gearbox"; model: ["Automatic", "Manual (clutch + shift)"]; current-index <=> DriveState.gearbox; picked(i) => { DriveState.int-edited("gearbox", i); } }
+                        }
+                        Field {
+                            label: "Fuel:";
+                            PCombo { sid: "drive:fuel"; label: "Fuel"; model: ["Race distance + 2 laps", "Full tank (179.5 L)"]; current-index <=> DriveState.fuel; picked(i) => { DriveState.int-edited("fuel", i); } }
+                        }
+                        Field {
+                            label: "Tyres:";
+                            shown: DriveState.has-tyre-choice;
+                            PCombo { shown: parent.shown; sid: "drive:tyre"; enabled: !DriveState.host-set; label: "Tyres"; model: ["Modern", "Period accurate"]; current-index <=> DriveState.tyre; picked(i) => { DriveState.int-edited("tyre", i); } }
+                        }
+                        PCheck { sid: "drive:telemetry"; label: "Telemetry window"; text: "Telemetry window"; checked <=> DriveState.telemetry; toggled(v) => { DriveState.bool-edited("telemetry", v); } }
+                    }
+                }
+            }
+            if DriveState.locked: GroupBox {
+                title: DriveState.net-mode == 0 ? "Players" : "Network race";
+                VerticalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    Text { text: DriveState.net-info; wrap: word-wrap; }
+                    if DriveState.ask-names: Text {
+                        text: PadState.pad-in-use
+                            ? "Each player here: a name on the letter keys and a colour of their own (A picks), remembered; Settings changes it."
+                            : "Each player here: type a name in the highlighted box and click a colour of their own, remembered; Settings changes it.";
+                        font-weight: 700; wrap: word-wrap;
+                    }
+                    if DriveState.ask-names: VerticalLayout {
+                        spacing: 2px;
+                        for who[k] in DriveState.player-who: prow := VerticalLayout {
+                          property <string> note: k < DriveState.player-notes.length ? DriveState.player-notes[k] : "";
+                          spacing: 2px;
+                          HorizontalLayout {
+                            property <int> st: k < DriveState.player-states.length ? DriveState.player-states[k] : 0;
+                            property <bool> blank: Math.mod(self.st, 2) == 1;
+                            property <bool> first: Math.mod(Math.floor(self.st / 2), 2) == 1;
+                            property <bool> no-colour: Math.mod(Math.floor(self.st / 4), 2) == 1;
+                            spacing: 8px;
+                            alignment: start;
+                            height: 40px;
+                            Text { text: who + ":"; width: 70px; vertical-alignment: center; font-weight: 700; }
+                            Rectangle {
+                                width: 220px;
+                                background: parent.blank ? #fff3b0 : transparent;
+                                border-color: parent.blank ? (parent.first ? #e08a00 : #e0b800) : transparent;
+                                border-width: parent.first ? 3px : 2px;
+                                border-radius: 5px;
+                                pe := PEdit {
+                                    x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px;
+                                    sid: "drive:pname:" + k; label: who + " name";
+                                    text: k < DriveState.player-names.length ? DriveState.player-names[k] : "";
+                                    placeholder-text: (Math.mod(k < DriveState.player-states.length ? DriveState.player-states[k] : 0, 2) == 1) ? "Type a name here" : "name";
+                                    edited(t) => { DriveState.text-edited("pname:" + k, t); }
+                                }
+                            }
+                            Rectangle {
+                                width: sw.preferred-width + 10px;
+                                background: parent.no-colour ? #fff3b0 : transparent;
+                                border-color: parent.no-colour ? #e0b800 : transparent;
+                                border-width: 2px;
+                                border-radius: 15px;
+                                sw := HorizontalLayout {
+                                    x: 5px;
+                                    spacing: 4px;
+                                    alignment: start;
+                                    for c[j] in DriveState.palette: PSwatch {
+                                        sid: "drive:pcolour:" + k + ":" + j;
+                                        label: who + " colour " + DriveState.palette-words[j];
+                                        c: c;
+                                        st: k * 7 + j < DriveState.player-colours.length ? DriveState.player-colours[k * 7 + j] : 0;
+                                        clicked => { DriveState.int-edited("pcolour:" + k, j); }
+                                    }
+                                }
+                            }
+                            Text { text: k < DriveState.player-given-words.length ? DriveState.player-given-words[k] : ""; width: 80px; vertical-alignment: center; }
+                            PButton {
+                                sid: "drive:letters-for:" + k; label: "Letter keys for " + who;
+                                text: k == DriveState.letters-for ? "Letter keys type here" : "Letter keys here";
+                                primary: k == DriveState.letters-for;
+                                clicked => { DriveState.int-edited("letters-for", k); }
+                            }
+                          }
+                          if prow.note != "": Text { text: prow.note; wrap: word-wrap; color: #b04000; }
+                        }
+                        for row in DriveState.letter-rows: HorizontalLayout {
+                            spacing: 2px;
+                            alignment: start;
+                            for k in row: PKey { sid: "drive:key:" + k.id; label: k.id.character-count == 1 ? "Letter " + k.label : k.label; text: k.label; clicked => { DriveState.text-edited("letter", k.id); } }
+                        }
+                    }
+                }
+            }
+            if !DriveState.locked: GroupBox {
+                title: "Multiplayer";
+                VerticalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: "Players:"; vertical-alignment: center; width: 150px; }
+                        PCombo { sid: "drive:net-mode"; label: "Players"; model: ["Single player", "Host", "Join"]; current-index <=> DriveState.net-mode; picked(i) => { DriveState.int-edited("net-mode", i); } }
+                    }
+                    if DriveState.net-mode == 2: HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: "Host address:"; vertical-alignment: center; width: 150px; }
+                        PEdit { sid: "drive:net-host"; label: "Host address"; text <=> DriveState.net-host; placeholder-text: "192.168.1.20, a Tailscale name like my-desk, or 100.101.102.103"; edited(t) => { DriveState.text-edited("net-host", t); } }
+                    }
+                    if DriveState.net-mode != 0: HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: "Port (UDP):"; vertical-alignment: center; width: 150px; }
+                        PSpin { sid: "drive:net-port"; label: "Port"; minimum: 1024; maximum: 65534; value <=> DriveState.net-port; edited(v) => { DriveState.int-edited("net-port", v); } }
+                        Text { text: "Password:"; vertical-alignment: center; }
+                        PEdit { sid: "drive:net-pw"; label: "Password"; text <=> DriveState.net-pw; input-type: password; placeholder-text: "optional"; edited(t) => { DriveState.text-edited("net-pw", t); } }
+                    }
+                    if DriveState.net-info != "": Text { text: DriveState.net-info; wrap: word-wrap; }
+                }
+            }
+        }
+    }
+}
+
+export struct GarageRow {
+    kind: string,
+    label: string,
+    key: string,
+    unit: string,
+    values: [string],
+    options: [string],
+    cur: int,
+}
+
+export global GarageState {
+    in property <[GarageRow]> rows;
+    in property <string> base-text;
+    in property <bool> modified;
+    in-out property <bool> use-garage: true;
+    in property <string> status;
+    in property <string> notes;
+    in-out property <string> save-name;
+    in-out property <string> import-path;
+    callback text-edit(string, int, string);
+    callback option-edit(string, int);
+    callback use-edited(bool);
+    callback reset();
+    callback save();
+    callback import-file();
+}
+
+export component GaragePage inherits Rectangle {
+    ScrollView {
+        content-y <=> PadState.scroll-y;
+        VerticalLayout {
+            padding: 12px;
+            spacing: 6px;
+            Text { text: GarageState.base-text; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 10px;
+                PCheck { sid: "garage:use"; label: "Use this garage"; text: "Use this garage for the next race"; checked <=> GarageState.use-garage; toggled(v) => { GarageState.use-edited(v); } }
+                Text { text: GarageState.modified ? "Changed from the base setup" : "Same as the base setup"; vertical-alignment: center; }
+                PButton { sid: "garage:reset"; label: "Reset"; text: "Reset"; clicked => { GarageState.reset(); } }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Text { text: "Save as:"; vertical-alignment: center; }
+                PEdit { sid: "garage:save-name"; label: "Save as name"; text <=> GarageState.save-name; placeholder-text: "name"; }
+                PButton { sid: "garage:save"; label: "Save"; text: "Save"; clicked => { GarageState.save(); } }
+                Text { text: "Import a Classic setup file:"; vertical-alignment: center; }
+                PEdit { sid: "garage:import-path"; label: "Setup file path"; text <=> GarageState.import-path; placeholder-text: "path to a Classic setup file"; }
+                PButton { sid: "garage:import"; label: "Import"; text: "Import"; clicked => { GarageState.import-file(); } }
+            }
+            Text { text: GarageState.status; }
+            for row in GarageState.rows: HorizontalLayout {
+                spacing: 6px;
+                if row.kind == "header": Text { text: row.label; font-size: 16px; font-weight: 700; }
+                if row.kind != "header": Text { text: row.label + (row.unit != "" ? " (" + row.unit + ")" : ""); width: 220px; vertical-alignment: center; }
+                if row.kind == "corner" || row.kind == "scalar": HorizontalLayout {
+                    spacing: 6px;
+                    for v[i] in row.values: PEdit {
+                        sid: "garage:" + row.key + ":" + i;
+                        label: row.label + (row.values.length > 1 ? " " + (i + 1) : "");
+                        text: v;
+                        width: 90px;
+                        accepted(t) => { GarageState.text-edit(row.key, i, t); }
+                    }
+                }
+                if row.kind == "option": PCombo {
+                    sid: "garage:" + row.key;
+                    label: row.label;
+                    model: row.options;
+                    current-index: row.cur;
+                    width: 160px;
+                    picked(i) => { GarageState.option-edit(row.key, i); }
+                }
+            }
+            if GarageState.notes != "": Text { text: GarageState.notes; wrap: word-wrap; }
+        }
+    }
+}
+
+export global SettingsState {
+    in property <string> text-size-text;
+    callback text-size(int);
+    in property <[string]> colour-names;
+    in property <[string]> colour-words;
+    in property <[int]> colour-states;
+    callback pick-colour(int, int);
+    callback forget-colour(int);
+}
+
+export component SettingsPage inherits Rectangle {
+    ScrollView {
+        content-y <=> PadState.scroll-y;
+        VerticalLayout {
+            padding: 12px;
+            spacing: 10px;
+            alignment: start;
+            GroupBox {
+                title: "Graphics and options";
+                VerticalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Text { text: "Graphics:"; vertical-alignment: center; }
+                        PCombo { sid: "settings:gfx"; label: "Graphics"; model: ["Low-end (default)", "Custom"]; current-index <=> DriveState.gfx-preset; picked(i) => { DriveState.int-edited("gfx-preset", i); } }
+                        Text { text: "Resolution:"; vertical-alignment: center; }
+                        PCombo { sid: "settings:res"; label: "Resolution"; model: DriveState.resolutions; current-index <=> DriveState.res; picked(i) => { DriveState.int-edited("res", i); } }
+                        PCheck { sid: "settings:full"; label: "Full screen"; text: "Full screen"; checked <=> DriveState.fullscreen; toggled(v) => { DriveState.bool-edited("full", v); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Text { text: "Smoothing (anti-aliasing):"; vertical-alignment: center; }
+                        PCombo { sid: "settings:msaa"; label: "Smoothing (anti-aliasing)"; model: ["8x (smoothest)", "4x", "2x", "Off (fastest)"]; current-index <=> DriveState.msaa; picked(i) => { DriveState.int-edited("msaa", i); } }
+                        Text { text: "Mirror detail:"; vertical-alignment: center; }
+                        PCombo { sid: "settings:mirror"; label: "Mirror detail"; model: ["Full", "Low", "Auto"]; current-index <=> DriveState.mirror-detail; picked(i) => { DriveState.int-edited("mirror-detail", i); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: start;
+                        PCheck { sid: "settings:segnames"; label: "Section names"; text: "Section names"; checked <=> DriveState.segnames; toggled(v) => { DriveState.bool-edited("segnames", v); } }
+                        PCheck { sid: "settings:hud0"; label: "Delta bar"; text: "Delta bar"; checked <=> DriveState.hud-delta; toggled(v) => { DriveState.bool-edited("hud0", v); } }
+                        PCheck { sid: "settings:hud1"; label: "Sector times"; text: "Sector times"; checked <=> DriveState.hud-timing; toggled(v) => { DriveState.bool-edited("hud1", v); } }
+                        PCheck { sid: "settings:hud2"; label: "Track map"; text: "Track map"; checked <=> DriveState.hud-map; toggled(v) => { DriveState.bool-edited("hud2", v); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: start;
+                        PCheck { sid: "settings:showfps"; label: "Show frame rate"; text: "Show frame rate"; checked <=> DriveState.show-fps; toggled(v) => { DriveState.bool-edited("showfps", v); } }
+                        PCheck { sid: "settings:spect"; label: "Spectators"; text: "Spectators"; checked <=> DriveState.spectators; toggled(v) => { DriveState.bool-edited("spect", v); } }
+                        PCheck { sid: "settings:headtracker"; label: "Head tracker"; text: "Head tracker"; checked <=> DriveState.head-tracker; toggled(v) => { DriveState.bool-edited("headtracker", v); } }
+                        Text { text: "Sensitivity %:"; vertical-alignment: center; }
+                        PSpin { sid: "settings:headsens"; label: "Head tracker sensitivity"; minimum: 50; maximum: 200; step: 5; value <=> DriveState.head-sens; edited(v) => { DriveState.int-edited("head-sens", v); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: start;
+                        PCheck { sid: "settings:mute"; label: "Mute engine"; text: "Mute the engine sound"; checked <=> DriveState.mute; toggled(v) => { DriveState.bool-edited("mute", v); } }
+                        PCheck { sid: "settings:noffb"; label: "Force feedback off"; text: "Force feedback off"; checked <=> DriveState.noffb; toggled(v) => { DriveState.bool-edited("noffb", v); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: start;
+                        PCheck { sid: "settings:drivelog"; label: "Record telemetry"; text: "Record telemetry"; checked <=> DriveState.drivelog; toggled(v) => { DriveState.bool-edited("drivelog", v); } }
+                        PCheck { sid: "settings:replay"; label: "Record replay"; text: "Record a replay"; checked <=> DriveState.replay; toggled(v) => { DriveState.bool-edited("replay", v); } }
+                        PCheck { sid: "settings:d2"; label: "Simple 2-D physics"; text: "Simplified 2-D physics"; checked <=> DriveState.d2; toggled(v) => { DriveState.bool-edited("d2", v); } }
+                    }
+                }
+            }
+            GroupBox {
+                title: "Text size";
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    PButton { sid: "settings:smaller"; label: "Smaller"; text: "Smaller"; clicked => { SettingsState.text-size(-1); } }
+                    PButton { sid: "settings:normal"; label: "Normal"; text: "Normal"; clicked => { SettingsState.text-size(0); } }
+                    PButton { sid: "settings:bigger"; label: "Bigger"; text: "Bigger"; clicked => { SettingsState.text-size(1); } }
+                    Text { text: SettingsState.text-size-text; vertical-alignment: center; }
+                }
+            }
+            GroupBox {
+                title: "Players' colours";
+                VerticalLayout {
+                    spacing: 4px;
+                    alignment: start;
+                    Text {
+                        text: SettingsState.colour-names.length == 0
+                            ? "None yet. A player's colour is remembered with their name once they pick it for a race."
+                            : (PadState.pad-in-use ? "Each player's own colour, remembered with their name. A on a swatch changes it; Forget lets them choose again next time." : "Each player's own colour, remembered with their name. Click a swatch to change it; Forget lets them choose again next time.");
+                        wrap: word-wrap;
+                    }
+                    for n[i] in SettingsState.colour-names: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        height: 34px;
+                        Text { text: n + ":"; width: 140px; vertical-alignment: center; font-weight: 700; overflow: elide; }
+                        HorizontalLayout {
+                            spacing: 4px;
+                            alignment: start;
+                            for c[j] in DriveState.palette: PSwatch {
+                                sid: "settings:pcolour:" + i + ":" + j;
+                                label: n + " colour " + DriveState.palette-words[j];
+                                c: c;
+                                st: i * 7 + j < SettingsState.colour-states.length ? SettingsState.colour-states[i * 7 + j] : 0;
+                                clicked => { SettingsState.pick-colour(i, j); }
+                            }
+                        }
+                        Text { text: i < SettingsState.colour-words.length ? SettingsState.colour-words[i] : ""; width: 80px; vertical-alignment: center; }
+                        PButton { sid: "settings:forget-colour:" + i; label: "Forget " + n + "'s colour"; text: "Forget"; clicked => { SettingsState.forget-colour(i); } }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export global ReplayState {
+    in property <[string]> labels;
+    in-out property <int> index: -1;
+    in property <string> latest;
+    in property <string> log;
+    in property <int> progress-value;
+    in property <string> progress-text;
+    in property <bool> progress-visible;
+    in property <bool> watch-enabled: true;
+    in property <bool> stop-enabled;
+    in property <bool> analyse-enabled;
+    callback selected(int);
+    callback refresh();
+    callback watch();
+    callback stop();
+    callback analyse();
+}
+
+export component ReplaysPage inherits Rectangle {
+    VerticalLayout {
+        padding: 12px;
+        spacing: 8px;
+        Text { text: "Every session is recorded. Pick one and watch it back (newest first):"; wrap: word-wrap; }
+        PCombo { sid: "replays:pick"; label: "Recording"; model: ReplayState.labels; current-index <=> ReplayState.index; picked(i) => { ReplayState.selected(i); } }
+        Text { text: ReplayState.latest; }
+        HorizontalLayout {
+            spacing: 8px;
+            PButton { sid: "replays:watch-replay"; label: "Watch replay"; text: "Watch replay"; primary: true; enabled: ReplayState.watch-enabled; clicked => { ReplayState.watch(); } }
+            PButton { sid: "replays:analyse"; label: "Analyse\u{2026}"; text: "Analyse\u{2026}"; enabled: ReplayState.analyse-enabled; clicked => { ReplayState.analyse(); } }
+            PButton { sid: "replays:stop"; label: "Stop"; text: "Stop"; enabled: ReplayState.stop-enabled; clicked => { ReplayState.stop(); } }
+            Rectangle { }
+            PButton { sid: "replays:refresh"; label: "Refresh"; text: "Refresh"; clicked => { ReplayState.refresh(); } }
+        }
+        Text { text: "In the replay:  SPACE play/pause \u{b7} B or Home: start \u{b7} J fast backward \u{b7} K play x1 \u{b7} L fast forward (J / L again: faster) \u{b7} PgUp/PgDn +-10 s \u{b7} H keys on screen \u{b7} Esc quit"; wrap: word-wrap; }
+        Text { text: "The race you just drove: press I in the race window once it is over (flag or wreck) to watch it at once."; wrap: word-wrap; }
+        if ReplayState.progress-visible: Rectangle {
+            height: 26px;
+            background: #dddddd;
+            Rectangle { x: 0; width: parent.width * ReplayState.progress-value / 100; background: #7fb3e6; }
+            Text { text: ReplayState.progress-text; }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            Text { text: ReplayState.log; wrap: word-wrap; width: parent.visible-width; }
+        }
+    }
+}
+
+export struct CtlRow { label: string, value: string, act: string, adjustable: bool, clearable: bool, heading: bool, busy: bool, has-bar: bool, v: float, lo: float, mid: float, hi: float, marks: bool }
+
+export struct CtlProfile { name: string, when: string, info: string, last: bool }
+
+export global CalState {
+    in-out property <bool> panel-open;
+    in property <[CtlRow]> rows;
+    callback open-panel(bool);
+    callback row-act(int);
+    callback row-adjust(int, int);
+    callback row-clear(int);
+    callback escape();
+    in property <string> device-text;
+    in property <string> using-text;
+    in property <string> instruction;
+    in property <string> message;
+    in property <string> summary;
+    in property <bool> show-capture;
+    in property <string> capture-label: "Next";
+    in property <bool> show-skip;
+    in property <string> skip-label: "Skip";
+    in property <bool> show-alt;
+    in property <bool> show-noclutch;
+    in property <bool> show-back;
+    in property <bool> done;
+    in property <[float]> axes;
+    in property <string> buttons-text;
+    in property <string> preview-text;
+    in property <[string]> profiles;
+    in-out property <int> profile: 0;
+    in-out property <bool> autodetect: true;
+    callback start();
+    callback restart();
+    callback capture();
+    callback skip();
+    callback alt();
+    callback noclutch();
+    callback back();
+    callback save();
+    callback autodetect-chosen();
+    callback use-profile(int);
+    in property <[CtlProfile]> saved-profiles;
+    in property <int> dialog: 0;
+    in-out property <string> dialog-name;
+    in property <string> dialog-text;
+    in property <string> profile-note;
+    callback dialog-edited(string);
+    callback dialog-ok();
+    callback dialog-cancel();
+    callback profile-load(int);
+    callback profile-rename(int);
+    callback profile-delete(int);
+}
+
+export component CalibratePage inherits Rectangle {
+    ScrollView {
+        content-y <=> PadState.scroll-y;
+        VerticalLayout {
+            padding: 12px;
+            spacing: 8px;
+            alignment: start;
+            Text { text: "Two ways to set up the controllers: the wizard asks for one control after the other; Calibrate axes and assign controls shows every controller's axes and buttons, and any command can go to any of them (a wheel, pedals and a shifter at once)."; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                PButton { sid: "calibrate:way-wizard"; label: "1. Wizard"; text: "1. Wizard"; primary: !CalState.panel-open; clicked => { CalState.open-panel(false); } }
+                PButton { sid: "calibrate:way-assign"; label: "2. Calibrate axes and assign controls"; text: "2. Calibrate axes and assign controls"; primary: CalState.panel-open; clicked => { CalState.open-panel(true); } }
+                if DriveState.in-room: PButton { sid: "calibrate:room"; label: "Back to the waiting room"; text: "Back to the waiting room"; clicked => { DriveState.to-room(); } }
+            }
+            Text { text: "The game will use: " + CalState.using-text; wrap: word-wrap; }
+            if CalState.panel-open: VerticalLayout {
+                spacing: 4px;
+                for r[i] in CalState.rows: Rectangle {
+                  background: r.busy ? #ffe2b8 : transparent;
+                  border-color: r.busy ? #c04000 : transparent;
+                  border-width: r.busy ? 2px : 0px;
+                  border-radius: 4px;
+                  HorizontalLayout {
+                    spacing: 8px;
+                    padding-left: 2px;
+                    padding-right: 2px;
+                    min-height: 30px;
+                    if r.heading: Text { text: r.label; horizontal-stretch: 1; font-weight: 700; wrap: word-wrap; vertical-alignment: center; }
+                    if !r.heading && !r.busy: Text { text: r.label; width: 300px; wrap: word-wrap; vertical-alignment: center; }
+                    if !r.heading && r.busy: Text { text: r.label; width: 300px; font-weight: 700; color: #c04000; wrap: word-wrap; vertical-alignment: center; }
+                    if !r.heading && r.has-bar: Rectangle {
+                        width: 220px;
+                        height: 16px;
+                        y: (parent.height - self.height) / 2;
+                        background: #dddddd;
+                        if r.marks: Rectangle { x: parent.width * (min(max(r.lo, -1.0), 1.0) + 1.0) / 2.0 - 1px; width: 2px; background: #808080; }
+                        if r.marks: Rectangle { x: parent.width * (min(max(r.hi, -1.0), 1.0) + 1.0) / 2.0 - 1px; width: 2px; background: #808080; }
+                        if r.marks: Rectangle { x: parent.width * (min(max(r.mid, -1.0), 1.0) + 1.0) / 2.0 - 1px; width: 2px; background: #30a030; }
+                        Rectangle { x: parent.width * (min(max(r.v, -1.0), 1.0) + 1.0) / 2.0 - 4px; width: 8px; background: #206090; }
+                    }
+                    if !r.heading && !r.has-bar && r.value != "": Rectangle { width: 220px; }
+                    if !r.heading: Text { text: r.value; horizontal-stretch: 1; wrap: word-wrap; vertical-alignment: center; }
+                    if r.act != "": PButton { sid: "controls:act:" + i; label: r.act + ": " + r.label; text: r.act; primary: r.busy; clicked => { CalState.row-act(i); } }
+                    if r.adjustable: PButton { sid: "controls:prev:" + i; label: "Previous: " + r.label; text: "<"; clicked => { CalState.row-adjust(i, -1); } }
+                    if r.adjustable: PButton { sid: "controls:next:" + i; label: "Next: " + r.label; text: ">"; clicked => { CalState.row-adjust(i, 1); } }
+                    if r.clearable: PButton { sid: "controls:clear:" + i; label: "Clear: " + r.label; text: "Clear"; clicked => { CalState.row-clear(i); } }
+                  }
+                }
+                if CalState.dialog != 0: Rectangle {
+                    background: #fff4d6;
+                    border-color: #c08000;
+                    border-width: 2px;
+                    border-radius: 4px;
+                    HorizontalLayout {
+                        padding: 6px;
+                        spacing: 8px;
+                        Text { text: CalState.dialog-text; vertical-alignment: center; font-weight: 700; }
+                        if CalState.dialog == 3: Rectangle { horizontal-stretch: 1; }
+                        if CalState.dialog != 3: PEdit { sid: "controls:profile-name"; label: "Profile name"; text <=> CalState.dialog-name; horizontal-stretch: 1; edited(t) => { CalState.dialog-edited(t); } accepted(t) => { CalState.dialog-ok(); } }
+                        PButton { sid: "controls:dialog-ok"; label: CalState.dialog == 3 ? "Yes, delete" : CalState.dialog == 2 ? "Rename" : "Save"; text: CalState.dialog == 3 ? "Yes, delete" : CalState.dialog == 2 ? "Rename" : "Save"; primary: true; clicked => { CalState.dialog-ok(); } }
+                        PButton { sid: "controls:dialog-cancel"; label: "Cancel"; text: "Cancel"; clicked => { CalState.dialog-cancel(); } }
+                    }
+                }
+                if CalState.profile-note != "": Text { text: CalState.profile-note; wrap: word-wrap; }
+                Text { text: "Saved control profiles"; font-weight: 700; }
+                if CalState.saved-profiles.length == 0: Text { text: "None yet. Save asks for a name and keeps these controls under it."; wrap: word-wrap; }
+                for p[i] in CalState.saved-profiles: HorizontalLayout {
+                    spacing: 8px;
+                    min-height: 30px;
+                    Text { text: p.last ? p.name + " (in use)" : p.name; width: 300px; font-weight: p.last ? 700 : 400; wrap: word-wrap; vertical-alignment: center; }
+                    Text { text: p.when + "   " + p.info; horizontal-stretch: 1; wrap: word-wrap; vertical-alignment: center; }
+                    PButton { sid: "controls:profile-load:" + i; label: "Load: " + p.name; text: "Load"; clicked => { CalState.profile-load(i); } }
+                    PButton { sid: "controls:profile-rename:" + i; label: "Rename: " + p.name; text: "Rename"; clicked => { CalState.profile-rename(i); } }
+                    PButton { sid: "controls:profile-delete:" + i; label: "Delete: " + p.name; text: "Delete"; clicked => { CalState.profile-delete(i); } }
+                }
+            }
+            if !CalState.panel-open: Text { text: CalState.device-text; font-weight: 700; }
+            if !CalState.panel-open: HorizontalLayout {
+                spacing: 8px;
+                PCheck { sid: "calibrate:autodetect"; label: "Autodetect"; text: "Autodetect the controller"; checked <=> CalState.autodetect; toggled(v) => { if (v) { CalState.autodetect-chosen(); } } }
+                PCombo { sid: "calibrate:profile"; label: "Profile"; model: CalState.profiles; current-index <=> CalState.profile; enabled: !CalState.autodetect; }
+                PButton { sid: "calibrate:use-this-profile"; label: "Use this profile"; text: "Use this profile"; enabled: !CalState.autodetect; clicked => { CalState.use-profile(CalState.profile); } }
+            }
+            if !CalState.panel-open: Text { text: CalState.instruction; wrap: word-wrap; }
+            if !CalState.panel-open: HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                if !CalState.done: PButton { sid: "calibrate:start-wizard"; label: "Start wizard"; text: "Start wizard"; clicked => { CalState.start(); } }
+                if CalState.done: PButton { sid: "calibrate:restart"; label: "Restart calibration"; text: "Restart calibration (R)"; clicked => { CalState.restart(); } }
+                if CalState.show-capture: PButton { sid: "calibrate:capture"; label: CalState.capture-label; text: CalState.capture-label; primary: true; clicked => { CalState.capture(); } }
+                if CalState.show-alt: PButton { sid: "calibrate:use-button"; label: "Use button"; text: "Use button"; clicked => { CalState.alt(); } }
+                if CalState.show-noclutch: PButton { sid: "calibrate:no-clutch"; label: "No clutch"; text: "No clutch"; clicked => { CalState.noclutch(); } }
+                if CalState.show-skip: PButton { sid: "calibrate:skip"; label: CalState.skip-label; text: CalState.skip-label + " (S)"; clicked => { CalState.skip(); } }
+                if CalState.show-back: PButton { sid: "calibrate:back"; label: "Back"; text: "Back"; clicked => { CalState.back(); } }
+                PButton { sid: "calibrate:save"; label: "Save"; text: "Save"; clicked => { CalState.save(); } }
+            }
+            if !CalState.panel-open: Text { text: CalState.message; wrap: word-wrap; }
+            if !CalState.panel-open: VerticalLayout { spacing: 8px; for v[i] in CalState.axes: HorizontalLayout {
+                spacing: 8px;
+                Text { text: "axis " + (i + 1); width: 80px; }
+                Rectangle {
+                    height: 14px;
+                    background: #dddddd;
+                    Rectangle { x: parent.width * (min(max(v, -1.0), 1.0) + 1.0) / 2.0 - 3px; width: 6px; background: #206090; }
+                }
+            }
+            }
+            if !CalState.panel-open: Text { text: CalState.buttons-text; }
+            if !CalState.panel-open: Text { text: CalState.preview-text; }
+            if !CalState.panel-open: Text { text: CalState.summary; }
+        }
+    }
+}
+
+component RoomPadButton inherits PadSpot {
+    in property <string> text;
+    in property <bool> primary;
+    callback clicked();
+    kind: 0;
+    act(d) => { root.clicked(); }
+    RoomButton { text: root.text; primary: root.primary; enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+export component Launcher inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Sim Racing";
+    preferred-width: 1100px;
+    preferred-height: 760px;
+    in-out property <string> page: "drive";
+    in property <float> ui-scale: 1.0;
+    default-font-size: 13px * ui-scale;
+    in property <string> scale-text: "100%";
+    callback text-size(int);
+    in property <string> about-text;
+    out property <length> top-bar-height: 40px * max(1.0, root.ui-scale);
+    out property <length> bottom-bar-height: 26px * max(1.0, root.ui-scale);
+    out property <length> action-bar-height: root.page == "drive" ? 46px * max(1.0, root.ui-scale) : 0px;
+    callback pad-key(string, bool) -> bool;
+    callback toggle-full-screen();
+    in property <bool> room-open;
+    in property <string> room-title;
+    in property <string> room-head;
+    in property <string> room-addresses;
+    in property <[RoomRow]> room-rows;
+    in property <string> room-settings;
+    in property <string> room-status;
+    in property <string> room-error;
+    in property <bool> room-host;
+    in property <bool> room-pick;
+    in property <string> room-start-text;
+    in property <string> room-leave-text;
+    in property <bool> room-can-start;
+    in property <bool> room-show-colour;
+    in property <bool> room-show-extra;
+    in property <bool> room-ask-password;
+    in property <string> room-password-why;
+    callback room-password-retry(string);
+    in property <string> room-add-text;
+    in property <bool> room-add-open;
+    in property <string> room-add-device;
+    in property <string> room-add-screen;
+    in property <string> room-add-name;
+    in property <string> room-add-note;
+    callback room-add-toggle();
+    callback room-add-step(int, int);
+    callback room-add-name-edited(string);
+    callback room-add-confirm();
+    in property <string> room-task;
+    in property <string> room-task-detail;
+    in property <bool> room-task-choose;
+    in property <string> room-task-hint;
+    in property <string> room-calibrate-text;
+    in property <string> room-display-text;
+    in property <bool> room-display-open;
+    in property <[DisplayLine]> room-display-rows;
+    in property <int> room-display-at;
+    in property <string> room-display-keys;
+    callback room-task-step(int);
+    callback room-display();
+    callback room-display-step(int, int);
+    callback room-display-move(int);
+    callback room-display-done();
+    in property <int> room-aids-rule;
+    in property <int> room-watch-rule;
+    callback room-watch-toggled(bool);
+    callback room-aids-toggled(bool);
+    in property <string> room-setup-text: "Race settings";
+    callback room-start();
+    callback room-leave();
+    callback room-setup();
+    callback room-calibrate();
+    in property <bool> room-show-no-clutch;
+    callback room-no-clutch();
+    callback room-seat(int);
+    callback help-key(string, bool, bool) -> bool;
+    callback help-open();
+    forward-focus: fs;
+
+    fs := FocusScope {
+      capture-key-pressed(e) => {
+        if (PadState.card-open || e.text == Key.F1) {
+            if (root.help-key(e.text, e.modifiers.control, e.modifiers.shift)) { return accept; }
+        }
+        reject
+      }
+      key-pressed(e) => {
+        if (e.text == Key.F11) { root.toggle-full-screen(); return accept; }
+        if (e.modifiers.control && (e.text == "=" || e.text == "+")) { root.text-size(1); return accept; }
+        if (e.modifiers.control && (e.text == "-" || e.text == "_")) { root.text-size(-1); return accept; }
+        if (e.modifiers.control && e.text == "0") { root.text-size(0); return accept; }
+        if (e.text == Key.Escape && root.page == "calibrate" && CalState.panel-open) { CalState.escape(); return accept; }
+        if (!e.modifiers.control && !e.modifiers.alt && root.page == "calibrate" && !CalState.panel-open && CalState.show-skip && (e.text == "s" || e.text == "S")) { CalState.skip(); return accept; }
+        if (!e.modifiers.control && !e.modifiers.alt && root.page == "calibrate" && !CalState.panel-open && CalState.done && (e.text == "r" || e.text == "R")) { CalState.restart(); return accept; }
+        if (!e.modifiers.control && e.text != "" && root.pad-key(e.text, e.modifiers.alt)) { return accept; }
+        reject
+      }
+    VerticalLayout {
+        Rectangle {
+            height: root.top-bar-height;
+            background: #2b2b2b;
+            HorizontalLayout {
+                padding-left: 8px;
+                spacing: 4px;
+                alignment: start;
+                PButton { sid: "tab:drive"; label: "Drive"; text: PadState.tabs.length > 0 ? PadState.tabs[0] : "Drive"; primary: root.page == "drive"; clicked => { PadState.scroll-y = 0px; root.page = "drive"; } }
+                PButton { sid: "tab:garage"; label: "Garage"; text: PadState.tabs.length > 1 ? PadState.tabs[1] : "Garage"; primary: root.page == "garage"; clicked => { PadState.scroll-y = 0px; root.page = "garage"; } }
+                PButton { sid: "tab:replays"; label: "Replays"; text: PadState.tabs.length > 2 ? PadState.tabs[2] : "Replays"; primary: root.page == "replays"; clicked => { PadState.scroll-y = 0px; root.page = "replays"; } }
+                PButton { sid: "tab:analyse"; label: "Analyse"; text: PadState.tabs.length > 3 ? PadState.tabs[3] : "Analyse"; primary: root.page == "analyse"; clicked => { PadState.scroll-y = 0px; root.page = "analyse"; } }
+                PButton { sid: "tab:dash"; label: "Telemetry"; text: PadState.tabs.length > 4 ? PadState.tabs[4] : "Telemetry"; primary: root.page == "dash"; clicked => { PadState.scroll-y = 0px; root.page = "dash"; } }
+                PButton { sid: "tab:engine"; label: "Engine"; text: PadState.tabs.length > 5 ? PadState.tabs[5] : "Engine"; primary: root.page == "engine"; clicked => { PadState.scroll-y = 0px; root.page = "engine"; } }
+                PButton { sid: "tab:calibrate"; label: "Calibrate"; text: PadState.tabs.length > 6 ? PadState.tabs[6] : "Calibrate"; primary: root.page == "calibrate"; clicked => { PadState.scroll-y = 0px; root.page = "calibrate"; } }
+                PButton { sid: "tab:settings"; label: "Settings"; text: PadState.tabs.length > 7 ? PadState.tabs[7] : "Settings"; primary: root.page == "settings"; clicked => { PadState.scroll-y = 0px; root.page = "settings"; } }
+                PButton { sid: "tab:about"; label: "About"; text: PadState.tabs.length > 8 ? PadState.tabs[8] : "About"; primary: root.page == "about"; clicked => { PadState.scroll-y = 0px; root.page = "about"; } }
+                Rectangle { horizontal-stretch: 1; }
+                PButton { sid: "launcher:smaller"; label: "Smaller text"; text: "A\u{2212}"; clicked => { root.text-size(-1); } }
+                Text { text: root.scale-text; color: #e0e0e0; vertical-alignment: center; horizontal-alignment: center; min-width: 3.4rem; }
+                PButton { sid: "launcher:bigger"; label: "Bigger text"; text: "A+"; clicked => { root.text-size(1); } }
+                PButton { sid: "launcher:help"; label: "Help (F1)"; text: "?"; clicked => { root.help-open(); } }
+                Rectangle { width: 8px; }
+            }
+        }
+        if root.page == "drive": DrivePage { vertical-stretch: 1; }
+        if root.page == "garage": GaragePage { vertical-stretch: 1; }
+        if root.page == "replays": ReplaysPage { vertical-stretch: 1; }
+        if root.page == "analyse": AnalysePage { vertical-stretch: 1; }
+        if root.page == "dash": DashPage { vertical-stretch: 1; }
+        if root.page == "engine": EnginePage { vertical-stretch: 1; }
+        if root.page == "calibrate": CalibratePage { vertical-stretch: 1; }
+        if root.page == "settings": SettingsPage { vertical-stretch: 1; }
+        if root.page == "room": Rectangle {
+            vertical-stretch: 1;
+            background: #d8d8d8;
+            RoomDialog {
+                x: (parent.width - self.width) / 2;
+                y: max(8px, (parent.height - self.height) / 2);
+                max-h: parent.height - 16px;
+                title: root.room-title; head: root.room-head; addresses: root.room-addresses; rows: root.room-rows;
+                settings: root.room-settings; status: root.room-status; error: root.room-error; host: root.room-host; pick: root.room-pick;
+                start-text: root.room-start-text; leave-text: root.room-leave-text; can-start: root.room-can-start;
+                show-colour: root.room-show-colour; extra-width: root.room-show-extra ? 120px : 0px;
+                ask-password: root.room-ask-password; password-why: root.room-password-why;
+                password-retry(t) => { root.room-password-retry(t); }
+                add-text: root.room-add-text; add-open: root.room-add-open; add-device: root.room-add-device;
+                add-screen: root.room-add-screen; add-name: root.room-add-name; add-note: root.room-add-note;
+                add-toggle => { root.room-add-toggle(); }
+                add-step(w, d) => { root.room-add-step(w, d); }
+                add-name-edited(t) => { root.room-add-name-edited(t); }
+                add-confirm => { root.room-add-confirm(); }
+                aids-rule: root.room-aids-rule;
+                watch-rule: root.room-watch-rule;
+                watch-toggled(off) => { root.room-watch-toggled(off); }
+                aids-toggled(off) => { root.room-aids-toggled(off); }
+                seat-clicked(i) => { root.room-seat(i); }
+                own-buttons: false;
+                plus-buttons: false;
+                wide: true;
+                task: root.room-task; task-detail: root.room-task-detail; task-choose: root.room-task-choose; task-hint: root.room-task-hint;
+                display-open: root.room-display-open; display-rows: root.room-display-rows; display-at: root.room-display-at; display-keys: root.room-display-keys;
+                task-step(d) => { root.room-task-step(d); }
+                display-step(i, d) => { root.room-display-step(i, d); }
+                display-move(d) => { root.room-display-move(d); }
+                display-done => { root.room-display-done(); }
+                RoomPadButton { sid: "room:setup"; label: root.room-setup-text; text: root.room-setup-text; clicked => { root.room-setup(); } }
+                RoomPadButton { sid: "room:calibrate"; label: "Calibrate controller"; text: "Calibrate controller"; clicked => { root.room-calibrate(); } }
+                if root.room-show-no-clutch: RoomPadButton { sid: "room:no-clutch"; label: "No clutch"; text: "No clutch"; clicked => { root.room-no-clutch(); } }
+                if root.room-display-text != "": RoomPadButton { sid: "room:display"; label: "Display"; text: "Display"; clicked => { root.room-display(); } }
+                if root.room-start-text != "": RoomPadButton { sid: root.room-host ? "room:start" : "room:ready"; label: root.room-start-text; text: root.room-start-text; primary: true; enabled: root.room-can-start; clicked => { root.room-start(); } }
+                RoomPadButton { sid: "room:cancel"; label: root.room-leave-text; text: root.room-leave-text; clicked => { root.room-leave(); } }
+            }
+        }
+        if root.page == "drive": Rectangle {
+            height: root.action-bar-height;
+            background: #ececec;
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-top: 6px;
+                padding-bottom: 6px;
+                spacing: 12px;
+                alignment: start;
+                if !DriveState.in-room: PButton { sid: "drive:start"; label: "Start"; text: "Start"; primary: true; enabled: !DriveState.running; clicked => { DriveState.start(); } }
+                if DriveState.in-room: PButton { sid: "drive:room"; label: "Back to the waiting room"; text: "Back to the waiting room"; primary: true; clicked => { DriveState.to-room(); } }
+                PButton { sid: "drive:stop"; label: "Stop"; text: "Stop"; enabled: DriveState.running; clicked => { DriveState.stop(); } }
+                if DriveState.start-why != "": Text { text: DriveState.start-why; color: #b3261e; font-weight: 700; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
+                if DriveState.start-why == "": Text { text: DriveState.status; vertical-alignment: center; overflow: elide; }
+            }
+        }
+        Rectangle {
+            height: root.bottom-bar-height;
+            background: #2b2b2b;
+            Text { x: 8px; width: parent.width - 16px; text: PadState.hint; color: #e0e0e0; font-size: 12px * root.ui-scale; vertical-alignment: center; overflow: elide; }
+        }
+    }
+    if root.page == "about": AboutDialog {
+        title: "Sim Racing";
+        text: root.about-text;
+        close => { root.page = "drive"; }
+    }
+    }
+    changed page => { if (root.page != "about") { fs.focus(); } }
+    PadOverlay { x: 0px; y: 0px; width: root.width; height: root.height; k: root.ui-scale; own-card: false; }
+    if PadState.card-open: HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+}
+
+export component DashWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Sim Racing telemetry";
+    preferred-width: 1000px;
+    preferred-height: 680px;
+    in property <float> ui-scale: 1.0;
+    default-font-size: 13px * ui-scale;
+    callback text-size(int);
+    callback toggle-full-screen();
+    callback help-key(string, bool, bool) -> bool;
+    forward-focus: dfs;
+    dfs := FocusScope {
+        capture-key-pressed(e) => {
+            if (PadState.card-open || e.text == Key.F1) {
+                if (root.help-key(e.text, e.modifiers.control, e.modifiers.shift)) { return accept; }
+            }
+            reject
+        }
+        key-pressed(e) => {
+            if (e.text == Key.F11) { root.toggle-full-screen(); return accept; }
+            if (e.modifiers.control && (e.text == "=" || e.text == "+")) { root.text-size(1); return accept; }
+            if (e.modifiers.control && (e.text == "-" || e.text == "_")) { root.text-size(-1); return accept; }
+            if (e.modifiers.control && e.text == "0") { root.text-size(0); return accept; }
+            reject
+        }
+        DashPage { }
+    }
+    PadOverlay { x: 0px; y: 0px; width: root.width; height: root.height; k: root.ui-scale; own-card: false; }
+    if PadState.card-open: HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+}

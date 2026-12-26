@@ -1,0 +1,37 @@
+
+============================================================
+HAND #1 - 03:04:05
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Hero (You): 8d 5s
+  Tight Tim: 2s 9s
+  Sharkey Steve: 5h 3c
+  Loose Bruce: Ad 3h
+  Fluid Fiona: Qs Th
+  Aggro Angela: 5d 8c
+Sharkey Steve posts $1
+Loose Bruce posts $2
+Fluid Fiona: Folds
+Aggro Angela: Folds
+Hero (You): Calls $2
+Tight Tim: Folds
+Sharkey Steve: Calls $1
+Loose Bruce: Checks
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: 8d 5s  Equity: 81.7%  PotOdds: 0.0%
+    Sharkey Steve   Cards: 5h 3c  Equity: 11.9%  PotOdds: 0.0%
+    Loose Bruce     Cards: Ad 3h  Equity: 26.0%  PotOdds: 0.0%
+Board: 9h 2d 8h
+Sharkey Steve: Checks
+Loose Bruce: Checks
+Hero (You): Checks
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: 8d 5s  Equity: 93.8%  PotOdds: 0.0%
+    Sharkey Steve   Cards: 5h 3c  Equity: 3.1%  PotOdds: 0.0%
+    Loose Bruce     Cards: Ad 3h  Equity: 16.2%  PotOdds: 0.0%
+Board: 9h 2d 8h Tc
+Sharkey Steve: Checks
+Loose Bruce: Checks

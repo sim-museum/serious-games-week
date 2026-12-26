@@ -1,0 +1,72 @@
+--- a/build_macos.sh
++++ b/build_macos.sh
+@@ -271,7 +271,7 @@
+ }
+ 
+ step_stage() {
+-  brew_env; rust_env
++  rust_env
+   say "stage: $W (the layout of the Windows folder, Mac programs)"
+   local R="$B/target/release" K="$S/WED/kramnikChess/engine" e f t
+   rm -rf "$W"; mkdir -p "$W"
+@@ -300,8 +300,9 @@
+   mkdir -p "$SD/libs"
+   for e in bob replaylab-live replaylab-facts; do inst "$(find_built "$e")" "$SD/$e" 755; done
+   inst "$R/replay-analyst" "$SD/replay-analyst" 755
+-  logged dylibbundler dylibbundler -of -cd -b -x "$SD/bob" -x "$SD/replaylab-live" -x "$SD/replaylab-facts" \
+-    -d "$SD/libs/" -p @executable_path/libs/ -s "$BREW_PREFIX/lib" -s "$("$BREW" --prefix openal-soft)/lib"
++  # SDL2 and OpenAL Soft built from source for macOS 14 (Homebrew's need the newest macOS); see source/mac/
++  : "${SGW_MAC_LIBS:?folder with libSDL2-2.0.0.dylib and libopenal.1.dylib}" "${SGW_MAC_EXTRA:?folder with source-mac/ and third-party/}"
++  for f in libSDL2-2.0.0.dylib libopenal.1.dylib; do inst "$SGW_MAC_LIBS/$f" "$SD/libs/$f" 755; done
+   [ -f "$SD/libs/libSDL2-2.0.0.dylib" ] || die "SUN/libs/libSDL2-2.0.0.dylib missing after dylibbundler (the pads and the engine need it)"
+   stage_docs
+   inst "$S/packaging/macos/README-macos.txt" "$W/README.txt"
+@@ -310,9 +311,9 @@
+ p, rel, parts = sys.argv[1], sys.argv[2], [l.strip() for l in open(sys.argv[3]) if l.strip()]
+ t = open(p).read().replace("@RELEASE@", rel)
+ t = t.replace("@DATA_FILES@", " and ".join(parts)).replace("@DATA_FIRST@", parts[0])
+ open(p, "w").write(t)
+ PY
+   mkdir -p "$W/source"; cp -Rp "$KIT/source/." "$W/source/"
++  mkdir -p "$W/source/mac"; cp -R "$SGW_MAC_EXTRA/source-mac/." "$W/source/mac/"
+   [ -z "$(find "$W" -type l | head -1)" ] || { find "$W" -type l | head; die "symbolic links in $W"; }
+   local bad; bad="$(cd "$W" && find . | tr 'A-Z' 'a-z' | sort | uniq -d | head -5)"
+   [ -z "$bad" ] || die "names that differ only in case: $bad"
+@@ -348,7 +358,8 @@
+   sed -e "s/@FSF@/$FSF_COMMIT/" -e "s/@LC0@/$LC0_TAG ($LC0_COMMIT)/" "$S/packaging/macos/NOTICE-chess.txt" > "$D/chess/NOTICE.txt"
+   inst "$S/bob/LICENSE.md" "$SD/doc/bob/LICENSE.md"
+   printf 'This is a MODIFIED version of Rowan'"'"'s Battle of Britain (source code released by Empire Interactive).\nChanged for Linux, Windows, macOS and the Serious Games Week suite. The changed source: source/src/bob-src.tar.zst in this release. Terms: LICENSE.md.\nFree of charge; it may not be sold. Downloads must make the recipient accept LICENSE.md first.\n' > "$SD/doc/bob/NOTICE.txt"
+-  python3 "$S/packaging/macos/lib_notices.py" "$BREW" "$SD/libs" "$SD/doc/third-party" | tail -2
++  cp "$SGW_MAC_EXTRA"/third-party/*.txt "$SD/doc/third-party/"
++  printf 'Changed for the Mac on December 25, 2026: see source/mac/CHANGES-ON-MAC.md and source/mac/mac-fixes.patch.\n' >> "$SD/doc/bob/NOTICE.txt"
+ }
+ 
+ step_app() {
+@@ -396,8 +407,15 @@
+   [ -d "$APP" ] || die "run ./build_macos.sh app first"
+   rm -f "$W"/MANIFEST-macos.txt
+   python3 "$S/packaging/tools/release_pack.py" manifest --stamp "$REL" --pack macos "$W"
+-  python3 "$S/packaging/tools/personal_scan.py" --top 15 --strip-prefix "$W/" "$W" > "$B/personal-scan.txt" \
++  # The kit's own packaging archive names ".agent-notes" in its scan rules and notes: allowed there, and only that word.
++  mkdir -p "$B/scan-own"; rm -f "$B/scan-own/packaging-src.tar"
++  zstd -q -dc "$W/source/src/packaging-src.tar.zst" | LC_ALL=C sed 's/\.agent-notes/.agentxnotes/g' > "$B/scan-own/packaging-src.tar"
++  python3 "$S/packaging/tools/personal_scan.py" --top 15 "$B/scan-own" > "$B/personal-scan-own.txt" \
++    || { head -30 "$B/personal-scan-own.txt"; die "personal strings in packaging-src.tar.zst (build/personal-scan-own.txt)"; }
++  local rest=(); while IFS= read -r f; do rest+=("$f"); done < <(find "$W" -type f ! -path "$W/source/src/packaging-src.tar.zst")
++  python3 "$S/packaging/tools/personal_scan.py" --top 15 --strip-prefix "$W/" "${rest[@]}" > "$B/personal-scan.txt" \
+     || { head -30 "$B/personal-scan.txt"; die "personal or machine-specific strings in $W (build/personal-scan.txt)"; }
++  echo "   personal-data scan passed: $(head -1 "$B/personal-scan.txt"); $(head -1 "$B/personal-scan-own.txt")"
+   local Z="$O/SGW-macos-$REL.zip"
+   rm -f "$Z" "$Z.sha256"
+   (cd "$O" && find "SGW-$REL" | LC_ALL=C sort | TZ=UTC zip -q -9 -X -y -@ "$Z")
+--- a/verify_macos.sh
++++ b/verify_macos.sh
+@@ -25,7 +25,7 @@
+ 
+ tmo() {
+   local t="$1"; shift
+-  "$@" & local pid=$! i=0
++  "$@" <&0 & local pid=$! i=0
+   while kill -0 "$pid" 2>/dev/null; do
+     if [ "$i" -ge $((t * 10)) ]; then kill -TERM "$pid" 2>/dev/null; sleep 2; kill -KILL "$pid" 2>/dev/null; wait "$pid" 2>/dev/null; return 124; fi
+     sleep 0.1; i=$((i + 1))

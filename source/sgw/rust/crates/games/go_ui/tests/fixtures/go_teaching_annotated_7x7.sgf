@@ -1,0 +1,139 @@
+(;GM[1]FF[4]CA[UTF-8]AP[Serious Games Week Go:0.1.0]SZ[7]KM[7.5]RU[japanese]PB[Human (Teaching Game)]PW[AI (Human-like (20k))]DT[2026-12-15]RE[B+3.5]GN[Human (Teaching Game) v AI (Human-like (20k)) (annotated)]C[Human (Teaching Game) (Black) v AI (Human-like (20k)) (White), result B+3.5. 52 moves, 52 with the engine's figures. Black lost 0.8 points a move on average. White lost 0.8 points a move on average.
+The biggest mistakes: move 3 (Black E5, 4.4 points); move 10 (White D1, 3.6 points); move 8 (White E2, 3.2 points); move 20 (White F2, 3.1 points); move 19 (Black D5, 3.1 points).
+At the 8 key moments the engine's line is a variation of the game.
+Annotation: the engine's win rates, score leads and lines; move names by rule from the board.];B[dd]C[Move 1: Black D4 - 4-4 point (star point).
+Black win rate 97.0%, score lead B+0.7.
+Points lost: 0.3.]SBKV[96.97];W[ee]C[Move 2: White E3 - 3-3 invasion.
+Black win rate 97.7%, score lead B+2.7.
+Points lost: 2.0. The engine's first choice was C4.]SBKV[97.72]DO[]
+(;B[ec]C[Move 3: Black E5 - diagonal move (kosumi).
+Black win rate 2.1%, score lead W+1.7.
+Points lost: 4.4. The engine's first choice was E4.
+Key moment: the variation holds the engine's line.]SBKV[2.06]BM[1];W[de]C[Move 4: White D3 - stretch (nobi).
+Black win rate 4.2%, score lead W+1.6.
+Points lost: 0.1.
+Good move: the engine's first choice, answering the opponent's mistake.]SBKV[4.18]TE[1];B[ce]C[Move 5: Black C3 - hane, block.
+Black win rate 1.8%, score lead W+1.7.
+Points lost: 0.1. The engine's first choice was B3.]SBKV[1.79];W[cf]C[Move 6: White C2 - hane.
+Black win rate 14.0%, score lead W+0.7.
+Points lost: 1.0. The engine's first choice was E4.]SBKV[14.04]
+(;B[df]C[Move 7: Black D2 - cut (kiri), clamp.
+Black win rate 2.5%, score lead W+3.4.
+Points lost: 2.7. The engine's first choice was C4.
+Key moment: the variation holds the engine's line.]SBKV[2.54]DO[]
+(;W[ef]C[Move 8: White E2 - atari, descend (sagari).
+Black win rate 60.8%, score lead W+0.2.
+Points lost: 3.2. The engine's first choice was B2.
+Key moment: the variation holds the engine's line.]SBKV[60.83]BM[1]
+;B[bf]C[Move 9: Black B2 - atari, clamp.
+Black win rate 59.2%, score lead W+1.1.
+Points lost: 0.8.]SBKV[59.20]
+(;W[dg]C[Move 10: White D1 - capture of one stone, clamp.
+Black win rate 99.3%, score lead B+2.5.
+Points lost: 3.6. The engine's first choice was C4.
+Key moment: the variation holds the engine's line.]SBKV[99.34]BM[1];B[be]C[Move 11: Black B3 - connect, descend (sagari).
+Black win rate 97.6%, score lead B+1.2.
+Points lost: 1.3. The engine's first choice was C4.]SBKV[97.65];W[fd]C[Move 12: White F4 - diagonal move (kosumi).
+Black win rate 99.5%, score lead B+2.4.
+Points lost: 1.1. The engine's first choice was F5.]SBKV[99.53];B[fc]C[Move 13: Black F5 - stretch (nobi), descend (sagari).
+Black win rate 99.7%, score lead B+2.4.]SBKV[99.69];W[ed]C[Move 14: White E4 - connect, push.
+Black win rate 99.5%, score lead B+2.3.]SBKV[99.53];B[cd]C[Move 15: Black C4 - connect.
+Black win rate 99.8%, score lead B+2.3.]SBKV[99.75];W[gc]C[Move 16: White G5 - hane.
+Black win rate 99.8%, score lead B+2.3.]SBKV[99.82]
+;B[fb]C[Move 17: Black F6 - empty triangle.
+Black win rate 96.5%, score lead B+1.9.
+Points lost: 0.5. The engine's first choice was G6.]SBKV[96.53];W[bg]C[Move 18: White B1 - hane.
+Black win rate 99.8%, score lead B+2.5.
+Points lost: 0.6. The engine's first choice was G6.]SBKV[99.82]
+(;B[dc]C[Move 19: Black D5 - connect.
+Black win rate 1.7%, score lead W+0.6.
+Points lost: 3.1. The engine's first choice was G6.
+Key moment: the variation holds the engine's line.]SBKV[1.72]BM[1]
+(;W[ff]C[Move 20: White F2 - tiger's mouth (hanging connection), descend (sagari).
+Black win rate 99.9%, score lead B+2.5.
+Points lost: 3.1. The engine's first choice was G6.
+Key moment: the variation holds the engine's line.]SBKV[99.88]BM[1]
+(;B[af]C[Move 21: Black A2 - empty triangle, descend (sagari).
+Black win rate 96.5%, score lead B+0.2.
+Points lost: 2.3. The engine's first choice was G6.
+Key moment: the variation holds the engine's line.]SBKV[96.47]DO[]
+(;W[cg]C[Move 22: White C1 - fill, connects, descend (sagari).
+Black win rate 99.9%, score lead B+2.5.
+Points lost: 2.3. The engine's first choice was G6.
+Key moment: the variation holds the engine's line.]SBKV[99.95]DO[];B[gb]C[Move 23: Black G6 - atari, descend (sagari).
+Black win rate 99.9%, score lead B+2.3.
+Points lost: 0.1.
+Good move: the engine's first choice, answering the opponent's mistake.]SBKV[99.94]TE[1];W[gd]C[Move 24: White G4 - connect, descend (sagari).
+Black win rate 99.9%, score lead B+2.3.]SBKV[99.95]
+;B[]C[Move 25: Black pass.
+Black win rate 99.9%, score lead B+2.3.]SBKV[99.92];W[ag]C[Move 26: White A1 - stretch (nobi), descend (sagari).
+Black win rate 99.9%, score lead B+2.2.]SBKV[99.92];B[]C[Move 27: Black pass.
+Black win rate 99.9%, score lead B+2.3.]SBKV[99.93];W[cb]C[Move 28: White C6 - shoulder hit (kata).
+Black win rate 99.9%, score lead B+2.4.]SBKV[99.91];B[bb]C[Move 29: Black B6 - attachment (tsuke).
+Black win rate 99.9%, score lead B+2.0.
+Points lost: 0.3. The engine's first choice was pass.]SBKV[99.92];W[bc]C[Move 30: White B5 - hane, peep (nozoki).
+Black win rate 99.9%, score lead B+2.1.
+Points lost: 0.1. The engine's first choice was pass.]SBKV[99.91];B[cc]C[Move 31: Black C5 - connect, push.
+Black win rate 99.9%, score lead B+2.0.
+Points lost: 0.1. The engine's first choice was D6.]SBKV[99.89];W[ba]C[Move 32: White B7 - atari, clamp.
+Black win rate 99.9%, score lead B+2.0.]SBKV[99.88]
+;B[ab]C[Move 33: Black A6 - stretch (nobi), descend (sagari).
+Black win rate 99.9%, score lead B+2.2.]SBKV[99.89];W[ac]C[Move 34: White A5 - atari, descend (sagari).
+Black win rate 99.8%, score lead B+2.0.]SBKV[99.81];B[bd]C[Move 35: Black B4 - atari, push.
+Black win rate 99.8%, score lead B+1.9.]SBKV[99.83];W[aa]C[Move 36: White A7 - capture of 2 stones, descend (sagari).
+Black win rate 99.8%, score lead B+1.7.]SBKV[99.80];B[db]C[Move 37: Black D6 - tiger's mouth (hanging connection), descend (sagari).
+Black win rate 99.9%, score lead B+1.9.]SBKV[99.91];W[ea]C[Move 38: White E7 - two-point jump.
+Black win rate 99.9%, score lead B+2.1.
+Points lost: 0.2. The engine's first choice was pass.]SBKV[99.88];B[da]C[Move 39: Black D7 - stretch (nobi), descend (sagari).
+Black win rate 100.0%, score lead B+2.2.]SBKV[99.96];W[ca]C[Move 40: White C7 - connect, push.
+Black win rate 100.0%, score lead B+2.9.
+Points lost: 0.7. The engine's first choice was pass.]SBKV[99.95]
+;B[ad]C[Move 41: Black A4 - empty triangle, descend (sagari).
+Black win rate 100.0%, score lead B+2.5.
+Points lost: 0.4. The engine's first choice was pass.]SBKV[99.95];W[fa]C[Move 42: White F7 - stretch (nobi), crawl.
+Black win rate 99.9%, score lead B+3.1.
+Points lost: 0.6. The engine's first choice was pass.]SBKV[99.92];B[bb]C[Move 43: Black B6 - atari, clamp.
+Black win rate 99.9%, score lead B+2.4.
+Points lost: 0.7. The engine's first choice was pass.]SBKV[99.92];W[ab]C[Move 44: White A6 - capture of one stone, connect, crawl.
+Black win rate 99.9%, score lead B+3.2.
+Points lost: 0.8. The engine's first choice was pass.]SBKV[99.94];B[bb]C[Move 45: Black B6 - snapback, clamp.
+Black win rate 99.9%, score lead B+2.3.
+Points lost: 0.9. The engine's first choice was pass.]SBKV[99.94];W[ga]C[Move 46: White G7 - self-atari, stretch (nobi), descend (sagari).
+Black win rate 100.0%, score lead B+3.3.
+Points lost: 1.0. The engine's first choice was pass.]SBKV[99.97];B[eb]C[Move 47: Black E6 - capture of 3 stones, push.
+Black win rate 99.9%, score lead B+2.3.
+Points lost: 0.9. The engine's first choice was pass.]SBKV[99.95];W[ac]C[Move 48: White A5 - peep (nozoki).
+Black win rate 100.0%, score lead B+3.3.
+Points lost: 0.9. The engine's first choice was pass.]SBKV[99.97]
+;B[ab]C[Move 49: Black A6 - atari, descend (sagari).
+Black win rate 99.5%, score lead B+2.5.
+Points lost: 0.8. The engine's first choice was pass.]SBKV[99.46];W[fa]C[Move 50: White F7 - peep (nozoki).
+Black win rate 100.0%, score lead B+3.2.
+Points lost: 0.7. The engine's first choice was pass.]SBKV[99.95];B[]C[Move 51: Black pass.
+Black win rate 100.0%, score lead B+3.5.]SBKV[99.97];W[]C[Move 52: White pass.
+Black win rate 99.9%, score lead B+3.0.]SBKV[99.94]
+)
+(;W[gb]C[The engine's line instead of move 22 (White C1): W G6 B F7 W C1 B A1 W G4 B pass W G7 B pass.
+Score lead after the engine's line: B+0.2; after the move played: B+2.5 (the move played lost 2.3 points).
+The moves: G6 stretch (nobi), crawl; F7 stretch (nobi), descend (sagari); C1 fill, connects, descend (sagari); A1 turn (magari), crawl; G4 connect, descend (sagari); pass pass; G7 stretch (nobi), crawl; pass pass.];B[fa]C[The engine's line, move 2: Black F7 - stretch (nobi), descend (sagari).];W[cg]C[The engine's line, move 3: White C1 - fill, connects, descend (sagari).];B[ag]C[The engine's line, move 4: Black A1 - turn (magari), crawl.];W[gd]C[The engine's line, move 5: White G4 - connect, descend (sagari).];B[]C[The engine's line, move 6: Black pass - pass.];W[ga]C[The engine's line, move 7: White G7 - stretch (nobi), crawl.];B[]C[The engine's line, move 8: Black pass - pass.]))
+(;B[gb]C[The engine's line instead of move 21 (Black A2): B G6 W G4 B A2 W C1 B A1 W pass.
+Score lead after the engine's line: B+2.5; after the move played: B+0.2 (the move played lost 2.3 points).
+The moves: G6 atari, descend (sagari); G4 connect, descend (sagari); A2 empty triangle, descend (sagari); C1 fill, connects, descend (sagari); A1 turn (magari), crawl; pass pass.];W[gd]C[The engine's line, move 2: White G4 - connect, descend (sagari).];B[af]C[The engine's line, move 3: Black A2 - empty triangle, descend (sagari).];W[cg]C[The engine's line, move 4: White C1 - fill, connects, descend (sagari).];B[ag]C[The engine's line, move 5: Black A1 - turn (magari), crawl.];W[]C[The engine's line, move 6: White pass - pass.]))
+(;W[gb]C[The engine's line instead of move 20 (White F2): W G6 B F7 W C1 B A2 W G4 B A1 W G7 B pass.
+Score lead after the engine's line: W+0.6; after the move played: B+2.5 (the move played lost 3.1 points).
+The moves: G6 stretch (nobi), crawl; F7 stretch (nobi), descend (sagari); C1 fill, connects, descend (sagari); A2 empty triangle, descend (sagari); G4 connect, descend (sagari); A1 turn (magari), crawl; G7 stretch (nobi), crawl; pass pass.];B[fa]C[The engine's line, move 2: Black F7 - stretch (nobi), descend (sagari).];W[cg]C[The engine's line, move 3: White C1 - fill, connects, descend (sagari).];B[af]C[The engine's line, move 4: Black A2 - empty triangle, descend (sagari).];W[gd]C[The engine's line, move 5: White G4 - connect, descend (sagari).];B[ag]C[The engine's line, move 6: Black A1 - turn (magari), crawl.];W[ga]C[The engine's line, move 7: White G7 - stretch (nobi), crawl.];B[]C[The engine's line, move 8: Black pass - pass.]))
+(;B[gb]C[The engine's line instead of move 19 (Black D5): B G6 W G4 B A2 W C1 B A1 W pass B F2 W G2.
+Score lead after the engine's line: B+2.5; after the move played: W+0.6 (the move played lost 3.1 points).
+The moves: G6 atari, descend (sagari); G4 connect, descend (sagari); A2 empty triangle, descend (sagari); C1 fill, connects, descend (sagari); A1 turn (magari), crawl; pass pass; F2 peep (nozoki); G2 attachment (tsuke), clamp.];W[gd]C[The engine's line, move 2: White G4 - connect, descend (sagari).];B[af]C[The engine's line, move 3: Black A2 - empty triangle, descend (sagari).];W[cg]C[The engine's line, move 4: White C1 - fill, connects, descend (sagari).];B[ag]C[The engine's line, move 5: Black A1 - turn (magari), crawl.];W[]C[The engine's line, move 6: White pass - pass.];B[ff]C[The engine's line, move 7: Black F2 - peep (nozoki).];W[gf]C[The engine's line, move 8: White G2 - attachment (tsuke), clamp.]))
+(;W[cd]C[The engine's line instead of move 10 (White D1): W C4 B B3 W C5 B D5 W C6 B B4 W F6 B F5.
+Score lead after the engine's line: W+1.2; after the move played: B+2.5 (the move played lost 3.6 points).
+The moves: C4 atari, clamp; B3 connect, descend (sagari); C5 stretch (nobi); D5 connect, push; C6 stretch (nobi), descend (sagari); B4 turn (magari), crawl; F6 two-point jump; F5 stretch (nobi), descend (sagari).];B[be]C[The engine's line, move 2: Black B3 - connect, descend (sagari).];W[cc]C[The engine's line, move 3: White C5 - stretch (nobi).];B[dc]C[The engine's line, move 4: Black D5 - connect, push.];W[cb]C[The engine's line, move 5: White C6 - stretch (nobi), descend (sagari).];B[bd]C[The engine's line, move 6: Black B4 - turn (magari), crawl.];W[fb]C[The engine's line, move 7: White F6 - two-point jump.];B[fc]C[The engine's line, move 8: Black F5 - stretch (nobi), descend (sagari).]))
+(;W[bf]C[The engine's line instead of move 8 (White E2): W B2 B C4 W F3 B F4 W A4 B B5 W A5 B F2.
+Score lead after the engine's line: W+3.1; after the move played: W+0.2 (the move played lost 3.2 points).
+The moves: B2 stretch (nobi), descend (sagari); C4 connect; F3 stretch (nobi), descend (sagari); F4 diagonal move (kosumi); A4 knight's move (keima); B5 diagonal move (kosumi); A5 stretch (nobi), crawl; F2 one-point jump (ikken tobi), clamp.];B[cd]C[The engine's line, move 2: Black C4 - connect.];W[fe]C[The engine's line, move 3: White F3 - stretch (nobi), descend (sagari).];B[fd]C[The engine's line, move 4: Black F4 - diagonal move (kosumi).];W[ad]C[The engine's line, move 5: White A4 - knight's move (keima).];B[bc]C[The engine's line, move 6: Black B5 - diagonal move (kosumi).];W[ac]C[The engine's line, move 7: White A5 - stretch (nobi), crawl.];B[ff]C[The engine's line, move 8: Black F2 - one-point jump (ikken tobi), clamp.]))
+(;B[cd]C[The engine's line instead of move 7 (Black D2): B C4 W B2 B F4 W B3 B B4 W A4 B A5 W A3.
+Score lead after the engine's line: W+0.4; after the move played: W+3.4 (the move played lost 2.7 points).
+The moves: C4 connect; B2 stretch (nobi), descend (sagari); F4 diagonal move (kosumi); B3 turn (magari), crawl; B4 turn (magari), block; A4 hane, block; A5 atari; A3 connect, descend (sagari).];W[bf]C[The engine's line, move 2: White B2 - stretch (nobi), descend (sagari).];B[fd]C[The engine's line, move 3: Black F4 - diagonal move (kosumi).];W[be]C[The engine's line, move 4: White B3 - turn (magari), crawl.];B[bd]C[The engine's line, move 5: Black B4 - turn (magari), block.];W[ad]C[The engine's line, move 6: White A4 - hane, block.];B[ac]C[The engine's line, move 7: Black A5 - atari.];W[ae]C[The engine's line, move 8: White A3 - connect, descend (sagari).]))
+(;B[ed]C[The engine's line instead of move 3 (Black E5): B E4 W D3 B C3 W C2 B C4 W B2 B F3 W F2.
+Score lead after the engine's line: B+2.7; after the move played: W+1.7 (the move played lost 4.4 points).
+The moves: E4 stretch (nobi); D3 stretch (nobi); C3 hane, block; C2 hane; C4 connect; B2 stretch (nobi), descend (sagari); F3 hane; F2 hane.];W[de]C[The engine's line, move 2: White D3 - stretch (nobi).];B[ce]C[The engine's line, move 3: Black C3 - hane, block.];W[cf]C[The engine's line, move 4: White C2 - hane.];B[cd]C[The engine's line, move 5: Black C4 - connect.];W[bf]C[The engine's line, move 6: White B2 - stretch (nobi), descend (sagari).];B[fe]C[The engine's line, move 7: Black F3 - hane.];W[ff]C[The engine's line, move 8: White F2 - hane.]))

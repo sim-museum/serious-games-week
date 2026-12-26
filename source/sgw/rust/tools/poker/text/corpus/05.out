@@ -1,0 +1,187 @@
+======================================================================
+                         POKERIQ - Text Mode                          
+======================================================================
+  Standard mode
+
+  A poker training application with AI opponents.
+
+  Players:
+    - Hero (You): You
+    - Tight Tim: Only plays premium hands
+    - Sharkey Steve: Solid, well-sized value betting
+    - Loose Bruce: Plays many hands
+    - Fluid Fiona: Adapts to opponents
+    - Aggro Angela: Bets and raises frequently
+
+======================================================================
+
+Press Enter to start...======================================================================
+                         POKERIQ - Text Mode                          
+Hand #0  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      200
+  Tight Tim            $      200
+  Sharkey Steve        $      200
+  Loose Bruce          $      200
+  Fluid Fiona          $      200
+  Aggro Angela         $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                               POKERIQ                                
+Hand #1  |  Preflop  |  Blinds: $1/$2
+======================================================================
+  Board: [  ] [  ] [  ] [  ] [  ]
+  Pot: $3
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    200 $   0  [8d] [5s]    << YOUR TURN
+  BT   Tight Tim          $    200 $   0  [??] [??]    
+  SB   Sharkey Steve      $    199 $   1  [??] [??]    
+  BB   Loose Bruce        $    198 $   2  [??] [??]    
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  MP   Aggro Angela       $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve posts $1
+    Loose Bruce posts $2
+    Fluid Fiona: Folds
+    Aggro Angela: Folds
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    Hand: [8d] [5s]
+    >> MARGINAL - Play cautiously or fold to raises
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)all $2  (R)aise to [$4-$200]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #1  |  Flop  |  Blinds: $1/$2
+======================================================================
+  Board: [9h] [2d] [8h] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    198 $   0  [8d] [5s]    
+  BT   Tight Tim          $    200 $   0  [??] [??]    Folded
+  SB   Sharkey Steve      $    198 $   0  [??] [??]    
+  BB   Loose Bruce        $    198 $   0  [??] [??]    
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  MP   Aggro Angela       $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Aggro Angela: Folds
+    Hero (You): Calls $2
+    Tight Tim: Folds
+    Sharkey Steve: Calls $1
+    Loose Bruce: Checks
+    --- Flop ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+----------------------------------------------------------------------
+
+  --- Flop dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #1  |  Flop  |  Blinds: $1/$2
+======================================================================
+  Board: [9h] [2d] [8h] [  ] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    198 $   0  [8d] [5s]    << YOUR TURN
+  BT   Tight Tim          $    200 $   0  [??] [??]    Folded
+  SB   Sharkey Steve      $    198 $   0  [??] [??]    
+  BB   Loose Bruce        $    198 $   0  [??] [??]    
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  MP   Aggro Angela       $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Tight Tim: Folds
+    Sharkey Steve: Calls $1
+    Loose Bruce: Checks
+    --- Flop ---
+    Sharkey Steve: Checks
+    Loose Bruce: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$2-$198]  (A)ll-in  (Q)uit
+  > ======================================================================
+                               POKERIQ                                
+Hand #1  |  Turn  |  Blinds: $1/$2
+======================================================================
+  Board: [9h] [2d] [8h] [Tc] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    198 $   0  [8d] [5s]    << YOUR TURN
+  BT   Tight Tim          $    200 $   0  [??] [??]    Folded
+  SB   Sharkey Steve      $    198 $   0  [??] [??]    
+  BB   Loose Bruce        $    198 $   0  [??] [??]    
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  MP   Aggro Angela       $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Loose Bruce: Checks
+    --- Flop ---
+    Sharkey Steve: Checks
+    Loose Bruce: Checks
+    Hero (You): Checks
+    --- Turn ---
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+----------------------------------------------------------------------
+
+  --- Turn dealt. Press Enter to continue ---======================================================================
+                               POKERIQ                                
+Hand #1  |  Turn  |  Blinds: $1/$2
+======================================================================
+  Board: [9h] [2d] [8h] [Tc] [  ]
+  Pot: $6
+----------------------------------------------------------------------
+  PLAYERS:
+  Pos  Name                  Stack    Bet  Cards        Status
+  ----------------------------------------------------------------
+  CO   Hero (You)         $    198 $   0  [8d] [5s]    << YOUR TURN
+  BT   Tight Tim          $    200 $   0  [??] [??]    Folded
+  SB   Sharkey Steve      $    198 $   0  [??] [??]    
+  BB   Loose Bruce        $    198 $   0  [??] [??]    
+  UTG  Fluid Fiona        $    200 $   0  [??] [??]    Folded
+  MP   Aggro Angela       $    200 $   0  [??] [??]    Folded
+----------------------------------------------------------------------
+  RECENT ACTIONS:
+    Sharkey Steve: Checks
+    Loose Bruce: Checks
+    Hero (You): Checks
+    --- Turn ---
+    Sharkey Steve: Checks
+    Loose Bruce: Checks
+----------------------------------------------------------------------
+  ADVISOR SAYS:
+    >> MIDDLE/BOTTOM PAIR - Pot control, check-call
+----------------------------------------------------------------------
+
+  YOUR ACTION:  (F)old  (C)heck  (R)aise to [$2-$198]  (A)ll-in  (Q)uit
+  > 
+
+Thanks for playing PokerIQ!
+Session log: @DIR@/poker_log_20260102_030405.txt

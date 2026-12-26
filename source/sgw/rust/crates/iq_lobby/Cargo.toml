@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_lobby"
+edition.workspace = true
+build = "build.rs"
+version.workspace = true
+license.workspace = true
+description = "The suite's one waiting room (PO 12-11: Bridge's lobby on all 7 days): an N-seat room model, its view as strings, and the Slint RoomDialog (ui/iq_lobby.slint)"
+
+[dependencies]
+iq_joinauth = { path = "../iq_joinauth" }
+
+[dev-dependencies]
+slint = { workspace = true, features = ["renderer-software", "software-renderer-systemfonts"] }
+i-slint-backend-testing = "1.19"
+png = "0.18"

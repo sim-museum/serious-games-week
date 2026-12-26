@@ -1,0 +1,53 @@
+DOCTYPE: BDL 17.1
+.description.eng = "log file from Nov/26/2026"
+
+Scoring      :  Team (IMP)
+.Bidding cnv :  N/S: biq
+.            :  E/W: biq
+.Lead cnv.   :  N/S.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  N/S.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.Signal cnv. :  N/S: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.            :  E/W: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.Strength    :  72,c18,q7,r0,t1  Bs auto  E QPR  Mm 5
+.Cheating    :  Never
+
+Deal         :   )&JMrMlt^)NCvX
+Deal-text    :   Board #74 (Open Room)
+Dealer       :   East
+Vuln         :   Both  
+Cards        :                  A J 6 2 
+             :                  J T 9 8 5 4 
+             :                  J 8 6 
+             :                  - 
+             :   T 5 3                         9 8 7 
+             :   -                             A K Q 3 
+             :   K Q T 9 5 3                   A 7 4 
+             :   J 7 5 4                       K 9 8 
+             :                  K Q 4 
+             :                  7 6 2 
+             :                  2 
+             :                  A Q T 6 3 2 
+
+Trick-prep   : S 
+Contract     :  3nt   East     +0
+
+Tricks       :  1  S    sK-  s3   s6   s7           S 
+             :  2  S    d2   d3   d8   dA+      D 
+             :  3  E    hA+  h2   c4   h9       H 
+             :  4  E    hK+  h6   c5   h4       H 
+             :  5  E    d4   c2   dQ+  d6       D 
+             :  6  W    dK+  dJ   d7   h7       D 
+             :  7  W    dT+  h5   h3   c3       D 
+             :  8  W    d9+  h8   c8   c6       D 
+             :  9  W    d5+  hT   s8   cT       D 
+             : 10  W    c7   sA   c9   cQ-          C 
+             : 11  S    s4   s5   sJ-  s9           S 
+             : 12  N    s2   hQ   sQ-  sT           S 
+             : 13  S    cA-  cJ   hJ   cK           C 
+
+Result       :  3nt   East    -1      -100      )&JMrMlt^)NCvX
+
+************************************************************
+

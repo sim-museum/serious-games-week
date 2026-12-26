@@ -1,0 +1,8 @@
+# Shim: the build PC has only the runtime libudev.so.1 (no -dev package); it ships on every desktop Ubuntu.
+# Needed by gilrs (pads) through libudev-sys.
+prefix=/usr
+Name: libudev
+Description: runtime-only shim
+Version: 255
+Libs: -L${pcfiledir} -ludev
+Cflags:

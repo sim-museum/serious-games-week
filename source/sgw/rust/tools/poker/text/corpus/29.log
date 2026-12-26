@@ -1,0 +1,689 @@
+
+============================================================
+HAND #1 - 03:04:05
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Hero (You): 9c Ad
+  Sharkey Steve: 5s 5h
+  Fluid Fiona: Qd 8s
+  Aggro Angela: Ks Tc
+  Loose Bruce: Qh 8c
+  Tight Tim: 6d 2s
+Fluid Fiona posts $1
+Aggro Angela posts $2
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Calls $2
+Sharkey Steve: Calls $2
+Fluid Fiona: Calls $1
+Aggro Angela: Raises to $9
+Hero (You): Calls $7
+Sharkey Steve: Raises to $16
+Fluid Fiona: Folds
+Aggro Angela: Raises to $39
+Hero (You): Raises to $200 (ALL-IN)
+Sharkey Steve: Folds
+Aggro Angela: Folds
+Hero (You) wins $57!
+Winner: Hero (You) - $57 (others folded)
+Final Stacks:
+  Hero (You): $257
+  Sharkey Steve: $184
+  Fluid Fiona: $198
+  Aggro Angela: $161
+  Loose Bruce: $200
+  Tight Tim: $200
+Hand Results (Gain/Loss):
+  Hero (You): +$57
+  Sharkey Steve: -$16
+  Fluid Fiona: -$2
+  Aggro Angela: -$39
+  Loose Bruce: $0 (broke even)
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #2 - 03:04:05
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Hero (You): Tc Qd
+  Sharkey Steve: Jd 6s
+  Fluid Fiona: 2h 8s
+  Aggro Angela: Ah 4d
+  Loose Bruce: 5s 7c
+  Tight Tim: 3d 5c
+Aggro Angela posts $1
+Loose Bruce posts $2
+Tight Tim: Folds
+Hero (You): Calls $2
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Aggro Angela: Calls $1
+Loose Bruce: Checks
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Tc Qd  Equity: 26.4%  PotOdds: 0.0%
+    Aggro Angela    Cards: Ah 4d  Equity: 23.4%  PotOdds: 0.0%
+    Loose Bruce     Cards: 5s 7c  Equity: 44.9%  PotOdds: 0.0%
+Board: 7h 8c 2c
+Aggro Angela: Checks
+Loose Bruce: Checks
+Hero (You): Checks
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: Tc Qd  Equity: 20.6%  PotOdds: 0.0%
+    Aggro Angela    Cards: Ah 4d  Equity: 56.2%  PotOdds: 0.0%
+    Loose Bruce     Cards: 5s 7c  Equity: 46.1%  PotOdds: 0.0%
+Board: 7h 8c 2c Ac
+Aggro Angela: Raises to $5
+Loose Bruce: Calls $5
+Hero (You): Folds
+--- River ---
+  [STATS]
+    Aggro Angela    Cards: Ah 4d  Equity: 80.9%  PotOdds: 0.0%
+    Loose Bruce     Cards: 5s 7c  Equity: 51.0%  PotOdds: 0.0%
+Board: 7h 8c 2c Ac Js
+Aggro Angela: Raises to $17
+Loose Bruce: Calls $17
+Aggro Angela: Pair
+Loose Bruce: Pair
+  Main pot: $50 -> Aggro Angela
+WINNER: Aggro Angela ($26)!
+Final Stacks:
+  Hero (You): $255
+  Sharkey Steve: $184
+  Fluid Fiona: $198
+  Aggro Angela: $187
+  Loose Bruce: $176
+  Tight Tim: $200
+Hand Results (Gain/Loss):
+  Hero (You): -$2
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: +$26
+  Loose Bruce: -$24
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #3 - 03:04:05
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Hero (You): Kd Js
+  Sharkey Steve: Qh 9d
+  Fluid Fiona: 4c 2c
+  Aggro Angela: Kh 4s
+  Loose Bruce: Jh Qs
+  Tight Tim: 8d 4d
+Loose Bruce posts $1
+Tight Tim posts $2
+Hero (You): Raises to $20
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Aggro Angela: Raises to $38
+Loose Bruce: Calls $37
+Tight Tim: Folds
+Hero (You): Calls $18
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Kd Js  Equity: 67.9%  PotOdds: 0.0%
+    Aggro Angela    Cards: Kh 4s  Equity: 18.2%  PotOdds: 0.0%
+    Loose Bruce     Cards: Jh Qs  Equity: 22.4%  PotOdds: 0.0%
+Board: 8c 5c Ah
+Loose Bruce: Checks
+Hero (You): Folds
+Aggro Angela: Raises to $149 (ALL-IN)
+Loose Bruce: Folds
+Aggro Angela wins $78!
+Winner: Aggro Angela - $78 (others folded)
+Final Stacks:
+  Hero (You): $217
+  Sharkey Steve: $184
+  Fluid Fiona: $198
+  Aggro Angela: $265
+  Loose Bruce: $138
+  Tight Tim: $198
+Hand Results (Gain/Loss):
+  Hero (You): -$38
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: +$78
+  Loose Bruce: -$38
+  Tight Tim: -$2
+
+============================================================
+HAND #4 - 03:04:05
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Hero (You): Qd Ad
+  Sharkey Steve: 3c Jc
+  Fluid Fiona: 6d Th
+  Aggro Angela: As Qh
+  Loose Bruce: Jh 5s
+  Tight Tim: 8s 9d
+Tight Tim posts $1
+Hero (You) posts $2
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Aggro Angela: Raises to $6
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Raises to $217 (ALL-IN)
+Aggro Angela: Raises to $265 (ALL-IN)
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Qd Ad  Equity: 50.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: As Qh  Equity: 50.6%  PotOdds: 0.0%
+Board: 4h Tc 6s
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: Qd Ad  Equity: 50.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: As Qh  Equity: 40.0%  PotOdds: 0.0%
+Board: 4h Tc 6s 8h
+--- River ---
+  [STATS]
+    Hero (You)      Cards: Qd Ad  Equity: 50.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: As Qh  Equity: 25.4%  PotOdds: 0.0%
+Board: 4h Tc 6s 8h 5h
+Hero (You): High Card
+Aggro Angela: High Card
+  Main pot: $435 -> Hero (You), Aggro Angela
+  Side pot 1: $48 returned to Aggro Angela (uncalled)
+WINNER: Hero (You) ($1), Aggro Angela ($0)!
+Final Stacks:
+  Hero (You): $218
+  Sharkey Steve: $184
+  Fluid Fiona: $198
+  Aggro Angela: $265
+  Loose Bruce: $138
+  Tight Tim: $197
+Hand Results (Gain/Loss):
+  Hero (You): +$1
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Tight Tim: -$1
+
+============================================================
+HAND #5 - 03:04:05
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Hero (You): Th Tc
+  Sharkey Steve: Js Qc
+  Fluid Fiona: 5c Kd
+  Aggro Angela: Td 5h
+  Loose Bruce: As Ts
+  Tight Tim: Ah 7s
+Hero (You) posts $1
+Sharkey Steve posts $2
+Fluid Fiona: Folds
+Aggro Angela: Folds
+Loose Bruce: Calls $2
+Tight Tim: Folds
+Hero (You): Folds
+Sharkey Steve: Checks
+--- Flop ---
+  [STATS]
+    Sharkey Steve   Cards: Js Qc  Equity: 75.8%  PotOdds: 0.0%
+    Loose Bruce     Cards: As Ts  Equity: 57.4%  PotOdds: 0.0%
+Board: 7h Jh 8d
+Sharkey Steve: Raises to $4
+Loose Bruce: Calls $4
+--- Turn ---
+  [STATS]
+    Sharkey Steve   Cards: Js Qc  Equity: 74.1%  PotOdds: 0.0%
+    Loose Bruce     Cards: As Ts  Equity: 46.0%  PotOdds: 0.0%
+Board: 7h Jh 8d 5s
+Sharkey Steve: Checks
+Loose Bruce: Checks
+--- River ---
+  [STATS]
+    Sharkey Steve   Cards: Js Qc  Equity: 66.6%  PotOdds: 0.0%
+    Loose Bruce     Cards: As Ts  Equity: 25.6%  PotOdds: 0.0%
+Board: 7h Jh 8d 5s 4h
+Sharkey Steve: Checks
+Loose Bruce: Checks
+Sharkey Steve: Pair
+Loose Bruce: High Card
+  Main pot: $13 -> Sharkey Steve
+WINNER: Sharkey Steve ($7)!
+Final Stacks:
+  Hero (You): $217
+  Sharkey Steve: $191
+  Fluid Fiona: $198
+  Aggro Angela: $265
+  Loose Bruce: $132
+  Tight Tim: $197
+Hand Results (Gain/Loss):
+  Hero (You): -$1
+  Sharkey Steve: +$7
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: -$6
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #6 - 03:04:05
+============================================================
+Dealer: Hero (You)
+Hole Cards Dealt:
+  Hero (You): As Qd
+  Sharkey Steve: Qh 3c
+  Fluid Fiona: 9h Kd
+  Aggro Angela: 5h Td
+  Loose Bruce: Jc Kh
+  Tight Tim: Ah 9c
+Sharkey Steve posts $1
+Fluid Fiona posts $2
+Aggro Angela: Folds
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Folds
+Sharkey Steve: Calls $1
+Fluid Fiona: Checks
+--- Flop ---
+  [STATS]
+    Sharkey Steve   Cards: Qh 3c  Equity: 33.1%  PotOdds: 0.0%
+    Fluid Fiona     Cards: 9h Kd  Equity: 40.9%  PotOdds: 0.0%
+Board: 6s 8d 4c
+Sharkey Steve: Checks
+Fluid Fiona: Checks
+--- Turn ---
+  [STATS]
+    Sharkey Steve   Cards: Qh 3c  Equity: 30.0%  PotOdds: 0.0%
+    Fluid Fiona     Cards: 9h Kd  Equity: 34.4%  PotOdds: 0.0%
+Board: 6s 8d 4c 2s
+Sharkey Steve: Checks
+Fluid Fiona: Checks
+--- River ---
+  [STATS]
+    Sharkey Steve   Cards: Qh 3c  Equity: 20.8%  PotOdds: 0.0%
+    Fluid Fiona     Cards: 9h Kd  Equity: 32.5%  PotOdds: 0.0%
+Board: 6s 8d 4c 2s 2h
+Sharkey Steve: Checks
+Fluid Fiona: Checks
+Sharkey Steve: Pair
+Fluid Fiona: Pair
+  Main pot: $4 -> Fluid Fiona
+WINNER: Fluid Fiona ($2)!
+Final Stacks:
+  Hero (You): $217
+  Sharkey Steve: $189
+  Fluid Fiona: $200
+  Aggro Angela: $265
+  Loose Bruce: $132
+  Tight Tim: $197
+Hand Results (Gain/Loss):
+  Hero (You): $0 (broke even)
+  Sharkey Steve: -$2
+  Fluid Fiona: +$2
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #7 - 03:04:05
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Hero (You): Qd Js
+  Sharkey Steve: 8s 2h
+  Fluid Fiona: 4d 7s
+  Aggro Angela: 5d Th
+  Loose Bruce: 2s Qc
+  Tight Tim: 2d 4s
+Fluid Fiona posts $1
+Aggro Angela posts $2
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Calls $2
+Sharkey Steve: Folds
+Fluid Fiona: Calls $1
+Aggro Angela: Checks
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Qd Js  Equity: 65.1%  PotOdds: 0.0%
+    Fluid Fiona     Cards: 4d 7s  Equity: 10.8%  PotOdds: 0.0%
+    Aggro Angela    Cards: 5d Th  Equity: 16.4%  PotOdds: 0.0%
+Board: 8h Kc Kd
+Fluid Fiona: Checks
+Aggro Angela: Raises to $4
+Hero (You): Calls $4
+Fluid Fiona: Folds
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: Qd Js  Equity: 86.6%  PotOdds: 0.0%
+    Aggro Angela    Cards: 5d Th  Equity: 28.6%  PotOdds: 0.0%
+Board: 8h Kc Kd 7c
+Aggro Angela: Raises to $9
+Hero (You): Calls $9
+--- River ---
+  [STATS]
+    Hero (You)      Cards: Qd Js  Equity: 100.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: 5d Th  Equity: 32.6%  PotOdds: 0.0%
+Board: 8h Kc Kd 7c 8d
+Aggro Angela: Raises to $23
+Hero (You): Calls $23
+Hero (You): Two Pair
+Aggro Angela: Two Pair
+  Main pot: $78 -> Hero (You)
+WINNER: Hero (You) ($40)!
+Final Stacks:
+  Hero (You): $257
+  Sharkey Steve: $189
+  Fluid Fiona: $198
+  Aggro Angela: $227
+  Loose Bruce: $132
+  Tight Tim: $197
+Hand Results (Gain/Loss):
+  Hero (You): +$40
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: -$2
+  Aggro Angela: -$38
+  Loose Bruce: $0 (broke even)
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #8 - 03:04:05
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Hero (You): 7s Qs
+  Sharkey Steve: Td Jc
+  Fluid Fiona: As 7h
+  Aggro Angela: Qc 5h
+  Loose Bruce: 6h 3c
+  Tight Tim: 7c Jh
+Aggro Angela posts $1
+Loose Bruce posts $2
+Tight Tim: Folds
+Hero (You): Folds
+Sharkey Steve: Folds
+Fluid Fiona: Calls $2
+Aggro Angela: Raises to $6
+Loose Bruce: Folds
+Fluid Fiona: Calls $4
+--- Flop ---
+  [STATS]
+    Fluid Fiona     Cards: As 7h  Equity: 55.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: Qc 5h  Equity: 81.0%  PotOdds: 0.0%
+Board: Qh 2s 2h
+Aggro Angela: Raises to $9
+Fluid Fiona: Calls $9
+--- Turn ---
+  [STATS]
+    Fluid Fiona     Cards: As 7h  Equity: 50.5%  PotOdds: 0.0%
+    Aggro Angela    Cards: Qc 5h  Equity: 78.0%  PotOdds: 0.0%
+Board: Qh 2s 2h Js
+Aggro Angela: Raises to $34
+Fluid Fiona: Calls $34
+--- River ---
+  [STATS]
+    Fluid Fiona     Cards: As 7h  Equity: 42.6%  PotOdds: 0.0%
+    Aggro Angela    Cards: Qc 5h  Equity: 75.1%  PotOdds: 0.0%
+Board: Qh 2s 2h Js Ts
+Aggro Angela: Raises to $178 (ALL-IN)
+Fluid Fiona: Folds
+Aggro Angela wins $51!
+Winner: Aggro Angela - $51 (others folded)
+Final Stacks:
+  Hero (You): $257
+  Sharkey Steve: $189
+  Fluid Fiona: $149
+  Aggro Angela: $278
+  Loose Bruce: $130
+  Tight Tim: $197
+Hand Results (Gain/Loss):
+  Hero (You): $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: -$49
+  Aggro Angela: +$51
+  Loose Bruce: -$2
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #9 - 03:04:05
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Hero (You): Ac Kd
+  Sharkey Steve: 6h Jc
+  Fluid Fiona: Ts 5s
+  Aggro Angela: 8c 8s
+  Loose Bruce: 2s 7h
+  Tight Tim: 6d Ah
+Loose Bruce posts $1
+Tight Tim posts $2
+Hero (You): Calls $2
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Aggro Angela: Raises to $6
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Calls $4
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Ac Kd  Equity: 26.3%  PotOdds: 0.0%
+    Aggro Angela    Cards: 8c 8s  Equity: 54.2%  PotOdds: 0.0%
+Board: 9h 5h Th
+Hero (You): Checks
+Aggro Angela: Raises to $12
+Hero (You): Calls $12
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: Ac Kd  Equity: 14.2%  PotOdds: 0.0%
+    Aggro Angela    Cards: 8c 8s  Equity: 55.8%  PotOdds: 0.0%
+Board: 9h 5h Th 3d
+Hero (You): Checks
+Aggro Angela: Raises to $27
+Hero (You): Folds
+Aggro Angela wins $21!
+Winner: Aggro Angela - $21 (others folded)
+Final Stacks:
+  Hero (You): $239
+  Sharkey Steve: $189
+  Fluid Fiona: $149
+  Aggro Angela: $299
+  Loose Bruce: $129
+  Tight Tim: $195
+Hand Results (Gain/Loss):
+  Hero (You): -$18
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: +$21
+  Loose Bruce: -$1
+  Tight Tim: -$2
+
+============================================================
+HAND #10 - 03:04:05
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Hero (You): 8c 7s
+  Sharkey Steve: 2d 6c
+  Fluid Fiona: 4s Ks
+  Aggro Angela: 9c Qh
+  Loose Bruce: 5h 5d
+  Tight Tim: Jh 8s
+Tight Tim posts $1
+Hero (You) posts $2
+*** BLINDS INCREASE: $2/$4 (next hand) ***
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Aggro Angela: Raises to $10
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Folds
+Aggro Angela wins $3!
+Winner: Aggro Angela - $3 (others folded)
+Final Stacks:
+  Hero (You): $237
+  Sharkey Steve: $189
+  Fluid Fiona: $149
+  Aggro Angela: $302
+  Loose Bruce: $129
+  Tight Tim: $194
+Hand Results (Gain/Loss):
+  Hero (You): -$2
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: +$3
+  Loose Bruce: $0 (broke even)
+  Tight Tim: -$1
+
+============================================================
+HAND #11 - 03:04:05
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Hero (You): Td 3d
+  Sharkey Steve: Ad Kc
+  Fluid Fiona: 7d Jd
+  Aggro Angela: 2h Kh
+  Loose Bruce: 3h 7c
+  Tight Tim: 5s 4d
+Hero (You) posts $2
+Sharkey Steve posts $4
+Fluid Fiona: Folds
+Aggro Angela: Raises to $12
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Raises to $20
+Sharkey Steve: Calls $16
+Aggro Angela: Raises to $61
+Hero (You): Calls $41
+Sharkey Steve: Calls $41
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: Td 3d  Equity: 27.5%  PotOdds: 0.0%
+    Sharkey Steve   Cards: Ad Kc  Equity: 29.0%  PotOdds: 0.0%
+    Aggro Angela    Cards: 2h Kh  Equity: 19.4%  PotOdds: 0.0%
+Board: 4c 6s 8h
+Hero (You): Raises to $176 (ALL-IN)
+Sharkey Steve: Folds
+Aggro Angela: Folds
+Hero (You) wins $122!
+Winner: Hero (You) - $122 (others folded)
+Final Stacks:
+  Hero (You): $359
+  Sharkey Steve: $128
+  Fluid Fiona: $149
+  Aggro Angela: $241
+  Loose Bruce: $129
+  Tight Tim: $194
+Hand Results (Gain/Loss):
+  Hero (You): +$122
+  Sharkey Steve: -$61
+  Fluid Fiona: $0 (broke even)
+  Aggro Angela: -$61
+  Loose Bruce: $0 (broke even)
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #12 - 03:04:05
+============================================================
+Dealer: Hero (You)
+Hole Cards Dealt:
+  Hero (You): 2d 4h
+  Sharkey Steve: 6c 9d
+  Fluid Fiona: Kh Jh
+  Aggro Angela: 3c Qh
+  Loose Bruce: Kd 5s
+  Tight Tim: 6d 8h
+Sharkey Steve posts $2
+Fluid Fiona posts $4
+Aggro Angela: Folds
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Calls $4
+Sharkey Steve: Calls $2
+Fluid Fiona: Checks
+--- Flop ---
+  [STATS]
+    Hero (You)      Cards: 2d 4h  Equity: 4.2%  PotOdds: 0.0%
+    Sharkey Steve   Cards: 6c 9d  Equity: 42.4%  PotOdds: 0.0%
+    Fluid Fiona     Cards: Kh Jh  Equity: 59.6%  PotOdds: 0.0%
+Board: Js As 6h
+Sharkey Steve: Checks
+Fluid Fiona: Raises to $9
+Hero (You): Raises to $20
+Sharkey Steve: Calls $20
+Fluid Fiona: Raises to $54
+Hero (You): Calls $34
+Sharkey Steve: Folds
+--- Turn ---
+  [STATS]
+    Hero (You)      Cards: 2d 4h  Equity: 0.0%  PotOdds: 0.0%
+    Fluid Fiona     Cards: Kh Jh  Equity: 72.8%  PotOdds: 0.0%
+Board: Js As 6h Ts
+Fluid Fiona: Checks
+Hero (You): Checks
+--- River ---
+  [STATS]
+    Hero (You)      Cards: 2d 4h  Equity: 0.0%  PotOdds: 0.0%
+    Fluid Fiona     Cards: Kh Jh  Equity: 77.2%  PotOdds: 0.0%
+Board: Js As 6h Ts 5h
+Fluid Fiona: Raises to $91 (ALL-IN)
+Hero (You): Calls $91
+Hero (You): High Card
+Fluid Fiona: Pair
+  Main pot: $322 -> Fluid Fiona
+WINNER: Fluid Fiona ($173)!
+Final Stacks:
+  Hero (You): $210
+  Sharkey Steve: $104
+  Fluid Fiona: $322
+  Aggro Angela: $241
+  Loose Bruce: $129
+  Tight Tim: $194
+Hand Results (Gain/Loss):
+  Hero (You): -$149
+  Sharkey Steve: -$24
+  Fluid Fiona: +$173
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Tight Tim: $0 (broke even)
+
+============================================================
+HAND #13 - 03:04:05
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Hero (You): 5h 5c
+  Sharkey Steve: Ts As
+  Fluid Fiona: Ad Td
+  Aggro Angela: 4s 4h
+  Loose Bruce: 4d Ac
+  Tight Tim: 3h Qc
+Fluid Fiona posts $2
+Aggro Angela posts $4
+Loose Bruce: Folds
+Tight Tim: Folds
+Hero (You): Calls $4
+Sharkey Steve: Calls $4
+Fluid Fiona: Calls $2
+Aggro Angela: Raises to $16
+Hero (You): Raises to $210 (ALL-IN)
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Aggro Angela: Folds
+Hero (You) wins $24!
+Winner: Hero (You) - $24 (others folded)
+Final Stacks:
+  Hero (You): $234
+  Sharkey Steve: $100
+  Fluid Fiona: $318
+  Aggro Angela: $225
+  Loose Bruce: $129
+  Tight Tim: $194
+Hand Results (Gain/Loss):
+  Hero (You): +$24
+  Sharkey Steve: -$4
+  Fluid Fiona: -$4
+  Aggro Angela: -$16
+  Loose Bruce: $0 (broke even)
+  Tight Tim: $0 (broke even)

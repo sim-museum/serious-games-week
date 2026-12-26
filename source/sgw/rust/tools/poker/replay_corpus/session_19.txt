@@ -1,0 +1,54 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #347 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Exploit Eli: Ts 7s
+  Sharkey Steve: 5c 3d
+  Fluid Fiona: 9d 6h
+  Tight Tim: 8c Js
+  Aggro Angela: 2d Ac
+  Loose Bruce: Kd 5d
+Aggro Angela posts $1
+Loose Bruce posts $2
+Exploit Eli: Folds
+Sharkey Steve: Folds
+Fluid Fiona: Folds
+Tight Tim: Folds
+Aggro Angela: Raises to $6
+Loose Bruce: Calls $4
+--- Flop ---
+Board: Jd Jh 5h
+Aggro Angela: Raises to $10
+Loose Bruce: Calls $10
+--- Turn ---
+Board: Jd Jh 5h Ad
+Aggro Angela: Raises to $32
+Loose Bruce: Calls $32
+--- River ---
+Board: Jd Jh 5h Ad Th
+Aggro Angela: Raises to $157 (ALL-IN)
+Loose Bruce: Folds
+Aggro Angela wins $48!
+Winner: Aggro Angela - $48 (others folded)
+Final Stacks:
+  Exploit Eli: $200
+  Sharkey Steve: $200
+  Fluid Fiona: $202
+  Tight Tim: $193
+  Aggro Angela: $253
+  Loose Bruce: $152
+Hand Results (Gain/Loss):
+  Exploit Eli: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Tight Tim: $0 (broke even)
+  Aggro Angela: +$48
+  Loose Bruce: -$48

@@ -1,0 +1,58 @@
+
+============================================================
+HAND #113 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  ICM Ian: 7h 9d
+  Aggro Angela: 7c Qh
+  Fluid Fiona: Ts 6s
+  Loose Bruce: Ah Kd
+  Optimal Olivia: Th 4d
+  Station Stan: 5s 2c
+Loose Bruce posts $1
+Optimal Olivia posts $2
+Station Stan: Calls $2
+ICM Ian: Folds
+Aggro Angela: Raises to $6
+Fluid Fiona: Folds
+Loose Bruce: Calls $5
+Optimal Olivia: Folds
+Station Stan: Calls $4
+--- Flop ---
+Board: Jc 6h As
+Loose Bruce: Checks
+Station Stan: Checks
+Aggro Angela: Checks
+--- Turn ---
+Board: Jc 6h As Ks
+Loose Bruce: Checks
+Station Stan: Checks
+Aggro Angela: Checks
+--- River ---
+Board: Jc 6h As Ks 6c
+Loose Bruce: Checks
+Station Stan: Checks
+Aggro Angela: Raises to $14
+Loose Bruce: Calls $14
+Station Stan: Folds
+Aggro Angela: Pair
+Loose Bruce: Two Pair
+  Main pot: $48 -> Loose Bruce
+WINNER: Loose Bruce ($28)!
+Final Stacks:
+  ICM Ian: $200
+  Aggro Angela: $235
+  Fluid Fiona: $193
+  Loose Bruce: $222
+  Optimal Olivia: $198
+  Station Stan: $152
+Hand Results (Gain/Loss):
+  ICM Ian: $0 (broke even)
+  Aggro Angela: -$20
+  Fluid Fiona: $0 (broke even)
+  Loose Bruce: +$28
+  Optimal Olivia: -$2
+  Station Stan: -$6

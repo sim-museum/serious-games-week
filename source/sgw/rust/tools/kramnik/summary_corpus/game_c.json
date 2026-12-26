@@ -1,0 +1,1417 @@
+{
+  "version": 1,
+  "settings": {
+    "engine": "Fairy-Stockfish",
+    "variant": "kramnik",
+    "threads": 1,
+    "hash_mb": 32,
+    "nodes": 50000,
+    "pv_plies": 6
+  },
+  "event": "Kramnik Chess Variant",
+  "site": "game_c",
+  "date": "????.??.??",
+  "white": "Corpus White",
+  "black": "Corpus Black",
+  "result": "*",
+  "plies": 30,
+  "evals": [
+    67,
+    53,
+    46,
+    -121,
+    -77,
+    -68,
+    -7,
+    -14,
+    6,
+    -14,
+    0,
+    -53,
+    45,
+    -89,
+    -52,
+    -38,
+    -23,
+    -37,
+    -30,
+    -32,
+    7,
+    -56,
+    -76,
+    -88,
+    -60,
+    -123,
+    -100,
+    -197,
+    -119,
+    -106,
+    -112
+  ],
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "side": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+      "eval_before": 67,
+      "eval_after": 53,
+      "loss": 14,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g1f3",
+      "best_move_san": "Nf3",
+      "pv_uci": [
+        "g1f3",
+        "d7d5"
+      ],
+      "pv_san": [
+        "Nf3",
+        "d5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "side": "black",
+      "san": "d5",
+      "uci": "d7d5",
+      "fen_before": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b - d3 0 1",
+      "eval_before": 53,
+      "eval_after": 46,
+      "loss": 0,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "d7d5",
+      "best_move_san": "d5",
+      "pv_uci": [
+        "d7d5",
+        "c1f4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "e2e3"
+      ],
+      "pv_san": [
+        "d5",
+        "Bf4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "e3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "side": "white",
+      "san": "Qd2",
+      "uci": "d1d2",
+      "fen_before": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w - d6 0 2",
+      "eval_before": 46,
+      "eval_after": -121,
+      "loss": 167,
+      "class": "mistake",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "c2c4",
+      "best_move_san": "c4",
+      "pv_uci": [
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "b1c3",
+        "c7c6"
+      ],
+      "pv_san": [
+        "c4",
+        "dxc4",
+        "e3",
+        "b5",
+        "Nc3",
+        "c6"
+      ],
+      "recommended": {
+        "san": "c4",
+        "line_san": [
+          "c4",
+          "dxc4",
+          "e3",
+          "b5",
+          "Nc3",
+          "c6"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "blocked",
+          "concept": "development",
+          "text": "2.Qd2 blocks the bishop on c1: it has no moves left.",
+          "anchors": [
+            "blocks",
+            "blocked",
+            "cramps",
+            "shuts",
+            "trapped",
+            "mobility",
+            "stuck",
+            "bishop",
+            "c1"
+          ]
+        },
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 2.Qd2 White has not yet developed the knight on b1, the knight on g1, the bishop on c1, the bishop on f1; they still stand on the first rank, while the queen has already moved.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "knight",
+            "bishop",
+            "b1",
+            "g1",
+            "c1",
+            "f1"
+          ]
+        },
+        {
+          "kind": "pawn-break",
+          "concept": "centre",
+          "text": "The engine's line 2.c4 dxc4 3.e3 b5 4.Nc3 c6 has the pawn break 2.c4, which strikes at the pawn on d5.",
+          "anchors": [
+            "break",
+            "strikes",
+            "strike",
+            "undermine",
+            "challenge",
+            "challenges",
+            "d5"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "side": "black",
+      "san": "e6",
+      "uci": "e7e6",
+      "fen_before": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPPQPPPP/RNB1KBNR b - - 1 2",
+      "eval_before": -121,
+      "eval_after": -77,
+      "loss": 44,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g8f6",
+      "best_move_san": "Nf6",
+      "pv_uci": [
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "b1c3",
+        "c7c5",
+        "h2h3"
+      ],
+      "pv_san": [
+        "Nf6",
+        "e3",
+        "e6",
+        "Nc3",
+        "c5",
+        "h3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "side": "white",
+      "san": "Nc3",
+      "uci": "b1c3",
+      "fen_before": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/8/PPPQPPPP/RNB1KBNR w - - 0 3",
+      "eval_before": -77,
+      "eval_after": -68,
+      "loss": 0,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g1f3",
+      "best_move_san": "Nf3",
+      "pv_uci": [
+        "g1f3",
+        "g8f6"
+      ],
+      "pv_san": [
+        "Nf3",
+        "Nf6"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "side": "black",
+      "san": "Nc6",
+      "uci": "b8c6",
+      "fen_before": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPPQPPPP/R1B1KBNR b - - 1 3",
+      "eval_before": -68,
+      "eval_after": -7,
+      "loss": 61,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g8f6",
+      "best_move_san": "Nf6",
+      "pv_uci": [
+        "g8f6",
+        "h2h4"
+      ],
+      "pv_san": [
+        "Nf6",
+        "h4"
+      ],
+      "recommended": {
+        "san": "Nf6",
+        "line_san": [
+          "Nf6",
+          "h4"
+        ]
+      },
+      "turning_point": false
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "side": "white",
+      "san": "h4",
+      "uci": "h2h4",
+      "fen_before": "r1bqkbnr/ppp2ppp/2n1p3/3p4/3P4/2N5/PPPQPPPP/R1B1KBNR w - - 2 4",
+      "eval_before": -7,
+      "eval_after": -14,
+      "loss": 7,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "h2h4",
+      "best_move_san": "h4",
+      "pv_uci": [
+        "h2h4",
+        "g8f6",
+        "g1f3",
+        "f8d6",
+        "g2g3",
+        "e8f8"
+      ],
+      "pv_san": [
+        "h4",
+        "Nf6",
+        "Nf3",
+        "Bd6",
+        "g3",
+        "Kf8"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "side": "black",
+      "san": "h5",
+      "uci": "h7h5",
+      "fen_before": "r1bqkbnr/ppp2ppp/2n1p3/3p4/3P3P/2N5/PPPQPPP1/R1B1KBNR b - h3 0 4",
+      "eval_before": -14,
+      "eval_after": 6,
+      "loss": 20,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g8f6",
+      "best_move_san": "Nf6",
+      "pv_uci": [
+        "g8f6",
+        "g1f3"
+      ],
+      "pv_san": [
+        "Nf6",
+        "Nf3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "side": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen_before": "r1bqkbnr/ppp2pp1/2n1p3/3p3p/3P3P/2N5/PPPQPPP1/R1B1KBNR w - h6 0 5",
+      "eval_before": 6,
+      "eval_after": -14,
+      "loss": 20,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "a2a3",
+      "best_move_san": "a3",
+      "pv_uci": [
+        "a2a3",
+        "g7g6",
+        "g1f3",
+        "g8f6",
+        "d2d3",
+        "a7a6"
+      ],
+      "pv_san": [
+        "a3",
+        "g6",
+        "Nf3",
+        "Nf6",
+        "Qd3",
+        "a6"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "side": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen_before": "r1bqkbnr/ppp2pp1/2n1p3/3p3p/3P3P/2N2N2/PPPQPPP1/R1B1KB1R b - - 1 5",
+      "eval_before": -14,
+      "eval_after": 0,
+      "loss": 14,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g8f6",
+      "best_move_san": "Nf6",
+      "pv_uci": [
+        "g8f6",
+        "g2g3",
+        "f8d6",
+        "a2a3",
+        "e8f8",
+        "e2e3"
+      ],
+      "pv_san": [
+        "Nf6",
+        "g3",
+        "Bd6",
+        "a3",
+        "Kf8",
+        "e3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "side": "white",
+      "san": "a3",
+      "uci": "a2a3",
+      "fen_before": "r1bqkb1r/ppp2pp1/2n1pn2/3p3p/3P3P/2N2N2/PPPQPPP1/R1B1KB1R w - - 2 6",
+      "eval_before": 0,
+      "eval_after": -53,
+      "loss": 53,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "a2a3",
+      "best_move_san": "a3",
+      "pv_uci": [
+        "a2a3",
+        "g7g6",
+        "g2g3",
+        "f8g7",
+        "f1g2",
+        "g7h6"
+      ],
+      "pv_san": [
+        "a3",
+        "g6",
+        "g3",
+        "Bg7",
+        "Bg2",
+        "Bh6"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "side": "black",
+      "san": "Ne4",
+      "uci": "f6e4",
+      "fen_before": "r1bqkb1r/ppp2pp1/2n1pn2/3p3p/3P3P/P1N2N2/1PPQPPP1/R1B1KB1R b - - 0 6",
+      "eval_before": -53,
+      "eval_after": 45,
+      "loss": 98,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "f8d6",
+      "best_move_san": "Bd6",
+      "pv_uci": [
+        "f8d6",
+        "e2e4"
+      ],
+      "pv_san": [
+        "Bd6",
+        "e4"
+      ],
+      "recommended": {
+        "san": "Bd6",
+        "line_san": [
+          "Bd6",
+          "e4"
+        ]
+      },
+      "turning_point": false
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "side": "white",
+      "san": "Qxc2",
+      "uci": "d2c2",
+      "fen_before": "r1bqkb1r/ppp2pp1/2n1p3/3p3p/3Pn2P/P1N2N2/1PPQPPP1/R1B1KB1R w - - 1 7",
+      "eval_before": 45,
+      "eval_after": -89,
+      "loss": 134,
+      "class": "mistake",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": 0,
+      "material_after": -1,
+      "material_swing": -1,
+      "best_move_uci": "d2e3",
+      "best_move_san": "Qe3",
+      "pv_uci": [
+        "d2e3",
+        "e4c3"
+      ],
+      "pv_san": [
+        "Qe3",
+        "Nxc3"
+      ],
+      "recommended": {
+        "san": "Qe3",
+        "line_san": [
+          "Qe3",
+          "Nxc3"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 7.Qxc2 White has not yet developed the bishop on c1, the bishop on f1; they still stand on the first rank, while the queen has already moved.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "bishop",
+            "c1",
+            "f1"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "7.Qxc2 captures its own pawn on c2: it opens the diagonal for the bishop on c1.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn",
+            "bishop",
+            "c1"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "side": "black",
+      "san": "Nxc3",
+      "uci": "e4c3",
+      "fen_before": "r1bqkb1r/ppp2pp1/2n1p3/3p3p/3Pn2P/P1N2N2/1PQ1PPP1/R1B1KB1R b - - 0 7",
+      "eval_before": -89,
+      "eval_after": -52,
+      "loss": 37,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "capture",
+        "material-swing"
+      ],
+      "material_before": -1,
+      "material_after": -4,
+      "material_swing": 3,
+      "best_move_uci": "e4c3",
+      "best_move_san": "Nxc3",
+      "pv_uci": [
+        "e4c3",
+        "b2c3",
+        "f8e7",
+        "e2e3",
+        "e8f8",
+        "g2g3"
+      ],
+      "pv_san": [
+        "Nxc3",
+        "bxc3",
+        "Be7",
+        "e3",
+        "Kf8",
+        "g3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "side": "white",
+      "san": "bxc3",
+      "uci": "b2c3",
+      "fen_before": "r1bqkb1r/ppp2pp1/2n1p3/3p3p/3P3P/P1n2N2/1PQ1PPP1/R1B1KB1R w - - 0 8",
+      "eval_before": -52,
+      "eval_after": -38,
+      "loss": 0,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "capture",
+        "material-swing"
+      ],
+      "material_before": -4,
+      "material_after": -1,
+      "material_swing": 3,
+      "best_move_uci": "b2c3",
+      "best_move_san": "bxc3",
+      "pv_uci": [
+        "b2c3",
+        "a7a6",
+        "g2g3",
+        "f8e7",
+        "e2e4",
+        "d5e4"
+      ],
+      "pv_san": [
+        "bxc3",
+        "a6",
+        "g3",
+        "Be7",
+        "e4",
+        "dxe4"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "side": "black",
+      "san": "Qd7",
+      "uci": "d8d7",
+      "fen_before": "r1bqkb1r/ppp2pp1/2n1p3/3p3p/3P3P/P1P2N2/2Q1PPP1/R1B1KB1R b - - 0 8",
+      "eval_before": -38,
+      "eval_after": -23,
+      "loss": 15,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "f8e7",
+      "best_move_san": "Be7",
+      "pv_uci": [
+        "f8e7",
+        "c1f4"
+      ],
+      "pv_san": [
+        "Be7",
+        "Bf4"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "side": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen_before": "r1b1kb1r/pppq1pp1/2n1p3/3p3p/3P3P/P1P2N2/2Q1PPP1/R1B1KB1R w - - 1 9",
+      "eval_before": -23,
+      "eval_after": -37,
+      "loss": 14,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "c1f4",
+      "best_move_san": "Bf4",
+      "pv_uci": [
+        "c1f4",
+        "f8d6",
+        "e2e3",
+        "d6f4",
+        "e3f4",
+        "a7a6"
+      ],
+      "pv_san": [
+        "Bf4",
+        "Bd6",
+        "e3",
+        "Bxf4",
+        "exf4",
+        "a6"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "side": "black",
+      "san": "dxe4",
+      "uci": "d5e4",
+      "fen_before": "r1b1kb1r/pppq1pp1/2n1p3/3p3p/3PP2P/P1P2N2/2Q2PP1/R1B1KB1R b - e3 0 9",
+      "eval_before": -37,
+      "eval_after": -30,
+      "loss": 7,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "capture"
+      ],
+      "material_before": -1,
+      "material_after": -2,
+      "material_swing": 1,
+      "best_move_uci": "g7g6",
+      "best_move_san": "g6",
+      "pv_uci": [
+        "g7g6",
+        "e4e5"
+      ],
+      "pv_san": [
+        "g6",
+        "e5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "side": "white",
+      "san": "Qxe4",
+      "uci": "c2e4",
+      "fen_before": "r1b1kb1r/pppq1pp1/2n1p3/7p/3Pp2P/P1P2N2/2Q2PP1/R1B1KB1R w - - 0 10",
+      "eval_before": -30,
+      "eval_after": -32,
+      "loss": 2,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "capture"
+      ],
+      "material_before": -2,
+      "material_after": -1,
+      "material_swing": 1,
+      "best_move_uci": "c2e4",
+      "best_move_san": "Qxe4",
+      "pv_uci": [
+        "c2e4",
+        "d7d5"
+      ],
+      "pv_san": [
+        "Qxe4",
+        "Qd5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "side": "black",
+      "san": "Qd5",
+      "uci": "d7d5",
+      "fen_before": "r1b1kb1r/pppq1pp1/2n1p3/7p/3PQ2P/P1P2N2/5PP1/R1B1KB1R b - - 0 10",
+      "eval_before": -32,
+      "eval_after": 7,
+      "loss": 39,
+      "class": "best",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "d7d5",
+      "best_move_san": "Qd5",
+      "pv_uci": [
+        "d7d5",
+        "e4d3"
+      ],
+      "pv_san": [
+        "Qd5",
+        "Qd3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "side": "white",
+      "san": "Qxd5",
+      "uci": "e4d5",
+      "fen_before": "r1b1kb1r/ppp2pp1/2n1p3/3q3p/3PQ2P/P1P2N2/5PP1/R1B1KB1R w - - 1 11",
+      "eval_before": 7,
+      "eval_after": -56,
+      "loss": 63,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "capture",
+        "material-swing"
+      ],
+      "material_before": -1,
+      "material_after": 8,
+      "material_swing": 9,
+      "best_move_uci": "e4e2",
+      "best_move_san": "Qe2",
+      "pv_uci": [
+        "e4e2",
+        "f8e7",
+        "c3c4",
+        "d5h5",
+        "g2g3",
+        "e7f6"
+      ],
+      "pv_san": [
+        "Qe2",
+        "Be7",
+        "c4",
+        "Qxh5",
+        "g3",
+        "Bf6"
+      ],
+      "recommended": {
+        "san": "Qe2",
+        "line_san": [
+          "Qe2",
+          "Be7",
+          "c4",
+          "Qxh5",
+          "g3",
+          "Bf6"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 11.Qxd5 the queen on d5 is attacked once by a pawn at the least, and nothing defends it. In the engine's reply line 11...exd5 Black wins a queen and Black is ahead by material worth one pawn.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "queen",
+            "pawn"
+          ]
+        },
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 11.Qxd5 White has not yet developed the bishop on c1, the bishop on f1; they still stand on the first rank, while the queen has already moved.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "bishop",
+            "c1",
+            "f1"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 11.Qe2 Be7 12.c4 Qxh5 13.g3 Bf6 White wins material; at the end of the line material is level.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "side": "black",
+      "san": "exd5",
+      "uci": "e6d5",
+      "fen_before": "r1b1kb1r/ppp2pp1/2n1p3/3Q3p/3P3P/P1P2N2/5PP1/R1B1KB1R b - - 0 11",
+      "eval_before": -56,
+      "eval_after": -76,
+      "loss": 0,
+      "class": "best",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "capture",
+        "material-swing"
+      ],
+      "material_before": 8,
+      "material_after": -1,
+      "material_swing": 9,
+      "best_move_uci": "e6d5",
+      "best_move_san": "exd5",
+      "pv_uci": [
+        "e6d5"
+      ],
+      "pv_san": [
+        "exd5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "side": "white",
+      "san": "Bf4",
+      "uci": "c1f4",
+      "fen_before": "r1b1kb1r/ppp2pp1/2n5/3p3p/3P3P/P1P2N2/5PP1/R1B1KB1R w - - 0 12",
+      "eval_before": -76,
+      "eval_after": -88,
+      "loss": 12,
+      "class": "good",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "f1d3",
+      "best_move_san": "Bd3",
+      "pv_uci": [
+        "f1d3",
+        "f8d6",
+        "a1b1",
+        "c6e7",
+        "e1d2",
+        "a7a5"
+      ],
+      "pv_san": [
+        "Bd3",
+        "Bd6",
+        "Rb1",
+        "Ne7",
+        "Kd2",
+        "a5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "side": "black",
+      "san": "Bf5",
+      "uci": "c8f5",
+      "fen_before": "r1b1kb1r/ppp2pp1/2n5/3p3p/3P1B1P/P1P2N2/5PP1/R3KB1R b - - 1 12",
+      "eval_before": -88,
+      "eval_after": -60,
+      "loss": 28,
+      "class": "best",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "c8f5",
+      "best_move_san": "Bf5",
+      "pv_uci": [
+        "c8f5",
+        "f4c7"
+      ],
+      "pv_san": [
+        "Bf5",
+        "Bxc7"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "side": "white",
+      "san": "c4",
+      "uci": "c3c4",
+      "fen_before": "r3kb1r/ppp2pp1/2n5/3p1b1p/3P1B1P/P1P2N2/5PP1/R3KB1R w - - 2 13",
+      "eval_before": -60,
+      "eval_after": -123,
+      "loss": 63,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "f4c7",
+      "best_move_san": "Bxc7",
+      "pv_uci": [
+        "f4c7",
+        "e8d7",
+        "c7g3",
+        "a8e8",
+        "e1d2",
+        "f8d6"
+      ],
+      "pv_san": [
+        "Bxc7",
+        "Kd7",
+        "Bg3",
+        "Re8+",
+        "Kd2",
+        "Bd6"
+      ],
+      "recommended": {
+        "san": "Bxc7",
+        "line_san": [
+          "Bxc7",
+          "Kd7",
+          "Bg3",
+          "Re8+",
+          "Kd2",
+          "Bd6"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "pawn-break",
+          "concept": "centre",
+          "text": "13.c4 is a pawn break: the pawn strikes at the pawn on d5.",
+          "anchors": [
+            "break",
+            "strikes",
+            "strike",
+            "undermine",
+            "challenge",
+            "challenges",
+            "d5"
+          ]
+        },
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 13.c4 the white king on e1 has the open e-file and the open diagonal e1-a5 beside it; no Black piece aims at the squares around it yet.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety",
+            "e1"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 13.Bxc7 Kd7 14.Bg3 Re8+ 15.Kd2 Bd6 White wins a pawn; at the end of the line material is level.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "pawn"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "side": "black",
+      "san": "Ne7",
+      "uci": "c6e7",
+      "fen_before": "r3kb1r/ppp2pp1/2n5/3p1b1p/2PP1B1P/P4N2/5PP1/R3KB1R b - - 0 13",
+      "eval_before": -123,
+      "eval_after": -100,
+      "loss": 23,
+      "class": "good",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "f5e4",
+      "best_move_san": "Be4",
+      "pv_uci": [
+        "f5e4",
+        "c4d5"
+      ],
+      "pv_san": [
+        "Be4",
+        "cxd5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 27,
+      "move_number": 14,
+      "side": "white",
+      "san": "Bxc7",
+      "uci": "f4c7",
+      "fen_before": "r3kb1r/ppp1npp1/8/3p1b1p/2PP1B1P/P4N2/5PP1/R3KB1R w - - 1 14",
+      "eval_before": -100,
+      "eval_after": -197,
+      "loss": 97,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "capture"
+      ],
+      "material_before": -1,
+      "material_after": 0,
+      "material_swing": 1,
+      "best_move_uci": "c4c5",
+      "best_move_san": "c5",
+      "pv_uci": [
+        "c4c5",
+        "a8c8",
+        "a1a2",
+        "e7g6",
+        "a2e2",
+        "e8d7"
+      ],
+      "pv_san": [
+        "c5",
+        "Rc8",
+        "Ra2",
+        "Ng6",
+        "Re2+",
+        "Kd7"
+      ],
+      "recommended": {
+        "san": "c5",
+        "line_san": [
+          "c5",
+          "Rc8",
+          "Ra2",
+          "Ng6",
+          "Re2+",
+          "Kd7"
+        ]
+      },
+      "turning_point": false
+    },
+    {
+      "ply": 28,
+      "move_number": 14,
+      "side": "black",
+      "san": "dxc4",
+      "uci": "d5c4",
+      "fen_before": "r3kb1r/ppB1npp1/8/3p1b1p/2PP3P/P4N2/5PP1/R3KB1R b - - 0 14",
+      "eval_before": -197,
+      "eval_after": -119,
+      "loss": 78,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "capture"
+      ],
+      "material_before": 0,
+      "material_after": -1,
+      "material_swing": 1,
+      "best_move_uci": "a8c8",
+      "best_move_san": "Rc8",
+      "pv_uci": [
+        "a8c8",
+        "c4d5",
+        "c8c7",
+        "d5d6",
+        "c7c3",
+        "d6e7"
+      ],
+      "pv_san": [
+        "Rc8",
+        "cxd5",
+        "Rxc7",
+        "d6",
+        "Rc3",
+        "dxe7"
+      ],
+      "recommended": {
+        "san": "Rc8",
+        "line_san": [
+          "Rc8",
+          "cxd5",
+          "Rxc7",
+          "d6",
+          "Rc3",
+          "dxe7"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 14...dxc4 the pawn on c4 is attacked once by a bishop at the least, and nothing defends it. In the engine's reply line 15.Bxc4 Rc8 16.Bb5+ Bd7 17.Bxd7+ Kxd7 White wins a bishop and material is level.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "pawn",
+            "bishop"
+          ]
+        },
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 14...dxc4 the black king on e8 has the half-open d-file and the open e-file and the open diagonal e8-a4 beside it; one White piece aims at the squares around it, and four of its own pieces guard them.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety",
+            "e8"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 29,
+      "move_number": 15,
+      "side": "white",
+      "san": "Bxc4",
+      "uci": "f1c4",
+      "fen_before": "r3kb1r/ppB1npp1/8/5b1p/2pP3P/P4N2/5PP1/R3KB1R w - - 0 15",
+      "eval_before": -119,
+      "eval_after": -106,
+      "loss": 0,
+      "class": "best",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "capture"
+      ],
+      "material_before": -1,
+      "material_after": 0,
+      "material_swing": 1,
+      "best_move_uci": "f1c4",
+      "best_move_san": "Bxc4",
+      "pv_uci": [
+        "f1c4",
+        "a8c8",
+        "c4b5",
+        "f5d7",
+        "b5d7",
+        "e8d7"
+      ],
+      "pv_san": [
+        "Bxc4",
+        "Rc8",
+        "Bb5+",
+        "Bd7",
+        "Bxd7+",
+        "Kxd7"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 30,
+      "move_number": 15,
+      "side": "black",
+      "san": "Rc8",
+      "uci": "a8c8",
+      "fen_before": "r3kb1r/ppB1npp1/8/5b1p/2BP3P/P4N2/5PP1/R3K2R b - - 0 15",
+      "eval_before": -106,
+      "eval_after": -112,
+      "loss": 0,
+      "class": "best",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "a8c8",
+      "best_move_san": "Rc8",
+      "pv_uci": [
+        "a8c8"
+      ],
+      "pv_san": [
+        "Rc8"
+      ],
+      "recommended": null,
+      "turning_point": false
+    }
+  ],
+  "white_counts": {
+    "moves": 15,
+    "best": 5,
+    "good": 5,
+    "inaccuracies": 3,
+    "mistakes": 2,
+    "blunders": 0,
+    "average_loss": 43
+  },
+  "black_counts": {
+    "moves": 15,
+    "best": 7,
+    "good": 5,
+    "inaccuracies": 3,
+    "mistakes": 0,
+    "blunders": 0,
+    "average_loss": 30
+  },
+  "turning_points": [
+    {
+      "ply": 13,
+      "side": "white",
+      "san": "Qxc2",
+      "kind": "self-capture-played",
+      "loss": 127,
+      "text": "7.Qxc2: The queen takes its own pawn and gets into play. It cost 1.3 pawns."
+    }
+  ],
+  "self_capture_moments": [
+    {
+      "ply": 12,
+      "side": "w",
+      "san": "Qxc2",
+      "fen": "r1bqkb1r/ppp2pp1/2n1p3/3p3p/3Pn2P/P1N2N2/1PPQPPP1/R1B1KB1R w - - 1 7",
+      "best_uci": "d2d3",
+      "kind": "played",
+      "loss": 127,
+      "motif": "activation",
+      "piece": "q",
+      "victim": "p"
+    }
+  ]
+}

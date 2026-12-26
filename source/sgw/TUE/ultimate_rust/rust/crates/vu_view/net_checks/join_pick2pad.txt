@@ -1,0 +1,39 @@
+# seat pick, a joiner with TWO pads (run_pair.sh PICK=2PAD, VB-28d): pad 0 walks its ring as join_pick.txt does and takes a
+# player of the host's team; pad 1 walks one step further (as join_pick2.txt) and takes another. After the host begins,
+# both A taps ready the huddle; pad 0 steers its player RIGHT (x) then up (z), pad 1 steers its own LEFT (x).
+100 pad 0 axis lx 1.0
+110 pad 0 axis lx 0
+150 pad 0 axis ly 1.0
+160 pad 0 axis ly 0
+170 pad 0 axis ly 1.0
+180 pad 0 axis ly 0
+190 pad 0 axis lx 1.0
+200 pad 0 axis lx 0
+210 pad 0 a tap
+220 log join_took_pad0
+100 pad 1 axis lx 1.0
+110 pad 1 axis lx 0
+150 pad 1 axis ly 1.0
+160 pad 1 axis ly 0
+170 pad 1 axis ly 1.0
+180 pad 1 axis ly 0
+190 pad 1 axis ly 1.0
+200 pad 1 axis ly 0
+220 pad 1 axis lx 1.0
+230 pad 1 axis lx 0
+250 pad 1 a tap
+260 log join_took_pad1
+450 pad 0 a tap
+455 pad 1 a tap
+480 pad 0 a tap
+485 pad 1 a tap
+600 pad 0 axis lx 1.0
+600 pad 1 axis lx -1.0
+800 pad 0 axis lx 0
+800 pad 1 axis lx 0
+900 pad 0 axis ly -1.0
+1100 pad 0 axis ly 0
+1120 log join_1120
+1200 key Enter tap
+1205 type hello there
+1210 key Enter tap

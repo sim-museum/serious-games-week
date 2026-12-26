@@ -1,0 +1,19 @@
+Annotated session
+
+============================================================
+HAND #548 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: As 6s
+  Fluid Fiona: Kh 7d
+  Tight Tim: Jh Jc
+  Loose Bruce: Td 7c
+Tight Tim posts $10
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.

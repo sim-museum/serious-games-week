@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_sim"
+version = "0.1.0"
+edition = "2024"
+description = "The julia racer's world state in Rust (R3 W2a): the tick-trace reader and the World struct the race, AI and car glue share"
+
+[dependencies]

@@ -1,0 +1,63 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #694 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  Station Stan: Kd 6c
+  Optimal Olivia: 5h 9c
+  ICM Ian: 7d 7s
+  Tight Tim: Qd 3c
+  Sharkey Steve: Js Td
+Tight Tim posts $2
+Sharkey Steve posts $4
+*** BLINDS INCREASE: $3/$6 (next hand) ***
+Station Stan: Calls $4
+Optimal Olivia: Folds
+ICM Ian: Raises to $10
+Tight Tim: Folds
+Sharkey Steve: Calls $6
+Station Stan: Calls $6
+--- Flop ---
+Board: 8h 8c Jh
+Sharkey Steve: Checks
+Station Stan: Checks
+ICM Ian: Checks
+--- Turn ---
+Board: 8h 8c Jh 3h
+Sharkey Steve: Raises to $24
+Station Stan: Calls $24
+ICM Ian: Calls $24
+--- River ---
+Board: 8h 8c Jh 3h 5d
+Sharkey Steve: Checks
+Station Stan: Checks
+ICM Ian: Raises to $52
+Sharkey Steve: Raises to $181 (ALL-IN)
+Station Stan: Folds
+ICM Ian: Raises to $198 (ALL-IN)
+ICM Ian: Two Pair
+Sharkey Steve: Two Pair
+  Main pot: $466 -> Sharkey Steve
+  Side pot 1: $17 returned to ICM Ian (uncalled)
+WINNER: Sharkey Steve ($251)!
+Final Stacks:
+  Station Stan: $299
+  Optimal Olivia: $142
+  ICM Ian: $17
+  Tight Tim: $276
+  Sharkey Steve: $466
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Station Stan: -$34
+  Optimal Olivia: $0 (broke even)
+  ICM Ian: -$215
+  Tight Tim: -$2
+  Sharkey Steve: +$251
+  Exploit Eli: $0 (broke even)

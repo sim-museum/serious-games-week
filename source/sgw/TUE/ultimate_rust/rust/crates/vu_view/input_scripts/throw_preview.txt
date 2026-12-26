@@ -1,0 +1,7 @@
+# throw practice with a basket (--practice=throw): L3 turns the preview on, the aim is locked, the forehand asked: the preview draws the flight (VB-16)
+0 set show_path 0
+10 pad 0 l3 tap
+800 pad 0 axis ry 1.0
+815 pad 0 axis ry 0
+830 pad 0 right tap
+840 log previewed

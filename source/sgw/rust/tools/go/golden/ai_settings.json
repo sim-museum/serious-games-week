@@ -1,0 +1,380 @@
+{
+"ai:default": [
+{}
+],
+"ai:antimirror": [
+{}
+],
+"ai:handicap": [
+{
+"automatic": true,
+"pda": 0
+},
+{
+"automatic": false,
+"pda": 1.5
+},
+{
+"automatic": false,
+"pda": -2
+},
+{
+"automatic": true,
+"pda": 0
+},
+{}
+],
+"ai:jigo": [
+{
+"target_score": 0.5
+},
+{
+"target_score": -3
+},
+{
+"target_score": 8.25
+},
+{}
+],
+"ai:scoreloss": [
+{
+"strength": 0.2
+},
+{
+"strength": 0.0
+},
+{
+"strength": 1
+},
+{
+"strength": 0.5
+},
+{}
+],
+"ai:policy": [
+{
+"opening_moves": 22.0
+},
+{
+"opening_moves": 0
+},
+{
+"opening_moves": 50
+},
+{}
+],
+"ai:simple": [
+{
+"max_points_lost": 1.75,
+"settled_weight": 1.0,
+"opponent_fac": 0.5,
+"min_visits": 3,
+"attach_penalty": 1,
+"tenuki_penalty": 0.5
+},
+{
+"max_points_lost": 5,
+"settled_weight": 2.0,
+"opponent_fac": -1,
+"min_visits": 1,
+"attach_penalty": -1.0,
+"tenuki_penalty": 3
+},
+{
+"max_points_lost": 0.1,
+"settled_weight": 0.25,
+"opponent_fac": 1.0,
+"min_visits": 9,
+"attach_penalty": 5.0,
+"tenuki_penalty": -1.0
+},
+{
+"max_points_lost": 1.75,
+"settled_weight": 1.0,
+"opponent_fac": 0.5
+}
+],
+"ai:p:weighted": [
+{
+"weaken_fac": 1.25,
+"pick_override": 1.0,
+"lower_bound": 0.001
+},
+{
+"weaken_fac": 0.5,
+"pick_override": 0,
+"lower_bound": 0.0
+},
+{
+"weaken_fac": 3,
+"pick_override": 0.5,
+"lower_bound": 0.05
+},
+{
+"weaken_fac": 2,
+"pick_override": 1,
+"lower_bound": 0.001
+},
+{
+"weaken_fac": 0,
+"pick_override": 1.0,
+"lower_bound": 0.0
+},
+{}
+],
+"ai:p:pick": [
+{
+"pick_override": 0.95,
+"pick_n": 5,
+"pick_frac": 0.35
+},
+{
+"pick_override": 0.5,
+"pick_n": 0,
+"pick_frac": 0.0
+},
+{
+"pick_override": 0.99,
+"pick_n": 25,
+"pick_frac": 1.0
+},
+{
+"pick_override": 0,
+"pick_n": 3,
+"pick_frac": 0.1,
+"pick_override_two": 0.7
+},
+{
+"pick_override": 0.9
+},
+{
+"pick_override": 0.9,
+"pick_frac": null
+}
+],
+"ai:p:rank": [
+{
+"kyu_rank": 4.0
+},
+{
+"kyu_rank": 15
+},
+{
+"kyu_rank": -2
+},
+{
+"kyu_rank": 8
+},
+{
+"kyu_rank": 1.5
+},
+{}
+],
+"ai:p:influence": [
+{
+"pick_override": 0.95,
+"pick_n": 5,
+"pick_frac": 0.3,
+"threshold": 3.5,
+"line_weight": 10,
+"endgame": 0.4
+},
+{
+"pick_override": 0.5,
+"pick_n": 1,
+"pick_frac": 0.1,
+"threshold": 3,
+"line_weight": 2,
+"endgame": 0.05
+},
+{
+"pick_override": 0,
+"pick_n": 5,
+"pick_frac": 0.5,
+"threshold": 2.5,
+"line_weight": 0.5,
+"endgame": 0.4
+},
+{
+"pick_override": 0.5,
+"pick_n": 5,
+"pick_frac": 0.3,
+"threshold": 4,
+"line_weight": 0,
+"endgame": 0.4
+},
+{
+"pick_override": 0.5,
+"pick_n": 5,
+"pick_frac": 0.3,
+"threshold": 4.0,
+"line_weight": 3.0
+}
+],
+"ai:p:territory": [
+{
+"pick_override": 0.95,
+"pick_n": 5,
+"pick_frac": 0.3,
+"threshold": 3.5,
+"line_weight": 2,
+"endgame": 0.4
+},
+{
+"pick_override": 0.5,
+"pick_n": 1,
+"pick_frac": 0.1,
+"threshold": 3,
+"line_weight": 2,
+"endgame": 0.05
+},
+{
+"pick_override": 0,
+"pick_n": 5,
+"pick_frac": 0.5,
+"threshold": 2.5,
+"line_weight": 0.5,
+"endgame": 0.4
+},
+{
+"pick_override": 0.5,
+"pick_n": 5,
+"pick_frac": 0.3,
+"threshold": 4,
+"line_weight": 0.0,
+"endgame": 0.4
+}
+],
+"ai:p:local": [
+{
+"pick_override": 0.95,
+"stddev": 1.5,
+"pick_n": 15,
+"pick_frac": 0.0,
+"endgame": 0.5
+},
+{
+"pick_override": 0.5,
+"stddev": 3,
+"pick_n": 5,
+"pick_frac": 0.2,
+"endgame": 0.05
+},
+{
+"pick_override": 0.0,
+"stddev": 0.5,
+"pick_n": 0,
+"pick_frac": 0.0,
+"endgame": 0.3
+},
+{
+"pick_override": 0.5,
+"stddev": 0,
+"pick_n": 5,
+"pick_frac": 0.2,
+"endgame": 0.5
+},
+{
+"pick_override": 0.5,
+"stddev": 2.0,
+"pick_n": 5,
+"pick_frac": 0.2
+}
+],
+"ai:p:tenuki": [
+{
+"pick_override": 0.85,
+"stddev": 7.5,
+"pick_n": 5,
+"pick_frac": 0.4,
+"endgame": 0.45
+},
+{
+"pick_override": 0.5,
+"stddev": 3,
+"pick_n": 5,
+"pick_frac": 0.2,
+"endgame": 0.05
+},
+{
+"pick_override": 0.0,
+"stddev": 10.0,
+"pick_n": 0,
+"pick_frac": 0.0,
+"endgame": 0.3
+},
+{
+"pick_override": 0.5,
+"stddev": 0.0,
+"pick_n": 5,
+"pick_frac": 0.2,
+"endgame": 0.5
+}
+],
+"ai:human": [
+{
+"human_kyu_rank": 8,
+"modern_style": false
+},
+{
+"human_kyu_rank": -2,
+"modern_style": true
+},
+{
+"human_kyu_rank": 5.5,
+"modern_style": 1
+},
+{
+"human_kyu_rank": 6.5,
+"modern_style": false
+},
+{
+"human_kyu_rank": 0,
+"modern_style": true
+},
+{}
+],
+"ai:pro": [
+{
+"pro_year": 1914
+},
+{
+"pro_year": 1990.5
+},
+{
+"pro_year": 2020
+},
+{}
+],
+"ai:settle": [
+{
+"max_points_lost": 1.75,
+"settled_weight": 1.0,
+"opponent_fac": 0.5,
+"min_visits": 3,
+"attach_penalty": 1,
+"tenuki_penalty": 0.5
+},
+{
+"max_points_lost": 5,
+"settled_weight": 2.0,
+"opponent_fac": -1,
+"min_visits": 1,
+"attach_penalty": -1.0,
+"tenuki_penalty": 3
+},
+{
+"max_points_lost": 0.1,
+"settled_weight": 0.25,
+"opponent_fac": 1.0,
+"min_visits": 9,
+"attach_penalty": 5.0,
+"tenuki_penalty": -1.0
+},
+{
+"max_points_lost": 1.75,
+"settled_weight": 1.0,
+"opponent_fac": 0.5
+}
+]
+}

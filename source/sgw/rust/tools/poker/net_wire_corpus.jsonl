@@ -1,0 +1,83 @@
+{"k": "msg", "name": "connect_request", "line": "{\"type\": \"CONNECT_REQUEST\", \"payload\": {\"player_name\": \"\\u00dcn\\u00ef \\\"q\\\"\", \"app_version\": \"abc123\", \"pw\": \"ff\"}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "connect_request_empty", "line": "{\"type\": \"CONNECT_REQUEST\", \"payload\": {\"player_name\": \"\", \"app_version\": \"\", \"pw\": \"\"}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "connect_accept", "line": "{\"type\": \"CONNECT_ACCEPT\", \"payload\": {\"client_id\": \"1a2b3c4d\", \"server_name\": \"Table \\u2665\"}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "reject_full", "line": "{\"type\": \"CONNECT_REJECT\", \"payload\": {\"reason\": \"Table is full.\", \"code\": \"full\"}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "reject_nocode", "line": "{\"type\": \"CONNECT_REJECT\", \"payload\": {\"reason\": \"x\", \"code\": \"\"}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "hand_analysis", "line": "{\"type\": \"HAND_ANALYSIS\", \"payload\": {\"analyses\": [{\"player\": \"A\", \"seat\": 1, \"text\": \"\\u00e9\\n\"}], \"hand_number\": 7}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "tom_advice", "line": "{\"type\": \"TOM_ADVICE\", \"payload\": {\"advice\": \"Raise 3x\", \"notation\": \"AA, KK\", \"for_seat\": 4}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "tom_advice_default", "line": "{\"type\": \"TOM_ADVICE\", \"payload\": {\"advice\": \"a\", \"notation\": \"\", \"for_seat\": -1}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "seat_list", "line": "{\"type\": \"SEAT_LIST\", \"payload\": {\"seats\": {\"0\": \"Host\", \"1\": null, \"2\": \"Bot\", \"5\": \"Zo\\u00eb\"}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "seat_request", "line": "{\"type\": \"SEAT_REQUEST\", \"payload\": {\"seat_index\": 3}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "seat_confirm", "line": "{\"type\": \"SEAT_CONFIRM\", \"payload\": {\"seat_index\": 3}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "hole", "line": "{\"type\": \"HOLE_CARDS\", \"payload\": {\"cards\": [\"As\", \"Td\"]}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "community", "line": "{\"type\": \"COMMUNITY_CARDS\", \"payload\": {\"cards\": [\"7c\", \"8d\", \"Qh\"], \"street\": \"Flop\"}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "action_request_int", "line": "{\"type\": \"ACTION_REQUEST\", \"payload\": {\"seat_index\": 3, \"valid_actions\": [\"fold\", \"call\", \"raise\"], \"to_call\": 2, \"min_raise\": 4, \"max_raise\": 200, \"pot\": 3, \"timeout_seconds\": 30}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "action_request_float", "line": "{\"type\": \"ACTION_REQUEST\", \"payload\": {\"seat_index\": 3, \"valid_actions\": [\"check\", \"raise\"], \"to_call\": 0.0, \"min_raise\": 2.5, \"max_raise\": 198.25, \"pot\": 1e+16, \"timeout_seconds\": 30}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "action_request_tiny", "line": "{\"type\": \"ACTION_REQUEST\", \"payload\": {\"seat_index\": 0, \"valid_actions\": [\"check\"], \"to_call\": 1e-05, \"min_raise\": 0.30000000000000004, \"max_raise\": 123456789.0, \"pot\": 1e+22, \"timeout_seconds\": 30}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "player_action", "line": "{\"type\": \"PLAYER_ACTION\", \"payload\": {\"action\": \"raise\", \"amount\": 12.5}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "player_action_default", "line": "{\"type\": \"PLAYER_ACTION\", \"payload\": {\"action\": \"fold\", \"amount\": 0}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "action_broadcast", "line": "{\"type\": \"ACTION_BROADCAST\", \"payload\": {\"seat_index\": 2, \"player_name\": \"Loose Bruce\", \"action\": \"check\", \"amount\": 0, \"pot\": 10}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "action_broadcast_f", "line": "{\"type\": \"ACTION_BROADCAST\", \"payload\": {\"seat_index\": 3, \"player_name\": \"Gus\", \"action\": \"call\", \"amount\": 0.0, \"pot\": 5}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "hand_start", "line": "{\"type\": \"HAND_START\", \"payload\": {\"hand_number\": 1, \"button_seat\": 0, \"small_blind\": 1, \"big_blind\": 2, \"stacks\": {\"0\": 200, \"1\": 199, \"2\": 198, \"3\": 200, \"4\": 200, \"5\": 200}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "hand_end", "line": "{\"type\": \"HAND_END\", \"payload\": {\"winners\": [2], \"pot\": 10, \"shown_hands\": {\"0\": [\"Qc\", \"4d\"], \"2\": [\"Qs\", \"8h\"]}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "hand_end_summary", "line": "{\"type\": \"HAND_END\", \"payload\": {\"winners\": [1, 2], \"pot\": 40, \"shown_hands\": {\"1\": [\"Ah\", \"Kd\"]}, \"hand_summary\": {\"street_stats\": {\"Preflop\": [[\"Host\", 0.5, 50.0, 33.3, true, true]]}, \"pot_by_street\": {\"Preflop\": 10}}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "hand_end_empty_summary", "line": "{\"type\": \"HAND_END\", \"payload\": {\"winners\": [1], \"pot\": 4, \"shown_hands\": {}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "stack_update", "line": "{\"type\": \"STACK_UPDATE\", \"payload\": {\"stacks\": {\"0\": 198, \"1\": 198.5, \"2\": 0}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "heartbeat", "line": "{\"type\": \"HEARTBEAT\", \"payload\": {}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "heartbeat_ack", "line": "{\"type\": \"HEARTBEAT_ACK\", \"payload\": {}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "all_hole", "line": "{\"type\": \"ALL_HOLE_CARDS\", \"payload\": {\"cards_by_seat\": {\"0\": [\"Qc\", \"4d\"], \"3\": [\"Ts\", \"6d\"]}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "board_snapshot", "line": "{\"type\": \"BOARD_SNAPSHOT\", \"payload\": {\"street\": \"Flop\", \"street_idx\": 1, \"board\": [\"7c\", \"8d\", \"Qh\"], \"action_log\": [\"a: Folds\", \"b: Calls $2\"]}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "interpretation", "line": "{\"type\": \"HAND_INTERPRETATION\", \"payload\": {\"text\": \"Hand #1\\n\\u2192 text\", \"hand_number\": 1, \"assists_used\": {\"Host\": [\"God Mode\"]}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "interpretation_default", "line": "{\"type\": \"HAND_INTERPRETATION\", \"payload\": {\"text\": \"t\", \"hand_number\": 0, \"assists_used\": {}}, \"sequence\": 0}\n"}
+{"k": "msg", "name": "chat", "line": "{\"type\": \"CHAT_MESSAGE\", \"payload\": {\"sender\": \"Zo\\u00eb\", \"text\": \"hi \\\"there\\\" \\\\ \\t\"}, \"sequence\": 0}\n"}
+{"k": "type", "name": "CONNECT_REQUEST", "line": "{\"type\": \"CONNECT_REQUEST\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "CONNECT_ACCEPT", "line": "{\"type\": \"CONNECT_ACCEPT\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "CONNECT_REJECT", "line": "{\"type\": \"CONNECT_REJECT\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "DISCONNECT", "line": "{\"type\": \"DISCONNECT\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HEARTBEAT", "line": "{\"type\": \"HEARTBEAT\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HEARTBEAT_ACK", "line": "{\"type\": \"HEARTBEAT_ACK\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "SEAT_LIST", "line": "{\"type\": \"SEAT_LIST\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "SEAT_REQUEST", "line": "{\"type\": \"SEAT_REQUEST\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "SEAT_CONFIRM", "line": "{\"type\": \"SEAT_CONFIRM\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "SEAT_TAKEN", "line": "{\"type\": \"SEAT_TAKEN\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "PLAYER_JOINED", "line": "{\"type\": \"PLAYER_JOINED\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "PLAYER_LEFT", "line": "{\"type\": \"PLAYER_LEFT\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "GAME_START", "line": "{\"type\": \"GAME_START\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HAND_START", "line": "{\"type\": \"HAND_START\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HAND_END", "line": "{\"type\": \"HAND_END\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HOLE_CARDS", "line": "{\"type\": \"HOLE_CARDS\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "COMMUNITY_CARDS", "line": "{\"type\": \"COMMUNITY_CARDS\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "ACTION_REQUEST", "line": "{\"type\": \"ACTION_REQUEST\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "PLAYER_ACTION", "line": "{\"type\": \"PLAYER_ACTION\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "ACTION_BROADCAST", "line": "{\"type\": \"ACTION_BROADCAST\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "POT_UPDATE", "line": "{\"type\": \"POT_UPDATE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "STACK_UPDATE", "line": "{\"type\": \"STACK_UPDATE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "BUTTON_MOVE", "line": "{\"type\": \"BUTTON_MOVE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "BLINDS_POSTED", "line": "{\"type\": \"BLINDS_POSTED\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "ACTIVE_PLAYER", "line": "{\"type\": \"ACTIVE_PLAYER\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "FEATURE_TOGGLE", "line": "{\"type\": \"FEATURE_TOGGLE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "TOM_ADVICE", "line": "{\"type\": \"TOM_ADVICE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HAND_ANALYSIS", "line": "{\"type\": \"HAND_ANALYSIS\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "ALL_HOLE_CARDS", "line": "{\"type\": \"ALL_HOLE_CARDS\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "BOARD_SNAPSHOT", "line": "{\"type\": \"BOARD_SNAPSHOT\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "HAND_INTERPRETATION", "line": "{\"type\": \"HAND_INTERPRETATION\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "CHAT_MESSAGE", "line": "{\"type\": \"CHAT_MESSAGE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "NEW_HAND_VOTE", "line": "{\"type\": \"NEW_HAND_VOTE\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "type", "name": "NEW_HAND_VOTES", "line": "{\"type\": \"NEW_HAND_VOTES\", \"payload\": {\"n\": 1}, \"sequence\": 3}\n"}
+{"k": "types", "names": ["CONNECT_REQUEST", "CONNECT_ACCEPT", "CONNECT_REJECT", "DISCONNECT", "HEARTBEAT", "HEARTBEAT_ACK", "SEAT_LIST", "SEAT_REQUEST", "SEAT_CONFIRM", "SEAT_TAKEN", "PLAYER_JOINED", "PLAYER_LEFT", "GAME_START", "HAND_START", "HAND_END", "HOLE_CARDS", "COMMUNITY_CARDS", "ACTION_REQUEST", "PLAYER_ACTION", "ACTION_BROADCAST", "POT_UPDATE", "STACK_UPDATE", "BUTTON_MOVE", "BLINDS_POSTED", "ACTIVE_PLAYER", "FEATURE_TOGGLE", "TOM_ADVICE", "HAND_ANALYSIS", "ALL_HOLE_CARDS", "BOARD_SNAPSHOT", "HAND_INTERPRETATION", "CHAT_MESSAGE", "NEW_HAND_VOTE", "NEW_HAND_VOTES"]}
+{"k": "parse", "raw": "{\"type\": \"HEARTBEAT\", \"payload\": {}, \"sequence\": 0}", "ok": true, "line": "{\"type\": \"HEARTBEAT\", \"payload\": {}, \"sequence\": 0}\n"}
+{"k": "parse", "raw": "{\"type\":\"HOLE_CARDS\",\"payload\":{\"cards\":[\"As\",\"Kd\"]},\"sequence\":5}\n", "ok": true, "line": "{\"type\": \"HOLE_CARDS\", \"payload\": {\"cards\": [\"As\", \"Kd\"]}, \"sequence\": 5}\n"}
+{"k": "parse", "raw": "{\"type\": \"HOLE_CARDS\"}", "ok": true, "line": "{\"type\": \"HOLE_CARDS\", \"payload\": {}, \"sequence\": 0}\n"}
+{"k": "parse", "raw": "{\"type\": \"NOPE\", \"payload\": {}}", "ok": false, "line": null}
+{"k": "parse", "raw": "{\"payload\": {}}", "ok": false, "line": null}
+{"k": "parse", "raw": "not json", "ok": false, "line": null}
+{"k": "parse", "raw": "", "ok": false, "line": null}
+{"k": "parse", "raw": "[]", "ok": false, "line": null}
+{"k": "parse", "raw": "{\"type\": \"CHAT_MESSAGE\", \"payload\": {\"sender\": \"a\", \"text\": \"\\u00e9\\ud83d\\ude00\"}, \"sequence\": 2}", "ok": true, "line": "{\"type\": \"CHAT_MESSAGE\", \"payload\": {\"sender\": \"a\", \"text\": \"\\u00e9\\ud83d\\ude00\"}, \"sequence\": 2}\n"}
+{"k": "parse", "raw": "{\"type\": \"ACTION_REQUEST\", \"payload\": {\"to_call\": 2.50, \"pot\": 1e3}, \"sequence\": 1.0}", "ok": true, "line": "{\"type\": \"ACTION_REQUEST\", \"payload\": {\"to_call\": 2.5, \"pot\": 1000.0}, \"sequence\": 1.0}\n"}
+{"k": "pw", "pw": "", "hash": ""}
+{"k": "pw", "pw": "  ", "hash": ""}
+{"k": "pw", "pw": "abc", "hash": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+{"k": "pw", "pw": " abc ", "hash": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+{"k": "pw", "pw": "p\u00e4ssword", "hash": "3478267b5612791b40988906b3a7897eb6ab501e04b95ed32f99d0afdf669d9c"}
+{"k": "pw", "pw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "hash": "09ecb6ebc8bcefc733f6f2ec44f791abeed6a99edf0cc31519637898aebd52d8"}

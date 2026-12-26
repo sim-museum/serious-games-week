@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { HelpView } from "help.slint";
+
+export component HelpLayer inherits FocusScope {
+    callback key(string, bool, bool) -> bool;
+    x: 0px;
+    y: 0px;
+    init => { self.focus(); }
+    key-pressed(e) => {
+        if (root.key(e.text, e.modifiers.control, e.modifiers.shift)) { return accept; }
+        return reject;
+    }
+    HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+}

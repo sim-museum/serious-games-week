@@ -1,0 +1,159 @@
+
+============================================================
+HAND #812 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Station Stan: 6h 2s
+  Optimal Olivia: 9s 6c
+  ICM Ian: 3h Ah
+  Tight Tim: 2d 3c
+  Sharkey Steve: Jh Jd
+  Exploit Eli: 2h 6s
+Exploit Eli posts $1
+Station Stan posts $2
+Optimal Olivia: Folds
+ICM Ian: Raises to $4
+Tight Tim: Folds
+Sharkey Steve: Calls $4
+Exploit Eli: Folds
+Station Stan: Calls $2
+--- Flop ---
+Board: 5s Ac Kc
+Station Stan: Checks
+ICM Ian: Raises to $6
+Sharkey Steve: Raises to $14
+Station Stan: Folds
+ICM Ian: Raises to $22
+Sharkey Steve: Raises to $38
+ICM Ian: Calls $16 (cap)
+--- Turn ---
+Board: 5s Ac Kc Qh
+ICM Ian: Raises to $158 (ALL-IN)
+Sharkey Steve: Calls $158 (ALL-IN)
+--- River ---
+Board: 5s Ac Kc Qh 4d
+ICM Ian: Pair
+Sharkey Steve: Pair
+  Main pot: $405 -> ICM Ian
+WINNER: ICM Ian ($205)!
+Final Stacks:
+  Station Stan: $196
+  Optimal Olivia: $200
+  ICM Ian: $405
+  Tight Tim: $200
+  Sharkey Steve: $0
+  Exploit Eli: $199
+Hand Results (Gain/Loss):
+  Station Stan: -$4
+  Optimal Olivia: $0 (broke even)
+  ICM Ian: +$205
+  Tight Tim: $0 (broke even)
+  Sharkey Steve: -$200
+  Exploit Eli: -$1
+
+============================================================
+HAND #813 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Station Stan: 2s 3s
+  Optimal Olivia: 4h 8s
+  ICM Ian: 6c 8h
+  Tight Tim: 9h 6d
+  Exploit Eli: 3d Kh
+Station Stan posts $1
+Optimal Olivia posts $2
+ICM Ian: Folds
+Tight Tim: Folds
+Exploit Eli: Folds
+Station Stan: Calls $1
+Optimal Olivia: Checks
+--- Flop ---
+Board: 6h Ks Ac
+Station Stan: Checks
+Optimal Olivia: Checks
+--- Turn ---
+Board: 6h Ks Ac 7c
+Station Stan: Checks
+Optimal Olivia: Checks
+--- River ---
+Board: 6h Ks Ac 7c 9c
+Station Stan: Checks
+Optimal Olivia: Checks
+Station Stan: High Card
+Optimal Olivia: High Card
+  Main pot: $4 -> Optimal Olivia
+WINNER: Optimal Olivia ($2)!
+Final Stacks:
+  Station Stan: $194
+  Optimal Olivia: $202
+  ICM Ian: $405
+  Tight Tim: $200
+  Sharkey Steve: $0
+  Exploit Eli: $199
+Hand Results (Gain/Loss):
+  Station Stan: -$2
+  Optimal Olivia: +$2
+  ICM Ian: $0 (broke even)
+  Tight Tim: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #814 - 10:02:14
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  Station Stan: 3s 8d
+  Optimal Olivia: Ts Td
+  ICM Ian: Jh 7d
+  Tight Tim: 7h Ac
+  Exploit Eli: Kd 6d
+Optimal Olivia posts $1
+ICM Ian posts $2
+Tight Tim: Folds
+Exploit Eli: Raises to $4
+Station Stan: Calls $4
+Optimal Olivia: Raises to $6
+ICM Ian: Folds
+Exploit Eli: Raises to $13
+Station Stan: Calls $9
+Optimal Olivia: Raises to $23
+Exploit Eli: Calls $10
+Station Stan: Calls $10
+--- Flop ---
+Board: Qc 8s Kh
+Optimal Olivia: Raises to $35
+Exploit Eli: Raises to $176 (ALL-IN)
+Station Stan: Folds
+Optimal Olivia: Raises to $179 (ALL-IN)
+--- Turn ---
+Board: Qc 8s Kh Tc
+--- River ---
+Board: Qc 8s Kh Tc 2c
+Optimal Olivia: Trips
+Exploit Eli: Pair
+  Main pot: $423 -> Optimal Olivia
+  Side pot 1: $3 returned to Optimal Olivia (uncalled)
+WINNER: Optimal Olivia ($224)!
+Final Stacks:
+  Station Stan: $171
+  Optimal Olivia: $426
+  ICM Ian: $403
+  Tight Tim: $200
+  Sharkey Steve: $0
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Station Stan: -$23
+  Optimal Olivia: +$224
+  ICM Ian: -$2
+  Tight Tim: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Exploit Eli: -$199

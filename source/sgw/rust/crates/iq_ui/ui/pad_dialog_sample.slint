@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Button, CheckBox, ScrollView } from "std-widgets.slint";
+export component PadDialogSample inherits Window {
+    width: 500px;
+    height: 400px;
+    in-out property <string> last;
+    in-out property <bool> ticked <=> tick.checked;
+    out property <length> scrolled: sv.viewport-y;
+    in property <bool> hide-summary;
+    VerticalLayout {
+        sv := ScrollView {
+            VerticalLayout {
+                for i in 40: Rectangle {
+                    height: 24px;
+                    accessible-role: list-item;
+                    accessible-label: "Line " + i;
+                    accessible-action-default => { root.last = "line " + i; }
+                    Text { text: "Line " + i; }
+                }
+            }
+        }
+        HorizontalLayout {
+            height: 40px;
+            tick := CheckBox { text: "Show moves"; }
+            Button { text: "Game summary"; visible: !hide-summary; clicked => { last = "summary"; } }
+            Button { text: "Play Cindy Lam"; clicked => { last = "play"; } }
+            Button { text: "Disabled"; enabled: false; clicked => { last = "disabled"; } }
+            Button { text: "Close"; clicked => { last = "close"; } }
+        }
+    }
+}

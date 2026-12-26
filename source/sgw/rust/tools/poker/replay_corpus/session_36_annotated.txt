@@ -1,0 +1,323 @@
+Annotated session
+
+============================================================
+HAND #516 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: Ad Qc
+  Loose Bruce: 5d 2d
+  Aggro Angela: Kd 7c
+  Sharkey Steve: Ah 5c
+  Fluid Fiona: 6d 3c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #517 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Tight Tim: Qh 2d
+  Loose Bruce: Ah 5h
+  Aggro Angela: 3d 8c
+  Fluid Fiona: Td 4c
+  Exploit Eli: 3h Th
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #518 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 8c 9s
+  Loose Bruce: 4c 6h
+  Aggro Angela: 6c Th
+  Fluid Fiona: 7s 8h
+  Exploit Eli: As Ac
+nothing special here
+
+============================================================
+HAND #519 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: 7s Qh
+  Loose Bruce: Ks 4c
+  Aggro Angela: 4d 3d
+  Fluid Fiona: 9d 4s
+  Exploit Eli: Td Ah
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #520 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Tight Tim: 2s As
+  Loose Bruce: 2h Ad
+  Aggro Angela: Qh 3d
+  Fluid Fiona: 6h 5d
+  Exploit Eli: 5c 5s
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #521 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: Tc 4c
+  Loose Bruce: 8h 9h
+  Aggro Angela: 6s 4s
+  Fluid Fiona: Jc 9s
+  Exploit Eli: Kd 3s
+nothing special here
+
+============================================================
+HAND #522 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 6s Kh
+  Loose Bruce: Kc 8c
+  Aggro Angela: 7s 2c
+  Fluid Fiona: Jh 5s
+Loose Bruce posts $2
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #523 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: Qc Jd
+  Loose Bruce: 4d Kh
+  Aggro Angela: 7d 6c
+  Fluid Fiona: Ts 4s
+Aggro Angela posts $2
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #524 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Tight Tim: Tc Jd
+  Loose Bruce: 6c 5c
+  Aggro Angela: Jc As
+  Fluid Fiona: Qh 4d
+Fluid Fiona posts $2
+nothing special here
+
+============================================================
+HAND #525 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: 7c 6s
+  Loose Bruce: Tc Jc
+  Aggro Angela: 5s 8h
+  Fluid Fiona: 6h 2d
+Tight Tim posts $2
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #526 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: Qh 8c
+  Loose Bruce: 8s Ah
+  Aggro Angela: Th Kh
+  Fluid Fiona: 3s 4d
+Loose Bruce posts $2
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #527 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: Jh 9c
+  Loose Bruce: Th 4h
+  Aggro Angela: 6h 5c
+  Fluid Fiona: Ac 9s
+Aggro Angela posts $2
+nothing special here
+
+============================================================
+HAND #528 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Tight Tim: Kd 9h
+  Loose Bruce: 3d Qh
+  Aggro Angela: Kh 2h
+  Fluid Fiona: 2d 6d
+Fluid Fiona posts $2
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #529 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: 8c 9s
+  Loose Bruce: 5h 4s
+  Aggro Angela: 9h Kd
+  Fluid Fiona: 3c 2d
+Tight Tim posts $2
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #530 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: As 9c
+  Loose Bruce: 8c 6c
+  Aggro Angela: 4d 7c
+  Fluid Fiona: 4h 3d
+Loose Bruce posts $2
+nothing special here
+
+============================================================
+HAND #531 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: 9s 3s
+  Loose Bruce: Kc 8h
+  Aggro Angela: Jd 6c
+  Fluid Fiona: 8c Qh
+Aggro Angela posts $3
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #532 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Aggro Angela
+Hole Cards Dealt:
+  Tight Tim: Ts Ah
+  Loose Bruce: 2h 9s
+  Aggro Angela: Jd Kc
+  Fluid Fiona: Tc 4d
+Fluid Fiona posts $3
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #533 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: 2d 5h
+  Loose Bruce: 6s Tc
+  Aggro Angela: 7h 9s
+  Fluid Fiona: 7s Th
+Tight Tim posts $3
+nothing special here
+
+============================================================
+HAND #534 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: Qs Td
+  Loose Bruce: 2s Kd
+  Aggro Angela: Qd Ts
+  Fluid Fiona: 8c Ad
+Loose Bruce posts $3
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #535 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: 5s 4d
+  Loose Bruce: 7h Ks
+  Aggro Angela: 3s As
+  Fluid Fiona: 3c 6h
+Aggro Angela posts $3
+commentary: fold earlier
+Second line
+

@@ -1,0 +1,68 @@
+{
+ "v4": {
+  "use_visible_cards_only": false,
+  "legacy_colors": true,
+  "randomize_bots_enabled": false,
+  "beat_defaults_unlocked": true,
+  "schema_version": 4,
+  "hands": 17,
+  "profit": -200.5,
+  "sumsq": 40000.0,
+  "opponent_stats": "{\"Tight Tim\": {\"hands\": 3, \"vpip\": 1}, \"\\u00dcn\\u00ef \\u20ac\": {\"a\": \"q\\\"\\\\x\"}}",
+  "bankroll": 3500,
+  "lifetime_bankroll": 777,
+  "bot_preferences_after_load": [
+   "default",
+   "tom",
+   "my bot, 1",
+   "\u00dcn\u00ef \u20ac x",
+   "default",
+   "default"
+  ],
+  "schema_after_load": 4
+ },
+ "v2": {
+  "use_visible_cards_only": true,
+  "legacy_colors": false,
+  "randomize_bots_enabled": true,
+  "beat_defaults_unlocked": false,
+  "schema_version": 2,
+  "hands": 1,
+  "profit": -200.0,
+  "sumsq": 40000.0,
+  "opponent_stats": "",
+  "bankroll": 2000,
+  "lifetime_bankroll": 2000,
+  "bot_preferences_after_load": [
+   "default",
+   "default",
+   "default",
+   "default",
+   "default",
+   "default"
+  ],
+  "schema_after_load": 4
+ },
+ "empty": {
+  "use_visible_cards_only": true,
+  "legacy_colors": false,
+  "randomize_bots_enabled": true,
+  "beat_defaults_unlocked": false,
+  "schema_version": 0,
+  "hands": 0,
+  "profit": 0.0,
+  "sumsq": 0.0,
+  "opponent_stats": "",
+  "bankroll": 2000,
+  "lifetime_bankroll": 2000,
+  "bot_preferences_after_load": [
+   "default",
+   "default",
+   "default",
+   "default",
+   "default",
+   "default"
+  ],
+  "schema_after_load": 4
+ }
+}

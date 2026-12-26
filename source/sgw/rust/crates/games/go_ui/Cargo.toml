@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "go_ui"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+go = { path = "../go" }
+iq_common = { path = "../../iq_common" }
+iq_ui = { path = "../../iq_ui" }
+iq_pad = { path = "../../iq_pad" }
+iq_help = { path = "../../iq_help" }
+iq_audio = { path = "../../iq_audio" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_lobby = { path = "../../iq_lobby" }
+slint = { workspace = true, features = ["renderer-software", "software-renderer-systemfonts"] }
+serde_json = { workspace = true }
+png = "0.18"
+toml = "1"
+iq_llm = { path = "../../iq_llm" }
+iq_vision = { path = "../../iq_vision" }
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
+
+[build-dependencies]
+slint-build = { workspace = true }
+
+[dev-dependencies]
+i-slint-backend-testing = "1.19"
+iq_report = { path = "../../iq_report" }

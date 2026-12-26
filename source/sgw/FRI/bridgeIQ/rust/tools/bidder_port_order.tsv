@@ -1,0 +1,423 @@
+level	function	lines	callees	status
+0	auction_context.AuctionContext	65		done
+0	auction_context.ForcingContext	14		done
+0	auction_context.TrumpAgreement	7		done
+0	auction_context.TrumpMechanism	14		done
+0	auction_context._plays_transfers	6		done
+0	auction_context._real_calls	2		done
+0	auction_context._strong_club_sys	3		done
+0	auction_context._suit_at_4_after_strong_2c_nt	15		done
+0	auction_context._sys_has	3		done
+0	auction_context._weak_minor_transfer	7		done
+0	auction_context.set_current_system	3		done
+0	callspec.Ask	3		done
+0	callspec.Ctx	7		done
+0	callspec.Shows	5		done
+0	callspec._L	2		done
+0	callspec._close_noops	3		done
+0	callspec._fmt	7		done
+0	callspec._mm	2		done
+0	callspec._nt_pts	3		done
+0	callspec._rule20_1d	3		done
+0	callspec._sayc_acol4441	7		done
+0	callspec._sayc_oh	6		done
+0	callspec._sayc_strong	16		done
+0	callspec._t	2		done
+0	callspec._three_suiter	7		done
+0	callspec._two_nt_ok	6		done
+0	callspec._wrap	3		done
+0	callspec.call_key	8		done
+0	native_bidder.AuctionState	21		done
+0	native_bidder.HandEval	26		done
+0	native_bidder._NTOvercallRange	11		done
+0	native_bidder._NTOvercallRange16	3		done
+0	native_bidder._adv_partner_len	9		done
+0	native_bidder._benj_index	10		done
+0	native_bidder._benj_solid	5		done
+0	native_bidder._benjamin	7		done
+0	native_bidder._call_key	8		done
+0	native_bidder._card_hcp	2		done
+0	native_bidder._cheapest_cuebid	39		done
+0	native_bidder._cheapest_level_over_auction	8		done
+0	native_bidder._cheapest_level_over_auction_before	13		done
+0	native_bidder._controls	10		done
+0	native_bidder._cue_after_their_suit	8		done
+0	native_bidder._first_round_controls	13		done
+0	native_bidder._game_level	4		done
+0	native_bidder._has_preempt	13		done
+0	native_bidder._has_stopper	13		done
+0	native_bidder._has_switch_1c	5		done
+0	native_bidder._has_trump_queen	9		done
+0	native_bidder._highest_strain_bid	17		done
+0	native_bidder._i_passed_since_opening	7		done
+0	native_bidder._ijo	5		done
+0	native_bidder._is_call	3		done
+0	native_bidder._is_legal_bid	34		done
+0	native_bidder._is_partner_signoff_in_game	20		done
+0	native_bidder._jacoby_uncontested	3		done
+0	native_bidder._keycard_count	15		done
+0	native_bidder._law_competitive_bid	190		done
+0	native_bidder._losing_trick_count	19		done
+0	native_bidder._multi_landy_mine	20		done
+0	native_bidder._negative_double_max_level	16		done
+0	native_bidder._nt_after_1c_eval	12		done
+0	native_bidder._nt_five_major_quality_ok	14		done
+0	native_bidder._nt_overcall_range	2		done
+0	native_bidder._nt_response_thresholds	27		done
+0	native_bidder._nt_transfers	11		done
+0	native_bidder._opps_bid_after_partner_x	9		done
+0	native_bidder._opps_bid_since	7		done
+0	native_bidder._parse_rkc_response	27		done
+0	native_bidder._partner_acted_first	8		done
+0	native_bidder._partner_answer_strength	30		done
+0	native_bidder._partner_is_passed_hand	5		done
+0	native_bidder._partner_suit_lengths	34		done
+0	native_bidder._partnership_has_reached_game	21		done
+0	native_bidder._playing_tricks	36		done
+0	native_bidder._quick_tricks	17		done
+0	native_bidder._rkc_response_levels	32		done
+0	native_bidder._s2_opp_acted	3		done
+0	native_bidder._s2_side_suit	11		done
+0	native_bidder._second_round_controls	13		done
+0	native_bidder._slam_already_explored	9		done
+0	native_bidder._strong_club	2		done
+0	native_bidder._strong_two	12		done
+0	native_bidder._swap_1c_answer	8		done
+0	native_bidder._switch_1c_index	18		done
+0	native_bidder._uncontested	4		done
+0	native_bidder.bid	2		done
+0	native_bidder.double	2		done
+0	native_bidder.is_legal_after	10		done
+0	native_bidder.passb	2		done
+0	partner_model.bidder_fingerprint	3		done
+0	partner_model.call_key	9		done
+0	partner_model.context	8		done
+0	partner_model.keys	7		done
+0	partner_model.pack	2		done
+0	partner_model.path_for	4		done
+0	partner_model.reset	2		done
+0	partner_model.set_table	3		done
+0	partner_model.summarize	16		done
+0	partner_model.system_name	2		done
+0	partner_model.unpack	2		done
+0	reason_text._game_level	6		done
+0	reason_text._had_turn_over_them	9		done
+0	reason_text._i_overcalled	10		done
+0	reason_text._n	2		done
+0	reason_text._range_text	3		done
+0	reason_text._shape	2		done
+0	reason_text._sim_call	2		done
+0	reason_text._suits_in_text	4		done
+0	reason_text._whose	2		done
+0	reason_text.call	8		done
+0	reason_text.rule_of	7		done
+0	side_systems._resolve	7		done
+0	side_systems.active	2		done
+0	side_systems.names	2		done
+0	side_systems.same	6		done
+0	side_systems.side_names_from_prefs	6		done
+0	side_systems.side_of	2		done
+1	auction_context._bergen_raise_first	13	auction_context._real_calls	done
+1	auction_context._p21_preference	29	auction_context._real_calls auction_context._strong_club_sys	done
+1	callspec.CallSpec	32	callspec._fmt	done
+1	callspec._flat_4333	4	callspec._L callspec._t	done
+1	callspec._flat_answer	7	callspec._t	done
+1	callspec._invite_answer	12	callspec._L callspec._t	done
+1	callspec._light5332	3	callspec._L	done
+1	callspec._no_bad_5m	3	callspec._L	done
+1	callspec._nt_reason	13	callspec._L	done
+1	callspec._nt_shape_ok	10	callspec._L	done
+1	callspec._ntt	3	native_bidder._nt_response_thresholds	done
+1	callspec._p1c_weak_minor_bal	9	callspec._L	done
+1	callspec._p1d_jump_shift	8	callspec._L	done
+1	callspec._p1d_light	5	callspec._L	done
+1	callspec._p1d_light_call	3	callspec._L	done
+1	callspec._sayc_longest_minor	6	callspec._L	done
+1	callspec._sayc_nt_hcp	6	callspec._L	done
+1	callspec._sayc_nt_shape	9	callspec._L	done
+1	callspec._sayc_pearson	4	callspec._L	done
+1	callspec._sayc_third_seat_major	8	callspec._L	done
+1	callspec._sh	2	callspec.Shows	done
+1	callspec._solid_minor_4nt	10	callspec._L	done
+1	callspec._strong_5m	4	callspec._L	done
+1	callspec._strong_nt_band	3	callspec._nt_pts	done
+1	callspec._texas	9	callspec._L callspec._t	done
+1	callspec._weak_minor_reason	4	callspec._L	done
+1	callspec._weak_nt_answer	18	callspec._L callspec._t	done
+1	callspec.ask_text	11	callspec.Ctx callspec._fmt	done
+1	callspec.choose	10	callspec.Ctx	done
+1	callspec.preempt_shows	13	callspec.Shows	done
+1	callspec.shown_by_call	28	callspec.Ctx callspec.Shows	done
+1	callspec.walk	21	callspec.Ctx	done
+1	native_bidder._accept_1nt_3m_invite	19	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._adv_4m_over_4m	27	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._adv_after_cue	94	native_bidder._cheapest_level_over_auction native_bidder._game_level native_bidder._is_legal_bid native_bidder._partnership_has_reached_game native_bidder.bid	done
+1	native_bidder._adv_resave_5m	28	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._advance_new_suit_or_nt	38	native_bidder._has_stopper native_bidder.bid	done
+1	native_bidder._after_precision_1c_rebid_over_pass	21	native_bidder._is_legal_bid native_bidder.bid native_bidder.passb	done
+1	native_bidder._answer_opener_double	48	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._answer_partner_reopening_double	115	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._partner_suit_lengths native_bidder.bid native_bidder.passb	done
+1	native_bidder._asker_after_gerber	42	native_bidder.bid native_bidder.passb	done
+1	native_bidder._balance_1m2m	28	native_bidder.double native_bidder.passb	done
+1	native_bidder._benj_2c_answer	15	native_bidder._benj_solid native_bidder.bid	done
+1	native_bidder._benj_2c_rebid	19	native_bidder._has_stopper native_bidder.bid	done
+1	native_bidder._benj_open	9	native_bidder.bid	done
+1	native_bidder._benj_out	5	native_bidder._is_legal_bid	done
+1	native_bidder._bergen_cont	25	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._bid_minor_naturally	15	native_bidder._is_call	done
+1	native_bidder._checkback_2nt	70	native_bidder.bid native_bidder.passb	done
+1	native_bidder._cue_raise_answer	26	native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._double_slam_save	24	native_bidder.double	done
+1	native_bidder._double_their_save	63	native_bidder._is_call native_bidder._strong_two native_bidder.double	done
+1	native_bidder._doubled_rescue	50	native_bidder._cheapest_level_over_auction native_bidder.bid	done
+1	native_bidder._drury	80	native_bidder.bid native_bidder.passb	done
+1	native_bidder._gambling_3nt_open	22	native_bidder.bid	done
+1	native_bidder._gambling_nt_and_minor_transfers	41	native_bidder._has_stopper native_bidder._is_call native_bidder.bid native_bidder.passb	done
+1	native_bidder._game_try_spot	18	native_bidder._is_call native_bidder._strong_club	done
+1	native_bidder._gf_no_pass3	43	native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder._uncontested native_bidder.bid	done
+1	native_bidder._jacoby_3m_cont	28	native_bidder._is_call native_bidder._jacoby_uncontested native_bidder._partner_is_passed_hand native_bidder.bid	done
+1	native_bidder._kokish_21_opener	29	native_bidder.bid	done
+1	native_bidder._legalize	151	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._legalize_bid	74	native_bidder._highest_strain_bid native_bidder.passb	done
+1	native_bidder._m1h_1s	22	native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._m_ovr1nt_raise	26	native_bidder._is_call native_bidder.bid native_bidder.passb	done
+1	native_bidder._minor_3m_seq	18	native_bidder._is_call native_bidder._jacoby_uncontested	done
+1	native_bidder._minors_4nt_advance	25	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._ml_2d_doubled	17	native_bidder._multi_landy_mine native_bidder.bid	done
+1	native_bidder._multi_landy_overcall	25	native_bidder.bid	done
+1	native_bidder._my_nt_range	48	native_bidder._strong_club	done
+1	native_bidder._natural_nt_followup	22	native_bidder._nt_transfers native_bidder._s2_opp_acted native_bidder.bid	done
+1	native_bidder._negx_2l_min8	24	native_bidder.passb	done
+1	native_bidder._negx_3m_cont	43	native_bidder._is_legal_bid native_bidder.bid native_bidder.passb	done
+1	native_bidder._negx_cue_answer	45	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._negx_jump_accept	23	native_bidder.bid	done
+1	native_bidder._negx_opener_x_answer	39	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._negx_raise_comp	35	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._negx_raise_x	24	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._negx_responder_cont	27	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._partnership_has_reached_game native_bidder.bid	done
+1	native_bidder._negx_second_double	33	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._nmf_responder_rebid	40	native_bidder.bid native_bidder.passb	done
+1	native_bidder._nt1_relay_cont	16	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._nt2_minors_cont	24	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._nt_after_1c_fix	31	native_bidder._is_call native_bidder._is_legal_bid native_bidder._partnership_has_reached_game native_bidder.bid native_bidder.passb	done
+1	native_bidder._nt_after_2c_fix	21	native_bidder._is_call native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._nt_comp_3M_force	22	native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._nt_comp_3m_3nt	24	native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._nt_opener_x	67	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid native_bidder.double	done
+1	native_bidder._nt_rebid_jump_forcing	25	native_bidder._is_call native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._nt_top_inv_game	12	native_bidder._nt_response_thresholds	done
+1	native_bidder._open_4nt_answer	25	native_bidder.bid native_bidder.passb	done
+1	native_bidder._opener_3nt_to_major	52	native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._opener_4m_raised	29	native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._opener_after_f1nt	69	native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._opener_xfer_3nt	23	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._opening_min_hcp	25	native_bidder._benjamin native_bidder._strong_club native_bidder._strong_two	done
+1	native_bidder._our_side_opened_strong_2c	23	native_bidder._benjamin	done
+1	native_bidder._over_preempt_raise	33	native_bidder.bid	done
+1	native_bidder._overcall_over_preempt	200	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder.bid native_bidder.double native_bidder.passb	done
+1	native_bidder._overcall_strong_1c	43	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder.bid native_bidder.double native_bidder.passb	done
+1	native_bidder._p1c1d_nt_rebid	29	native_bidder._is_call native_bidder._is_legal_bid native_bidder.bid native_bidder.passb	done
+1	native_bidder._p1c1d_stayman_3s	22	native_bidder._is_call native_bidder._strong_club native_bidder._uncontested native_bidder.bid	done
+1	native_bidder._p1c_1h_minor	26	native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p1c_1h_stayman	76	native_bidder._is_call native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._p1c_2nt_second_resp	28	native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p1c_jump_cue	102	native_bidder._cheapest_level_over_auction native_bidder._cheapest_level_over_auction_before native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p1c_nt_stayman	22	native_bidder._is_call native_bidder._strong_club native_bidder._uncontested native_bidder.bid	done
+1	native_bidder._p1c_x_pull	29	native_bidder._cheapest_level_over_auction native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p1d_1h_1s	18	native_bidder.bid	done
+1	native_bidder._p1d_2d_relay	40	native_bidder.bid	done
+1	native_bidder._p1d_2h_majors	33	native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._p1d_jump_raise	19	native_bidder._is_call native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p1d_minors_3c	20	native_bidder.bid	done
+1	native_bidder._p1s2c_hearts	21	native_bidder._is_call native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p2c_ask_cont	51	native_bidder._has_stopper native_bidder._is_call native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._p_2nt_3c_answer	24	native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._partner_reopened_1nt	12	native_bidder._is_call	done
+1	native_bidder._passed_2nt_raise	47	native_bidder.bid native_bidder.passb	done
+1	native_bidder._pre3m_new_major	17	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._prec_1c1d_resp2	63	native_bidder._is_legal_bid native_bidder.bid native_bidder.passb	done
+1	native_bidder._prec_1c_resp2	62	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._precision_2c_rebid	40	native_bidder.bid native_bidder.passb	done
+1	native_bidder._precision_2d_rebid	49	native_bidder.bid native_bidder.passb	done
+1	native_bidder._precision_2d_relay_followup	64	native_bidder.bid native_bidder.passb	done
+1	native_bidder._preempt_bid	145	native_bidder.bid	done
+1	native_bidder._raise_free_major	32	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._rebid_2nt_answer	51	native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._reopen_qp	46	native_bidder.bid	done
+1	native_bidder._resolve_rkc_keys	67	native_bidder._parse_rkc_response	done
+1	native_bidder._resp_1d_2d_inv	23	native_bidder._is_call native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._resp_1nt_misfit	16	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._resp_1s_3h	16	native_bidder.bid	done
+1	native_bidder._resp_pre_shape	36	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._respond_to_1nt	225	native_bidder._nt_response_thresholds native_bidder._nt_transfers native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_2nt	83	native_bidder._nt_transfers native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_gerber	20	native_bidder.bid	done
+1	native_bidder._respond_to_major	330	native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_minor	137	native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_precision_1c	57	native_bidder.bid	done
+1	native_bidder._respond_to_precision_1d	78	native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_precision_2c	57	native_bidder._is_legal_bid native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_precision_2d	44	native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_preempt	70	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder.bid native_bidder.passb	done
+1	native_bidder._respond_to_strong_2c	8	native_bidder.bid	done
+1	native_bidder._respond_to_strong_2c_neg2d	40	native_bidder.bid	done
+1	native_bidder._respond_to_weak_two	136	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._response_min_hcp	28	native_bidder._benjamin native_bidder._strong_club	done
+1	native_bidder._s1c_forcing_pass	57	native_bidder._has_switch_1c native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._s1c_x_majors_advance	24	native_bidder._is_call native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._s1c_x_rebid	41	native_bidder._cheapest_level_over_auction native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._s2_try	2	native_bidder._is_legal_bid	done
+1	native_bidder._save_over_preempt_raise	54	native_bidder._strong_two native_bidder.bid	done
+1	native_bidder._splinter_after_1m_response	22	native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._stayman_2nt_game	24	native_bidder._is_call native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._stayman_3nt_spades	15	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._stayman_3s_slam_try	15	native_bidder._is_call native_bidder.bid	done
+1	native_bidder._stayman_5m_cont	20	native_bidder._is_call native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._stayman_minor	35	native_bidder._nt_response_thresholds native_bidder.bid	done
+1	native_bidder._strong_2c_after_nt_positive	42	native_bidder._is_call native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._strong_2c_long_minor	29	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._strong_2c_nt_signoff	29	native_bidder._is_call native_bidder.passb	done
+1	native_bidder._strong_2c_second_calls	37	native_bidder.bid	done
+1	native_bidder._strong_2c_slam_ask	51	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._strong_two_open	33	native_bidder._strong_two native_bidder.bid	done
+1	native_bidder._switch_1c_out	18	native_bidder._is_call native_bidder._swap_1c_answer	done
+1	native_bidder._w2_comp_raise3	32	native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._weak2_compete_4	21	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._weak2_seven_compete	37	native_bidder._is_call native_bidder._is_legal_bid native_bidder._strong_club native_bidder.bid	done
+1	native_bidder._weak_escape_1nt	31	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._weak_two_2nt_rebid	55	native_bidder.bid	done
+1	native_bidder._x_1nt_overcall	22	native_bidder._is_call native_bidder.double	done
+1	native_bidder._xfer_2nt_sa	42	native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+1	native_bidder._xfer_4c_4m	20	native_bidder._is_call native_bidder._is_legal_bid native_bidder._nt_transfers native_bidder.bid	done
+1	native_bidder._xfer_minor_3m	19	native_bidder._is_legal_bid native_bidder.bid	done
+1	native_bidder._xraise_4m	24	native_bidder.bid	done
+1	native_bidder.evaluate_hand	63	native_bidder.HandEval native_bidder._card_hcp native_bidder._controls native_bidder._losing_trick_count native_bidder._playing_tricks native_bidder._quick_tricks	done
+1	native_bidder.parse_auction	75	native_bidder.AuctionState	done
+1	partner_model._table	11	partner_model.path_for	done
+1	reason_text._Ctx	60	reason_text.call	done
+1	reason_text._cards	4	reason_text._n	done
+1	reason_text._contract_text	11	reason_text.call	done
+1	reason_text._pass_opening	16	reason_text._n	done
+1	reason_text._short	6	reason_text.call	done
+1	side_systems.for_seat	4	side_systems.side_of	done
+1	side_systems.set_sides	4	side_systems._resolve	done
+2	auction_context.derive_context	634	auction_context.AuctionContext auction_context.TrumpAgreement auction_context._bergen_raise_first auction_context._p21_preference auction_context._plays_transfers auction_context._suit_at_4_after_strong_2c_nt auction_context._sys_has auction_context._weak_minor_transfer	done
+2	callspec._one_major_strength	11	callspec._L callspec._light5332	done
+2	callspec._sayc_nt	17	callspec._L callspec._sayc_nt_hcp callspec._sayc_nt_shape	done
+2	callspec._sayc_too_weak	7	callspec._sayc_oh callspec._sayc_pearson	done
+2	callspec._sayc_too_weak2	4	callspec._sayc_oh callspec._sayc_pearson	done
+2	callspec.nt_responses	53	callspec.Ask callspec.CallSpec callspec.Shows callspec._L callspec._ntt callspec._sh callspec._t callspec._texas callspec._three_suiter	done
+2	callspec.plantuml	46	callspec.Ctx callspec._close_noops callspec._wrap callspec.ask_text	done
+2	callspec.precision_1c_responses	46	callspec.Ask callspec.CallSpec callspec._L callspec._sh	done
+2	callspec.precision_1d_responses	47	callspec.Ask callspec.CallSpec callspec._L callspec._p1d_jump_shift callspec._sh	done
+2	callspec.precision_openings	128	callspec.Ask callspec.CallSpec callspec.Shows callspec._L callspec._no_bad_5m callspec._nt_pts callspec._nt_shape_ok callspec._sh callspec._solid_minor_4nt callspec._strong_5m callspec._strong_nt_band callspec._two_nt_ok	done
+2	native_bidder._benj_2c_second	36	native_bidder._respond_to_2nt native_bidder.bid native_bidder.passb	done
+2	native_bidder._benj_2d_answer	27	native_bidder._benj_solid native_bidder._cheapest_level_over_auction native_bidder._s2_opp_acted native_bidder._s2_try native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._benj_view	20	native_bidder._benj_index native_bidder._benjamin native_bidder.bid native_bidder.parse_auction	done
+2	native_bidder._minor_3m_invite_read	23	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._minor_3m_seq native_bidder.bid native_bidder.passb	done
+2	native_bidder._minor_3m_opener_signoff	18	native_bidder._is_call native_bidder._minor_3m_seq native_bidder.passb	done
+2	native_bidder._minor_3m_resp_cont	20	native_bidder._has_stopper native_bidder._minor_3m_seq native_bidder.bid	done
+2	native_bidder._minor_probe_answer	44	native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder._p2c_ask_cont native_bidder._strong_club native_bidder.bid	done
+2	native_bidder._minor_probe_follow	19	native_bidder._bid_minor_naturally native_bidder._is_legal_bid native_bidder._strong_club native_bidder._uncontested native_bidder.bid	done
+2	native_bidder._nt_after_1c_view	41	native_bidder._is_call native_bidder._strong_club native_bidder.bid native_bidder.parse_auction	done
+2	native_bidder._nt_after_2c_view	21	native_bidder._is_call native_bidder._strong_club native_bidder.bid native_bidder.parse_auction	done
+2	native_bidder._open_precision	250	native_bidder._gambling_3nt_open native_bidder._nt_five_major_quality_ok native_bidder._preempt_bid native_bidder.bid native_bidder.passb	done
+2	native_bidder._open_sayc	214	native_bidder._benj_open native_bidder._benjamin native_bidder._gambling_3nt_open native_bidder._has_preempt native_bidder._nt_five_major_quality_ok native_bidder._preempt_bid native_bidder._strong_two_open native_bidder.bid native_bidder.passb	done
+2	native_bidder._overcall_over_1nt	190	native_bidder._multi_landy_overcall native_bidder._strong_club native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._overcall_over_strong_two	42	native_bidder._cheapest_level_over_auction native_bidder._s2_try native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._partner_min_hcp	14	native_bidder._opening_min_hcp native_bidder._response_min_hcp	done
+2	native_bidder._reopen_1nt_advance	30	native_bidder._is_legal_bid native_bidder._partner_reopened_1nt native_bidder.bid native_bidder.passb	done
+2	native_bidder._respond_to_1nt_competitive_rules	150	native_bidder._has_stopper native_bidder._respond_to_1nt native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._respond_to_major_competitive	158	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._negative_double_max_level native_bidder._respond_to_major native_bidder._strong_club native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._respond_to_minor_competitive	238	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._negative_double_max_level native_bidder._respond_to_minor native_bidder._strong_club native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._respond_to_precision_1c_competitive	120	native_bidder._has_stopper native_bidder._negative_double_max_level native_bidder._respond_to_precision_1c native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._safe_forced_bid	233	native_bidder._bid_minor_naturally native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder._partnership_has_reached_game native_bidder._strong_club native_bidder._uncontested native_bidder.bid	done
+2	native_bidder._strong_2c_second	29	native_bidder._is_call native_bidder._is_legal_bid native_bidder._our_side_opened_strong_2c native_bidder._strong_2c_second_calls native_bidder._strong_club	done
+2	native_bidder._strong_two_auction	301	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._s2_opp_acted native_bidder._s2_side_suit native_bidder._s2_try native_bidder._strong_two native_bidder.bid native_bidder.double native_bidder.passb	done
+2	native_bidder._switch_1c_view	35	native_bidder._has_switch_1c native_bidder._is_call native_bidder._swap_1c_answer native_bidder._switch_1c_index native_bidder.parse_auction	done
+2	partner_model.built_with	2	partner_model._table	done
+2	partner_model.lookup	7	partner_model._table partner_model.keys	done
+2	reason_text._forced	28	reason_text._cards reason_text._n reason_text._short reason_text.call	done
+2	reason_text._opening	19	reason_text._cards reason_text._shape reason_text.call	done
+2	reason_text._partner_clause	12	reason_text._range_text reason_text._short	done
+2	reason_text._pass_vs_them	33	reason_text._contract_text reason_text._had_turn_over_them reason_text._n reason_text._short reason_text._whose	done
+2	side_systems.clear	2	side_systems.set_sides	done
+2	side_systems.opponents_of	3	side_systems.for_seat	done
+3	auction_context.trump_set_via	8	auction_context.derive_context	done
+3	callspec.precision_shown	5	callspec.precision_openings	done
+3	callspec.standard_openings	63	callspec.Ask callspec.CallSpec callspec.Shows callspec._L callspec._mm callspec._sayc_acol4441 callspec._sayc_longest_minor callspec._sayc_nt callspec._sayc_strong callspec._sayc_third_seat_major callspec._sh	done
+3	native_bidder._agreed_trump	15	auction_context.derive_context	done
+3	native_bidder._benjamin_auction	54	native_bidder._benj_2c_answer native_bidder._benj_2c_rebid native_bidder._benj_2c_second native_bidder._benj_2d_answer native_bidder._benj_index native_bidder._benjamin native_bidder._is_call native_bidder._s2_try native_bidder.bid	done
+3	native_bidder._cue_no_pass	50	auction_context.derive_context native_bidder._is_legal_bid native_bidder.bid	done
+3	native_bidder._cuebids_made_so_far	13	auction_context.derive_context	done
+3	native_bidder._forced_continuation	105	auction_context.derive_context native_bidder._is_legal_bid native_bidder._our_side_opened_strong_2c native_bidder.bid	done
+3	native_bidder._is_gerber_4c	23	auction_context.derive_context	done
+3	native_bidder._is_rkc_context	32	auction_context.derive_context	done
+3	native_bidder._maybe_initiate_cuebid	52	auction_context.derive_context native_bidder._cheapest_cuebid native_bidder._first_round_controls native_bidder.bid	done
+3	native_bidder._partner_was_forcing	257	auction_context.derive_context native_bidder._is_partner_signoff_in_game native_bidder._partner_is_passed_hand native_bidder._partnership_has_reached_game native_bidder._strong_club	done
+3	native_bidder._precision_1c_rebid	354	native_bidder._p1c1d_nt_rebid native_bidder._partnership_has_reached_game native_bidder._safe_forced_bid native_bidder._slam_already_explored native_bidder.bid native_bidder.passb	done
+3	native_bidder._respond_to_1nt_competitive	21	native_bidder._is_legal_bid native_bidder._respond_to_1nt_competitive_rules native_bidder.double native_bidder.passb	done
+3	native_bidder._strong_1c_cue_net	46	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._partnership_has_reached_game native_bidder._safe_forced_bid native_bidder._strong_club native_bidder.bid	done
+3	native_bidder._their_system	5	side_systems.opponents_of	done
+3	native_bidder._trump_set_level	17	auction_context.derive_context	done
+3	native_bidder._try_cuebid_pipeline	120	auction_context.derive_context native_bidder._cheapest_cuebid native_bidder._first_round_controls native_bidder._game_try_spot native_bidder._is_legal_bid native_bidder.bid	done
+3	native_bidder._try_gerber_pipeline	53	auction_context.derive_context native_bidder._asker_after_gerber native_bidder._respond_to_gerber	done
+3	native_bidder._try_quantitative_4nt_pipeline	52	auction_context.derive_context native_bidder._is_call native_bidder._my_nt_range native_bidder._strong_club native_bidder.bid native_bidder.passb	done
+3	partner_model.partner_view	9	partner_model.call_key partner_model.context partner_model.lookup partner_model.system_name	done
+3	reason_text._pass_with_partner	52	reason_text._cards reason_text._contract_text reason_text._game_level reason_text._partner_clause reason_text._short reason_text._whose reason_text.call	done
+3	side_systems.set_from_prefs	8	side_systems.clear side_systems.set_sides side_systems.side_names_from_prefs	done
+4	native_bidder._adv_2nt_ovc	28	native_bidder._is_call native_bidder._strong_club native_bidder._strong_two native_bidder._their_system native_bidder.bid	done
+4	native_bidder._adv_compete_spot	34	native_bidder._cheapest_level_over_auction native_bidder._strong_club native_bidder._their_system	done
+4	native_bidder._is_trump_quality_4d_ask	40	native_bidder._agreed_trump native_bidder._cuebids_made_so_far native_bidder._trump_set_level	done
+4	native_bidder._learned_game_net	75	native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._partner_reopened_1nt native_bidder._partnership_has_reached_game native_bidder._strong_club native_bidder._strong_two native_bidder.bid partner_model.partner_view	done
+4	native_bidder._michaels_by	28	native_bidder._strong_club native_bidder._their_system	done
+4	native_bidder._nt_fit_4m	30	native_bidder._is_legal_bid native_bidder._slam_already_explored native_bidder.bid partner_model.partner_view	done
+4	native_bidder._nt_slam_after_partner_nt	37	native_bidder._is_legal_bid native_bidder._slam_already_explored native_bidder._strong_club native_bidder.bid partner_model.partner_view	done
+4	native_bidder._opener_suit_rebid	1449	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder._maybe_initiate_cuebid native_bidder._minor_3m_invite_read native_bidder._opps_bid_after_partner_x native_bidder._partner_is_passed_hand native_bidder._slam_already_explored native_bidder._strong_club native_bidder.bid native_bidder.double native_bidder.passb	done
+4	native_bidder._ovc_six9	30	native_bidder._is_legal_bid native_bidder._strong_club native_bidder._their_system native_bidder.bid	done
+4	native_bidder._overcall_over_weak_two	218	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._strong_club native_bidder._their_system native_bidder.bid native_bidder.double native_bidder.passb	done
+4	native_bidder._partner_new3_nt	20	native_bidder._is_legal_bid native_bidder._partner_was_forcing native_bidder.bid	done
+4	native_bidder._respond_to_partner_opening	114	native_bidder._after_precision_1c_rebid_over_pass native_bidder._has_switch_1c native_bidder._is_legal_bid native_bidder._respond_to_1nt native_bidder._respond_to_1nt_competitive native_bidder._respond_to_2nt native_bidder._respond_to_major native_bidder._respond_to_major_competitive native_bidder._respond_to_minor native_bidder._respond_to_minor_competitive native_bidder._respond_to_precision_1c native_bidder._respond_to_precision_1c_competitive native_bidder._respond_to_precision_1d native_bidder._respond_to_precision_2c native_bidder._respond_to_precision_2d native_bidder._respond_to_preempt native_bidder._respond_to_strong_2c native_bidder._respond_to_strong_2c_neg2d native_bidder._respond_to_weak_two native_bidder.bid native_bidder.passb	done
+4	native_bidder._respond_to_trump_quality_ask	22	native_bidder._agreed_trump native_bidder.bid native_bidder.passb	done
+4	native_bidder._rkc_trump	75	auction_context.derive_context native_bidder._agreed_trump native_bidder._strong_club	done
+4	native_bidder._stayman_responder_rebid	130	native_bidder._maybe_initiate_cuebid native_bidder._nt_response_thresholds native_bidder._nt_top_inv_game native_bidder._slam_already_explored native_bidder.bid native_bidder.passb	done
+4	native_bidder._try_grand_slam_force_pipeline	38	native_bidder._agreed_trump native_bidder._trump_set_level native_bidder.bid	done
+4	native_bidder.open_bid	33	callspec.choose callspec.precision_openings callspec.standard_openings native_bidder._open_precision native_bidder._open_sayc	done
+4	partner_model.partner_range	21	partner_model._table partner_model.call_key partner_model.context partner_model.keys partner_model.partner_view partner_model.system_name	done
+4	reason_text.pass_reason	6	reason_text._pass_opening reason_text._pass_vs_them reason_text._pass_with_partner	done
+5	native_bidder._adv_compete	24	native_bidder._adv_compete_spot native_bidder._adv_partner_len native_bidder._is_legal_bid native_bidder.bid	done
+5	native_bidder._advancer_rebid	97	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._michaels_by native_bidder._partnership_has_reached_game native_bidder.bid	done
+5	native_bidder._answer_queen_ask	31	native_bidder._is_legal_bid native_bidder._is_rkc_context native_bidder._keycard_count native_bidder._rkc_trump native_bidder.bid	done
+5	native_bidder._asker_after_king_response	65	native_bidder._is_legal_bid native_bidder._keycard_count native_bidder._rkc_trump native_bidder.bid native_bidder.passb	done
+5	native_bidder._asker_after_rkc	129	auction_context.derive_context native_bidder._has_trump_queen native_bidder._is_legal_bid native_bidder._keycard_count native_bidder._parse_rkc_response native_bidder._resolve_rkc_keys native_bidder._rkc_trump native_bidder.bid native_bidder.passb	done
+5	native_bidder._cue_continuation	148	auction_context.derive_context native_bidder._cheapest_level_over_auction native_bidder._is_call native_bidder._is_legal_bid native_bidder._rkc_trump native_bidder._strong_club native_bidder.bid	done
+5	native_bidder._generic_responder_rebid	1271	native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder._maybe_initiate_cuebid native_bidder._nmf_responder_rebid native_bidder._nt_slam_after_partner_nt native_bidder._slam_already_explored native_bidder._strong_club native_bidder._uncontested native_bidder.bid native_bidder.passb	done
+5	native_bidder._nt_overcall_systems_on	245	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder._nt_overcall_range native_bidder._respond_to_1nt native_bidder._stayman_responder_rebid native_bidder.bid native_bidder.passb	done
+5	native_bidder._opener_rebid	964	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_call native_bidder._is_legal_bid native_bidder._jacoby_3m_cont native_bidder._nt_transfers native_bidder._opener_suit_rebid native_bidder._partner_is_passed_hand native_bidder._precision_1c_rebid native_bidder._precision_2c_rebid native_bidder._precision_2d_rebid native_bidder._slam_already_explored native_bidder._stayman_3s_slam_try native_bidder._strong_club native_bidder._strong_two native_bidder._weak_two_2nt_rebid native_bidder.bid native_bidder.double native_bidder.passb	done
+5	native_bidder._overcall_core	569	native_bidder._benjamin native_bidder._has_stopper native_bidder._ijo native_bidder._is_legal_bid native_bidder._overcall_over_1nt native_bidder._overcall_over_preempt native_bidder._overcall_over_strong_two native_bidder._overcall_over_weak_two native_bidder._overcall_strong_1c native_bidder._strong_club native_bidder._strong_two native_bidder._their_system native_bidder.bid native_bidder.double native_bidder.passb	done
+5	native_bidder._partner_floor_hcp	16	native_bidder._partner_min_hcp native_bidder._strong_club partner_model.partner_range partner_model.partner_view	done
+5	native_bidder._partner_michaels	2	native_bidder._michaels_by	done
+5	native_bidder._respond_to_king_ask	48	native_bidder._rkc_trump native_bidder.bid native_bidder.passb	done
+5	native_bidder._respond_to_rkc	40	native_bidder._has_trump_queen native_bidder._keycard_count native_bidder._rkc_response_levels native_bidder._rkc_trump native_bidder.bid	done
+5	native_bidder._try_asking_bid_pipeline	22	native_bidder._is_trump_quality_4d_ask native_bidder._respond_to_trump_quality_ask	done
+5	reason_text._not_why	63	reason_text._cards reason_text._contract_text reason_text._i_overcalled reason_text._n reason_text._pass_vs_them reason_text._short reason_text._whose reason_text.pass_reason	done
+5	reason_text.rewrite	69	reason_text._forced reason_text._partner_clause reason_text._range_text reason_text._short reason_text._sim_call reason_text.call reason_text.pass_reason	done
+6	native_bidder._convention_followups	181	native_bidder._cheapest_level_over_auction native_bidder._is_legal_bid native_bidder._respond_to_rkc native_bidder._strong_club native_bidder._strong_two native_bidder.bid native_bidder.passb	done
+6	native_bidder._game_values_net	107	native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._our_side_opened_strong_2c native_bidder._partner_floor_hcp native_bidder._partner_min_hcp native_bidder._partner_suit_lengths native_bidder._partnership_has_reached_game native_bidder._slam_already_explored native_bidder.bid	done
+6	native_bidder._maybe_slam_try	86	auction_context.derive_context native_bidder._is_legal_bid native_bidder._partner_floor_hcp native_bidder._slam_already_explored native_bidder.bid partner_model.partner_view	done
+6	native_bidder._nt_slam_net	30	native_bidder._benjamin native_bidder._is_legal_bid native_bidder._partner_floor_hcp native_bidder._slam_already_explored native_bidder._strong_club native_bidder._strong_two native_bidder.bid	done
+6	native_bidder._overcall	7	native_bidder._ovc_six9 native_bidder._overcall_core	done
+6	native_bidder._overcaller_rebid	450	native_bidder._adv_after_cue native_bidder._advancer_rebid native_bidder._cheapest_level_over_auction native_bidder._cheapest_level_over_auction_before native_bidder._cue_continuation native_bidder._has_stopper native_bidder._ijo native_bidder._is_call native_bidder._is_legal_bid native_bidder._michaels_by native_bidder._multi_landy_mine native_bidder._partner_acted_first native_bidder._partnership_has_reached_game native_bidder.bid native_bidder.passb	done
+6	native_bidder._suit_slam_net	28	native_bidder._is_legal_bid native_bidder._partner_floor_hcp native_bidder._rkc_trump native_bidder._slam_already_explored native_bidder.bid	done
+6	native_bidder._try_rkc_pipeline	107	native_bidder._answer_queen_ask native_bidder._asker_after_king_response native_bidder._asker_after_rkc native_bidder._is_legal_bid native_bidder._is_rkc_context native_bidder._respond_to_king_ask native_bidder._respond_to_rkc native_bidder._rkc_trump native_bidder.bid native_bidder.passb	done
+6	reason_text.teach	16	reason_text._Ctx reason_text._not_why reason_text._opening reason_text.pass_reason reason_text.rewrite	done
+7	native_bidder._advance_partner_overcall	934	native_bidder._adv_2nt_ovc native_bidder._advance_new_suit_or_nt native_bidder._cheapest_level_over_auction native_bidder._has_stopper native_bidder._ijo native_bidder._is_call native_bidder._is_legal_bid native_bidder._overcaller_rebid native_bidder._partner_answer_strength native_bidder._partner_michaels native_bidder._strong_club native_bidder._their_system native_bidder.bid native_bidder.double native_bidder.passb	done
+7	native_bidder._responder_rebid	229	native_bidder._game_values_net native_bidder._generic_responder_rebid native_bidder._jacoby_uncontested native_bidder._nt_top_inv_game native_bidder._opps_bid_since native_bidder._prec_1c1d_resp2 native_bidder._prec_1c_resp2 native_bidder._precision_2d_relay_followup native_bidder._slam_already_explored native_bidder._stayman_2nt_game native_bidder._stayman_responder_rebid native_bidder._strong_club native_bidder._xfer_4c_4m native_bidder.bid native_bidder.passb	done
+8	native_bidder._decide_bid_impl	165	native_bidder._advance_partner_overcall native_bidder._answer_partner_reopening_double native_bidder._benjamin_auction native_bidder._convention_followups native_bidder._doubled_rescue native_bidder._gambling_nt_and_minor_transfers native_bidder._i_passed_since_opening native_bidder._maybe_slam_try native_bidder._natural_nt_followup native_bidder._nt_overcall_systems_on native_bidder._opener_rebid native_bidder._overcall native_bidder._overcaller_rebid native_bidder._respond_to_partner_opening native_bidder._responder_rebid native_bidder._splinter_after_1m_response native_bidder._strong_2c_after_nt_positive native_bidder._strong_2c_second native_bidder._strong_two_auction native_bidder._try_asking_bid_pipeline native_bidder._try_cuebid_pipeline native_bidder._try_gerber_pipeline native_bidder._try_grand_slam_force_pipeline native_bidder._try_quantitative_4nt_pipeline native_bidder._try_rkc_pipeline native_bidder.open_bid native_bidder.passb	done
+59	native_bidder.NativeBiddingEngine	62	native_bidder._legalize_bid native_bidder.decide_bid native_bidder.evaluate_hand native_bidder.parse_auction	done
+59	native_bidder._kokish_21	37	native_bidder._is_legal_bid native_bidder.bid native_bidder.decide_bid native_bidder.parse_auction	done
+59	native_bidder._mark_system_alerts	33	native_bidder._rules_alert native_bidder.parse_auction	done
+59	native_bidder._rules_alert	47	native_bidder._call_key native_bidder._rules_call native_bidder.evaluate_hand native_bidder.parse_auction	done
+59	native_bidder._rules_call	17	native_bidder._benj_out native_bidder._benj_view native_bidder._decide_bid_impl native_bidder._drury native_bidder._is_legal_bid native_bidder._minor_3m_opener_signoff native_bidder._nt_after_2c_fix native_bidder._nt_after_2c_view native_bidder._p1c1d_stayman_3s native_bidder._p1c_1h_minor native_bidder._p1c_1h_stayman native_bidder._p2c_ask_cont native_bidder._sanity_wrap native_bidder._strong_2c_nt_signoff native_bidder._switch_1c_out native_bidder._switch_1c_view native_bidder._xfer_2nt_sa	done
+59	native_bidder._sanity_wrap	756	auction_context.derive_context native_bidder._accept_1nt_3m_invite native_bidder._answer_opener_double native_bidder._bergen_cont native_bidder._cheapest_level_over_auction native_bidder._checkback_2nt native_bidder._cue_continuation native_bidder._cue_raise_answer native_bidder._double_slam_save native_bidder._forced_continuation native_bidder._has_stopper native_bidder._is_legal_bid native_bidder._kokish_21 native_bidder._kokish_21_opener native_bidder._law_competitive_bid native_bidder._legalize native_bidder._m1h_1s native_bidder._minor_3m_resp_cont native_bidder._minors_4nt_advance native_bidder._ml_2d_doubled native_bidder._negx_opener_x_answer native_bidder._negx_responder_cont native_bidder._negx_second_double native_bidder._nt1_relay_cont native_bidder._nt2_minors_cont native_bidder._nt_opener_x native_bidder._nt_transfers native_bidder._open_4nt_answer native_bidder._opener_3nt_to_major native_bidder._opener_4m_raised native_bidder._opener_after_f1nt native_bidder._opener_xfer_3nt native_bidder._our_side_opened_strong_2c native_bidder._p1d_1h_1s native_bidder._p1d_2d_relay native_bidder._p1d_2h_majors native_bidder._p1d_minors_3c native_bidder._partner_is_passed_hand native_bidder._partner_new3_nt native_bidder._partner_was_forcing native_bidder._partnership_has_reached_game native_bidder._passed_2nt_raise native_bidder._raise_free_major native_bidder._rebid_2nt_answer native_bidder._reopen_qp native_bidder._resp_1s_3h native_bidder._s1c_x_rebid native_bidder._safe_forced_bid native_bidder._stayman_3nt_spades native_bidder._stayman_minor native_bidder._strong_1c_cue_net native_bidder._strong_2c_long_minor native_bidder._strong_2c_slam_ask native_bidder._strong_club native_bidder._weak2_compete_4 native_bidder._weak2_seven_compete native_bidder._weak_escape_1nt native_bidder._xfer_minor_3m native_bidder.bid native_bidder.double native_bidder.passb	done
+59	native_bidder.decide_bid	230	native_bidder._adv_4m_over_4m native_bidder._adv_compete native_bidder._adv_resave_5m native_bidder._balance_1m2m native_bidder._benj_out native_bidder._benj_view native_bidder._cue_after_their_suit native_bidder._cue_no_pass native_bidder._decide_bid_impl native_bidder._double_their_save native_bidder._drury native_bidder._gf_no_pass3 native_bidder._is_legal_bid native_bidder._learned_game_net native_bidder._m_ovr1nt_raise native_bidder._mark_system_alerts native_bidder._minor_3m_opener_signoff native_bidder._minor_probe_answer native_bidder._minor_probe_follow native_bidder._negx_2l_min8 native_bidder._negx_3m_cont native_bidder._negx_cue_answer native_bidder._negx_jump_accept native_bidder._negx_raise_comp native_bidder._negx_raise_x native_bidder._nt_after_1c_eval native_bidder._nt_after_1c_fix native_bidder._nt_after_1c_view native_bidder._nt_after_2c_fix native_bidder._nt_after_2c_view native_bidder._nt_comp_3M_force native_bidder._nt_comp_3m_3nt native_bidder._nt_fit_4m native_bidder._nt_rebid_jump_forcing native_bidder._nt_slam_net native_bidder._over_preempt_raise native_bidder._p1c1d_stayman_3s native_bidder._p1c_1h_minor native_bidder._p1c_1h_stayman native_bidder._p1c_2nt_second_resp native_bidder._p1c_jump_cue native_bidder._p1c_nt_stayman native_bidder._p1c_x_pull native_bidder._p1d_jump_raise native_bidder._p1s2c_hearts native_bidder._p2c_ask_cont native_bidder._p_2nt_3c_answer native_bidder._partner_was_forcing native_bidder._pre3m_new_major native_bidder._reopen_1nt_advance native_bidder._resp_1d_2d_inv native_bidder._resp_1nt_misfit native_bidder._resp_pre_shape native_bidder._s1c_forcing_pass native_bidder._s1c_x_majors_advance native_bidder._sanity_wrap native_bidder._save_over_preempt_raise native_bidder._stayman_5m_cont native_bidder._strong_1c_cue_net native_bidder._strong_2c_nt_signoff native_bidder._strong_club native_bidder._suit_slam_net native_bidder._switch_1c_out native_bidder._switch_1c_view native_bidder._w2_comp_raise3 native_bidder._x_1nt_overcall native_bidder._xfer_2nt_sa native_bidder._xraise_4m native_bidder.passb reason_text.teach	done

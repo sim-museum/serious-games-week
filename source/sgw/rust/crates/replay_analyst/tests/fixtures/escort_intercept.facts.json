@@ -1,0 +1,29 @@
+{
+"schema":1,
+"recording":{"file":"scramble_0907.acmi","game":"bob","date":"1940-09-07","duration_s":940.0,"player_id":"c1"},
+"window":{"from_s":0.0,"to_s":940.0},
+"combatants":[
+{"id":"c1","call":"Hurricane","side":"RAF","aircraft":"Hurricane","type_role":"fighter","flight":"F1","role":"leader","player":true,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":940.0,"removed_at_s":"UNKNOWN"},
+{"id":"c2","call":"Hurricane","side":"RAF","aircraft":"Hurricane","type_role":"fighter","flight":"F1","role":"wingman","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":365.0,"removed_at_s":365.0},
+{"id":"d1","call":"He-111","side":"Luftwaffe","aircraft":"He 111","type_role":"bomber","flight":"F2","role":"leader","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":940.0,"removed_at_s":"UNKNOWN"},
+{"id":"d2","call":"He-111","side":"Luftwaffe","aircraft":"He 111","type_role":"bomber","flight":"F2","role":"wingman","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":940.0,"removed_at_s":"UNKNOWN"},
+{"id":"e1","call":"Bf-109","side":"Luftwaffe","aircraft":"Bf 109","type_role":"fighter","flight":"UNKNOWN","role":"UNKNOWN","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":940.0,"removed_at_s":"UNKNOWN"}],
+"formations":[
+{"id":"F1","kind":"pair","side":"RAF","aircraft":"Hurricane","type_role":"fighter","members":["c1","c2"],"lead":"c1","size":2,"spacing_m_median":70,"heading_deg":95,"t0":0.0,"t1":300.0},
+{"id":"F2","kind":"pair","side":"Luftwaffe","aircraft":"He 111","type_role":"bomber","members":["d1","d2"],"lead":"d1","size":2,"spacing_m_median":40,"heading_deg":290,"t0":0.0,"t1":940.0}],
+"engagements":[],
+"phases":[
+{"id":"P1","t0":0.0,"t1":300.0,"kind":"escort","between":["d1","d2","e1"],"confidence":"high","escort":"e1","unit":"F2","mean_distance_m":1800,"fraction_within_3km":0.8},
+{"id":"P2","t0":210.0,"t1":360.0,"kind":"intercept","between":["c1","d2"],"confidence":"high","attacker":"c1","attacker_side":"RAF","target_unit":"F2","target_size":2,"closest_member":"d2","approach_sector":"ahead","bearing_from_unit_nose_deg":12,"altitude_vs_unit":"level","altitude_diff_m":-90,"closest_m":180,"t_closest_s":322.0,"hits_on_unit":34,"unit_members_hit":1,"escorts_at_start":["e1"],"escort_within_60s_before":true}],
+"shots":[
+{"t":322.0,"t_end":324.0,"shooter":"c1","target":"d2","target_source":"hit_event","rounds_fired":120,"hits":34,"hits_by_target":{"d2":34},"range_m":180,"ata_deg":2.0,"angle_off_deg":160.0,"deflection_deg":4,"result":"hit"},
+{"t":358.0,"t_end":359.0,"shooter":"e1","target":"c2","target_source":"hit_event","rounds_fired":40,"hits":9,"hits_by_target":{"c2":9},"range_m":200,"ata_deg":1.0,"angle_off_deg":10.0,"deflection_deg":10,"result":"hit"}],
+"outcomes":[
+{"t":324.0,"event":"damage","object":"d2","by":"c1","detail":"hits 34"},
+{"t":359.0,"event":"damage","object":"c2","by":"e1","detail":"hits 9"},
+{"t":365.0,"event":"removed_after_hits","object":"c2","by":"e1","confidence":"low"}],
+"telemetry_summary":{
+"c1":{"max_g":4.9,"min_ias_ms":95,"alt_m":[4800,5300],"energy_loss_m":420}},
+"flags":["escort contact came from above; c2 had no warning in the recording","bomber d1 left the area unscathed"],
+"unknown":["fuel and ammunition remaining","damage state of any aircraft (only hit events are recorded)","kill confirmation (the recording has no kill event)","pilot intent and radio calls","gun-line aim error of each shot"]
+}

@@ -1,0 +1,3246 @@
+{
+  "version": 1,
+  "settings": {
+    "engine": "Fairy-Stockfish",
+    "variant": "kramnik",
+    "threads": 1,
+    "hash_mb": 32,
+    "nodes": 50000,
+    "pv_plies": 6
+  },
+  "event": "Kramnik Chess Variant",
+  "site": "game_a",
+  "date": "????.??.??",
+  "white": "Corpus White",
+  "black": "Corpus Black",
+  "result": "*",
+  "plies": 40,
+  "evals": [
+    67,
+    45,
+    127,
+    14,
+    129,
+    -52,
+    -44,
+    -137,
+    380,
+    -192,
+    218,
+    -1253,
+    730,
+    -660,
+    738,
+    261,
+    578,
+    98,
+    507,
+    -1454,
+    -957,
+    -1430,
+    -738,
+    -1581,
+    -730,
+    -2031,
+    -877,
+    -1707,
+    -742,
+    -1440,
+    -326,
+    -1448,
+    -280,
+    -961,
+    -627,
+    -992,
+    -54,
+    -394,
+    1186,
+    -843,
+    -811
+  ],
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "side": "white",
+      "san": "e3",
+      "uci": "e2e3",
+      "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+      "eval_before": 67,
+      "eval_after": 45,
+      "loss": 22,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "g1f3",
+      "best_move_san": "Nf3",
+      "pv_uci": [
+        "g1f3",
+        "d7d5"
+      ],
+      "pv_san": [
+        "Nf3",
+        "d5"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "side": "black",
+      "san": "h6",
+      "uci": "h7h6",
+      "fen_before": "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b - - 0 1",
+      "eval_before": 45,
+      "eval_after": 127,
+      "loss": 82,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "d7d5",
+      "best_move_san": "d5",
+      "pv_uci": [
+        "d7d5",
+        "g1f3",
+        "c7c6",
+        "d2d4",
+        "e7e6",
+        "c2c4"
+      ],
+      "pv_san": [
+        "d5",
+        "Nf3",
+        "c6",
+        "d4",
+        "e6",
+        "c4"
+      ],
+      "recommended": {
+        "san": "d5",
+        "line_san": [
+          "d5",
+          "Nf3",
+          "c6",
+          "d4",
+          "e6",
+          "c4"
+        ]
+      },
+      "turning_point": false
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "side": "white",
+      "san": "b3",
+      "uci": "b2b3",
+      "fen_before": "rnbqkbnr/ppppppp1/7p/8/8/4P3/PPPP1PPP/RNBQKBNR w - - 0 2",
+      "eval_before": 127,
+      "eval_after": 14,
+      "loss": 113,
+      "class": "mistake",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "d2d4",
+      "best_move_san": "d4",
+      "pv_uci": [
+        "d2d4",
+        "h6h5"
+      ],
+      "pv_san": [
+        "d4",
+        "h5"
+      ],
+      "recommended": {
+        "san": "d4",
+        "line_san": [
+          "d4",
+          "h5"
+        ]
+      },
+      "turning_point": false
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "side": "black",
+      "san": "Rh7",
+      "uci": "h8h7",
+      "fen_before": "rnbqkbnr/ppppppp1/7p/8/8/1P2P3/P1PP1PPP/RNBQKBNR b - - 0 2",
+      "eval_before": 14,
+      "eval_after": 129,
+      "loss": 115,
+      "class": "mistake",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "e7e5",
+      "best_move_san": "e5",
+      "pv_uci": [
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4"
+      ],
+      "pv_san": [
+        "e5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "exd4",
+        "Nxd4"
+      ],
+      "recommended": {
+        "san": "e5",
+        "line_san": [
+          "e5",
+          "Nf3",
+          "Nc6",
+          "d4",
+          "exd4",
+          "Nxd4"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 2...Rh7 Black has not yet developed the knight on b8, the knight on g8, the bishop on c8, the bishop on f8; they still stand on the first rank.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "knight",
+            "bishop",
+            "b8",
+            "g8",
+            "c8",
+            "f8"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "side": "white",
+      "san": "Nxd2",
+      "uci": "b1d2",
+      "fen_before": "rnbqkbn1/pppppppr/7p/8/8/1P2P3/P1PP1PPP/RNBQKBNR w - - 1 3",
+      "eval_before": 129,
+      "eval_after": -52,
+      "loss": 181,
+      "class": "mistake",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": 0,
+      "material_after": -1,
+      "material_swing": -1,
+      "best_move_uci": "h2h4",
+      "best_move_san": "h4",
+      "pv_uci": [
+        "h2h4",
+        "g8f6",
+        "d2d4",
+        "g7g6",
+        "c2c4",
+        "e7e6"
+      ],
+      "pv_san": [
+        "h4",
+        "Nf6",
+        "d4",
+        "g6",
+        "c4",
+        "e6"
+      ],
+      "recommended": {
+        "san": "h4",
+        "line_san": [
+          "h4",
+          "Nf6",
+          "d4",
+          "g6",
+          "c4",
+          "e6"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 3.Nxd2 the white king on e1 has the half-open d-file beside it; no Black piece aims at the squares around it yet.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety",
+            "e1"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "3.Nxd2 captures its own pawn on d2; it opens no line for another piece.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "side": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen_before": "rnbqkbn1/pppppppr/7p/8/8/1P2P3/P1PN1PPP/R1BQKBNR b - - 0 3",
+      "eval_before": -52,
+      "eval_after": -44,
+      "loss": 8,
+      "class": "good",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "b8c6",
+      "best_move_san": "Nc6",
+      "pv_uci": [
+        "b8c6",
+        "c1b2",
+        "g8f6",
+        "h2h4",
+        "e7e5",
+        "f1d3"
+      ],
+      "pv_san": [
+        "Nc6",
+        "Bb2",
+        "Nf6",
+        "h4",
+        "e5",
+        "Bd3"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "side": "white",
+      "san": "c3",
+      "uci": "c2c3",
+      "fen_before": "rnbqkb2/pppppppr/5n1p/8/8/1P2P3/P1PN1PPP/R1BQKBNR w - - 1 4",
+      "eval_before": -44,
+      "eval_after": -137,
+      "loss": 93,
+      "class": "inaccuracy",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "h2h4",
+      "best_move_san": "h4",
+      "pv_uci": [
+        "h2h4",
+        "e7e5",
+        "c2c4",
+        "d7d6",
+        "d1c2",
+        "b8c6"
+      ],
+      "pv_san": [
+        "h4",
+        "e5",
+        "c4",
+        "d6",
+        "Qc2",
+        "Nc6"
+      ],
+      "recommended": {
+        "san": "h4",
+        "line_san": [
+          "h4",
+          "e5",
+          "c4",
+          "d6",
+          "Qc2",
+          "Nc6"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 4.c3 White has not yet developed the knight on g1, the bishop on c1, the bishop on f1; they still stand on the first rank.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "knight",
+            "bishop",
+            "g1",
+            "c1",
+            "f1"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "side": "black",
+      "san": "Ng4",
+      "uci": "f6g4",
+      "fen_before": "rnbqkb2/pppppppr/5n1p/8/8/1PP1P3/P2N1PPP/R1BQKBNR b - - 0 4",
+      "eval_before": -137,
+      "eval_after": 380,
+      "loss": 517,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "b8c6",
+      "best_move_san": "Nc6",
+      "pv_uci": [
+        "b8c6",
+        "b3b4"
+      ],
+      "pv_san": [
+        "Nc6",
+        "b4"
+      ],
+      "recommended": {
+        "san": "Nc6",
+        "line_san": [
+          "Nc6",
+          "b4"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 4...Ng4 the knight on g4 is attacked once by a queen at the least, and nothing defends it. In the engine's reply line 5.Qxg4 d5 6.Qd1 g6 7.Ndf3 c6 White wins a knight and White is ahead by material worth two pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "knight",
+            "queen"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "side": "white",
+      "san": "Nh3",
+      "uci": "g1h3",
+      "fen_before": "rnbqkb2/pppppppr/7p/8/6n1/1PP1P3/P2N1PPP/R1BQKBNR w - - 1 5",
+      "eval_before": 380,
+      "eval_after": -192,
+      "loss": 572,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "d1g4",
+      "best_move_san": "Qxg4",
+      "pv_uci": [
+        "d1g4",
+        "d7d5",
+        "g4d1",
+        "g7g6",
+        "d2f3",
+        "c7c6"
+      ],
+      "pv_san": [
+        "Qxg4",
+        "d5",
+        "Qd1",
+        "g6",
+        "Ndf3",
+        "c6"
+      ],
+      "recommended": {
+        "san": "Qxg4",
+        "line_san": [
+          "Qxg4",
+          "d5",
+          "Qd1",
+          "g6",
+          "Ndf3",
+          "c6"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 5.Qxg4 d5 6.Qd1 g6 7.Ndf3 c6 White wins a knight; at the end of the line White is ahead by material worth two pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "knight"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "side": "black",
+      "san": "Nxe3",
+      "uci": "g4e3",
+      "fen_before": "rnbqkb2/pppppppr/7p/8/6n1/1PP1P2N/P2N1PPP/R1BQKB1R b - - 2 5",
+      "eval_before": -192,
+      "eval_after": 218,
+      "loss": 410,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "capture"
+      ],
+      "material_before": -1,
+      "material_after": -2,
+      "material_swing": 1,
+      "best_move_uci": "g4f6",
+      "best_move_san": "Nf6",
+      "pv_uci": [
+        "g4f6",
+        "d1c2",
+        "d7d5",
+        "c3c4",
+        "b8c6",
+        "c1b2"
+      ],
+      "pv_san": [
+        "Nf6",
+        "Qc2",
+        "d5",
+        "c4",
+        "Nc6",
+        "Bb2"
+      ],
+      "recommended": {
+        "san": "Nf6",
+        "line_san": [
+          "Nf6",
+          "Qc2",
+          "d5",
+          "c4",
+          "Nc6",
+          "Bb2"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 5...Nxe3 the knight on e3 is attacked once by a pawn at the least, and nothing defends it. In the engine's reply line 6.fxe3 Nc6 7.Nf2 g6 8.Bb5 a6 White wins a knight and White is ahead by material worth one pawn.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "knight",
+            "pawn"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "side": "white",
+      "san": "Bxg2",
+      "uci": "f1g2",
+      "fen_before": "rnbqkb2/pppppppr/7p/8/8/1PP1n2N/P2N1PPP/R1BQKB1R w - - 0 6",
+      "eval_before": 218,
+      "eval_after": -1253,
+      "loss": 1218,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": -2,
+      "material_after": -3,
+      "material_swing": -1,
+      "best_move_uci": "f2e3",
+      "best_move_san": "fxe3",
+      "pv_uci": [
+        "f2e3",
+        "b8c6",
+        "h3f2",
+        "g7g6",
+        "f1b5",
+        "a7a6"
+      ],
+      "pv_san": [
+        "fxe3",
+        "Nc6",
+        "Nf2",
+        "g6",
+        "Bb5",
+        "a6"
+      ],
+      "recommended": {
+        "san": "fxe3",
+        "line_san": [
+          "fxe3",
+          "Nc6",
+          "Nf2",
+          "g6",
+          "Bb5",
+          "a6"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 6.Bxg2 the queen on d1 is attacked once by a knight at the least, and it is defended only once, and the weakest attacker is cheaper than the piece. After 6.Bxg2 the bishop on g2 is attacked once by a knight at the least, and nothing defends it. In the engine's reply line 6...Nxd1 7.Kxd1 d5 8.Ba3 d4 9.Bb2 Black wins a queen and Black is ahead by material worth nine pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "queen",
+            "knight",
+            "bishop",
+            "d1"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "6.Bxg2 captures its own pawn on g2; it opens no line for another piece.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 6.fxe3 Nc6 7.Nf2 g6 8.Bb5 a6 White wins a knight; at the end of the line White is ahead by material worth one pawn.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "knight"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "side": "black",
+      "san": "Qxc8",
+      "uci": "d8c8",
+      "fen_before": "rnbqkb2/pppppppr/7p/8/8/1PP1n2N/P2N1PBP/R1BQK2R b - - 0 6",
+      "eval_before": -1253,
+      "eval_after": 730,
+      "loss": 1730,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture",
+        "material-swing"
+      ],
+      "material_before": -3,
+      "material_after": 0,
+      "material_swing": -3,
+      "best_move_uci": "e3d1",
+      "best_move_san": "Nxd1",
+      "pv_uci": [
+        "e3d1",
+        "e1d1",
+        "d7d5",
+        "c1a3",
+        "d5d4",
+        "a3b2"
+      ],
+      "pv_san": [
+        "Nxd1",
+        "Kxd1",
+        "d5",
+        "Ba3",
+        "d4",
+        "Bb2"
+      ],
+      "recommended": {
+        "san": "Nxd1",
+        "line_san": [
+          "Nxd1",
+          "Kxd1",
+          "d5",
+          "Ba3",
+          "d4",
+          "Bb2"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 6...Qxc8 the knight on e3 is attacked once by a pawn at the least, and nothing defends it. In the engine's reply line 7.fxe3 d5 8.Rf1 g6 9.Qf3 Nd7 White wins a knight and White is ahead by material worth three pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "knight",
+            "pawn"
+          ]
+        },
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 6...Qxc8 Black has not yet developed the knight on b8, the bishop on f8; they still stand on the first rank, while the queen has already moved.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "knight",
+            "bishop",
+            "b8",
+            "f8"
+          ]
+        },
+        {
+          "kind": "pawn-break",
+          "concept": "pawn_breaks",
+          "text": "The engine's line 6...Nxd1 7.Kxd1 d5 8.Ba3 d4 9.Bb2 has the pawn break d4, which strikes at the pawn on c3.",
+          "anchors": [
+            "break",
+            "strikes",
+            "strike",
+            "undermine",
+            "challenge",
+            "challenges",
+            "c3"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "6...Qxc8 captures its own bishop on c8: it removes its own bishop from the board, and it gives the king more escape squares.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "bishop"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 6...Nxd1 7.Kxd1 d5 8.Ba3 d4 9.Bb2 Black wins a queen; at the end of the line Black is ahead by material worth nine pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "queen"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "side": "white",
+      "san": "Be4",
+      "uci": "g2e4",
+      "fen_before": "rnq1kb2/pppppppr/7p/8/8/1PP1n2N/P2N1PBP/R1BQK2R w - - 0 7",
+      "eval_before": 730,
+      "eval_after": -660,
+      "loss": 1390,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": 0,
+      "material_after": 0,
+      "material_swing": 0,
+      "best_move_uci": "f2e3",
+      "best_move_san": "fxe3",
+      "pv_uci": [
+        "f2e3",
+        "d7d5",
+        "h1f1",
+        "g7g6",
+        "d1f3",
+        "b8d7"
+      ],
+      "pv_san": [
+        "fxe3",
+        "d5",
+        "Rf1",
+        "g6",
+        "Qf3",
+        "Nd7"
+      ],
+      "recommended": {
+        "san": "fxe3",
+        "line_san": [
+          "fxe3",
+          "d5",
+          "Rf1",
+          "g6",
+          "Qf3",
+          "Nd7"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 7.Be4 the queen on d1 is attacked once by a knight at the least, and it is defended only once, and the weakest attacker is cheaper than the piece. In the engine's reply line 7...Nxd1 8.Bxh7 Black wins a queen and Black is ahead by material worth four pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "queen",
+            "knight",
+            "d1"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 7.fxe3 d5 8.Rf1 g6 9.Qf3 Nd7 White wins a knight; at the end of the line White is ahead by material worth three pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "knight"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "side": "black",
+      "san": "Rxa7",
+      "uci": "a8a7",
+      "fen_before": "rnq1kb2/pppppppr/7p/8/4B3/1PP1n2N/P2N1P1P/R1BQK2R b - - 1 7",
+      "eval_before": -660,
+      "eval_after": 738,
+      "loss": 1398,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": 0,
+      "material_after": 1,
+      "material_swing": -1,
+      "best_move_uci": "e3d1",
+      "best_move_san": "Nxd1",
+      "pv_uci": [
+        "e3d1",
+        "e4h7"
+      ],
+      "pv_san": [
+        "Nxd1",
+        "Bxh7"
+      ],
+      "recommended": {
+        "san": "Nxd1",
+        "line_san": [
+          "Nxd1",
+          "Bxh7"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 7...Rxa7 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 7...Rxa7 the knight on e3 is attacked once by a pawn at the least, and nothing defends it. In the engine's reply line 8.Qe2 g6 9.Qxe3 b6 10.Nf4 Kd8 White wins a knight and White is ahead by material worth four pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "pawn",
+            "h7"
+          ]
+        },
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 7...Rxa7 Black has not yet developed the knight on b8, the bishop on f8; they still stand on the first rank.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "knight",
+            "bishop",
+            "b8",
+            "f8"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "7...Rxa7 captures its own pawn on a7: the rook now reaches many more squares.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn",
+            "rook"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 7...Nxd1 8.Bxh7 Black wins a queen; at the end of the line Black is ahead by material worth four pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "queen"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "side": "white",
+      "san": "Qxd2",
+      "uci": "d1d2",
+      "fen_before": "1nq1kb2/rppppppr/7p/8/4B3/1PP1n2N/P2N1P1P/R1BQK2R w - - 0 8",
+      "eval_before": 738,
+      "eval_after": 261,
+      "loss": 477,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture",
+        "material-swing"
+      ],
+      "material_before": 1,
+      "material_after": -2,
+      "material_swing": -3,
+      "best_move_uci": "d1e2",
+      "best_move_san": "Qe2",
+      "pv_uci": [
+        "d1e2",
+        "g7g6",
+        "e2e3",
+        "b7b6",
+        "h3f4",
+        "e8d8"
+      ],
+      "pv_san": [
+        "Qe2",
+        "g6",
+        "Qxe3",
+        "b6",
+        "Nf4",
+        "Kd8"
+      ],
+      "recommended": {
+        "san": "Qe2",
+        "line_san": [
+          "Qe2",
+          "g6",
+          "Qxe3",
+          "b6",
+          "Nf4",
+          "Kd8"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 8.Qxd2 White has not yet developed the bishop on c1; they still stand on the first rank, while the queen has already moved.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "bishop",
+            "c1"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "8.Qxd2 captures its own knight on d2: it removes its own knight from the board, so White is now behind in material, and the queen now reaches many more squares.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "knight",
+            "queen"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 8.Qe2 g6 9.Qxe3 b6 10.Nf4 Kd8 White wins a knight; at the end of the line White is ahead by material worth four pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "knight"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "side": "black",
+      "san": "Bxg7",
+      "uci": "f8g7",
+      "fen_before": "1nq1kb2/rppppppr/7p/8/4B3/1PP1n2N/P2Q1P1P/R1B1K2R b - - 0 8",
+      "eval_before": 261,
+      "eval_after": 578,
+      "loss": 317,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": -2,
+      "material_after": -1,
+      "material_swing": -1,
+      "best_move_uci": "e3f5",
+      "best_move_san": "Nf5",
+      "pv_uci": [
+        "e3f5",
+        "e4f5",
+        "g7g6",
+        "f5c2",
+        "d7d6",
+        "h3f4"
+      ],
+      "pv_san": [
+        "Nf5",
+        "Bxf5",
+        "g6",
+        "Bc2",
+        "d6",
+        "Nf4"
+      ],
+      "recommended": {
+        "san": "Nf5",
+        "line_san": [
+          "Nf5",
+          "Bxf5",
+          "g6",
+          "Bc2",
+          "d6",
+          "Nf4"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 8...Bxg7 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 8...Bxg7 the knight on e3 is attacked twice by a pawn at the least, and nothing defends it. In the engine's reply line 9.Qxe3 Rh8 10.Rg1 Bf6 11.Nf4 Kd8 White wins a knight and White is ahead by material worth two pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "pawn",
+            "h7"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "8...Bxg7 captures its own pawn on g7: it gives the king more escape squares, and the bishop now reaches many more squares.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn",
+            "bishop"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "side": "white",
+      "san": "Bd3",
+      "uci": "e4d3",
+      "fen_before": "1nq1k3/rpppppbr/7p/8/4B3/1PP1n2N/P2Q1P1P/R1B1K2R w - - 0 9",
+      "eval_before": 578,
+      "eval_after": 98,
+      "loss": 480,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "d2e3",
+      "best_move_san": "Qxe3",
+      "pv_uci": [
+        "d2e3",
+        "h7h8",
+        "h1g1",
+        "g7f6",
+        "h3f4",
+        "e8d8"
+      ],
+      "pv_san": [
+        "Qxe3",
+        "Rh8",
+        "Rg1",
+        "Bf6",
+        "Nf4",
+        "Kd8"
+      ],
+      "recommended": {
+        "san": "Qxe3",
+        "line_san": [
+          "Qxe3",
+          "Rh8",
+          "Rg1",
+          "Bf6",
+          "Nf4",
+          "Kd8"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "blocked",
+          "concept": "piece_activity",
+          "text": "9.Bd3 cramps the queen on d2: most of its squares are gone.",
+          "anchors": [
+            "blocks",
+            "blocked",
+            "cramps",
+            "shuts",
+            "trapped",
+            "mobility",
+            "stuck",
+            "queen"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 9.Qxe3 Rh8 10.Rg1 Bf6 11.Nf4 Kd8 White wins a knight; at the end of the line White is ahead by material worth two pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "knight"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "side": "black",
+      "san": "Nd1",
+      "uci": "e3d1",
+      "fen_before": "1nq1k3/rpppppbr/7p/8/8/1PPBn2N/P2Q1P1P/R1B1K2R b - - 1 9",
+      "eval_before": 98,
+      "eval_after": 507,
+      "loss": 409,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [],
+      "material_before": -1,
+      "material_after": -1,
+      "material_swing": 0,
+      "best_move_uci": "e3g2",
+      "best_move_san": "Ng2+",
+      "pv_uci": [
+        "e3g2",
+        "e1f1",
+        "h7h6",
+        "h1g1",
+        "h6h3",
+        "g1g2"
+      ],
+      "pv_san": [
+        "Ng2+",
+        "Kf1",
+        "Rxh6",
+        "Rg1",
+        "Rxh3",
+        "Rxg2"
+      ],
+      "recommended": {
+        "san": "Ng2+",
+        "line_san": [
+          "Ng2+",
+          "Kf1",
+          "Rxh6",
+          "Rg1",
+          "Rxh3",
+          "Rxg2"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 9...Nd1 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 9...Nd1 the knight on d1 is attacked twice by a queen at the least, and nothing defends it. In the engine's reply line 10.Kxd1 White wins a knight and White is ahead by material worth two pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "queen",
+            "h7"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "side": "white",
+      "san": "Kxd2",
+      "uci": "e1d2",
+      "fen_before": "1nq1k3/rpppppbr/7p/8/8/1PPB3N/P2Q1P1P/R1BnK2R w - - 2 10",
+      "eval_before": 507,
+      "eval_after": -1454,
+      "loss": 1507,
+      "class": "blunder",
+      "decided": false,
+      "phase": "opening",
+      "themes": [
+        "self-capture",
+        "material-swing"
+      ],
+      "material_before": -1,
+      "material_after": -10,
+      "material_swing": -9,
+      "best_move_uci": "e1d1",
+      "best_move_san": "Kxd1",
+      "pv_uci": [
+        "e1d1"
+      ],
+      "pv_san": [
+        "Kxd1"
+      ],
+      "recommended": {
+        "san": "Kxd1",
+        "line_san": [
+          "Kxd1"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 10.Kxd2 White has not yet developed the bishop on c1; they still stand on the first rank.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "bishop",
+            "c1"
+          ]
+        },
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 10.Kxd2 the white king on d2 has the half-open d-file and the half-open e-file and the open diagonal d2-g5 beside it; two Black pieces aim at the squares around it, and five of its own pieces guard them.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "10.Kxd2 captures its own queen on d2: it removes its own queen from the board, so White is now behind in material, and it opens the rank for the rook on h1, and it gives the king more escape squares.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "queen",
+            "rook",
+            "h1"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 10.Kxd1 White wins a knight; at the end of the line White is ahead by material worth two pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "knight"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "side": "black",
+      "san": "Ra5",
+      "uci": "a7a5",
+      "fen_before": "1nq1k3/rpppppbr/7p/8/8/1PPB3N/P2K1P1P/R1Bn3R b - - 0 10",
+      "eval_before": -1454,
+      "eval_after": -957,
+      "loss": 43,
+      "class": "good",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -10,
+      "material_after": -10,
+      "material_swing": 0,
+      "best_move_uci": "g7c3",
+      "best_move_san": "Bxc3+",
+      "pv_uci": [
+        "g7c3",
+        "d2d1",
+        "c8b7",
+        "h1g1",
+        "b7f3",
+        "d3e2"
+      ],
+      "pv_san": [
+        "Bxc3+",
+        "Kxd1",
+        "Qxb7",
+        "Rg1",
+        "Qf3+",
+        "Be2"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "side": "white",
+      "san": "Kc2",
+      "uci": "d2c2",
+      "fen_before": "1nq1k3/1pppppbr/7p/r7/8/1PPB3N/P2K1P1P/R1Bn3R w - - 1 11",
+      "eval_before": -957,
+      "eval_after": -1430,
+      "loss": 43,
+      "class": "good",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -10,
+      "material_after": -10,
+      "material_swing": 0,
+      "best_move_uci": "h1d1",
+      "best_move_san": "Rxd1",
+      "pv_uci": [
+        "h1d1",
+        "h7h6",
+        "h3f4",
+        "h6h2",
+        "f4e2",
+        "b8c6"
+      ],
+      "pv_san": [
+        "Rxd1",
+        "Rxh6",
+        "Nf4",
+        "Rxh2",
+        "Ne2",
+        "Nc6"
+      ],
+      "recommended": null,
+      "turning_point": false
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "side": "black",
+      "san": "Rb5",
+      "uci": "a5b5",
+      "fen_before": "1nq1k3/1pppppbr/7p/r7/8/1PPB3N/P1K2P1P/R1Bn3R b - - 2 11",
+      "eval_before": -1430,
+      "eval_after": -738,
+      "loss": 262,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -10,
+      "material_after": -10,
+      "material_swing": 0,
+      "best_move_uci": "d1c3",
+      "best_move_san": "Nxc3",
+      "pv_uci": [
+        "d1c3",
+        "d3h7",
+        "c8c7",
+        "c1b2",
+        "c3e4",
+        "c2d3"
+      ],
+      "pv_san": [
+        "Nxc3",
+        "Bxh7",
+        "Qxc7",
+        "Bb2",
+        "Ne4+",
+        "Kd3"
+      ],
+      "recommended": {
+        "san": "Nxc3",
+        "line_san": [
+          "Nxc3",
+          "Bxh7",
+          "Qxc7",
+          "Bb2",
+          "Ne4+",
+          "Kd3"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 11...Rb5 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 11...Rb5 the rook on b5 is attacked once by a bishop at the least, and nothing defends it. In the engine's reply line 12.Rxd1 Rc5 13.Bxh7 Rxc3+ 14.Kb1 Rxh3 White wins a rook and Black is ahead by material worth six pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "h7"
+          ]
+        },
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 11...Rb5 Black has not yet developed the knight on b8; they still stand on the first rank.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "knight",
+            "b8"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "side": "white",
+      "san": "Rxa2",
+      "uci": "a1a2",
+      "fen_before": "1nq1k3/1pppppbr/7p/1r6/8/1PPB3N/P1K2P1P/R1Bn3R w - - 3 12",
+      "eval_before": -738,
+      "eval_after": -1581,
+      "loss": 262,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": -10,
+      "material_after": -11,
+      "material_swing": -1,
+      "best_move_uci": "h1d1",
+      "best_move_san": "Rxd1",
+      "pv_uci": [
+        "h1d1",
+        "b5c5",
+        "d3h7",
+        "c5c3",
+        "c2b1",
+        "c3h3"
+      ],
+      "pv_san": [
+        "Rxd1",
+        "Rc5",
+        "Bxh7",
+        "Rxc3+",
+        "Kb1",
+        "Rxh3"
+      ],
+      "recommended": {
+        "san": "Rxd1",
+        "line_san": [
+          "Rxd1",
+          "Rc5",
+          "Bxh7",
+          "Rxc3+",
+          "Kb1",
+          "Rxh3"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "threat",
+          "concept": "opponent_threats",
+          "text": "After 12.Rxa2 the opponent has a strong reply. In the engine's reply line 12...Nxc3 13.Bxb5 Nxa2 14.Re1 Nb4+ 15.Kd2 Black wins a rook and Black is ahead by material worth more than ten pawns.",
+          "anchors": [
+            "threat",
+            "threatens",
+            "reply",
+            "wins",
+            "rook"
+          ]
+        },
+        {
+          "kind": "undeveloped",
+          "concept": "development",
+          "text": "After 12.Rxa2 White has not yet developed the bishop on c1; they still stand on the first rank.",
+          "anchors": [
+            "undeveloped",
+            "develop",
+            "developed",
+            "development",
+            "bishop",
+            "c1"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "12.Rxa2 captures its own pawn on a2: the rook now reaches many more squares.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn",
+            "rook"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 12.Rxd1 Rc5 13.Bxh7 Rxc3+ 14.Kb1 Rxh3 White wins a rook; at the end of the line Black is ahead by material worth six pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "rook"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "side": "black",
+      "san": "d6",
+      "uci": "d7d6",
+      "fen_before": "1nq1k3/1pppppbr/7p/1r6/8/1PPB3N/R1K2P1P/2Bn3R b - - 0 12",
+      "eval_before": -1581,
+      "eval_after": -730,
+      "loss": 270,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -11,
+      "material_after": -11,
+      "material_swing": 0,
+      "best_move_uci": "d1c3",
+      "best_move_san": "Nxc3",
+      "pv_uci": [
+        "d1c3",
+        "d3b5",
+        "c3a2",
+        "h1e1",
+        "a2b4",
+        "c2d2"
+      ],
+      "pv_san": [
+        "Nxc3",
+        "Bxb5",
+        "Nxa2",
+        "Re1",
+        "Nb4+",
+        "Kd2"
+      ],
+      "recommended": {
+        "san": "Nxc3",
+        "line_san": [
+          "Nxc3",
+          "Bxb5",
+          "Nxa2",
+          "Re1",
+          "Nb4+",
+          "Kd2"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 12...d6 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 12...d6 the rook on b5 is attacked once by a bishop at the least, and nothing defends it. In the engine's reply line 13.Bxb5+ c6 14.Bd3 Nxc3 15.Ra8 f5 White wins a rook and Black is ahead by material worth seven pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "h7",
+            "b5"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 12...Nxc3 13.Bxb5 Nxa2 14.Re1 Nb4+ 15.Kd2 Black wins a rook; at the end of the line Black is ahead by material worth more than ten pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "rook"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "side": "white",
+      "san": "Be4",
+      "uci": "d3e4",
+      "fen_before": "1nq1k3/1pp1ppbr/3p3p/1r6/8/1PPB3N/R1K2P1P/2Bn3R w - - 0 13",
+      "eval_before": -730,
+      "eval_after": -2031,
+      "loss": 270,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -11,
+      "material_after": -11,
+      "material_swing": 0,
+      "best_move_uci": "d3b5",
+      "best_move_san": "Bxb5+",
+      "pv_uci": [
+        "d3b5",
+        "c7c6",
+        "b5d3",
+        "d1c3",
+        "a2a8",
+        "f7f5"
+      ],
+      "pv_san": [
+        "Bxb5+",
+        "c6",
+        "Bd3",
+        "Nxc3",
+        "Ra8",
+        "f5"
+      ],
+      "recommended": {
+        "san": "Bxb5+",
+        "line_san": [
+          "Bxb5+",
+          "c6",
+          "Bd3",
+          "Nxc3",
+          "Ra8",
+          "f5"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 13.Be4 the knight on h3 is attacked once by a queen at the least, and nothing defends it. In the engine's reply line 13...Nxc3 14.Bd3 Black wins a pawn and Black is ahead by material worth more than ten pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "knight",
+            "queen",
+            "pawn",
+            "h3"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 13.Bxb5+ c6 14.Bd3 Nxc3 15.Ra8 f5 White wins a rook; at the end of the line Black is ahead by material worth seven pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "rook"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "side": "black",
+      "san": "Nb2",
+      "uci": "d1b2",
+      "fen_before": "1nq1k3/1pp1ppbr/3p3p/1r6/4B3/1PP4N/R1K2P1P/2Bn3R b - - 1 13",
+      "eval_before": -2031,
+      "eval_after": -877,
+      "loss": 123,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -11,
+      "material_after": -11,
+      "material_swing": 0,
+      "best_move_uci": "d1c3",
+      "best_move_san": "Nxc3",
+      "pv_uci": [
+        "d1c3",
+        "e4d3"
+      ],
+      "pv_san": [
+        "Nxc3",
+        "Bd3"
+      ],
+      "recommended": {
+        "san": "Nxc3",
+        "line_san": [
+          "Nxc3",
+          "Bd3"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 13...Nb2 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 13...Nb2 the knight on b2 is attacked three times by a bishop at the least, and nothing defends it. In the engine's reply line 14.Bxh7 Qxh3 15.Bxb2 Qf3 16.Bd3 Qxf2+ White wins a rook and Black is ahead by material worth seven pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "h7"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 13...Nxc3 14.Bd3 Black wins a pawn; at the end of the line Black is ahead by material worth more than ten pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "pawn"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 27,
+      "move_number": 14,
+      "side": "white",
+      "san": "Rg1",
+      "uci": "h1g1",
+      "fen_before": "1nq1k3/1pp1ppbr/3p3p/1r6/4B3/1PP4N/RnK2P1P/2B4R w - - 2 14",
+      "eval_before": -877,
+      "eval_after": -1707,
+      "loss": 123,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -11,
+      "material_after": -11,
+      "material_swing": 0,
+      "best_move_uci": "e4h7",
+      "best_move_san": "Bxh7",
+      "pv_uci": [
+        "e4h7",
+        "c8h3",
+        "c1b2",
+        "h3f3",
+        "h7d3",
+        "f3f2"
+      ],
+      "pv_san": [
+        "Bxh7",
+        "Qxh3",
+        "Bxb2",
+        "Qf3",
+        "Bd3",
+        "Qxf2+"
+      ],
+      "recommended": {
+        "san": "Bxh7",
+        "line_san": [
+          "Bxh7",
+          "Qxh3",
+          "Bxb2",
+          "Qf3",
+          "Bd3",
+          "Qxf2+"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 14.Rg1 the knight on h3 is attacked once by a queen at the least, and nothing defends it.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "knight",
+            "queen",
+            "h3"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 14.Bxh7 Qxh3 15.Bxb2 Qf3 16.Bd3 Qxf2+ White wins a rook; at the end of the line Black is ahead by material worth seven pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "rook"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 28,
+      "move_number": 14,
+      "side": "black",
+      "san": "Bxh6",
+      "uci": "g7h6",
+      "fen_before": "1nq1k3/1pp1ppbr/3p3p/1r6/4B3/1PP4N/RnK2P1P/2B3R1 b - - 3 14",
+      "eval_before": -1707,
+      "eval_after": -742,
+      "loss": 258,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": -11,
+      "material_after": -10,
+      "material_swing": -1,
+      "best_move_uci": "c8e6",
+      "best_move_san": "Qe6",
+      "pv_uci": [
+        "c8e6",
+        "e4h7"
+      ],
+      "pv_san": [
+        "Qe6",
+        "Bxh7"
+      ],
+      "recommended": {
+        "san": "Qe6",
+        "line_san": [
+          "Qe6",
+          "Bxh7"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 14...Bxh6 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. After 14...Bxh6 the knight on b2 is attacked three times by a bishop at the least, and nothing defends it. In the engine's reply line 15.Bxh7 Qxh3 White wins a rook and Black is ahead by material worth eight pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "h7",
+            "b2"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "14...Bxh6 captures its own pawn on h6; it opens no line for another piece.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 29,
+      "move_number": 15,
+      "side": "white",
+      "san": "Rg3",
+      "uci": "g1g3",
+      "fen_before": "1nq1k3/1pp1pp1r/3p3b/1r6/4B3/1PP4N/RnK2P1P/2B3R1 w - - 0 15",
+      "eval_before": -742,
+      "eval_after": -1440,
+      "loss": 258,
+      "class": "mistake",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -10,
+      "material_after": -10,
+      "material_swing": 0,
+      "best_move_uci": "e4h7",
+      "best_move_san": "Bxh7",
+      "pv_uci": [
+        "e4h7",
+        "c8h3"
+      ],
+      "pv_san": [
+        "Bxh7",
+        "Qxh3"
+      ],
+      "recommended": {
+        "san": "Bxh7",
+        "line_san": [
+          "Bxh7",
+          "Qxh3"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 15.Bxh7 Qxh3 White wins a rook; at the end of the line Black is ahead by material worth eight pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "rook"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 30,
+      "move_number": 15,
+      "side": "black",
+      "san": "Rxb7",
+      "uci": "b5b7",
+      "fen_before": "1nq1k3/1pp1pp1r/3p3b/1r6/4B3/1PP3RN/RnK2P1P/2B5 b - - 1 15",
+      "eval_before": -1440,
+      "eval_after": -326,
+      "loss": 674,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "self-capture"
+      ],
+      "material_before": -10,
+      "material_after": -9,
+      "material_swing": -1,
+      "best_move_uci": "c8e6",
+      "best_move_san": "Qe6",
+      "pv_uci": [
+        "c8e6",
+        "c3c4"
+      ],
+      "pv_san": [
+        "Qe6",
+        "c4"
+      ],
+      "recommended": {
+        "san": "Qe6",
+        "line_san": [
+          "Qe6",
+          "c4"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 15...Rxb7 the rook on b7 is attacked once by a bishop at the least, and it is defended only once, and the weakest attacker is cheaper than the piece. After 15...Rxb7 the rook on h7 is attacked once by a bishop at the least, and nothing defends it. In the engine's reply line 16.Bxh6 Rh8 White wins a bishop and Black is ahead by material worth six pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "h7"
+          ]
+        },
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 15...Rxb7 the black king on e8 has the open diagonal e8-a4 beside it; no White piece aims at the squares around it yet.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety",
+            "e8"
+          ]
+        },
+        {
+          "kind": "self-capture",
+          "concept": "self_capture",
+          "text": "15...Rxb7 captures its own pawn on b7; it opens no line for another piece.",
+          "anchors": [
+            "self-capture",
+            "own",
+            "opens",
+            "opened",
+            "closes",
+            "file",
+            "diagonal",
+            "escape",
+            "material",
+            "removes",
+            "pawn"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 31,
+      "move_number": 16,
+      "side": "white",
+      "san": "Bc6+",
+      "uci": "e4c6",
+      "fen_before": "1nq1k3/1rp1pp1r/3p3b/8/4B3/1PP3RN/RnK2P1P/2B5 w - - 0 16",
+      "eval_before": -326,
+      "eval_after": -1448,
+      "loss": 674,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [
+        "check"
+      ],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "c1h6",
+      "best_move_san": "Bxh6",
+      "pv_uci": [
+        "c1h6",
+        "h7h8"
+      ],
+      "pv_san": [
+        "Bxh6",
+        "Rh8"
+      ],
+      "recommended": {
+        "san": "Bxh6",
+        "line_san": [
+          "Bxh6",
+          "Rh8"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 16.Bc6+ the bishop on c6 is attacked once by a knight at the least, and nothing defends it. In the engine's reply line 16...Nxc6 Black wins a bishop and Black is ahead by material worth more than ten pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "bishop",
+            "knight"
+          ]
+        },
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 16.Bc6+ the white king on c2 has the half-open d-file and the open diagonal c2-g6 beside it; three Black pieces aim at the squares around it, and three of its own pieces guard them.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety",
+            "c2"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 16.Bxh6 Rh8 White wins a bishop; at the end of the line Black is ahead by material worth six pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "bishop"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 32,
+      "move_number": 16,
+      "side": "black",
+      "san": "Nd7",
+      "uci": "b8d7",
+      "fen_before": "1nq1k3/1rp1pp1r/2Bp3b/8/8/1PP3RN/RnK2P1P/2B5 b - - 1 16",
+      "eval_before": -1448,
+      "eval_after": -280,
+      "loss": 720,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "b8c6",
+      "best_move_san": "Nxc6",
+      "pv_uci": [
+        "b8c6"
+      ],
+      "pv_san": [
+        "Nxc6"
+      ],
+      "recommended": {
+        "san": "Nxc6",
+        "line_san": [
+          "Nxc6"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 16...Nd7 the rook on b7 is attacked once by a bishop at the least, and it is defended only once, and the weakest attacker is cheaper than the piece. After 16...Nd7 the knight on b2 is attacked three times by a bishop at the least, and nothing defends it. In the engine's reply line 17.Bxh6 Qxc7 White wins a bishop and Black is ahead by material worth five pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "b7",
+            "b2"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 16...Nxc6 Black wins a bishop; at the end of the line Black is ahead by material worth more than ten pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "bishop"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 33,
+      "move_number": 17,
+      "side": "white",
+      "san": "Rg5",
+      "uci": "g3g5",
+      "fen_before": "2q1k3/1rpnpp1r/2Bp3b/8/8/1PP3RN/RnK2P1P/2B5 w - - 2 17",
+      "eval_before": -280,
+      "eval_after": -961,
+      "loss": 681,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "c1h6",
+      "best_move_san": "Bxh6",
+      "pv_uci": [
+        "c1h6",
+        "c8c7"
+      ],
+      "pv_san": [
+        "Bxh6",
+        "Qxc7"
+      ],
+      "recommended": {
+        "san": "Bxh6",
+        "line_san": [
+          "Bxh6",
+          "Qxc7"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 17.Rg5 the rook on g5 is attacked once by a bishop at the least, and it is defended only twice, and the weakest attacker is cheaper than the piece.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 17.Bxh6 Qxc7 White wins a bishop; at the end of the line Black is ahead by material worth five pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "bishop"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 34,
+      "move_number": 17,
+      "side": "black",
+      "san": "Rg7",
+      "uci": "h7g7",
+      "fen_before": "2q1k3/1rpnpp1r/2Bp3b/6R1/8/1PP4N/RnK2P1P/2B5 b - - 3 17",
+      "eval_before": -961,
+      "eval_after": -627,
+      "loss": 334,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "h6g5",
+      "best_move_san": "Bxg5",
+      "pv_uci": [
+        "h6g5",
+        "h3g5",
+        "h7h2",
+        "c1e3",
+        "b7b8",
+        "c2b2"
+      ],
+      "pv_san": [
+        "Bxg5",
+        "Nxg5",
+        "Rxh2",
+        "Be3",
+        "Rb8",
+        "Kxb2"
+      ],
+      "recommended": {
+        "san": "Bxg5",
+        "line_san": [
+          "Bxg5",
+          "Nxg5",
+          "Rxh2",
+          "Be3",
+          "Rb8",
+          "Kxb2"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 17...Rg7 the rook on b7 is attacked once by a bishop at the least, and it is defended only once, and the weakest attacker is cheaper than the piece. After 17...Rg7 the knight on b2 is attacked three times by a bishop at the least, and nothing defends it. In the engine's reply line 18.Rh5 Qxc7 White wins material and Black is ahead by material worth eight pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop",
+            "knight",
+            "b7",
+            "b2"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 35,
+      "move_number": 18,
+      "side": "white",
+      "san": "Rga5",
+      "uci": "g5a5",
+      "fen_before": "2q1k3/1rpnppr1/2Bp3b/6R1/8/1PP4N/RnK2P1P/2B5 w - - 4 18",
+      "eval_before": -627,
+      "eval_after": -992,
+      "loss": 365,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "g5h5",
+      "best_move_san": "Rh5",
+      "pv_uci": [
+        "g5h5",
+        "c8c7"
+      ],
+      "pv_san": [
+        "Rh5",
+        "Qxc7"
+      ],
+      "recommended": {
+        "san": "Rh5",
+        "line_san": [
+          "Rh5",
+          "Qxc7"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "blocked",
+          "concept": "piece_activity",
+          "text": "18.Rga5 cramps the rook on a2: most of its squares are gone.",
+          "anchors": [
+            "blocks",
+            "blocked",
+            "cramps",
+            "shuts",
+            "trapped",
+            "mobility",
+            "stuck",
+            "rook",
+            "a2"
+          ]
+        },
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 18.Rh5 Qxc7 White wins material; at the end of the line Black is ahead by material worth eight pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 36,
+      "move_number": 18,
+      "side": "black",
+      "san": "Rb5",
+      "uci": "b7b5",
+      "fen_before": "2q1k3/1rpnppr1/2Bp3b/R7/8/1PP4N/RnK2P1P/2B5 b - - 5 18",
+      "eval_before": -992,
+      "eval_after": -54,
+      "loss": 938,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "h6c1",
+      "best_move_san": "Bxc1",
+      "pv_uci": [
+        "h6c1",
+        "c2c1",
+        "b7b3",
+        "a2b2",
+        "b3c3",
+        "b2c2"
+      ],
+      "pv_san": [
+        "Bxc1",
+        "Kxc1",
+        "Rxb3",
+        "Rxb2",
+        "Rxc3+",
+        "Rc2"
+      ],
+      "recommended": {
+        "san": "Bxc1",
+        "line_san": [
+          "Bxc1",
+          "Kxc1",
+          "Rxb3",
+          "Rxb2",
+          "Rxc3+",
+          "Rc2"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 18...Rb5 the rook on b5 is attacked twice by a bishop at the least, and nothing defends it. After 18...Rb5 the bishop on h6 is attacked once by a bishop at the least, and nothing defends it. In the engine's reply line 19.Bxb5 Kxe7 White wins a rook and Black is ahead by material worth three pawns.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "rook",
+            "bishop"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 37,
+      "move_number": 19,
+      "side": "white",
+      "san": "Ra8",
+      "uci": "a5a8",
+      "fen_before": "2q1k3/2pnppr1/2Bp3b/Rr6/8/1PP4N/RnK2P1P/2B5 w - - 6 19",
+      "eval_before": -54,
+      "eval_after": -394,
+      "loss": 340,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "c6b5",
+      "best_move_san": "Bxb5",
+      "pv_uci": [
+        "c6b5",
+        "e8e7"
+      ],
+      "pv_san": [
+        "Bxb5",
+        "Kxe7"
+      ],
+      "recommended": {
+        "san": "Bxb5",
+        "line_san": [
+          "Bxb5",
+          "Kxe7"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 19.Bxb5 Kxe7 White wins a rook; at the end of the line Black is ahead by material worth three pawns.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "rook"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 38,
+      "move_number": 19,
+      "side": "black",
+      "san": "Kf8",
+      "uci": "e8f8",
+      "fen_before": "R1q1k3/2pnppr1/2Bp3b/1r6/8/1PP4N/RnK2P1P/2B5 b - - 7 19",
+      "eval_before": -394,
+      "eval_after": 1186,
+      "loss": 1394,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "b5b8",
+      "best_move_san": "Rb8",
+      "pv_uci": [
+        "b5b8",
+        "c1h6"
+      ],
+      "pv_san": [
+        "Rb8",
+        "Bxh6"
+      ],
+      "recommended": {
+        "san": "Rb8",
+        "line_san": [
+          "Rb8",
+          "Bxh6"
+        ]
+      },
+      "turning_point": true,
+      "explain": [
+        {
+          "kind": "hanging",
+          "concept": "hanging_pieces",
+          "text": "After 19...Kf8 the queen on c8 is attacked once by a rook at the least, and nothing defends it. After 19...Kf8 the rook on b5 is attacked once by a bishop at the least, and nothing defends it. In the engine's reply line 20.Rxc8+ Kxe7 White wins a queen and White is ahead by material worth one pawn.",
+          "anchors": [
+            "hanging",
+            "undefended",
+            "unprotected",
+            "attacked",
+            "defended",
+            "protected",
+            "loose",
+            "queen",
+            "rook",
+            "bishop",
+            "c8"
+          ]
+        },
+        {
+          "kind": "king",
+          "concept": "king_safety",
+          "text": "After 19...Kf8 the black king on f8 has the open g-file beside it; no White piece aims at the squares around it yet.",
+          "anchors": [
+            "king",
+            "exposed",
+            "shelter",
+            "half-open",
+            "file",
+            "diagonal",
+            "safety"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 39,
+      "move_number": 20,
+      "side": "white",
+      "san": "Be4",
+      "uci": "c6e4",
+      "fen_before": "R1q2k2/2pnppr1/2Bp3b/1r6/8/1PP4N/RnK2P1P/2B5 w - - 8 20",
+      "eval_before": 1186,
+      "eval_after": -843,
+      "loss": 1843,
+      "class": "blunder",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "a8c8",
+      "best_move_san": "Rxc8+",
+      "pv_uci": [
+        "a8c8",
+        "f8e7"
+      ],
+      "pv_san": [
+        "Rxc8+",
+        "Kxe7"
+      ],
+      "recommended": {
+        "san": "Rxc8+",
+        "line_san": [
+          "Rxc8+",
+          "Kxe7"
+        ]
+      },
+      "turning_point": false,
+      "explain": [
+        {
+          "kind": "material",
+          "concept": "check_captures",
+          "text": "In the engine's line 20.Rxc8+ Kxe7 White wins a queen; at the end of the line White is ahead by material worth one pawn.",
+          "anchors": [
+            "material",
+            "ahead",
+            "wins",
+            "win",
+            "winning",
+            "queen"
+          ]
+        }
+      ]
+    },
+    {
+      "ply": 40,
+      "move_number": 20,
+      "side": "black",
+      "san": "Nb8",
+      "uci": "d7b8",
+      "fen_before": "R1q2k2/2pnppr1/3p3b/1r6/4B3/1PP4N/RnK2P1P/2B5 b - - 9 20",
+      "eval_before": -843,
+      "eval_after": -811,
+      "loss": 32,
+      "class": "best",
+      "decided": false,
+      "phase": "middlegame",
+      "themes": [],
+      "material_before": -9,
+      "material_after": -9,
+      "material_swing": 0,
+      "best_move_uci": "d7b8",
+      "best_move_san": "Nb8",
+      "pv_uci": [
+        "d7b8"
+      ],
+      "pv_san": [
+        "Nb8"
+      ],
+      "recommended": null,
+      "turning_point": false
+    }
+  ],
+  "white_counts": {
+    "moves": 20,
+    "best": 0,
+    "good": 2,
+    "inaccuracies": 1,
+    "mistakes": 6,
+    "blunders": 11,
+    "average_loss": 545
+  },
+  "black_counts": {
+    "moves": 20,
+    "best": 1,
+    "good": 2,
+    "inaccuracies": 1,
+    "mistakes": 5,
+    "blunders": 11,
+    "average_loss": 501
+  },
+  "turning_points": [
+    {
+      "ply": 5,
+      "side": "white",
+      "san": "Nxd2",
+      "kind": "self-capture-played",
+      "loss": 173,
+      "text": "3.Nxd2: The knight takes its own pawn to reach that square. It cost 1.7 pawns."
+    },
+    {
+      "ply": 8,
+      "side": "black",
+      "san": "Ng4",
+      "kind": "blunder",
+      "loss": 517,
+      "text": "4... Ng4: a blunder, it lost 5.2 pawns."
+    },
+    {
+      "ply": 9,
+      "side": "white",
+      "san": "Nh3",
+      "kind": "blunder",
+      "loss": 572,
+      "text": "5. Nh3: a blunder, it lost 5.7 pawns."
+    },
+    {
+      "ply": 10,
+      "side": "black",
+      "san": "Nxe3",
+      "kind": "blunder",
+      "loss": 410,
+      "text": "5... Nxe3: a blunder, it lost 4.1 pawns."
+    },
+    {
+      "ply": 11,
+      "side": "white",
+      "san": "Bxg2",
+      "kind": "blunder",
+      "loss": 1218,
+      "text": "6. Bxg2: a blunder, it lost 12.2 pawns."
+    },
+    {
+      "ply": 11,
+      "side": "white",
+      "san": "Bxg2",
+      "kind": "self-capture-played",
+      "loss": 1236,
+      "text": "6.Bxg2: The bishop takes its own pawn to reach that square. It cost 12.4 pawns."
+    },
+    {
+      "ply": 12,
+      "side": "black",
+      "san": "Qxc8",
+      "kind": "self-capture-played",
+      "loss": 1707,
+      "text": "6...Qxc8: The queen takes its own bishop and gets into play. It cost 17.1 pawns."
+    },
+    {
+      "ply": 13,
+      "side": "white",
+      "san": "Be4",
+      "kind": "blunder",
+      "loss": 1390,
+      "text": "7. Be4: a blunder, it lost 13.9 pawns."
+    },
+    {
+      "ply": 14,
+      "side": "black",
+      "san": "Rxa7",
+      "kind": "blunder",
+      "loss": 1398,
+      "text": "7... Rxa7: a blunder, it lost 14.0 pawns."
+    },
+    {
+      "ply": 14,
+      "side": "black",
+      "san": "Rxa7",
+      "kind": "self-capture-played",
+      "loss": 1354,
+      "text": "7...Rxa7: The rook takes its own pawn and gets into play. It cost 13.5 pawns."
+    },
+    {
+      "ply": 15,
+      "side": "white",
+      "san": "Qxd2",
+      "kind": "blunder",
+      "loss": 477,
+      "text": "8. Qxd2: a blunder, it lost 4.8 pawns."
+    },
+    {
+      "ply": 15,
+      "side": "white",
+      "san": "Qxd2",
+      "kind": "self-capture-played",
+      "loss": 539,
+      "text": "8.Qxd2: The queen takes its own knight and opens a line at the enemy king. It cost 5.4 pawns."
+    },
+    {
+      "ply": 16,
+      "side": "black",
+      "san": "Bxg7",
+      "kind": "blunder",
+      "loss": 317,
+      "text": "8... Bxg7: a blunder, it lost 3.2 pawns."
+    },
+    {
+      "ply": 16,
+      "side": "black",
+      "san": "Bxg7",
+      "kind": "self-capture-played",
+      "loss": 304,
+      "text": "8...Bxg7: The bishop takes its own pawn and gets into play. It cost 3.0 pawns."
+    },
+    {
+      "ply": 17,
+      "side": "white",
+      "san": "Bd3",
+      "kind": "blunder",
+      "loss": 480,
+      "text": "9. Bd3: a blunder, it lost 4.8 pawns."
+    },
+    {
+      "ply": 18,
+      "side": "black",
+      "san": "Nd1",
+      "kind": "blunder",
+      "loss": 409,
+      "text": "9... Nd1: a blunder, it lost 4.1 pawns."
+    },
+    {
+      "ply": 19,
+      "side": "white",
+      "san": "Kxd2",
+      "kind": "blunder",
+      "loss": 1507,
+      "text": "10. Kxd2: a blunder, it lost 15.1 pawns."
+    },
+    {
+      "ply": 19,
+      "side": "white",
+      "san": "Kxd2",
+      "kind": "self-capture-played",
+      "loss": 1507,
+      "text": "10.Kxd2: The king makes room by taking its own queen. It cost 15.1 pawns."
+    },
+    {
+      "ply": 23,
+      "side": "white",
+      "san": "Rxa2",
+      "kind": "self-capture-played",
+      "loss": 243,
+      "text": "12.Rxa2: The rook takes its own pawn and gets into play. It cost 2.4 pawns."
+    },
+    {
+      "ply": 28,
+      "side": "black",
+      "san": "Bxh6",
+      "kind": "self-capture-played",
+      "loss": 247,
+      "text": "14...Bxh6: The bishop takes its own pawn and opens a line at the enemy king. It cost 2.5 pawns."
+    },
+    {
+      "ply": 30,
+      "side": "black",
+      "san": "Rxb7",
+      "kind": "self-capture-played",
+      "loss": 634,
+      "text": "15...Rxb7: The rook takes its own pawn and opens a line at the enemy king. It cost 6.3 pawns."
+    },
+    {
+      "ply": 31,
+      "side": "white",
+      "san": "Bc6+",
+      "kind": "blunder",
+      "loss": 674,
+      "text": "16. Bc6+: a blunder, it lost 6.7 pawns."
+    },
+    {
+      "ply": 33,
+      "side": "white",
+      "san": "Rg5",
+      "kind": "blunder",
+      "loss": 681,
+      "text": "17. Rg5: a blunder, it lost 6.8 pawns."
+    },
+    {
+      "ply": 34,
+      "side": "black",
+      "san": "Rg7",
+      "kind": "blunder",
+      "loss": 334,
+      "text": "17... Rg7: a blunder, it lost 3.3 pawns."
+    },
+    {
+      "ply": 35,
+      "side": "white",
+      "san": "Rga5",
+      "kind": "blunder",
+      "loss": 365,
+      "text": "18. Rga5: a blunder, it lost 3.6 pawns."
+    },
+    {
+      "ply": 36,
+      "side": "black",
+      "san": "Rb5",
+      "kind": "blunder",
+      "loss": 938,
+      "text": "18... Rb5: a blunder, it lost 9.4 pawns."
+    },
+    {
+      "ply": 37,
+      "side": "white",
+      "san": "Ra8",
+      "kind": "blunder",
+      "loss": 340,
+      "text": "19. Ra8: a blunder, it lost 3.4 pawns."
+    },
+    {
+      "ply": 38,
+      "side": "black",
+      "san": "Kf8",
+      "kind": "blunder",
+      "loss": 1394,
+      "text": "19... Kf8: a blunder, it lost 13.9 pawns."
+    }
+  ],
+  "self_capture_moments": [
+    {
+      "ply": 4,
+      "side": "w",
+      "san": "Nxd2",
+      "fen": "rnbqkbn1/pppppppr/7p/8/8/1P2P3/P1PP1PPP/RNBQKBNR w - - 1 3",
+      "best_uci": "d2d4",
+      "kind": "played",
+      "loss": 173,
+      "motif": "reposition",
+      "piece": "n",
+      "victim": "p"
+    },
+    {
+      "ply": 10,
+      "side": "w",
+      "san": "Bxg2",
+      "fen": "rnbqkb2/pppppppr/7p/8/8/1PP1n2N/P2N1PPP/R1BQKB1R w - - 0 6",
+      "best_uci": "f2e3",
+      "kind": "played",
+      "loss": 1236,
+      "motif": "reposition",
+      "piece": "b",
+      "victim": "p"
+    },
+    {
+      "ply": 11,
+      "side": "b",
+      "san": "Qxc8",
+      "fen": "rnbqkb2/pppppppr/7p/8/8/1PP1n2N/P2N1PBP/R1BQK2R b - - 0 6",
+      "best_uci": "e3d1",
+      "kind": "played",
+      "loss": 1707,
+      "motif": "activation",
+      "piece": "q",
+      "victim": "b"
+    },
+    {
+      "ply": 13,
+      "side": "b",
+      "san": "Rxa7",
+      "fen": "rnq1kb2/pppppppr/7p/8/4B3/1PP1n2N/P2N1P1P/R1BQK2R b - - 1 7",
+      "best_uci": "e3d1",
+      "kind": "played",
+      "loss": 1354,
+      "motif": "activation",
+      "piece": "r",
+      "victim": "p"
+    },
+    {
+      "ply": 14,
+      "side": "w",
+      "san": "Qxd2",
+      "fen": "1nq1kb2/rppppppr/7p/8/4B3/1PP1n2N/P2N1P1P/R1BQK2R w - - 0 8",
+      "best_uci": "d1e2",
+      "kind": "played",
+      "loss": 539,
+      "motif": "attack",
+      "piece": "q",
+      "victim": "n"
+    },
+    {
+      "ply": 15,
+      "side": "b",
+      "san": "Bxg7",
+      "fen": "1nq1kb2/rppppppr/7p/8/4B3/1PP1n2N/P2Q1P1P/R1B1K2R b - - 0 8",
+      "best_uci": "f7f5",
+      "kind": "played",
+      "loss": 304,
+      "motif": "activation",
+      "piece": "b",
+      "victim": "p"
+    },
+    {
+      "ply": 18,
+      "side": "w",
+      "san": "Kxd2",
+      "fen": "1nq1k3/rpppppbr/7p/8/8/1PPB3N/P2Q1P1P/R1BnK2R w - - 2 10",
+      "best_uci": "e1d1",
+      "kind": "played",
+      "loss": 1507,
+      "motif": "king-other",
+      "piece": "k",
+      "victim": "q"
+    },
+    {
+      "ply": 22,
+      "side": "w",
+      "san": "Rxa2",
+      "fen": "1nq1k3/1pppppbr/7p/1r6/8/1PPB3N/P1K2P1P/R1Bn3R w - - 3 12",
+      "best_uci": "h1d1",
+      "kind": "played",
+      "loss": 243,
+      "motif": "activation",
+      "piece": "r",
+      "victim": "p"
+    },
+    {
+      "ply": 27,
+      "side": "b",
+      "san": "Bxh6",
+      "fen": "1nq1k3/1pp1ppbr/3p3p/1r6/4B3/1PP4N/RnK2P1P/2B3R1 b - - 3 14",
+      "best_uci": "c8e6",
+      "kind": "played",
+      "loss": 247,
+      "motif": "attack",
+      "piece": "b",
+      "victim": "p"
+    },
+    {
+      "ply": 29,
+      "side": "b",
+      "san": "Rxb7",
+      "fen": "1nq1k3/1pp1pp1r/3p3b/1r6/4B3/1PP3RN/RnK2P1P/2B5 b - - 1 15",
+      "best_uci": "c8e6",
+      "kind": "played",
+      "loss": 634,
+      "motif": "attack",
+      "piece": "r",
+      "victim": "p"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+Serious Games Week @RELEASE@: the source of the Mac version
+==========================================================
+
+The Mac version is built on a Mac with Apple silicon (macOS 14 or later) from the Mac build kit SGW-macbuild-@RELEASE@,
+which holds this folder (source/), the Rust crates (vendor/) and the scripts build_macos.sh and verify_macos.sh; its
+BUILD-macos.txt has every step. The scripts are also in this source: sgw/packaging/macos/.
+
+Licence: our code is under the Mozilla Public License 2.0 (LICENSE beside this file; every one of our source files says
+so in its first lines). The flight sim engine's original files keep Empire Interactive's licence (bob/LICENSE.md); the
+other parts keep their own licences: README.txt, section Licence.
+
+0. Unpack our source
+   B=$PWD/build; mkdir -p $B/src
+   for f in $S/src/*-src.tar.zst; do zstd -dc "$f" | tar -xf - -C $B/src; done
+   This gives sgw/ (packaging, docs, bin), sgw/rust, sgw/TUE/ultimate_rust, sgw/FRI/bridgeIQ, sgw/WED/kramnikChess,
+   sgw/bob (the flight sim engine; Empire Interactive's licence in sgw/bob/LICENSE.md), sgw/THU/katrain-fork-changes.patch.
+
+1. Tools of the PC that wrote this folder
+@TOOLS@
+   Rust: rustup, toolchain 1.100.1 (named by each workspace's rust-toolchain.toml), target aarch64-apple-darwin.
+   On the Mac: the Xcode command line tools, Homebrew: cmake ninja meson pkg-config zstd eigen sdl2 openal-soft
+   fluid-synth dylibbundler.
+
+2. Third-party dependencies
+   Rust crates (exact versions in each Cargo.lock, from crates.io; in the kit's vendor/cargo-vendor.tar.zst):
+     cargo fetch --locked in sgw/rust, sgw/TUE/ultimate_rust/rust and sgw/FRI/bridgeIQ/rust.
+   DDS 3.4.0 (Apache-2.0): the C++ source in the crates.io crate dds-bridge-sys 3.4.0, built as libdds.dylib.
+   KataGo v1.16.4 (commit 4b8de63bea2bd8790db96cd6f8daf86dc87be6f7), https://github.com/lightvector/KataGo
+   Fairy-Stockfish commit 9f778da667f6e07dae1e85d3e2ea204fc6dee94d, https://github.com/fairy-stockfish/Fairy-Stockfish,
+     with sgw/WED/kramnikChess/engine/kramnik-selfcapture.patch
+   lc0 v0.32.1 (commit fd71a2d921b689c5f479d3227c3806c8e272d9c5, libs/lczero-common b326b154221a6eb91977bdccf11d6f89e8547875),
+     https://github.com/LeelaChessZero/lc0, with sgw/WED/kramnikChess/engine/lc0-kramnik.patch (meson's own subprojects)
+   The flight sim: SDL2, OpenAL Soft and FluidSynth from Homebrew, copied into SUN/libs (dylibbundler).
+
+3. Build (sgw/packaging/macos/build_macos.sh does all of it, in this order)
+   cd $B/src/sgw/rust && cargo build --release --offline -p sgw -p racer_launcher -p racer -p replay_analyst
+   cd $B/src/sgw/FRI/bridgeIQ/rust && cargo build --release --offline -p biq_ui --bin biq
+   cd $B/src/sgw/TUE/ultimate_rust/rust && cargo build --release --offline -p vu_view
+   libdds.dylib; KataGo (USE_BACKEND=EIGEN and OPENCL); Fairy-Stockfish (make build ARCH=apple-silicon COMP=clang);
+   lc0 (meson: -Dcpp_args=-DLC0_KRAMNIK, Accelerate and OpenCL builds); the flight sim (CMake: bob, replaylab_live,
+   replaylab_facts); the folder SGW-@RELEASE@ in the layout of the Windows folder; Serious Games Week.app; ad-hoc
+   signing (codesign --sign -); SGW-macos-@RELEASE@.zip.

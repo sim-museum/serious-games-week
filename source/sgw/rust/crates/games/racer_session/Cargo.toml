@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_session"
+description = "The Rust racer's main loop (R3 W3b): one Session stepped a frame at a time -- player physics, the AI decide-controller-physics loop for every car, the car contacts, the race bookkeeping -- checked against a traced Julia race, and a headless runner"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+racer_phys = { path = "../racer_phys" }
+racer_sim = { path = "../racer_sim" }
+racer_ai = { path = "../racer_ai" }
+racer_race = { path = "../racer_race" }
+racer_glue = { path = "../racer_glue" }
+racer_data = { path = "../racer_data" }
+racer_build = { path = "../racer_build" }
+racer_net = { path = "../racer_net" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "racer_session_run"
+path = "src/bin/racer_session_run.rs"
+
+[[bin]]
+name = "racer_session_pack"
+path = "src/bin/racer_session_pack.rs"

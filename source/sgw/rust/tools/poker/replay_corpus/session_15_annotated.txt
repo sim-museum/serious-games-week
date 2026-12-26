@@ -1,0 +1,323 @@
+Annotated session
+
+============================================================
+HAND #883 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Qh 3s
+  Fluid Fiona: 7s Td
+  Tight Tim: Kd 6d
+  Loose Bruce: 4s Ks
+Fluid Fiona posts $3
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #884 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: 2h Th
+  Fluid Fiona: Kd 3h
+  Loose Bruce: Td 4c
+Loose Bruce posts $3
+Exploit Eli posts $6
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #885 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: Ts 6d
+  Fluid Fiona: 5c Qc
+  Loose Bruce: 7h 4c
+Exploit Eli posts $3
+Fluid Fiona posts $6
+nothing special here
+
+============================================================
+HAND #886 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 4c 3d
+  Fluid Fiona: 9d 9h
+  Loose Bruce: Qs 2s
+Fluid Fiona posts $3
+Loose Bruce posts $6
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #887 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: 2d Js
+  Fluid Fiona: 9h 3h
+  Loose Bruce: Jc 6h
+Loose Bruce posts $3
+Exploit Eli posts $6
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #888 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: 5h Jh
+  Fluid Fiona: 9s 5c
+  Loose Bruce: 9c 8s
+Exploit Eli posts $3
+Fluid Fiona posts $6
+nothing special here
+
+============================================================
+HAND #889 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 3c Jd
+  Fluid Fiona: 5s Jc
+  Loose Bruce: Ah 5d
+Fluid Fiona posts $3
+Loose Bruce posts $6
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #890 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: Ac 6h
+  Fluid Fiona: 5s 3c
+  Loose Bruce: 4d Jh
+Loose Bruce posts $3
+Exploit Eli posts $6
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #891 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: Jh Ac
+  Fluid Fiona: 3s Ad
+  Loose Bruce: 9h Ks
+Exploit Eli posts $3
+Fluid Fiona posts $6
+nothing special here
+
+============================================================
+HAND #892 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 6d 5h
+  Fluid Fiona: Kh Jc
+  Loose Bruce: Ah 2d
+Fluid Fiona posts $5
+Loose Bruce posts $10
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #893 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: 7c Jd
+  Fluid Fiona: 7s Qh
+  Loose Bruce: Ad 5d
+Loose Bruce posts $5
+Exploit Eli posts $10
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #894 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: 6d 6s
+  Fluid Fiona: Qc 9s
+  Loose Bruce: 8c Td
+Exploit Eli posts $5
+Fluid Fiona posts $10
+nothing special here
+
+============================================================
+HAND #895 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 4d 9h
+  Fluid Fiona: 8d Ad
+  Loose Bruce: Kh As
+Fluid Fiona posts $5
+Loose Bruce posts $10
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #896 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: 3c 7h
+  Fluid Fiona: 2d As
+  Loose Bruce: 5s 8d
+Loose Bruce posts $5
+Exploit Eli posts $10
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #897 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: 3d 4d
+  Fluid Fiona: Kh 9s
+  Loose Bruce: Kd Qs
+Exploit Eli posts $5
+Fluid Fiona posts $10
+nothing special here
+
+============================================================
+HAND #898 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Qd Th
+  Fluid Fiona: 3h 6d
+  Loose Bruce: 4c 8c
+Fluid Fiona posts $5
+Loose Bruce posts $10
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #899 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: Td Ad
+  Fluid Fiona: 2h 9d
+  Loose Bruce: Jd Qd
+Loose Bruce posts $5
+Exploit Eli posts $10
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #900 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: 9c 7h
+  Fluid Fiona: As 7s
+  Loose Bruce: 4d Th
+Exploit Eli posts $5
+Fluid Fiona posts $10
+nothing special here
+
+============================================================
+HAND #901 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Jc 5c
+  Fluid Fiona: 7c 9h
+  Loose Bruce: 7d Kd
+Fluid Fiona posts $5
+Loose Bruce posts $10
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #902 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: 9s 5s
+  Fluid Fiona: 7c 6d
+  Loose Bruce: Kd Th
+Loose Bruce posts $10
+Exploit Eli posts $20
+commentary: fold earlier
+Second line
+

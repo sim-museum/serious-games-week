@@ -1,0 +1,83 @@
+Annotated session
+
+============================================================
+HAND #639 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Station Stan: 7d 2c
+  Optimal Olivia: 9s Kc
+  ICM Ian: 7c 8c
+  Tight Tim: 6d Ac
+  Sharkey Steve: As 9d
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #640 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Station Stan: Jh Js
+  Optimal Olivia: 2d 7h
+  ICM Ian: 6s Ks
+  Tight Tim: Qd 7d
+  Sharkey Steve: 9s 6c
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #641 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Station Stan: Kd 2d
+  Optimal Olivia: 8h 9h
+  ICM Ian: 7s Tc
+  Tight Tim: Qd 5s
+  Sharkey Steve: 5d 3d
+nothing special here
+
+============================================================
+HAND #642 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Station Stan
+Hole Cards Dealt:
+  Station Stan: 2h 7s
+  Optimal Olivia: 7d 5d
+  ICM Ian: Kd Th
+  Tight Tim: 9s Kc
+  Sharkey Steve: 8h 9c
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #643 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  Station Stan: 6c 9s
+  Optimal Olivia: 7d Qd
+  ICM Ian: As 5s
+  Tight Tim: Th Jd
+  Sharkey Steve: Qc 3d
+commentary: fold earlier
+Second line
+

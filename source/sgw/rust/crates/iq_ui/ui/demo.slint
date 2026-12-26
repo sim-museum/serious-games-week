@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { ZoomHost, CommandPalette, PaletteRow } from "iq_ui.slint";
+import { FileBrowser, FileBrowserData } from "filebrowser.slint";
+
+export component FileBrowserDemo inherits Window {
+    title: "iq_ui file browser demo";
+    width: 1000px;
+    height: 700px;
+    in-out property <FileBrowserData> data;
+    in-out property <bool> shown: true;
+    callback select(int);
+    callback open-row(int);
+    callback up();
+    callback place(int);
+    callback navigate(int);
+    callback activate();
+    callback choose();
+    callback name-edited(string);
+    callback cancel();
+    callback confirm-yes();
+    callback confirm-no();
+    if root.shown: FileBrowser {
+        width: parent.width;
+        height: parent.height;
+        d: root.data;
+        select(i) => { root.select(i); }
+        open(i) => { root.open-row(i); }
+        up => { root.up(); }
+        place(i) => { root.place(i); }
+        navigate(n) => { root.navigate(n); }
+        activate => { root.activate(); }
+        choose => { root.choose(); }
+        name-edited(t) => { root.name-edited(t); }
+        cancel => { root.cancel(); }
+        confirm-yes => { root.confirm-yes(); }
+        confirm-no => { root.confirm-no(); }
+    }
+}
+
+export component ZoomDemo inherits Window {
+    title: "iq_ui zoom demo";
+    width: 1000px;
+    height: 700px;
+    background: #2b2f36;
+
+    in-out property <bool> zoomed: false;
+    in-out property <length> src-x: 0px;
+    in-out property <length> src-y: 0px;
+    in-out property <length> src-w: 0px;
+    in-out property <length> src-h: 0px;
+    in-out property <string> caption;
+    in-out property <string> last-event: "none";
+    out property <bool> typing: name-input.has-focus;
+    in-out property <bool> palette-open: false;
+    in-out property <[PaletteRow]> palette-rows;
+    in-out property <int> palette-selected: -1;
+
+    callback key(string, bool, bool, bool, bool, bool, bool) -> bool;
+    callback clicked-a();
+    callback clicked-b();
+    callback board-clicked(int, int);
+    callback palette-edited(string);
+    callback palette-navigate(int);
+    callback palette-activate(int);
+    callback palette-close();
+
+    init => { host.take-focus(); }
+    public function focus-host() { host.take-focus(); }
+    out property <float> mag: host.mag;
+    out property <length> pan-y: host.pan-y;
+    out property <length> max-pan-y: host.max-pan-y;
+    out property <length> caption-bottom: host.band-h;
+
+    host := ZoomHost {
+        width: parent.width;
+        height: parent.height;
+        zoomed: root.zoomed;
+        src-x: root.src-x;
+        src-y: root.src-y;
+        src-w: root.src-w;
+        src-h: root.src-h;
+        caption: root.caption;
+        typing: root.typing;
+        key(t, c, a, s, m, r, ty) => { return root.key(t, c, a, s, m, r, ty); }
+
+        Rectangle {
+            x: 20px; y: 20px; width: 470px; height: 250px;
+            background: #3b4a5c;
+            Text { x: 12px; y: 8px; text: "Panel A"; color: white; font-size: 18px; }
+            Rectangle {
+                x: 20px; y: 40px; width: 200px; height: 30px;
+                background: #10151c;
+                name-input := TextInput {
+                    x: 6px; width: parent.width - 12px; height: parent.height;
+                    color: white; font-size: 15px; vertical-alignment: center;
+                }
+            }
+            Rectangle {
+                x: 240px; y: 40px; width: 120px; height: 40px;
+                background: #4a90d9;
+                Text { text: "Button A"; color: white; }
+                TouchArea { clicked => { root.last-event = "a"; root.clicked-a(); } }
+            }
+            Text { x: 20px; y: 100px; width: 430px; wrap: word-wrap; color: #d0d8e0; font-size: 14px;
+                   text: "Numpad 1-9 magnify the part of the window they stand for; numpad Enter or Esc returns."; }
+        }
+        Rectangle {
+            x: 510px; y: 20px; width: 470px; height: 250px;
+            background: #4c3b5c;
+            Text { x: 12px; y: 8px; text: "Panel B"; color: white; font-size: 18px; }
+            Rectangle {
+                x: 30px; y: 40px; width: 120px; height: 40px;
+                background: #d98a4a;
+                Text { text: "Button B"; color: white; }
+                TouchArea { clicked => { root.last-event = "b"; root.clicked-b(); } }
+            }
+            Text { x: 30px; y: 100px; text: "Ctrl+K opens the command palette"; color: #d0d8e0; font-size: 14px; }
+        }
+        Rectangle {
+            x: 300px; y: 290px; width: 400px; height: 400px;
+            background: #222222;
+            for i in 64: Rectangle {
+                x: mod(i, 8) * 50px;
+                y: floor(i / 8) * 50px;
+                width: 50px; height: 50px;
+                background: mod(mod(i, 8) + floor(i / 8), 2) == 0 ? #e8d8b8 : #8a6a48;
+                TouchArea { clicked => { root.last-event = "board"; root.board-clicked(mod(i, 8), floor(i / 8)); } }
+            }
+        }
+    }
+
+    CommandPalette {
+        width: parent.width;
+        height: parent.height;
+        open: root.palette-open;
+        rows: root.palette-rows;
+        selected: root.palette-selected;
+        query-edited(q) => { root.palette-edited(q); }
+        navigate(s) => { root.palette-navigate(s); }
+        activate(i) => { root.palette-activate(i); }
+        close => { root.palette-close(); }
+    }
+}

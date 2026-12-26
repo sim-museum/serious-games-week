@@ -1,0 +1,98 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #218 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Tight Tim: 7d 2h
+  Loose Bruce: Ad 6c
+  Sharkey Steve: Jd 7h
+  Fluid Fiona: 5s 3d
+Fluid Fiona posts $5
+Tight Tim posts $10
+*** BLINDS INCREASE: $10/$20 (next hand) ***
+Loose Bruce: Folds
+Sharkey Steve: Folds
+Fluid Fiona: Calls $5
+Tight Tim: Checks
+--- Flop ---
+Board: 8d 4h Ts
+Fluid Fiona: Checks
+Tight Tim: Checks
+--- Turn ---
+Board: 8d 4h Ts 4s
+Fluid Fiona: Checks
+Tight Tim: Folds
+Fluid Fiona wins $10!
+Winner: Fluid Fiona - $10 (others folded)
+Final Stacks:
+  Tight Tim: $502
+  Loose Bruce: $327
+  Aggro Angela: $0
+  Sharkey Steve: $191
+  Fluid Fiona: $180
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: -$10
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: +$10
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #219 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Tight Tim: 3c 3d
+  Loose Bruce: Jd 7h
+  Sharkey Steve: 6d Kd
+  Fluid Fiona: 2d Js
+Tight Tim posts $10
+Loose Bruce posts $20
+Sharkey Steve: Calls $20
+Fluid Fiona: Folds
+Tight Tim: Calls $10
+Loose Bruce: Checks
+--- Flop ---
+Board: 2s 9d 6s
+Tight Tim: Checks
+Loose Bruce: Checks
+Sharkey Steve: Raises to $30
+Tight Tim: Folds
+Loose Bruce: Calls $30
+--- Turn ---
+Board: 2s 9d 6s Ah
+Loose Bruce: Checks
+Sharkey Steve: Checks
+--- River ---
+Board: 2s 9d 6s Ah Tc
+Loose Bruce: Checks
+Sharkey Steve: Checks
+Loose Bruce: High Card
+Sharkey Steve: Pair
+  Main pot: $120 -> Sharkey Steve
+WINNER: Sharkey Steve ($70)!
+Final Stacks:
+  Tight Tim: $482
+  Loose Bruce: $277
+  Aggro Angela: $0
+  Sharkey Steve: $261
+  Fluid Fiona: $180
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: -$20
+  Loose Bruce: -$50
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$70
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)

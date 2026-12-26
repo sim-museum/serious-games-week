@@ -1,0 +1,91 @@
+DOCTYPE: BDL 17.1
+.description.eng = "log file from Dec/02/2026"
+
+Scoring      :  Team (IMP)
+.Bidding cnv :  N/S: biq
+.            :  E/W: biq
+.Lead cnv.   :  N/S.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  N/S.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.Signal cnv. :  N/S: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.            :  E/W: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.Strength    :  72,c18,q7,r0,t1  Bs auto  E QPR  Mm 5
+.Cheating    :  Never
+
+Deal         :   1)Y2QgP#2@AAM7@2
+Deal-text    :   Board #112
+Dealer       :   West
+Vuln         :   E/W  
+Cards        :                  7 5 3 2 
+             :                  Q 4 
+             :                  9 8 7 5 2 
+             :                  8 6 
+             :   K T 9                         A Q 
+             :   7                             A K J 8 6 5 3 2 
+             :   A J 4                         K 6 3 
+             :   A K Q T 9 4                   - 
+             :                  J 8 6 4 
+             :                  T 9 
+             :                  Q T 
+             :                  J 7 5 3 2 
+
+Trick-prep   : N 
+Contract     :  4nt   West     +0
+
+Tricks       :  1  N    s5   sQ+  s4   s9       S 
+             :  2  E    sA+  s6   sT   s2       S 
+             :  3  E    d3   dT   dA+  d2       D 
+             :  4  W    cA+  c8   h2   c2       C 
+             :  5  W    cK+  c6   h3   c3       C 
+             :  6  W    cQ+  d5   h5   c5       C 
+             :  7  W    sK+  s3   d6   s8       S 
+             :  8  W    h7   h4   hK+  h9       H 
+             :  9  E    hA+  hT   c4   hQ       H 
+             : 10  E    dK+  dQ   d4   d7       D 
+             : 11  E    hJ+  cJ   c9   d8       H 
+             : 12  E    h8+  c7   cT   s7       H 
+             : 13  E    h6+  sJ   dJ   d9       H 
+
+Result       :  4nt   West    +3      720      1)Y2QgP#2@AAM7@2
+
+************************************************************
+
+Deal         :   2sYj2DH5G*cFwmXE
+Deal-text    :   Board #113
+Dealer       :   North
+Vuln         :   None  
+Cards        :                  A 8 2 
+             :                  A Q 8 7 
+             :                  K T 4 
+             :                  J 7 5 
+             :   Q 7 4                         K 6 5 
+             :   5 4                           T 9 3 
+             :   A Q 9 8 6 3                   J 5 
+             :   9 4                           K Q T 8 3 
+             :                  J T 9 3 
+             :                  K J 6 2 
+             :                  7 2 
+             :                  A 6 2 
+
+Trick-prep   : E 
+Contract     :  3h   North     +0
+
+Tricks       :  1  E    c8   c2   c9   cJ+      C 
+             :  2  N    h7   h9   hJ+  h5       H 
+             :  3  S    h2   h4   hQ+  h3       H 
+             :  4  N    h8   hT   hK+  d3       H 
+             :  5  S    s9   s4   s2   sK-          S 
+             :  6  E    cT   cA+  c4   c5       C 
+             :  7  S    s3   s7   s8+  s5       S 
+             :  8  N    sA+  s6   sT   sQ       S 
+             :  9  N    c7   cQ-  c6   d6           C 
+             : 10  E    c3   d2   d8   hA+      H 
+             : 11  N    d4   dJ-  d7   d9           D 
+             : 12  E    d5   h6+  dQ   dT       H 
+             : 13  S    sJ+  dA   dK   cK       S 
+
+Result       :  3h   North    +1      170      2sYj2DH5G*cFwmXE
+
+************************************************************
+

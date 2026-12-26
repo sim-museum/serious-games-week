@@ -1,0 +1,392 @@
+{
+ "file": "replay_watglen 6ai 2026-12-07 07-14-15.jrt",
+ "title": "Analyse — replay_watglen 6ai 2026-12-07 07-14-15",
+ "heading": "<b>19 timed laps</b> + 1 unfinished · 7 car(s) · best 1:33.863",
+ "rows": [
+  {
+   "driver": "You",
+   "lap": "1",
+   "time": "2:40.547  (from the start)",
+   "checked": true,
+   "hidden": false
+  },
+  {
+   "driver": "You",
+   "lap": "2",
+   "time": "unfinished, 1794 m",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 1 (Eagle)",
+   "lap": "1",
+   "time": "1:46.398  (from the start)",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 1 (Eagle)",
+   "lap": "2",
+   "time": "1:37.708",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 1 (Eagle)",
+   "lap": "3",
+   "time": "2:02.438",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 2 (Ferrari)",
+   "lap": "1",
+   "time": "1:47.168  (from the start)",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 2 (Ferrari)",
+   "lap": "2",
+   "time": "1:37.097",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 2 (Ferrari)",
+   "lap": "3",
+   "time": "2:11.866",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 3 (Brabham)",
+   "lap": "1",
+   "time": "1:52.641  (from the start)",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 3 (Brabham)",
+   "lap": "2",
+   "time": "1:39.564",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 3 (Brabham)",
+   "lap": "3",
+   "time": "2:24.842",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 4 (Cooper)",
+   "lap": "1",
+   "time": "1:53.562  (from the start)",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 4 (Cooper)",
+   "lap": "2",
+   "time": "1:37.691",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 4 (Cooper)",
+   "lap": "3",
+   "time": "2:13.004",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 5 (Honda)",
+   "lap": "1",
+   "time": "1:42.744  (from the start)",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 5 (Honda)",
+   "lap": "2",
+   "time": "1:33.863",
+   "checked": true,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 5 (Honda)",
+   "lap": "3",
+   "time": "1:58.317",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 6 (BRM)",
+   "lap": "1",
+   "time": "1:44.760  (from the start)",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 6 (BRM)",
+   "lap": "2",
+   "time": "1:34.616",
+   "checked": false,
+   "hidden": false
+  },
+  {
+   "driver": "Driver 6 (BRM)",
+   "lap": "3",
+   "time": "2:00.246",
+   "checked": false,
+   "hidden": false
+  }
+ ],
+ "times": [
+  [
+   "You",
+   "1",
+   "2:40.547",
+   "42.285",
+   "40.328",
+   "26.488",
+   "51.445"
+  ],
+  [
+   "Driver 1 (Eagle)",
+   "1",
+   "1:46.398",
+   "30.184",
+   "23.531",
+   "22.291",
+   "30.392"
+  ],
+  [
+   "Driver 1 (Eagle)",
+   "2",
+   "1:37.708",
+   "22.660",
+   "22.150",
+   "22.966",
+   "29.932"
+  ],
+  [
+   "Driver 1 (Eagle)",
+   "3",
+   "2:02.438",
+   "27.798",
+   "30.747",
+   "24.965",
+   "38.928"
+  ],
+  [
+   "Driver 2 (Ferrari)",
+   "1",
+   "1:47.168",
+   "31.155",
+   "23.765",
+   "22.338",
+   "29.910"
+  ],
+  [
+   "Driver 2 (Ferrari)",
+   "2",
+   "1:37.097",
+   "22.004",
+   "22.242",
+   "23.131",
+   "29.721"
+  ],
+  [
+   "Driver 2 (Ferrari)",
+   "3",
+   "2:11.866",
+   "31.294",
+   "31.166",
+   "25.893",
+   "43.513"
+  ],
+  [
+   "Driver 3 (Brabham)",
+   "1",
+   "1:52.641",
+   "32.591",
+   "24.829",
+   "23.737",
+   "31.484"
+  ],
+  [
+   "Driver 3 (Brabham)",
+   "2",
+   "1:39.564",
+   "23.302",
+   "22.024",
+   "24.728",
+   "29.511"
+  ],
+  [
+   "Driver 3 (Brabham)",
+   "3",
+   "2:24.842",
+   "31.837",
+   "33.229",
+   "26.216",
+   "53.560"
+  ],
+  [
+   "Driver 4 (Cooper)",
+   "1",
+   "1:53.562",
+   "33.664",
+   "25.229",
+   "23.445",
+   "31.224"
+  ],
+  [
+   "Driver 4 (Cooper)",
+   "2",
+   "1:37.691",
+   "22.744",
+   "21.881",
+   "24.513",
+   "28.552"
+  ],
+  [
+   "Driver 4 (Cooper)",
+   "3",
+   "2:13.004",
+   "29.275",
+   "32.587",
+   "25.526",
+   "45.616"
+  ],
+  [
+   "Driver 5 (Honda)",
+   "1",
+   "1:42.744",
+   "28.211",
+   "22.181",
+   "22.102",
+   "30.250"
+  ],
+  [
+   "Driver 5 (Honda)",
+   "2",
+   "1:33.863",
+   "22.243",
+   "21.493",
+   "21.514",
+   "28.614"
+  ],
+  [
+   "Driver 5 (Honda)",
+   "3",
+   "1:58.317",
+   "26.884",
+   "27.830",
+   "24.101",
+   "39.502"
+  ],
+  [
+   "Driver 6 (BRM)",
+   "1",
+   "1:44.760",
+   "29.304",
+   "22.825",
+   "22.436",
+   "30.195"
+  ],
+  [
+   "Driver 6 (BRM)",
+   "2",
+   "1:34.616",
+   "22.234",
+   "21.788",
+   "21.814",
+   "28.779"
+  ],
+  [
+   "Driver 6 (BRM)",
+   "3",
+   "2:00.246",
+   "28.080",
+   "29.762",
+   "24.578",
+   "37.826"
+  ],
+  [
+   "You",
+   "best sectors",
+   "2:40.547",
+   "42.285",
+   "40.328",
+   "26.488",
+   "51.445"
+  ],
+  [
+   "Driver 1 (Eagle)",
+   "best sectors",
+   "1:37.033",
+   "22.660",
+   "22.150",
+   "22.291",
+   "29.932"
+  ],
+  [
+   "Driver 2 (Ferrari)",
+   "best sectors",
+   "1:36.304",
+   "22.004",
+   "22.242",
+   "22.338",
+   "29.721"
+  ],
+  [
+   "Driver 3 (Brabham)",
+   "best sectors",
+   "1:38.573",
+   "23.302",
+   "22.024",
+   "23.737",
+   "29.511"
+  ],
+  [
+   "Driver 4 (Cooper)",
+   "best sectors",
+   "1:36.622",
+   "22.744",
+   "21.881",
+   "23.445",
+   "28.552"
+  ],
+  [
+   "Driver 5 (Honda)",
+   "best sectors",
+   "1:33.863",
+   "22.243",
+   "21.493",
+   "21.514",
+   "28.614"
+  ],
+  [
+   "Driver 6 (BRM)",
+   "best sectors",
+   "1:34.616",
+   "22.234",
+   "21.788",
+   "21.814",
+   "28.779"
+  ]
+ ],
+ "reports": {
+  "Session summary": "<h2>Session summary</h2>\n<p>Watkins Glen · 7 car(s) · 5:59.983 recorded</p>\n<h3>Classification</h3>\n<table cellspacing='0'><tr><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Pos</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Driver</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Laps</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Best lap</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Gap</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Average lap</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Consistency (σ)</th></tr><tr><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>1:33.863</td><td style='padding:3px 10px'>—</td><td style='padding:3px 10px'>1:44.975</td><td style='padding:3px 10px'>10.107 s</td></tr><tr><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>1:34.616</td><td style='padding:3px 10px'>+41.2 s</td><td style='padding:3px 10px'>1:46.541</td><td style='padding:3px 10px'>10.539 s</td></tr><tr><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>1:37.708</td><td style='padding:3px 10px'>+43.9 s</td><td style='padding:3px 10px'>1:48.848</td><td style='padding:3px 10px'>10.243 s</td></tr><tr><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>1:37.097</td><td style='padding:3px 10px'>+44.8 s</td><td style='padding:3px 10px'>1:52.044</td><td style='padding:3px 10px'>14.607 s</td></tr><tr><td style='padding:3px 10px'>5</td><td style='padding:3px 10px'>Driver 4 (Cooper)</td><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>1:37.691</td><td style='padding:3px 10px'>+44.9 s</td><td style='padding:3px 10px'>1:54.752</td><td style='padding:3px 10px'>14.441 s</td></tr><tr><td style='padding:3px 10px'>6</td><td style='padding:3px 10px'>Driver 3 (Brabham)</td><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>1:39.564</td><td style='padding:3px 10px'>+45.0 s</td><td style='padding:3px 10px'>1:59.016</td><td style='padding:3px 10px'>19.026 s</td></tr><tr><td style='padding:3px 10px'>7</td><td style='padding:3px 10px'>You</td><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>2:40.547</td><td style='padding:3px 10px'>+1 lap</td><td style='padding:3px 10px'>2:40.547</td><td style='padding:3px 10px'>—</td></tr></table>\n<h3>Fastest laps</h3>\n<table cellspacing='0'><tr><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>#</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Driver</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Lap</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Time</th></tr><tr><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>1:33.863</td></tr><tr><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>1:34.616</td></tr><tr><td style='padding:3px 10px'>3</td><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>1:37.097</td></tr><tr><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>Driver 4 (Cooper)</td><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>1:37.691</td></tr><tr><td style='padding:3px 10px'>5</td><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>1:37.708</td></tr><tr><td style='padding:3px 10px'>6</td><td style='padding:3px 10px'>Driver 3 (Brabham)</td><td style='padding:3px 10px'>2</td><td style='padding:3px 10px'>1:39.564</td></tr><tr><td style='padding:3px 10px'>7</td><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>1:42.744</td></tr><tr><td style='padding:3px 10px'>8</td><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>1:44.760</td></tr><tr><td style='padding:3px 10px'>9</td><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>1:46.398</td></tr><tr><td style='padding:3px 10px'>10</td><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>1</td><td style='padding:3px 10px'>1:47.168</td></tr></table>",
+  "Lap chart": "<h2>Lap chart</h2><p>Order in which the cars completed each lap.</p><table cellspacing='0'><tr><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Lap</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P1</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P2</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P3</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P4</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P5</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P6</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>P7</th></tr><tr><td style='padding:3px 10px'>Lap 1</td><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>Driver 3 (Brabham)</td><td style='padding:3px 10px'>Driver 4 (Cooper)</td><td style='padding:3px 10px'>You</td></tr><tr><td style='padding:3px 10px'>Lap 2</td><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>Driver 4 (Cooper)</td><td style='padding:3px 10px'>Driver 3 (Brabham)</td><td style='padding:3px 10px'></td></tr><tr><td style='padding:3px 10px'>Lap 3</td><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>Driver 4 (Cooper)</td><td style='padding:3px 10px'>Driver 3 (Brabham)</td><td style='padding:3px 10px'></td></tr></table>",
+  "Lap by lap": "<h2>Lap by lap</h2>\n<p><b>Start:</b> P1 Driver 5 (Honda), P2 Driver 6 (BRM), P3 Driver 1 (Eagle), P4 Driver 2 (Ferrari), P5 Driver 3 (Brabham), P6 Driver 4 (Cooper), P7 You</p>\n<p>2:28.050 · lap 2, 1546 m: <b>Driver 4 (Cooper)</b> passes Driver 3 (Brabham) for P5</p>\n<p>2:30.050 · lap 2, 1631 m: <b>Driver 3 (Brabham)</b> passes Driver 4 (Cooper) for P5</p>\n<p>2:39.050 · lap 2, 2131 m: <b>Driver 2 (Ferrari)</b> passes Driver 1 (Eagle) for P3</p>\n<p>2:45.050 · lap 2, 2088 m: <b>Driver 4 (Cooper)</b> passes Driver 3 (Brabham) for P5</p>\n<p>2:51.050 · lap 2, 2643 m: <b>Driver 1 (Eagle)</b> passes Driver 2 (Ferrari) for P3</p>\n<p>3:03.050 · lap 2, 2828 m: <b>Driver 3 (Brabham)</b> passes Driver 4 (Cooper) for P5</p>\n<p>3:19.050 · lap 2, 3442 m: <b>Driver 4 (Cooper)</b> passes Driver 3 (Brabham) for P5</p>\n<p><b>Order at the end:</b> P1 Driver 5 (Honda), P2 Driver 6 (BRM), P3 Driver 1 (Eagle), P4 Driver 2 (Ferrari), P5 Driver 4 (Cooper), P6 Driver 3 (Brabham), P7 You</p>",
+  "Speed report": "<h2>Speed report (km/h)</h2><table cellspacing='0'><tr><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Driver</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>S1 top</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>S2 top</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>S3 top</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>S4 top</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Top</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Lowest</th><th style='text-align:left;padding:4px 10px;border-bottom:1px solid #3e5468'>Average</th></tr><tr><td style='padding:3px 10px'>You</td><td style='padding:3px 10px'>136</td><td style='padding:3px 10px'>136</td><td style='padding:3px 10px'>136</td><td style='padding:3px 10px'>119</td><td style='padding:3px 10px'>136</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>85</td></tr><tr><td style='padding:3px 10px'>Driver 1 (Eagle)</td><td style='padding:3px 10px'>174</td><td style='padding:3px 10px'>200</td><td style='padding:3px 10px'>196</td><td style='padding:3px 10px'>199</td><td style='padding:3px 10px'>200</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>121</td></tr><tr><td style='padding:3px 10px'>Driver 2 (Ferrari)</td><td style='padding:3px 10px'>179</td><td style='padding:3px 10px'>202</td><td style='padding:3px 10px'>193</td><td style='padding:3px 10px'>199</td><td style='padding:3px 10px'>202</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>119</td></tr><tr><td style='padding:3px 10px'>Driver 3 (Brabham)</td><td style='padding:3px 10px'>172</td><td style='padding:3px 10px'>189</td><td style='padding:3px 10px'>184</td><td style='padding:3px 10px'>190</td><td style='padding:3px 10px'>190</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>115</td></tr><tr><td style='padding:3px 10px'>Driver 4 (Cooper)</td><td style='padding:3px 10px'>175</td><td style='padding:3px 10px'>199</td><td style='padding:3px 10px'>183</td><td style='padding:3px 10px'>182</td><td style='padding:3px 10px'>199</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>117</td></tr><tr><td style='padding:3px 10px'>Driver 5 (Honda)</td><td style='padding:3px 10px'>181</td><td style='padding:3px 10px'>205</td><td style='padding:3px 10px'>199</td><td style='padding:3px 10px'>201</td><td style='padding:3px 10px'>205</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>123</td></tr><tr><td style='padding:3px 10px'>Driver 6 (BRM)</td><td style='padding:3px 10px'>180</td><td style='padding:3px 10px'>200</td><td style='padding:3px 10px'>193</td><td style='padding:3px 10px'>192</td><td style='padding:3px 10px'>200</td><td style='padding:3px 10px'>4</td><td style='padding:3px 10px'>122</td></tr></table>"
+ },
+ "ncar": 7,
+ "show_ai": true,
+ "show_unf": true
+}

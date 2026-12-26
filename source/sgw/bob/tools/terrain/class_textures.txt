@@ -1,0 +1,230 @@
+# class_textures.txt: item 23 (TERRAIN-PG-1b, 2026-12-08). Engine-neutral: which of the game's own ground images
+# (area types, SRC/H/AREATYPE.H) draws each land-use class of the BOBLUC1 raster, and the data the per-field variant
+# choice needs. Read by the C++ hook at start (SRC/compat/bob_period_ground.cpp); a later engine reads the same file.
+# Default location: the raster's directory (BOB_PERIOD_GROUND_FILE's directory)/class_textures.txt; override with
+# BOB_PERIOD_GROUND_TABLE. Missing or invalid: the game's own ground stays (one log line).
+#
+# Lines ('#' starts a comment; fields separated by spaces):
+#   CLASS_ID NAME AT[,AT...]     classes 3..14 required (terrlib.py CLASSES), 15 (open) optional, else as class 4.
+#                                Classes 0 none, 1 keep, 2 sea are never listed: there the game's own ground stays.
+#   region COUNTRY LAT LON WIDTH_M LENGTH_M NAME    the field mosaic regions (copied from fields_params.json: country 0
+#                                England, 1 the continent; centroid; field width and length)
+#   country_line U0 V0 DU DV     England lies where (u-U0)*DV - (v-V0)*DU <= 0 (u, v below), the continent elsewhere
+#   latlon A B C D E F           lat = A u + B v + C, lon = D u + E v + F (an affine fit of pipeline/calib_all.txt over
+#                                the covered area, within ~2.4 km; it only places region borders)
+#
+# Area types: 0 darkGrass 1 midGrass 2 lightGrass 3 garden 4 golfCourse 5-9 field1-5 10-14 spread1-5 15 woods
+# 16 swamp 17 rough 18 roughGrass 19 patchyGrass 20 sea 21 stream 22 village 23 denseTown 24 sparseTown 25 denseCity
+# 26 sparseCity 27 cityBase 28 sand 29 whiteChalk 30 airField 31 urbanBuildup.
+#
+# How a texel is drawn (bit for bit; all integers 64-bit two's complement, all reals IEEE doubles):
+#   Texel (i, j) of block (bx, bz) (i east, j north from the block's south edge, 0..255; 256 texels = 1310.72 m, so
+#   one texel = 5.12 m) is world texel gx = 256 bx + i, gz = 256 bz + j, at u = (gx + 0.5) * 5.12, v = (gz + 0.5) * 5.12
+#   metres from the world's south-west corner. The raster's own pixel there gives the class (a 128-pixel block: pixel
+#   (i >> 1, j >> 1)).
+#   ONE area type: image texel (gx * s mod w, gz * s mod h) of that area type's image (w x h; rows as the game stores
+#   them), s = 2 for area types 22..26 (the game's IsHirez), else 1. This is the game's own unrotated mapping.
+#   SEVERAL area types: one per field of the seeded field mosaic (tools/terrain/fields.py field_ids, matched exactly):
+#     mix(x1, ..., xn) = splitmix64: h = 0x9E3779B97F4A7C15; for each x: h ^= x; h += 0x9E3779B97F4A7C15;
+#       h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9; h = (h ^ (h >> 27)) * 0x94D049BB133111EB; h ^= h >> 31.
+#     u01(h) = (h >> 11) / 2^53.
+#     region: on a 40.96 m grid, from the point u' = (256 bx + (i & ~7) + 4) * 5.12, v' = (256 bz + (j & ~7) + 4) * 5.12:
+#       the country by country_line, lat/lon by latlon, then the region of that country whose centroid is nearest by
+#       (lat - LAT)^2 + ((lon - LON) * 0.6293203910498375)^2 (cos 51 deg; the first region wins a tie). WIDTH, LENGTH
+#       are that region's.
+#     wu = u + 250 sin(v * (2 pi / 1700) + 1.3); wv = v + 250 sin(u * (2 pi / 2300) + 0.4)
+#     cx = floor(wu / 2000); cy = floor(wv / 2000)           (2 km cells)
+#     a = u01(mix(cx, cy, 1)) * pi; ca = cos a; sa = sin a
+#     lu = u - cx * 2000; lv = v - cy * 2000; ru = lu ca + lv sa; rv = -lu sa + lv ca
+#     row = floor(rv / WIDTH); ln = LENGTH * (0.6 + 0.8 u01(mix(cx, cy, row, 2))); off = u01(mix(cx, cy, row, 3)) * ln
+#     col = floor((ru + off) / ln); id = mix(cx, cy, row, col, 4); t = mix(id, 6)
+#     area type = the list's entry number ((t >> 33) mod n) (n = list length)
+#     tu = ru / 5.12 + ((t >> 8) & 1023); tv = rv / 5.12 + ((t >> 20) & 1023); if (t & 1) swap tu and tv
+#     image texel (floor(tu) mod w, floor(tv) mod h) (mod: the non-negative remainder)
+#     field shade (TERRAIN-PG-FIELDS-1, 12-09; hook default on, BOB_PERIOD_GROUND_FIELDTINT=0 off): k = A[(t >> 44) & 7]
+#       with A = (-, 0, 1, 2, 3, 2, 4, 6) for arable/open and (-, 4, 5, 6, 7, 4, 5, 7) for pasture ('-': none); the
+#       texel colour c becomes c + (K - c) f for target K, f: 0 (182,150,78) 0.55 ochre, 1 (204,186,120) 0.50 straw,
+#       2 (118,90,64) 0.60 ploughed brown, 3 (160,112,98) 0.60 ploughed pink-brown, 4 (98,142,54) 0.45 bright green,
+#       5 (60,94,42) 0.45 dark green, 6 (152,160,78) 0.45 yellow-green, 7 (112,114,58) 0.45 olive.
+#     crop rows (TERRAIN-PG-ROWS-1; hook default on, BOB_PERIOD_GROUND_FIELDROWS=0 off): for arable/open the shade table
+#       is A = (0, 1, 0, 1, 2, 3, 4, 6) instead; when k is 0..3 and floor(x / 7) is odd, x = ru (t & 1) or rv, the
+#       factor f becomes min(f + 0.2, 0.85).
+#     field surfaces (TERRAIN-PG-FIELDTEX-1, 12-09; hook default on, BOB_PERIOD_GROUND_FIELDTEX=0 off: the shade and
+#       crop rows above instead; needs the field shades on). Arable (class 4) and pasture (class 5) only. Surface
+#       k = A[(t >> 44) & 15], A = (0,0,0,1,1,2,2,2,3,3,3,6,6,7,4,5) arable, (4 x9, 5 x3, 6 x4) pasture:
+#       0 (164,114,98) 0.62 ploughed pink-brown, 1 (128,96,70) 0.62 ploughed brown, 2 (212,192,132) 0.60 stubble straw,
+#       3 (198,164,86) 0.58 golden wheat, 4 (96,138,56) 0.45 pasture green, 5 (70,104,46) 0.45 dark pasture,
+#       6 (160,166,86) 0.50 hay/meadow, 7 (116,150,64) 0.45 green crop; colour (c + (K - c) f) * L[l], light levels
+#       L = (0.82, 0.89, 0.95, 1.00, 1.05, 1.11). Level l = floor(lv + d - 0.5) clamped to 0..5, d = the dither hash of
+#       the world texel (h32(gx, gz, 0xD17E0001) >> 8) / 2^24, lv = 3 + (((t >> 52) & 3) - 1.5) 0.3 plus, with
+#       x = ru (t & 1) or rv, e = metres to the nearest row/column edge of the field, w(x, P) the cosine-shaped wave
+#       q = 4 |frac(x / P) - 0.5| - 1, w = q (1.5 - 0.5 q^2), s = -1 when (t >> 40) & 1 else 1, and N5, N14, N30 world
+#       value noise on 5-, 14- and 30-texel cells (corner value (h32(cx, cz, 0x6F1E0005 / 0x6F1E0014 / 0x6F1E0030) >> 8)
+#       / 2^24, smoothstep-blended; the same for every field):
+#       plough 1.7 w(x, 15) + 1.2 s (N30 - 0.5); stubble/wheat 1.1 w(x, 16), + 1.3 when e < 10, + 0.6 when
+#       10 <= e < 14 (the headland); pasture s (1.2 (N5 - 0.5) + 0.8 (N14 - 0.5)), minus min(8 (N30 - 0.72), 1.6) where
+#       N30 > 0.72 (a darker patch); hay 1.0 w(x, 24) + 0.6 s (N5 - 0.5) (mown swathes); green crop 0.5 w(x, 16).
+#       h32: bob_period_ground.cpp fx_h32.
+#     hedgerow lines (TERRAIN-PG-HEDGES-1, 12-09; hook default on, BOB_PERIOD_GROUND_HEDGELINES=0 off): a texel of a
+#       several-type class (a field of the mosaic) whose west (i - 1) or south (j - 1) neighbour in the same tile is
+#       also such a texel of another field (id = (t ^ (t >> 32)) | 1, 32-bit) is a hedge texel, unless h & 15 < 2 (a
+#       gap), h = splitmix64(((gx >> 2) << 32) ^ (gz >> 2) ^ 0x4ED6E00000000000) (splitmix64 of one value: x +=
+#       0x9E3779B97F4A7C15 then the two multiply steps of mix above); colour (40,56,26), (34,50,22), (46,62,30) by
+#       (h >> 12) mod 3; also its east neighbour when (h >> 4) & 7 < 4; a hedgerow tree (24,36,17) on it, its east,
+#       north and north-east neighbours (field texels only) when ((h >> 8) & 0xFFFF) mod 12 == 0.
+#   No random stream: every choice is a function of the position (tick identity).
+#
+# Settlements (TERRAIN-PG-TOWNS-1, 2026-12-09; the C++ hook's default, BOB_PERIOD_GROUND_TOWNS=0 turns both rules off).
+#   PO rule: no painted buildings on the ground (buildings are 3-D only). A texel is BUILT-UP when its class (after the
+#   speck rule) is 9..11, OR it lies in a game polygon of area type 23, 25 or 26 (the raised, solid ones), OR it lies in
+#   a game polygon of type 22, 24, 27 or 31 and its class is 0..2. Level: class 9 / type 22 village (0), class 10 /
+#   types 23, 24 town (1), class 11 / types 25, 26, 27, 31 city (2); the class decides when it is 9..11.
+#   GROUND-1214 (PO 12-14, the hook's default): a built-up texel is PLAIN -- area type 1 (midGrass) at (gx, gz) -- with
+#   no streets, no built-up tint and no garden lots, and park texels have no gravel paths: towns are 3-D buildings on
+#   plain ground. The street and path rules below apply only with BOB_PERIOD_GROUND_STREETS=1 (the 12-09..12-13 look).
+#   A built-up texel is plain ground with streets, on the 3-D buildings' own street frames (TERRAIN-STREETS-1, 12-09):
+#   block (bx, bz) has 4 x 4 regions of 327.68 m (r = rz * 4 + rx, from the block's south-west corner); a region's frame
+#   (angle t clockwise from north, phase) is bobobj1.bin's building-layer frame (FORMAT.md BOBOBJ1; phase byte * 56 / 256
+#   m), or, when the file, the block or the frame (255) is missing, t = (splitmix64(rkey ^ 0xB10C000000000000) & 0xFFFF)
+#   / 65536 * 180 degrees with phase 0, rkey = ((bz * 512 + bx) << 4) | r. With d = texel centre - region centre (m, east,
+#   north), a = d . (sin t, cos t), b = d . (cos t, -sin t). TERRAIN-STREETS-2 (P4b's street blocks, FORMAT.md): street k
+#   at b_k = 56 k + phase + (byte0(hk) / 255 - 0.5) * 8, hk = splitmix64(((rkey << 32) | ((k & 0xFFF) << 20)) ^
+#   0xB0B8000000000000); the texel is in strip j (b_j <= b < b_(j+1)); street when b - b_j < 4 or b_(j+1) - b < 4. In
+#   In towns and cities (level 1, 2; BOB_PERIOD_GROUND_LONDONBLOCKS not 0 (default on) and BOB_SCENERY_GARDENS not 0;
+#   P4b hand-off 3): hj = splitmix64(((rkey << 32) | ((j &
+#   0xFFF) << 20)) ^ 0xB0BA000000000000), XL = 84 + 56 byte2(hj) / 255, xo = byte1(hj) / 255 XL, block c = floor((a - xo)
+#   / XL); street within 4 m of a = xo + c XL or xo + (c + 1) XL; hb = splitmix64(hj ^ ((c & 0xFFFFF) *
+#   0x9E3779B97F4A7C15)); lawn when, in London only (region centre u 276-298 km, v 343-359 km), byte0(hb) / 255 < 0.08 and b_j + 4 < b <
+#   b_(j+1) - 4 (a garden square), else when
+#   b_j + 20.5 < b < b_(j+1) - 20.5 and 16 m inside the block's cross streets. Elsewhere: cross streets of the nearer
+#   street k (towns and cities) within 4 m of a = off + 112 c, off = byte1(hk) / 255 * 112, c = round((a - off) / 112);
+#   lawn when b_j + 20.5 < b < b_(j+1) - 20.5. Street colours (120,118,108), (126,123,112), (114,112,104),
+#   (130,126,116) -- in London (the region centre in the box above) asphalt (90,90,88), (96,95,92), (85,85,83),
+#   (101,99,95) -- picked by (gx * 0x9E3779B1 ^ gz * 0x85EBCA77) mod 4 (32-bit). t2 = mix(rkey, j, c, 31 + level) (the mix
+#   above). Lawn: area type 2 if (t2 >> 7) & 1 else 1, image texel (floor(a / 5.12 + ((t2 >> 8) & 1023)), floor(b /
+#   5.12 + ((t2 >> 20) & 1023))), no tint. Else area type (3, 1, 3, 19, 1)[(t2 >> 33) mod 5], the same texel, swapped on
+#   t2 & 1, its colour mixed toward (100, 114, 76) by (0.15, 0.22, 0.30, 0.38)[min(level + ((t2 >> 40) & 1), 3)].
+#   Keep zones (TERRAIN-PG-KEEP-1): a texel of class 3..15 that is not built-up keeps its game polygon's own image when
+#   it lies in a keep zone (bobrte1.bin mask), or when its block holds any keep zone and the polygon is grass (area
+#   types 0, 1, 2, 4, 18, 19: the grass around an airfield).
+#   Water (TERRAIN-PG-WATER-1; hook default on, BOB_PERIOD_GROUND_WATER=0 off): in an INLAND block (fewer than half of
+#   the raster pixels of its 3 x 3 blocks are class 2; a uniform-sea or absent block counts as all sea), texels in the
+#   game's AT_sea (20) polygons are (46,58,66), (50,62,70), (43,55,63) or (55,67,74) by a hash of (gx >> 3, gz >> 1).
+#   Parks (TERRAIN-PG-PARKS-1; BOB_PERIOD_GROUND_PARKS=0 off): in a block whose 3 x 3 neighbourhood's raster pixels are
+#   >= 35 % class 9..11 (a 128-pixel chunk's pixel counts 4), classes 4, 5, 7, 8, 15 are park: on the block's street
+#   frames (below), p1 = a cos 35 + b sin 35, p2 = a cos 35 - b sin 35; a gravel path (204,194,164) or (192,182,152)
+#   within 2.5 m of a multiple of 150 m of p1 or p2; else area type (1, 2, 4, 0)[(t >> 33) & 3] of the mosaic field t,
+#   texel as a field's, with no field shade and no hedgerow line. In such a block the heath and farmyard classes 16..23
+#   are drawn as their replaced class (so as park).
+#   Beach (TERRAIN-PG-BEACH-1; BOB_PERIOD_GROUND_BEACH=0 off): on OPEN-SEA shores only -- with M the mean position of
+#   the class-2 texels in the texel's 7 x 7 square and N the unit vector from the texel to M, the points M + d N, d = 10,
+#   20 .. 60 texels, that lie in the tile are all class 2 (the coast agent's 300 m rule) -- a texel of class 4, 5, 7 or
+#   15 (not built-up, not in a keep zone), or of class 1 (the coast band) inside a game polygon of area type 0..14 or
+#   17..19, with a class-2 texel of the same tile in its 7 x 7 square takes area type 28 (sand) at (gx, gz).
+#   Promenade (TERRAIN-PG-PROM-1; hook default on, BOB_PERIOD_GROUND_PROMENADE=0 off): a built-up texel whose class is
+#   not 2 and that has a class-2 texel of the same tile within its 7 x 7 square is (180,178,168), (170,168,160) or
+#   (188,186,176), picked as the street colours are.
+#   The rest of a settlement polygon (class 3..15 not built) is drawn as that class.
+#   SHORE-1214 (PO 12-14, the hook's default; BOB_PERIOD_GROUND_SHORE=0: the Water, Beach and Promenade rules above as
+#   they were): a block is INLAND unless a block of its 5 x 5 neighbourhood is at least 75 % class 2 (uniform-sea and
+#   absent blocks count as all sea). In a coastal block the Beach and Promenade squares are replaced by the smooth shore:
+#   f = the class-2 indicator of the 3 x 3 blocks convolved with w_k = exp(-k^2 / (2 s^2)) / sum, s = 12 / 5.12, |k| <= 7,
+#   along rows then columns; on a texel of a swapped polygon, g = |(f(i+1) - f(i-1), f(j+1) - f(j-1))| / 2 + 1e-4,
+#   a(T) = clamp(0.5 + (f - T) / g, 0, 1): colour = mix(colour, S, a(0.02)) with S the promenade colour on built-up
+#   texels, else area type 28 at (gx, gz) on classes 0-2, 4-8, 13, 15, 16-23 (not on airfield or woods polygons; class 13
+#   under a woods polygon is drawn as class 6; nothing of this rule on woods polygons), then
+#   mix(colour, W, a(0.15)), W = the period sea's colour at the texel (bob_period_sea.cpp; else area type 20 at (gx, gz))
+#   mixed toward foam (236, 239, 233) by b n, b = clamp(1 - |f - 0.38| / 0.18, 0, 1), n = 0.80 + 0.20 u(h32(gx >> 2,
+#   gz >> 2, 0x5E4F0A01)). The period sea texture draws the same foam band on its side of the polygon edge (its last
+#   depth row holds 8 foam shades, the mid-shallows colour toward the foam by (k + 1) / 8). Class-13 edges (every block): I = the class-13 indicator smoothed alike with s = 1.6; a texel
+#   with 0.02 < I < 0.98 is mixed toward the sand image (a class-13 texel: from its first non-13 neighbour's colour,
+#   rings of 1..3) by smoothstep(0.3, 0.7, I). Colours of these mixes are kept at 6 bits a channel.
+#   CHALK-1214 (BOB_PERIOD_GROUND_CHALK=0 off): within 450 m of a bobclf1.txt face, a texel of a swapped polygon (and its 4
+#   neighbours) with drawn height h >= 2 m (the fans' point heights, PointDef alt x 0.04 m, interpolated) and slope
+#   S = |grad h| (central differences over 5.12 m) takes the chalk face by smoothstep(0.20, 0.42, S + 0.12 (n - 0.5)),
+#   n = value noise (cell 4, salt 91): L = (0.92 + 0.05 sin((h + 1.5 n2) 2 pi / 3.2)) x 0.80 on flint lines (|sin(half
+#   that phase)| < 0.06) x (0.95 + 0.05 u(h32(gx, gz >> 3, 0xC4A1C001))) x (0.80 + 0.05 (h - 2) below 6 m), colour
+#   (228, 226, 214) L, toward (104, 124, 74) by 0.35 clamp((0.52 - S) / 0.25, 0, 1); n2 = value noise (cell 9, salt 93).
+#   CLIFFS-1214 (the sheer cliffs on: BOBCLF2 loaded, BOB_CLIFFS_SHEER not 0): CHALK-1214 is off; in a block holding
+#   clifftop points, a texel (centre at ((gx + 0.5) 5.12, (gz + 0.5) 5.12) m) where the BOBCLF2 surface is defined and the
+#   raster class is 0-3 or 13, and every texel of raster class 14 or of a game AT_whiteChalk polygon, takes the clifftop
+#   turf (98, 120, 66) x L, L = 0.90 + 0.14 n + 0.06 n2 (value noise: cell 6 salt 97, cell 2 salt 98).
+#   GROUND-IMG-1214 (BOB_PERIOD_GROUND_GAMEIMG=1: as before): the game's images of area types 3, 10-14, 22-27 and 31 are
+#   never drawn: under raster class 0-2 the texel is area type 1 at (gx, gz); in a keep zone it takes its class.
+#   HEDGES-1214: a hedgerow tree spot only on a boundary that carries trees (FORMAT.md BOBOBJ1 "Hedgerow trees by
+#   boundary": the texel's field t | 1 and its west or south neighbour's).
+#   Speck rule: on the 5.12 m grid (a 128-pixel block's pixel counts as 2 x 2), an 8-connected group of class 9..11
+#   pixels whose bounding box is at most 28 pixels wide AND tall and that has fewer than 200 pixels becomes FILL: the
+#   most common class among the pixels of classes 3..15 other than 8 and 9..11 in the group's box grown by 6 pixels
+#   (lowest class number on a tie); none: 8 if that box holds a class 8 pixel, else 5. If FILL is not 8, every class 8
+#   pixel with a pixel of the group and no class 9..11 pixel of any other group within 5 pixels (its 11 x 11 square)
+#   becomes FILL too (the garden ring classify.py draws around villages). All tests read the raster's original classes,
+#   so the order the groups are taken in does not matter.
+
+3  water    21                      # stream
+4  arable   5,6,7,8,9,10,11,12,13,14  # field1-5, spread1-5: one per field
+5  pasture  0,1,2,4,19              # dark, mid, light grass, golf course, patchy grass: one per field
+6  woods    15
+7  heath    17                      # rough
+8  orchard  3                       # garden
+9  village  22
+10 town     23                      # denseTown
+11 city     25                      # denseCity
+12 marsh    16                      # swamp
+13 sand     28
+14 chalk    29                      # whiteChalk
+
+# TERRAIN-1217 (PO 12-17): a region line may carry key=value parameters after its name (fields.py table writes them
+# from fields_params.json). pattern=furlong: the continental parcel rule of fields.py furlong_ids / furlong_use (FORMAT.md
+# "The furlong pattern"), with F (furlong seed spacing, m), B (band width, m), strips (weights of 1..5 parcels a band),
+# split (share of parcels cut once along their length), sole (share following their furlong's crop) and shares
+# (arable, pasture, orchard, rough). In such a region the open land's classes 4, 5 and 7 are the parcel's own use.
+# hedge_lines / hedge_trees: the share of field boundaries with a painted hedge line / with hedgerow trees (by a hash
+# of the boundary's two field hashes: salts 0x4ED7100000000000 and 0x4ED9E00000000000; default 1 and 0.25, the 12-14
+# rule); in a furlong region a 3-D hedgerow tree stands only where its cell holds a parcel boundary.
+region 0 51.19 0.73 160 230 Kent
+region 0 50.92 0.25 160 230 East_Sussex
+region 0 50.93 -0.46 160 230 West_Sussex
+region 0 51.25 -0.42 160 230 Surrey
+region 0 51.77 0.55 160 230 Essex
+region 0 51.55 -0.35 160 230 Middlesex
+region 0 51.81 -0.24 160 230 Hertfordshire
+region 0 52.20 1.30 160 230 East_Suffolk
+region 0 52.25 0.70 160 230 West_Suffolk
+region 0 51.06 -1.31 160 230 Hampshire
+region 0 51.45 -1.20 160 230 Berkshire
+region 0 51.50 -0.11 160 230 London
+region 1 50.49 2.29 40 300 Pas-de-Calais pattern=furlong F=520 B=110 strips=0.18,0.22,0.25,0.2,0.15 split=0.35 sole=0.45 shares=0.78,0.2,0,0.02 hedge_lines=0 hedge_trees=0
+region 1 50.53 3.08 45 280 Nord pattern=furlong F=420 B=100 strips=0.25,0.3,0.25,0.15,0.05 split=0.4 sole=0.4 shares=0.7,0.28,0,0.02 hedge_lines=0.15 hedge_trees=0.08
+region 1 49.92 2.30 40 320 Somme pattern=furlong F=600 B=130 strips=0.3,0.25,0.2,0.15,0.1 split=0.3 sole=0.5 shares=0.82,0.16,0,0.02 hedge_lines=0 hedge_trees=0
+region 1 49.65 1.00 110 220 Seine-Inferieure pattern=furlong F=600 B=150 strips=0.45,0.3,0.15,0.1,0 split=0.3 sole=0.5 shares=0.66,0.32,0,0.02 hedge_lines=0 hedge_trees=0.03
+region 1 51.05 3.00 60 160 West_Flanders pattern=furlong F=300 B=90 strips=0.45,0.35,0.2,0,0 split=0.4 sole=0.3 shares=0.62,0.36,0,0.02 hedge_lines=0.5 hedge_trees=0.35
+region 1 50.70 1.78 140 230 Boulonnais pattern=furlong F=230 B=140 strips=0.7,0.3 split=0.5 sole=0.25 shares=0.35,0.62,0,0.03 hedge_lines=1 hedge_trees=0.6
+region 1 51.00 2.35 120 300 Flandre_maritime pattern=furlong F=380 B=120 strips=0.35,0.35,0.3 split=0.3 sole=0.4 shares=0.6,0.38,0,0.02 hedge_lines=0 hedge_trees=0.05
+region 1 49.62 1.62 140 230 Pays_de_Bray pattern=furlong F=240 B=140 strips=0.7,0.3 split=0.5 sole=0.25 shares=0.25,0.72,0,0.03 hedge_lines=1 hedge_trees=0.55
+
+country_line 337948 235685 89883 129703
+latlon -2.7505698574117124e-07 9.980952499863368e-06 48.07014511219144 1.5672968361118477e-05 7.052225656174678e-07 -4.803408444725876
+
+# TERRAIN-PG-FARMHEATH-1 (2026-12-09; tools/terrain/farmheath.py): classes 16..23 take a 4th column, the class they
+# replaced (4 arable, 5 pasture, 7 heath, 8 orchard). A reader without these rows, or with a class's switch off
+# (BOB_PERIOD_HEATH=0, BOB_PERIOD_FARMYARDS=0), draws the replaced class. The C++ hook draws them as follows (bit for
+# bit; noise(gx, gz, C, S) = value noise: corners u01(mix(gx div C + 0/1, gz div C + 0/1, S)) blended by smoothstep of
+# ((g mod C) + 0.5) / C, first along gx, then gz; a tint k mixes the image colour toward T[k] by F[k]):
+#   T = (116,92,90) .55 heather, (176,154,100) .50 dry grass, (202,178,126) .60 sandy ochre, (220,204,160) .70 bare sand,
+#       (142,122,92) .60 trodden earth, (128,126,84) .40 worn grass, (108,92,70) .55 dark earth, (44,60,32) .62 hedge.
+#   Sandy heath (16..19, where the texel's class after the speck rule is still the replaced one): v = 0.65 noise(7, 41) +
+#   0.35 noise(2, 43); h = mix(gx, gz, 45); if v < 0.80 and h mod 1000 < 70: gorse (54,66,34), or (40,52,30) when
+#   (h >> 20) & 3 = 0; else the row's first area type, unrotated world mapping, tint 0/1/2/3 for v < .30/.55/.80/else.
+#   Farmyard (20..23): a texel is in the yard when 13 or more of the 5 x 5 texels around it (clamped to the block)
+#   are 20..23, and its class is 4, 5, 7, 8 or 15. A yard texel with a 4-neighbour (inside the block) not in the yard is
+#   hedge: the woods row's first image, tint 7. Else image = row 20's first area type if noise(4, 33) < 0.5, else its
+#   last; tint 4/5/6 for noise(3, 31) < .45/.75/else.
+16 heath_arable   17   4             # sandy heath (map heath symbols) over arable: rough
+17 heath_pasture  17   5
+18 heath_heath    17   7
+19 heath_orchard  17   8
+20 farm_arable    3,19 4             # farmyard enclosure (isolated farmstead on the map): garden, patchy grass
+21 farm_pasture   3,19 5
+22 farm_heath     3,19 7
+23 farm_orchard   3,19 8

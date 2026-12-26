@@ -1,0 +1,19 @@
+Annotated session
+
+============================================================
+HAND #694 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  Station Stan: Kd 6c
+  Optimal Olivia: 5h 9c
+  ICM Ian: 7d 7s
+  Tight Tim: Qd 3c
+  Sharkey Steve: Js Td
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.

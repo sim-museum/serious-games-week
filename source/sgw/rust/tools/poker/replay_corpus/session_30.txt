@@ -1,0 +1,55 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #474 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: Ks 4h
+  Fluid Fiona: 7h 8s
+  Loose Bruce: 2c Qc
+  Station Stan: Kc Tc
+Fluid Fiona posts $2
+Loose Bruce posts $4
+Station Stan: Calls $4
+ICM Ian: Folds
+Fluid Fiona: Calls $2
+Loose Bruce: Checks
+--- Flop ---
+Board: 5d 9s Td
+Fluid Fiona: Checks
+Loose Bruce: Checks
+Station Stan: Checks
+--- Turn ---
+Board: 5d 9s Td 9d
+Fluid Fiona: Checks
+Loose Bruce: Checks
+Station Stan: Checks
+--- River ---
+Board: 5d 9s Td 9d 8c
+Fluid Fiona: Raises to $6
+Loose Bruce: Folds
+Station Stan: Calls $6
+Fluid Fiona: Two Pair
+Station Stan: Two Pair
+  Main pot: $24 -> Station Stan
+WINNER: Station Stan ($14)!
+Final Stacks:
+  ICM Ian: $153
+  Aggro Angela: $0
+  Fluid Fiona: $135
+  Loose Bruce: $161
+  Optimal Olivia: $0
+  Station Stan: $751
+Hand Results (Gain/Loss):
+  ICM Ian: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Fluid Fiona: -$10
+  Loose Bruce: -$4
+  Optimal Olivia: $0 (broke even)
+  Station Stan: +$14

@@ -1,0 +1,30 @@
+{
+"schema":1,
+"recording":{"file":"flight_0412.acmi","game":"bob","date":"1940-09-15","duration_s":1260.0,"player_id":"a3"},
+"window":{"from_s":0.0,"to_s":1260.0},
+"combatants":[
+{"id":"a3","call":"Red 2","side":"RAF","aircraft":"Spitfire","type_role":"fighter","flight":"F1","role":"wingman","player":true,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":551.0,"removed_at_s":551.0},
+{"id":"a4","call":"Red 1","side":"RAF","aircraft":"Spitfire","type_role":"fighter","flight":"F1","role":"leader","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":1260.0,"removed_at_s":"UNKNOWN"},
+{"id":"b7","call":"Yellow 1","side":"Luftwaffe","aircraft":"Bf 109","type_role":"fighter","flight":"F2","role":"leader","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":1260.0,"removed_at_s":"UNKNOWN"},
+{"id":"b8","call":"Yellow 2","side":"Luftwaffe","aircraft":"Bf 109","type_role":"fighter","flight":"F2","role":"wingman","player":false,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":1260.0,"removed_at_s":"UNKNOWN"}],
+"formations":[
+{"id":"F1","kind":"pair","side":"RAF","aircraft":"Spitfire","type_role":"fighter","members":["a3","a4"],"lead":"a4","size":2,"spacing_m_median":60,"heading_deg":120,"t0":0.0,"t1":512.0},
+{"id":"F2","kind":"pair","side":"Luftwaffe","aircraft":"Bf 109","type_role":"fighter","members":["b7","b8"],"lead":"b7","size":2,"spacing_m_median":90,"heading_deg":300,"t0":0.0,"t1":420.0}],
+"engagements":[
+{"id":"E1","t0":395.0,"t1":551.0,"combatants":["a3","a4","b7","b8"],"start_state":{"a3":{"alt_m":4300,"tas_ms":118,"energy_m":5010,"ata_to_nearest_opponent_deg":12},"b7":{"alt_m":4450,"tas_ms":142,"energy_m":5478,"ata_to_nearest_opponent_deg":9}},"advantage_at_start":{"altitude":"Luftwaffe","speed":"Luftwaffe","energy":"Luftwaffe","position":"even"},"events":[{"t":402.0,"what":"merge","ref":"P1"},{"t":411.0,"what":"energy_fight","ref":"P2"},{"t":431.0,"what":"turn_fight","ref":"P3"}]}],
+"phases":[
+{"id":"P1","t0":402.0,"t1":431.0,"kind":"merge","between":["a3","b7"],"confidence":"high","range_m_start":2100,"closure_ms":310,"range_min_m":180,"t_closest_s":431.0,"geometry":"head_on","heading_diff_deg":171,"alt_m":4300,"alt_diff_m_first_minus_second":-150,"tas_ms":{"a3":118,"b7":142}},
+{"id":"P2","t0":411.0,"t1":471.0,"kind":"energy_fight","between":["a3","b7"],"confidence":"high","e_m_start":{"a3":5350,"b7":5200},"e_m_merge":{"a3":5010,"b7":5478},"e_m_end":{"a3":4600,"b7":4900},"advantage_at_merge":"b7","delta_m_merge_first_minus_second":-468,"delta_m_end_first_minus_second":-300,"evolution":"grew","t_merge_s":431.0},
+{"id":"P3","t0":431.0,"t1":512.0,"kind":"turn_fight","between":["a3","b7"],"confidence":"low","turn_rate_degs":{"a3":13.1,"b7":15.4},"turn_direction":{"a3":"left","b7":"left"},"rotation":"same_direction","ata_deg_start":{"a3":40,"b7":38},"ata_deg_end":{"a3":95,"b7":12},"who_has_angles":"b7","angles_gained_by":"b7","range_m_end":240,"aspect_deg_median":42,"alt_diff_m_median_first_minus_second":-120}],
+"shots":[
+{"t":498.0,"t_end":499.5,"shooter":"b7","target":"a3","target_source":"hit_event","rounds_fired":60,"hits":11,"hits_by_target":{"a3":11},"range_m":240,"ata_deg":3.0,"angle_off_deg":25.0,"deflection_deg":18,"result":"hit"},
+{"t":520.0,"t_end":521.2,"shooter":"a3","target":"b8","target_source":"inferred_geometry","rounds_fired":80,"hits":0,"hits_by_target":{},"range_m":350,"ata_deg":6.0,"angle_off_deg":70.0,"deflection_deg":22,"result":"no_hit_recorded"}],
+"outcomes":[
+{"t":503.0,"event":"damage","object":"a3","by":"b7","detail":"hits 11"},
+{"t":551.0,"event":"removed_after_hits","object":"a3","by":"b7","confidence":"low"}],
+"telemetry_summary":{
+"a3":{"max_g":6.2,"min_ias_ms":71,"alt_m":[3900,4500],"energy_loss_m":750},
+"b7":{"max_g":5.8,"min_ias_ms":88,"alt_m":[4100,4700],"energy_loss_m":300}},
+"flags":["a3 entered the merge at 431 s 468 m of specific energy below b7","wingman a3 separated from leader a4 in P3"],
+"unknown":["fuel and ammunition remaining","damage state of any aircraft (only hit events are recorded)","kill confirmation (the recording has no kill event)","pilot intent and radio calls","gun-line aim error of each shot"]
+}

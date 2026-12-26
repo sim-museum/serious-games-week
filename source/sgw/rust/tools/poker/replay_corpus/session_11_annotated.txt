@@ -1,0 +1,145 @@
+Annotated session
+
+============================================================
+HAND #740 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: 6s 9d
+  Sharkey Steve: 2s Tc
+Exploit Eli posts $2
+Sharkey Steve posts $4
+*** BLINDS INCREASE: $3/$6 (next hand) ***
+nothing special here
+
+============================================================
+HAND #741 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Jc 9d
+  Sharkey Steve: 4h 7d
+Sharkey Steve posts $3
+Exploit Eli posts $6
+Sharkey Steve: Calls $3
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #742 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: 9c Ad
+  Sharkey Steve: 4s 3h
+Exploit Eli posts $3
+Sharkey Steve posts $6
+Exploit Eli: Calls $3
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #743 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Td Qh
+  Sharkey Steve: Th Kh
+Sharkey Steve posts $3
+Exploit Eli posts $6
+Sharkey Steve: Raises to $12
+nothing special here
+
+============================================================
+HAND #744 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: Td 3h
+  Sharkey Steve: 7d 5h
+Exploit Eli posts $3
+Sharkey Steve posts $6
+Exploit Eli: Calls $3
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #745 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 7c 8c
+  Sharkey Steve: Ks 2h
+Sharkey Steve posts $3
+Exploit Eli posts $6
+Sharkey Steve: Calls $3
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #746 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: 2d 6d
+  Sharkey Steve: Ts 9d
+Exploit Eli posts $3
+Sharkey Steve posts $6
+Exploit Eli: Calls $3
+nothing special here
+
+============================================================
+HAND #747 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 4c Td
+  Sharkey Steve: 7s Qd
+Sharkey Steve posts $3
+Exploit Eli posts $6
+Sharkey Steve: Calls $3
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #748 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: Qs 4c
+  Sharkey Steve: Qh 5c
+Exploit Eli posts $3
+Sharkey Steve posts $6
+Exploit Eli: Calls $3
+commentary: fold earlier
+Second line
+

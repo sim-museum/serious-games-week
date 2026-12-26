@@ -1,0 +1,215 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { InputHints } from "hints.slint";
+import { SuitText } from "suit.slint";
+import { MnLine } from "mn.slint";
+import { ScrollView } from "std-widgets.slint";
+export struct ASpan { text: string, fg: color, bg: color, bd: color, filled: bool, boxed: bool, bold: bool, small: bool, italic: bool }
+export struct ARow { spans: [ASpan], rule: bool }
+export struct APane { title: string, accent: color, rows: [ARow] }
+export struct AHandRow { sym: string, symcol: color, trump: bool, known: [ASpan], other: [ARow] }
+export struct AHand { title: string, accent: color, shape: [ASpan], rows: [AHandRow] }
+export struct AExtra { beliefs: [APane], bel: [bool], quiz-on: bool, quiz-open: bool, quiz-q: string, quiz-a: string, quiz-b: string, quiz-res: string }
+export struct AData {
+    contract: APane, plan: APane, count: APane, coach: APane,
+    hands: [AHand],
+    cells: [ASpan], tags: [ASpan], on-lead: string,
+    detail: string, ns: string, ew: string, smith: string, systems: string,
+}
+
+component SpanRow inherits HorizontalLayout {
+    in property <[ASpan]> spans;
+    in property <length> fs: 14px;
+    spacing: 0px;
+    alignment: start;
+    for s in root.spans: Rectangle {
+        background: s.filled ? s.bg : transparent;
+        border-width: s.boxed ? 1px : 0px;
+        border-color: s.bd;
+        border-radius: 3px;
+        HorizontalLayout {
+            padding-left: (s.boxed || s.filled) ? 2px : 0px;
+            padding-right: (s.boxed || s.filled) ? 2px : 0px;
+            aspn := Text { text: s.text; color: s.fg; font-size: root.fs * (s.small ? 0.86 : 1.0); font-weight: s.bold ? 700 : 400; font-italic: s.italic; vertical-alignment: center; }
+        }
+    }
+}
+
+component PaneBox inherits Rectangle {
+    in property <color> accent: #d9b25b;
+    in property <bool> framed: false;
+    background: #101820;
+    border-radius: 6px;
+    border-width: root.framed ? 3px : 1px;
+    border-color: root.framed ? #ffd54a : #2c4a3a;
+    clip: true;
+    Rectangle { x: 0px; width: 3px; background: root.accent; }
+}
+
+component TextPane inherits PaneBox {
+    in property <APane> pane;
+    in property <length> fs: 13px;
+    accent: root.pane.accent;
+    sv := ScrollView {
+        x: 3px; width: parent.width - 3px; height: parent.height;
+        content-width: self.visible-width;
+        content-height: max(self.visible-height, vl.preferred-height);
+        vl := VerticalLayout {
+            width: sv.visible-width;
+            padding-left: 7px; padding-right: 8px; padding-top: 6px; padding-bottom: 4px; spacing: 2px; alignment: start;
+            SuitText { plain: root.pane.title; default-color: root.pane.accent; default-font-size: root.fs * 1.15; bold: true; dark: true; }
+            for r in root.pane.rows: Rectangle {
+                height: r.rule ? 7px : root.fs * 1.35;
+                if r.rule: Rectangle { y: 3px; height: 1px; background: #243447; }
+                if !r.rule: SpanRow { spans: r.spans; fs: root.fs; }
+            }
+        }
+    }
+}
+
+component HandPane inherits PaneBox {
+    in property <AHand> hand;
+    in property <length> fs: 13px;
+    accent: root.hand.accent;
+    border-width: root.framed ? 3px : 2px;
+    border-color: root.framed ? #ffd54a : root.hand.accent;
+    background: #13202a;
+    VerticalLayout {
+        padding-left: 8px; padding-right: 6px; padding-top: 5px; padding-bottom: 4px; spacing: 2px;
+        SuitText { plain: root.hand.title; default-color: #eef3f7; default-font-size: root.fs * 1.2; bold: true; max-lines: 1; dark: true; }
+        HorizontalLayout {
+            height: root.fs * 1.4;
+            Rectangle { width: root.fs * 2.2; }
+            Text { width: root.width * 0.40; text: "Known"; color: #3fb950; font-size: root.fs * 1.0; font-weight: 700; }
+            Text { text: "Other"; color: #3fb950; font-size: root.fs * 1.0; font-weight: 700; }
+        }
+        for row in root.hand.rows: HorizontalLayout {
+            spacing: 0px;
+            height: root.fs * 2.3;
+            Rectangle {
+                width: root.fs * 2.2;
+                background: row.trump ? #1f5a3a : transparent;
+                border-radius: 3px;
+                asym := Text { text: row.sym; color: row.symcol; font-size: root.fs * 1.8; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+            }
+            Rectangle {
+                width: root.width * 0.40;
+                SpanRow { spans: row.known; fs: root.fs * 1.65; y: (parent.height - self.preferred-height) / 2; }
+            }
+            VerticalLayout {
+                alignment: center;
+                for o in row.other: SpanRow { spans: o.spans; fs: root.fs * 1.1; }
+            }
+        }
+        Rectangle { vertical-stretch: 1; }
+        HorizontalLayout { alignment: end; SpanRow { spans: root.hand.shape; fs: root.fs * 1.1; } }
+    }
+}
+
+component TablePane inherits PaneBox {
+    in property <AData> d;
+    in property <length> fs: 13px;
+    accent: #d9b25b;
+    function cell(i: int) -> ASpan { return root.d.cells[i]; }
+    Text { x: 10px; y: 6px; text: "Table"; color: #d9b25b; font-size: root.fs * 1.15; font-weight: 700; }
+    for i in [0, 3, 1, 2]: Rectangle {
+        width: root.width * 0.34; height: root.height * 0.2;
+        x: i == 3 ? root.width * 0.08 : (i == 1 ? root.width * 0.58 : root.width * 0.33);
+        y: i == 0 ? root.height * 0.16 : (i == 2 ? root.height * 0.62 : root.height * 0.39);
+        cardsuit := Text { y: 0px; width: parent.width; horizontal-alignment: center; text: root.cell(i).text == "" ? "\u{b7}" : root.cell(i).text; color: root.cell(i).text == "" ? #5f7689 : root.cell(i).fg; font-size: root.fs * 2.1; font-weight: 700; }
+        Text { y: root.fs * 2.4; width: parent.width; horizontal-alignment: center; text: root.d.tags[i].text; color: root.d.tags[i].fg; font-size: root.fs * 0.95; font-weight: 700; }
+    }
+    SuitText { x: 8px; y: root.height - root.fs * 1.9; width: root.width - 16px; horizontal-alignment: center; plain: root.d.on-lead; default-color: #9fb6cc; default-font-size: root.fs * 1.05; dark: true; }
+}
+
+component HdrBtn inherits Rectangle {
+    in property <string> text;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.text;
+    background: ta.has-hover ? #2c4258 : #1b2c3c;
+    border-radius: 4px; border-width: 1px; border-color: #3a526a;
+    width: t.preferred-width + 16px;
+    t := Text { text: root.text; color: #e8eef4; font-size: 13px; horizontal-alignment: center; vertical-alignment: center; }
+    MnLine { width: parent.width; height: parent.height; text: root.text; font-size: 13px; font-weight: 400; line-color: #e8eef4; full: t.preferred-width; }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+export component AnalysisView inherits Rectangle {
+    in property <AData> data;
+    in property <int> frame: 0;
+    in property <length> cw;
+    in property <length> ch;
+    in property <length> gx: 6px;
+    in property <length> gy: 56px;
+    in property <length> gap: 6px;
+    in property <AExtra> extra;
+    in property <bool> zoomed;
+    in property <length> src-x;
+    in property <length> src-y;
+    in property <length> src-h;
+    callback quiz(int);
+    in property <int> bel-force: -1;
+    function bel-col(s: int) -> int { return s == 0 ? 1 : s == 1 ? 2 : s == 2 ? 1 : 0; }
+    function bel-row(s: int) -> int { return s == 0 ? 0 : s == 1 ? 1 : s == 2 ? 2 : 1; }
+    function bel-x(s: int) -> length { return root.gx + root.bel-col(s) * (root.cw + root.gap); }
+    function bel-y(s: int) -> length { return s == 2 ? root.gy + root.bel-row(s) * (root.ch + root.gap) - root.ch - root.gap : root.gy + root.bel-row(s) * (root.ch + root.gap) + root.ch + root.gap; }
+    function bel-top(s: int) -> length { return s == 2 ? root.bel-y(s) : root.bel-y(s) - root.ch - root.gap; }
+    function bel-show(s: int) -> bool {
+        return (root.bel-force == s && root.extra.bel[s]) || (root.zoomed && root.extra.bel[s] && Math.abs(root.src-x - root.bel-x(s)) < 3px && Math.abs(root.src-y - root.bel-top(s)) < 3px && root.src-h > root.ch * 1.5);
+    }
+    in property <float> f: 1.0;
+    callback text-size(int);
+    callback detail-step();
+    callback ns-step();
+    callback ew-step();
+    callback smith-step();
+    background: @radial-gradient(circle, #18242e 0%, #0a0e13 100%);
+    property <length> fs: max(9px, min(root.cw / 33, root.ch / 15.5)) * root.f;
+    function fr(d: int) -> bool { return root.frame == d; }
+    TouchArea { }
+    HorizontalLayout {
+        x: 8px; y: 6px; height: 28px; spacing: 6px; alignment: start;
+        Text { text: "Analysis view"; color: #d9b25b; font-size: 14px; font-weight: 700; vertical-alignment: center; }
+        if !InputHints.pad: Text { text: "Esc or Alt+T: the table"; color: #9fb6cc; font-size: 12px; vertical-alignment: center; }
+        Rectangle { width: 6px; }
+        Text { text: "Detail:"; color: #9aa7b4; font-size: 13px; vertical-alignment: center; }
+        HdrBtn { text: root.data.detail; clicked => { root.detail-step(); } }
+        Text { text: "Carding N/S:"; color: #9aa7b4; font-size: 13px; vertical-alignment: center; }
+        HdrBtn { text: root.data.ns; clicked => { root.ns-step(); } }
+        Text { text: "E/W:"; color: #9aa7b4; font-size: 13px; vertical-alignment: center; }
+        HdrBtn { text: root.data.ew; clicked => { root.ew-step(); } }
+        Text { text: "Smith:"; color: #9aa7b4; font-size: 13px; vertical-alignment: center; }
+        HdrBtn { text: root.data.smith; clicked => { root.smith-step(); } }
+        HdrBtn { text: root.extra.quiz-on ? "Quiz: on" : "Quiz: off"; clicked => { root.quiz(0); } }
+        HdrBtn { text: "Text \u{2212}"; clicked => { root.text-size(-1); } }
+        HdrBtn { text: "Text +"; clicked => { root.text-size(1); } }
+        Text { text: root.data.systems; color: #9aa7b4; font-size: 13px; vertical-alignment: center; overflow: elide; }
+    }
+    if root.extra.quiz-on: HorizontalLayout {
+        x: 8px; y: 36px; width: root.width - 16px; height: 18px; spacing: 8px; alignment: start;
+        SuitText { plain: root.extra.quiz-q; default-color: #e8eef6; default-font-size: 12px * max(1.0, root.f); vertical-alignment: center; bold: true; dark: true; }
+        if root.extra.quiz-open: Rectangle { width: 80px; background: #2c4a6a; border-radius: 3px; SuitText { plain: root.extra.quiz-a; default-color: #eef3f7; default-font-size: 12px * max(1.0, root.f); dark: true; } TouchArea { clicked => { root.quiz(1); } } }
+        if root.extra.quiz-open: Rectangle { width: 80px; background: #2c4a6a; border-radius: 3px; SuitText { plain: root.extra.quiz-b; default-color: #eef3f7; default-font-size: 12px * max(1.0, root.f); dark: true; } TouchArea { clicked => { root.quiz(2); } } }
+        SuitText { plain: root.extra.quiz-res; default-color: #9fb6cc; default-font-size: 12px * max(1.0, root.f); vertical-alignment: center; max-lines: 1; dark: true; }
+    }
+    if !root.extra.quiz-on: Text {
+        x: 8px; y: 36px; width: root.width - 16px; height: 18px;
+        text: "Known column: gold = master \u{b7} green box = sure winner \u{b7} red box = loser (LTC) \u{b7} yellow box = placed by deduction \u{b7} E entry \u{b7} S stopper \u{b7} KO knock-out \u{b7} \u{2192} to partner \u{b7} green row = trumps    |    " + (InputHints.pad ? "D-pad a pane, A magnify it, B back to the table" : "numpad 1-9 / F1-F9 magnify a pane, numpad 0 / F10 back to the table");
+        color: #9fb6cc; font-size: 12px * max(1.0, root.f); overflow: elide; vertical-alignment: center;
+    }
+    TextPane { x: root.gx; y: root.gy; width: root.cw; height: root.ch; pane: root.data.contract; fs: root.fs; framed: root.fr(7); }
+    HandPane { x: root.gx + root.cw + root.gap; y: root.gy; width: root.cw; height: root.ch; hand: root.data.hands[0]; fs: root.fs; framed: root.fr(8); }
+    TextPane { x: root.gx + 2 * (root.cw + root.gap); y: root.gy; width: root.cw; height: root.ch; pane: root.data.plan; fs: root.fs; framed: root.fr(9); }
+    HandPane { x: root.gx; y: root.gy + root.ch + root.gap; width: root.cw; height: root.ch; hand: root.data.hands[3]; fs: root.fs; framed: root.fr(4); }
+    TablePane { x: root.gx + root.cw + root.gap; y: root.gy + root.ch + root.gap; width: root.cw; height: root.ch; d: root.data; fs: root.fs; framed: root.fr(5); }
+    HandPane { x: root.gx + 2 * (root.cw + root.gap); y: root.gy + root.ch + root.gap; width: root.cw; height: root.ch; hand: root.data.hands[1]; fs: root.fs; framed: root.fr(6); }
+    TextPane { x: root.gx; y: root.gy + 2 * (root.ch + root.gap); width: root.cw; height: root.ch; pane: root.data.count; fs: root.fs; framed: root.fr(1); }
+    HandPane { x: root.gx + root.cw + root.gap; y: root.gy + 2 * (root.ch + root.gap); width: root.cw; height: root.ch; hand: root.data.hands[2]; fs: root.fs; framed: root.fr(2); }
+    TextPane { x: root.gx + 2 * (root.cw + root.gap); y: root.gy + 2 * (root.ch + root.gap); width: root.cw; height: root.ch; pane: root.data.coach; fs: root.fs; framed: root.fr(3); }
+    if root.bel-show(0): TextPane { x: root.bel-x(0); y: root.bel-y(0); width: root.cw; height: root.ch; pane: root.extra.beliefs[0]; fs: root.fs * 0.85; }
+    if root.bel-show(1): TextPane { x: root.bel-x(1); y: root.bel-y(1); width: root.cw; height: root.ch; pane: root.extra.beliefs[1]; fs: root.fs * 0.85; }
+    if root.bel-show(2): TextPane { x: root.bel-x(2); y: root.bel-y(2); width: root.cw; height: root.ch; pane: root.extra.beliefs[2]; fs: root.fs * 0.85; }
+    if root.bel-show(3): TextPane { x: root.bel-x(3); y: root.bel-y(3); width: root.cw; height: root.ch; pane: root.extra.beliefs[3]; fs: root.fs * 0.85; }
+}

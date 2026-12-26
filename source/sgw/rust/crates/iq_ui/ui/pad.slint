@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export struct PadRing {
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+    colour: color,
+    label: string,
+    kind: int,
+}
+
+export component PadRings inherits Rectangle {
+    in property <[PadRing]> rings;
+    in property <float> k: 1.0;
+    for r in root.rings: Rectangle {
+        x: r.x;
+        y: r.y;
+        width: r.w;
+        height: r.h;
+        if r.kind == 2: Rectangle {
+            border-width: 1px * root.k;
+            border-color: #ffffff.with-alpha(0.55);
+            Rectangle {
+                width: 40px * root.k;
+                height: 40px * root.k;
+                border-radius: 6px * root.k;
+                background: #000000.with-alpha(0.55);
+                Text {
+                    text: r.label;
+                    color: #ffffff;
+                    font-size: 28px * root.k;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+        if r.kind == 3: Rectangle {
+            border-width: 5px * root.k;
+            border-color: r.colour;
+            background: r.colour.with-alpha(0.22);
+            Rectangle {
+                x: 5px * root.k;
+                y: 5px * root.k;
+                width: parent.width - 10px * root.k;
+                height: parent.height - 10px * root.k;
+                border-width: 2px * root.k;
+                border-color: #ffffff;
+            }
+            Rectangle {
+                width: 56px * root.k;
+                height: 56px * root.k;
+                border-radius: 8px * root.k;
+                background: r.colour;
+                Text {
+                    text: r.label;
+                    color: #ffffff;
+                    font-size: 38px * root.k;
+                    font-weight: 900;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+        if r.kind <= 1: Rectangle {
+            x: -4px * root.k;
+            y: -4px * root.k;
+            width: parent.width + 8px * root.k;
+            height: parent.height + 8px * root.k;
+            border-width: 3px * root.k;
+            border-radius: 7px * root.k;
+            border-color: r.colour.with-alpha(0.35);
+        }
+        if r.kind <= 1: Rectangle {
+            border-width: 4px * root.k;
+            border-radius: 4px * root.k;
+            border-color: r.colour;
+        }
+        if r.kind <= 1 && r.label != "": Rectangle {
+            x: r.kind == 1 ? parent.width - self.width - 6px * root.k : 0px;
+            y: r.kind == 1 ? 6px * root.k : r.y >= 22px * root.k ? -22px * root.k : 4px * root.k;
+            height: 20px * root.k;
+            width: tab.preferred-width + 12px * root.k;
+            background: r.colour;
+            border-radius: 3px * root.k;
+            tab := Text {
+                x: 6px * root.k;
+                height: parent.height;
+                text: r.label;
+                color: #ffffff;
+                font-size: 13px * root.k;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

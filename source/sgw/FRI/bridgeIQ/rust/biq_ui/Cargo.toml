@@ -1,0 +1,418 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "biq_ui"
+description = "bridgeIQ table window (Slint) over the Rust backend: bid and play a board against the computer"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+name = "biq_ui"
+
+[[bin]]
+name = "biq"
+path = "src/main.rs"
+
+[[bin]]
+name = "biq-shot"
+path = "src/bin/shot.rs"
+
+[[bin]]
+name = "biq-shot-u3"
+path = "src/bin/shot_u3.rs"
+
+[dependencies]
+biq_core = { path = "../biq_core" }
+biq_net = { path = "../biq_net" }
+iq_ui = { path = "../../../../rust/crates/iq_ui" }
+iq_common = { path = "../../../../rust/crates/iq_common" }
+iq_sgwplay = { path = "../../../../rust/crates/iq_sgwplay" }
+iq_pad = { path = "../../../../rust/crates/iq_pad" }
+iq_llm = { path = "../../../../rust/crates/iq_llm" }
+iq_vision = { path = "../../../../rust/crates/iq_vision" }
+iq_books = { path = "../../../../rust/crates/iq_books" }
+iq_report = { path = "../../../../rust/crates/iq_report" }
+iq_lobby = { path = "../../../../rust/crates/iq_lobby" }
+i-slint-backend-testing = "1.19.1"
+serde_json = "1"
+slint = { version = "1.19", features = ["renderer-software", "software-renderer-systemfonts"] }
+png = "0.18"
+libloading = "0.9.1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[dev-dependencies]
+i-slint-backend-testing = "1.19.1"
+
+[build-dependencies]
+slint-build = "1.19"
+
+[[test]]
+name = "play_board"
+harness = false
+
+[[test]]
+name = "suit_text"
+harness = false
+
+[[test]]
+name = "about"
+harness = false
+
+[[test]]
+name = "autoplay"
+harness = false
+
+[[test]]
+name = "after_board"
+harness = false
+
+[[test]]
+name = "board_log"
+harness = false
+
+[[test]]
+name = "seat_plan"
+harness = false
+
+[[test]]
+name = "padbox"
+harness = false
+
+[[test]]
+name = "youare"
+harness = false
+
+[[test]]
+name = "net_rust"
+harness = false
+
+[[test]]
+name = "net_partner"
+harness = false
+
+[[test]]
+name = "net_python"
+harness = false
+
+[[test]]
+name = "ai_stub"
+harness = false
+
+[[test]]
+name = "ai_window"
+harness = false
+
+[[test]]
+name = "ai_books"
+harness = false
+
+[[test]]
+name = "ai_live"
+harness = false
+
+[[test]]
+name = "net_window"
+harness = false
+
+[[test]]
+name = "soak"
+harness = false
+
+[[test]]
+name = "player_dir"
+harness = false
+
+[[test]]
+name = "side_dummy"
+harness = false
+
+[[test]]
+name = "lan_soak"
+harness = false
+
+[[test]]
+name = "rooms"
+harness = false
+
+[[test]]
+name = "human_paced"
+harness = false
+
+[[test]]
+name = "scores"
+harness = false
+
+[[test]]
+name = "matchctl"
+harness = false
+
+[[test]]
+name = "padnav"
+harness = false
+
+[[test]]
+name = "together_pads"
+harness = false
+
+[[test]]
+name = "padroute"
+harness = false
+
+[[test]]
+name = "padlayer"
+harness = false
+
+[[test]]
+name = "couch_next"
+harness = false
+
+[[test]]
+name = "join_pads"
+harness = false
+
+[[test]]
+name = "prefs"
+harness = false
+
+[[test]]
+name = "u8a_commands"
+harness = false
+
+[[test]]
+name = "u8a_chat"
+harness = false
+
+[[test]]
+name = "analysis_view"
+harness = false
+
+[[test]]
+name = "whatif"
+harness = false
+
+[[test]]
+name = "all_hands"
+harness = false
+
+[[test]]
+name = "lessons_u8c"
+harness = false
+
+[[test]]
+name = "blunder_u8c"
+harness = false
+
+[[test]]
+name = "smoke_line"
+harness = false
+
+[[test]]
+name = "forms_u8d"
+harness = false
+
+[[test]]
+name = "u9_hover"
+harness = false
+
+[[test]]
+name = "u9_eval"
+harness = false
+
+[[test]]
+name = "u10_forms"
+harness = false
+
+[[test]]
+name = "u10_infer"
+harness = false
+
+[[test]]
+name = "u10_deck"
+harness = false
+
+[[test]]
+name = "u11_forms"
+harness = false
+
+[[test]]
+name = "u11_retry"
+harness = false
+
+[[test]]
+name = "u13_forms"
+harness = false
+
+[[test]]
+name = "b1_partner"
+harness = false
+
+[[test]]
+name = "u14_one"
+harness = false
+
+[[test]]
+name = "u14_rules"
+harness = false
+
+[[test]]
+name = "u14_lead"
+harness = false
+
+[[test]]
+name = "fri_compare"
+harness = false
+
+[[test]]
+name = "fri_flow"
+harness = false
+
+[[test]]
+name = "fri_b6"
+harness = false
+
+[[test]]
+name = "fri_b7_plan"
+harness = false
+
+[[test]]
+name = "fri_b_window"
+harness = false
+
+[[test]]
+name = "precision_name"
+harness = false
+
+[[test]]
+name = "dialog_fit"
+harness = false
+
+[[test]]
+name = "record_colors"
+harness = false
+
+[[test]]
+name = "analysis_zoom"
+harness = false
+
+[[test]]
+name = "solo_seat"
+harness = false
+
+[[test]]
+name = "keys_menus"
+harness = false
+
+[[test]]
+name = "text_size"
+harness = false
+
+[[test]]
+name = "fri_d"
+harness = false
+
+[[test]]
+name = "fri_d_bid"
+harness = false
+
+[[test]]
+name = "u16_state"
+harness = false
+
+[[test]]
+name = "sim_both"
+harness = false
+
+[[test]]
+name = "cmp_pad"
+harness = false
+
+[[test]]
+name = "pointgrid"
+harness = false
+
+[[test]]
+name = "window_text_io"
+harness = false
+
+[[test]]
+name = "sigwarn"
+harness = false
+
+[[test]]
+name = "analog_menu"
+harness = false
+
+[[test]]
+name = "analog_live"
+harness = false
+
+[[test]]
+name = "analog_cards"
+harness = false
+
+[[test]]
+name = "analog_cards_click"
+harness = false
+
+[[test]]
+name = "net_host_owns"
+harness = false
+
+[[test]]
+name = "awake"
+harness = false
+
+[[test]]
+name = "net_slaved"
+harness = false
+
+[[test]]
+name = "host_left"
+harness = false
+
+[[test]]
+name = "table_aids"
+harness = false
+
+[[test]]
+name = "bid_panel_net"
+harness = false
+
+[[test]]
+name = "toolwin"
+harness = false
+
+[[test]]
+name = "ai_backend_text"
+harness = false
+
+[[test]]
+name = "annotate_window"
+harness = false
+
+[[test]]
+name = "room_shot"
+harness = false
+
+[[test]]
+name = "hostjoin"
+harness = false
+
+[[test]]
+name = "view_text"
+harness = false
+
+[[test]]
+name = "hints_kind"
+harness = false
+
+[[test]]
+name = "exit_close"
+harness = false
+
+[[test]]
+name = "screens_text"
+harness = false

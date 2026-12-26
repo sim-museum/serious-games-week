@@ -1,0 +1,333 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { ScrollView, Button } from "std-widgets.slint";
+import { InputHints } from "hints.slint";
+import { AidBadge, AidDots } from "aid_badges.slint";
+
+export struct BookRow { rank: int, san: string, games: string, pct: string, line: string }
+export struct CandRow { san: string, ev: string, loss: string, line: string, color: color }
+export struct ImbRow { label: string, white: string, black: string, edge: int, sel: bool, h: length }
+export struct IdeaRow { text: string, sel: bool, h: length }
+export struct PadBox { x: length, y: length, w: length, h: length }
+export struct DotPt { x: float, y: length }
+export struct AnaState {
+    ticks: [bool],
+    allowed: bool,
+    asked: bool,
+    title-bold: string,
+    title-text: string,
+    title-ev: string,
+    title-gray: bool,
+    title-h: length,
+    book-on: bool,
+    book-head: string,
+    book-head-gray: bool,
+    book-rows: [BookRow],
+    book-prev: string,
+    book-sel: int,
+    eval-on: bool,
+    eval-split: length,
+    eval-text: string,
+    graph-path: string,
+    dots: [DotPt],
+    graph-cur: float,
+    moves-on: bool,
+    moves-label: string,
+    cands-on: bool,
+    cands: [CandRow],
+    cand-sel: int,
+    threat-on: bool,
+    threat-bold: string,
+    threat-text: string,
+    threat-red: bool,
+    advice-on: bool,
+    ideas: [IdeaRow],
+    ideas-h: length,
+    reading: string,
+    rows-on: bool,
+    imb: [ImbRow],
+    imb-h: length,
+}
+
+component Tick inherits Rectangle {
+    in property <bool> checked;
+    in property <string> label;
+    in property <bool> enabled: true;
+    in property <[AidBadge]> badges;
+    in property <string> aid;
+    callback toggled(bool);
+    height: 26px;
+    Rectangle {
+        x: 0px;
+        y: 5px;
+        width: 16px;
+        height: 16px;
+        background: root.enabled ? #ffffff : #e4e4e4;
+        border-color: root.checked ? #2f7de1 : #8a8a8a;
+        border-width: 1px;
+        border-radius: 3px;
+        if root.checked: Text { text: "✓"; color: #2f7de1; font-size: 14px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+    }
+    label-t := Text { x: 22px; text: root.label; color: root.enabled ? #000000 : #8a8a8a; vertical-alignment: center; height: parent.height; overflow: elide; width: min(self.preferred-width, parent.width - 22px - dots.preferred-width); font-size: 12.5px; }
+    dots := AidDots { x: label-t.x + label-t.width + 2px; y: 0px; height: parent.height; badges: root.badges; aid: root.aid; size: 10px; }
+    TouchArea { enabled: root.enabled; clicked => { root.toggled(!root.checked); } }
+}
+
+component Head inherits Text {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+export component AnalysisPanel inherits Rectangle {
+    in property <AnaState> state;
+    callback toggled(int, bool);
+    callback pick-idea(int);
+    callback pick-row(int);
+    callback cand-hover(int);
+    callback cand-play(int);
+    callback book-hover(int);
+    callback book-play(int);
+    callback graph-clicked(length, length);
+    in property <float> fscale: 1.0;
+    callback text-size(int);
+    in-out property <PadBox> ticks-box;
+    in-out property <length> book-y: 0px;
+    in-out property <length> cand-y: 0px;
+
+    in property <[AidBadge]> aid-badges;
+    property <[string]> ids: ["moves", "book", "bookboard", "eval", "threat", "advice", "rows", "heat"];
+    property <[string]> labels: ["Suggested moves", "Opening book", "Book on board", "Evaluation", "Threat", "General advice", "Imbalances", "Control map"];
+    property <length> cw: root.width - 20px;
+    out property <bool> two-cols: root.cw < 440px;
+
+    ScrollView {
+        width: parent.width;
+        height: parent.height;
+        viewport-width: root.width - 14px;
+        viewport-height: lay.preferred-height + 10px;
+        lay := VerticalLayout {
+            x: 2px;
+            width: root.cw;
+            spacing: 6px;
+            alignment: start;
+            Rectangle {
+                height: 30px;
+                Head { x: 0px; height: parent.height; text: "Analysis"; vertical-alignment: center; }
+                Button { x: parent.width - 2 * 74px - 6px; y: 1px; width: 74px; height: 28px; text: "Text −"; enabled: root.fscale > 0.86; clicked => { root.text-size(-1); } }
+                Button { x: parent.width - 74px; y: 1px; width: 74px; height: 28px; text: "Text +"; enabled: root.fscale < 1.74; clicked => { root.text-size(1); } }
+            }
+            Rectangle {
+                property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                changed ab => { root.ticks-box = self.ab; }
+                init => { root.ticks-box = self.ab; }
+                height: (root.two-cols ? 4 : 3) * 26px;
+                for i in 8: Tick {
+                    x: root.two-cols ? (mod(i, 2) == 0 ? 0px : root.cw * 0.5) : mod(i, 3) == 0 ? 0px : (mod(i, 3) == 1 ? root.cw * 0.38 : root.cw * 0.68);
+                    y: floor(i / (root.two-cols ? 2 : 3)) * 26px;
+                    width: root.two-cols ? root.cw * 0.5 : mod(i, 3) == 0 ? root.cw * 0.38 : (mod(i, 3) == 1 ? root.cw * 0.30 : root.cw * 0.32);
+                    label: root.labels[i];
+                    badges: root.aid-badges;
+                    aid: root.ids[i];
+                    checked: root.state.ticks[i];
+                    enabled: root.state.allowed;
+                    toggled(on) => { root.toggled(i, on); }
+                }
+            }
+            if root.state.asked: Rectangle {
+                height: tl.preferred-height;
+                background: #fff7e0;
+                border-color: #e0c060;
+                border-width: 1px;
+                border-radius: 4px;
+                tl := VerticalLayout {
+                    padding: 6px;
+                    spacing: 2px;
+                    Text {
+                        text: root.state.title-gray ? root.state.title-bold : root.state.title-bold + " " + root.state.title-text;
+                        color: root.state.title-gray ? #808080 : #000000;
+                        font-size: 16px * root.fscale;
+                        wrap: word-wrap;
+                    }
+                    if root.state.title-ev != "": Text { text: root.state.title-ev; font-size: 16px * root.fscale; wrap: word-wrap; }
+                }
+            }
+            if root.state.book-on: VerticalLayout {
+                spacing: 6px;
+                Head { height: 28px; text: "Opening book"; }
+                if root.state.book-head != "": Text { text: root.state.book-head; color: root.state.book-head-gray ? #808080 : #000000; wrap: word-wrap; font-size: 16.7px * root.fscale; }
+                Rectangle {
+                    property <length> ay: self.absolute-position.y;
+                    changed ay => { root.book-y = self.ay; }
+                    init => { root.book-y = self.absolute-position.y; }
+                    property <float> f: root.fscale;
+                    height: max(230px, root.state.book-rows.length * 25px * f + 30px * f);
+                    background: #ffffff;
+                    border-color: #c0c0c0;
+                    border-width: 1px;
+                    for h[k] in ["#", "Move", "Games", "%", "Usual continuation"]: Text {
+                        x: (k == 0 ? 8px : (k == 1 ? 34px : (k == 2 ? 92px : (k == 3 ? 150px : 206px)))) * parent.f;
+                        y: 3px * parent.f;
+                        width: max(0px, parent.width - self.x - 4px);
+                        overflow: elide;
+                        text: h;
+                        font-weight: 700;
+                        font-size: 14px * parent.f;
+                    }
+                    Rectangle { x: 0px; y: 26px * parent.f; width: parent.width; height: 1px; background: #c8c8c8; }
+                    for r[i] in root.state.book-rows: Rectangle {
+                        property <float> f: root.fscale;
+                        x: 1px;
+                        y: (28px + i * 25px) * f;
+                        width: parent.width - 2px;
+                        height: 25px * f;
+                        background: (r.rank == 1 ? #3fbf4f : (r.rank == 2 ? #ef8a1c : #a64fc4)).with-alpha(i == root.state.book-sel ? 0.45 : 0.24);
+                        Rectangle { x: 0px; width: 28px * f; background: r.rank == 1 ? #3fbf4f : (r.rank == 2 ? #ef8a1c : #a64fc4); Text { text: "\{i + 1}"; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; font-size: 16.7px * f; } }
+                        Text { x: 34px * f; text: r.san; font-weight: 700; vertical-alignment: center; height: parent.height; font-size: 16.7px * f; }
+                        Text { x: 92px * f; text: r.games; vertical-alignment: center; height: parent.height; font-size: 16.7px * f; }
+                        Text { x: 150px * f; text: r.pct; vertical-alignment: center; height: parent.height; font-size: 16.7px * f; }
+                        Text { x: 206px * f; width: parent.width - 210px * f; text: r.line; vertical-alignment: center; height: parent.height; overflow: elide; font-size: 14px * f; }
+                        TouchArea {
+                            changed has-hover => { if (self.has-hover) { root.book-hover(i); } else { root.book-hover(-1); } }
+                            clicked => { root.book-play(i); }
+                        }
+                    }
+                }
+                Rectangle {
+                    height: bp.preferred-height;
+                    background: #f4f6f8;
+                    border-color: #ccccdd;
+                    border-width: 1px;
+                    border-radius: 4px;
+                    bp := VerticalLayout { padding: 6px; Text { text: root.state.book-prev; wrap: word-wrap; font-size: 14px * root.fscale; } }
+                }
+            }
+            if root.state.eval-on: Rectangle {
+                height: 120px;
+                background: #1c2230;
+                Rectangle { x: 4px; y: 4px; width: 18px; height: max(0px, root.state.eval-split - 4px); background: #2a2a2a; }
+                Rectangle { x: 4px; y: root.state.eval-split; width: 18px; height: parent.height - 4px - root.state.eval-split; background: #f2f2f2; }
+                Text { x: 0px; y: parent.height / 2 - 7px; width: 26px; height: 14px; text: root.state.eval-text; color: #ffcc66; font-size: 10px; horizontal-alignment: center; vertical-alignment: center; }
+                Rectangle { x: 30px; y: parent.height / 2; width: parent.width - 34px; height: 1px; background: #556070; }
+                Path {
+                    x: 30px;
+                    y: 0px;
+                    width: parent.width - 34px;
+                    height: parent.height;
+                    viewbox-width: 1000;
+                    viewbox-height: 120;
+                    commands: root.state.graph-path;
+                    stroke: #7fb2ff;
+                    stroke-width: 2px;
+                }
+                for d in root.state.dots: Rectangle {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 3.5px;
+                    background: #ef5a1f;
+                    x: 30px + (parent.width - 34px) * d.x - 3.5px;
+                    y: d.y - 3.5px;
+                }
+                Rectangle { x: 30px + (parent.width - 34px) * root.state.graph-cur; y: 2px; width: 1px; height: parent.height - 4px; background: #ffcc66; }
+                TouchArea { clicked => { root.graph-clicked(self.mouse-x, self.width); } }
+            }
+            if root.state.moves-on: VerticalLayout {
+                spacing: 6px;
+                Text { text: root.state.moves-label; wrap: word-wrap; font-size: 15px * root.fscale; }
+                if root.state.cands-on: Rectangle {
+                    property <length> ay: self.absolute-position.y;
+                    changed ay => { root.cand-y = self.ay; }
+                    init => { root.cand-y = self.absolute-position.y; }
+                    property <float> f: root.fscale;
+                    height: max(170px, (30px + root.state.cands.length * 25px) * f);
+                    background: #ffffff;
+                    border-color: #c0c0c0;
+                    border-width: 1px;
+                    for h[k] in ["Move", "Eval", "Loss", "Line"]: Text {
+                        x: (k == 0 ? 8px : (k == 1 ? 66px : (k == 2 ? 136px : 196px))) * parent.f;
+                        y: 3px * parent.f;
+                        width: max(0px, parent.width - self.x - 4px);
+                        overflow: elide;
+                        text: h;
+                        font-weight: 700;
+                        font-size: 14px * parent.f;
+                    }
+                    Rectangle { x: 0px; y: 26px * parent.f; width: parent.width; height: 1px; background: #c8c8c8; }
+                    for r[i] in root.state.cands: Rectangle {
+                        property <float> f: root.fscale;
+                        x: 1px;
+                        y: (28px + i * 25px) * f;
+                        width: parent.width - 2px;
+                        height: 25px * f;
+                        background: i == root.state.cand-sel ? #3f8cff30 : transparent;
+                        Rectangle { x: 0px; width: 58px * f; background: r.color; Text { text: r.san; color: #ffffff; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; font-size: 16.7px * f; } }
+                        Text { x: 66px * f; text: r.ev; vertical-alignment: center; height: parent.height; font-size: 15px * f; }
+                        Text { x: 136px * f; text: r.loss; vertical-alignment: center; height: parent.height; font-size: 15px * f; }
+                        Text { x: 206px * f; width: parent.width - 210px * f; text: r.line; vertical-alignment: center; height: parent.height; overflow: elide; font-size: 14px * f; }
+                        TouchArea {
+                            changed has-hover => { if (self.has-hover) { root.cand-hover(i); } else { root.cand-hover(-1); } }
+                            clicked => { root.cand-play(i); }
+                        }
+                    }
+                }
+            }
+            if root.state.threat-on: Text {
+                text: root.state.threat-bold + " " + root.state.threat-text;
+                color: root.state.threat-red ? #c03030 : #404040;
+                wrap: word-wrap;
+                font-size: 16px * root.fscale;
+            }
+            if root.state.advice-on: VerticalLayout {
+                spacing: 6px;
+                Text { text: InputHints.pad ? "General advice  (pick one to see its squares)" : "General advice  (click one to see its squares)"; font-size: 16px * root.fscale; wrap: word-wrap; }
+                Rectangle {
+                    height: max(220px, il.preferred-height + 2px);
+                    background: #ffffff;
+                    border-color: #c0c0c0;
+                    border-width: 1px;
+                    il := VerticalLayout {
+                        alignment: start;
+                        for r[i] in root.state.ideas: Rectangle {
+                            height: it.preferred-height + 8px;
+                            background: r.sel ? #3f8cff : transparent;
+                            it := Text { x: 6px; y: 3px; width: parent.width - 12px; text: r.text; wrap: word-wrap; color: r.sel ? #ffffff : #000000; font-size: 15px * root.fscale; }
+                            TouchArea { clicked => { root.pick-idea(i); } }
+                        }
+                    }
+                }
+                Text { text: root.state.reading; color: #808080; wrap: word-wrap; font-size: 14px * root.fscale; }
+            }
+            if root.state.rows-on: VerticalLayout {
+                spacing: 6px;
+                Text { text: "Imbalances  (click a row to see it on the board)"; font-size: 16px * root.fscale; wrap: word-wrap; }
+                Rectangle {
+                    height: max(330px, 30px * root.fscale + il2.preferred-height);
+                    background: #ffffff;
+                    border-color: #c0c0c0;
+                    border-width: 1px;
+                    property <float> f: root.fscale;
+                    property <length> lw: 100px * f;
+                    Text { x: parent.lw; y: 3px * parent.f; text: "White"; font-weight: 700; font-size: 14px * parent.f; }
+                    Text { x: parent.lw + (parent.width - parent.lw) / 2; y: 3px * parent.f; text: "Black"; font-weight: 700; font-size: 14px * parent.f; }
+                    Rectangle { x: 0px; y: 26px * parent.f; width: parent.width; height: 1px; background: #c8c8c8; }
+                    il2 := VerticalLayout {
+                        y: 28px * parent.f;
+                        alignment: start;
+                        for r[i] in root.state.imb: Rectangle {
+                            height: max(lt.preferred-height, max(wt.preferred-height, bt.preferred-height)) + 8px;
+                            background: r.sel ? #3f8cff30 : transparent;
+                            property <float> f: root.fscale;
+                            property <length> lw: 100px * f;
+                            lt := Text { x: 6px; y: 3px; width: parent.lw - 8px; text: r.label; wrap: word-wrap; font-size: 14px * parent.f; }
+                            Rectangle { x: parent.lw; width: (parent.width - parent.lw) / 2; background: r.edge == 1 ? #3cb45a46 : transparent; }
+                            Rectangle { x: parent.lw + (parent.width - parent.lw) / 2; width: (parent.width - parent.lw) / 2; background: r.edge == 2 ? #3cb45a46 : transparent; }
+                            wt := Text { x: parent.lw + 4px; y: 3px; width: (parent.width - parent.lw) / 2 - 8px; text: r.white; wrap: word-wrap; font-size: 14px * parent.f; font-weight: r.edge == 1 ? 700 : 400; }
+                            bt := Text { x: parent.lw + 4px + (parent.width - parent.lw) / 2; y: 3px; width: (parent.width - parent.lw) / 2 - 8px; text: r.black; wrap: word-wrap; font-size: 14px * parent.f; font-weight: r.edge == 2 ? 700 : 400; }
+                            TouchArea { clicked => { root.pick-row(i); } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1996 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { ZoomHost, CommandPalette, PaletteRow } from "iq_ui.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { PadHintLine } from "padhint.slint";
+import { AboutDialog } from "about.slint";
+import { LobbyPanel, SetupData, SetupRowData, LobbyRow, LobbyData, LetterBoardData } from "lobby.slint";
+export { SetupData, SetupRowData }
+import { FileBrowser, FileBrowserData, FbRow, FbPlace } from "filebrowser.slint";
+import { RoomDialog, RoomRow } from "iq_lobby.slint";
+import { ChatPanel } from "chat.slint";
+import { LeftPrompt } from "left_prompt.slint";
+import { HelpView, HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow } from "help.slint";
+export { HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow }
+export { RoomRow }
+import { AidBadge, AidStripRow, AidDots, AidsLine } from "aid_badges.slint";
+export { AidBadge, AidStripRow }
+import "digital7.ttf";
+
+export { PaletteRow, FileBrowserData, FbRow, FbPlace, PadRing }
+
+export global Tr {
+    in property <string> ok: "OK";
+    in property <string> cancel: "Cancel";
+    in property <string> next-moves: "Next\nMoves";
+    in property <string> dots: "Show\nDots";
+    in property <string> top-moves: "Top\nMoves";
+    in property <string> policy: "Policy\nMoves";
+    in property <string> territory: "Expected\nTerritory";
+    in property <string> panel: "Analysis\nPanel";
+    in property <string> options: "Analysis Options";
+    in property <string> pass: "Pass";
+    in property <string> undo: "Undo";
+    in property <string> resign: "Resign";
+    in property <string> play: "Play";
+    in property <string> analysis: "Analysis";
+    in property <string> tab-score: "Score";
+    in property <string> tab-winrate: "Win Rate";
+    in property <string> tab-points: "Point Loss";
+    in property <string> stat-winrate: "Win Rate";
+    in property <string> stat-score: "Estimated Score";
+    in property <string> stat-loss: "Points Lost";
+    in property <string> tab-info: "Info";
+    in property <string> tab-details: "Details";
+    in property <string> tab-notes: "Notes";
+    in property <string> tab-advice: "Advice";
+    in property <string> tab-tree: "Tree";
+}
+
+export struct Stone { x: int, y: int, color: int, inner: int, dot: color, dot-scale: float, num: string, alpha: float, mark: color, mark-scale: float }
+export struct Hint { x: int, y: int, col: color, alpha: float, scale: float, l1: string, l2: string, best: bool }
+export struct Mark { x: int, y: int, kind: int, col: color, contrast: color }
+export struct Own { x: int, y: int, col: color }
+export struct Row { text: string, col: color, bold: bool, indent: int, cur: bool, id: int, size: length }
+export struct TNode { id: int, x: length, y: length, r: length, fill: color, edge: color, square: bool, ring: bool, root: bool }
+export struct TLabel { y: length, text: string }
+export struct MenuEntry { id: int, text: string, key: string, enabled: bool, checked: bool, separator: bool }
+export struct FormRow { kind: int, label: string, text: string, text2: string, checked: bool, fa: float, fb: float, col: color, h: int, secret: bool, btns: [string], col2: color }
+
+global Pal {
+    out property <color> bg: #24303e;
+    out property <color> box: #2e4158;
+    out property <color> lighter: #40556e;
+    out property <color> text: #f2f2f2;
+    out property <color> blue: #4db3e6;
+    out property <color> green: #1acc1a;
+    out property <color> yellow: #cccc1a;
+    out property <color> orange: #f26022;
+    out property <color> grey: #b3b3b3;
+    out property <color> red: #cc1a1a;
+}
+
+export struct PadBox { x: length, y: length, w: length, h: length }
+export struct ClockFace { big: string, frac: float, main-frac: float, caption: string, limit: string, left: int, total: int, level: int, active: bool, paused: bool }
+
+component ClockDial inherits Rectangle {
+    in property <ClockFace> c;
+    in property <bool> white;
+    in property <float> k: 1.0;
+    property <color> lc: c.paused ? #9a9a9a : (c.level >= 2 ? Pal.red : (c.level == 1 ? Pal.orange : Pal.green));
+    property <length> inner: self.width - 12px;
+    property <int> shown: c.total <= 15 ? c.total : 0;
+    property <length> pip: shown > 0 ? max(4px, min(11px, inner / shown - 3px)) : 0px;
+    border-radius: 5px;
+    background: root.c.active ? Pal.lighter : transparent;
+    border-width: root.c.active ? 2px : 1px;
+    border-color: root.c.active ? root.lc : #ffffff1f;
+    Rectangle { x: 6px; y: 4px * root.k; width: 14px * root.k; height: 14px * root.k; border-radius: 7px * root.k; background: root.white ? #f2f2f2 : #0d0d0d; border-width: 1px; border-color: #8c8c8c; }
+    Text { x: 6px + 19px * root.k; y: 2px * root.k; width: parent.width - 6px - 24px * root.k; height: 18px * root.k; text: root.c.paused ? "Clock paused" : (root.c.limit != "" ? root.c.limit : root.c.caption); color: root.c.paused ? Pal.orange : (root.c.limit != "" ? Pal.text : Pal.grey); font-size: 12px * root.k; font-weight: root.c.paused || root.c.limit != "" ? 700 : 400; overflow: elide; vertical-alignment: center; }
+    Text { x: 6px; y: 17px * root.k; width: root.inner; height: 39px * root.k; text: root.c.big; color: root.lc; font-size: max(16px, min(44px * root.k, root.inner / 3.4)); font-family: "Digital-7 Mono"; vertical-alignment: center; }
+    if root.c.total > 0: Text { x: 6px; y: 20px * root.k; width: root.inner; height: 34px * root.k; text: "X" + root.c.left; color: root.c.left <= 1 ? root.lc : Pal.grey; font-size: max(13px, min(26px * root.k, root.inner / 6.0)); font-family: "Digital-7 Mono"; horizontal-alignment: right; vertical-alignment: center; }
+    Rectangle {
+        x: 6px; y: 57px * root.k; width: root.inner; height: 8px * root.k; border-radius: 4px * root.k; background: #ffffff26;
+        Rectangle { x: 0px; width: parent.width * root.c.frac; height: parent.height; border-radius: 4px * root.k; background: root.lc; }
+    }
+    for k in root.shown: Rectangle {
+        x: 6px + k * (root.pip + 3px); y: 68px * root.k + (11px - root.pip) / 2; width: root.pip; height: root.pip; border-radius: root.pip / 2;
+        background: k < root.c.left ? root.lc : transparent;
+        border-width: 1px;
+        border-color: k < root.c.left ? root.lc : #ffffff59;
+    }
+    if root.c.total > 15: Rectangle {
+        x: 6px; y: 69px * root.k; width: root.inner; height: 5px; border-radius: 2px; background: #ffffff26;
+        Rectangle { x: 0px; width: parent.width * root.c.left / root.c.total; height: parent.height; border-radius: 2px; background: root.lc; }
+    }
+}
+
+component GButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <color> fg: Pal.text;
+    in property <length> font: 16px;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if (root.enabled) { root.clicked(); } }
+    border-width: 1px;
+    border-color: enabled ? fg : #808080;
+    border-radius: 3px;
+    background: ta.pressed ? #ffffff30 : (ta.has-hover && enabled ? #ffffff18 : transparent);
+    Text { text: root.text; color: root.enabled ? root.fg : #808080; font-size: root.font; horizontal-alignment: center; vertical-alignment: center; }
+    ta := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+component Tab inherits Rectangle {
+    in property <string> text;
+    in property <color> fg: Pal.text;
+    in property <bool> active: false;
+    in property <length> font: 18px;
+    callback clicked;
+    background: Pal.box;
+    border-width: 1px;
+    border-color: active ? fg : #ffffff30;
+    Text { text: root.text; color: root.fg; font-size: root.font; horizontal-alignment: center; vertical-alignment: center; }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+component NavIcon inherits Rectangle {
+    in property <int> icon;
+    in property <color> fg: #f2f2f2;
+    in property <bool> enabled: true;
+    callback clicked;
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 100;
+        viewbox-height: 100;
+        fill: root.icon == 6 || root.icon == 7 ? #cc1a1a : root.fg;
+        commands: root.icon == 0 ? "M 18 15 L 28 15 L 28 85 L 18 85 Z M 82 15 L 82 85 L 32 50 Z"
+            : root.icon == 1 ? "M 50 15 L 50 85 L 5 50 Z M 95 15 L 95 85 L 50 50 Z"
+            : root.icon == 2 ? "M 85 15 L 85 85 L 20 50 Z"
+            : root.icon == 3 ? "M 15 15 L 15 85 L 80 50 Z"
+            : root.icon == 4 ? "M 5 15 L 5 85 L 50 50 Z M 50 15 L 50 85 L 95 50 Z"
+            : root.icon == 5 ? "M 72 15 L 82 15 L 82 85 L 72 85 Z M 18 15 L 68 50 L 18 85 Z"
+            : root.icon == 6 ? "M 82 22 L 82 78 L 30 50 Z"
+            : "M 18 22 L 18 78 L 70 50 Z";
+    }
+    TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+component Chk inherits Rectangle {
+    in property <string> label;
+    in property <bool> checked;
+    in property <bool> enabled: true;
+    in property <float> scale: 1.0;
+    callback toggled;
+    preferred-width: lbl.preferred-width + 30px;
+    lbl := Text {
+        x: 0px;
+        text: root.label;
+        color: root.enabled ? Pal.text : #8a8a8a;
+        font-size: 19px * root.scale;
+        vertical-alignment: center;
+        height: parent.height;
+    }
+    Rectangle {
+        opacity: root.enabled ? 1.0 : 0.4;
+        x: lbl.preferred-width + 8px;
+        y: (parent.height - 22px) / 2;
+        width: 22px;
+        height: 22px;
+        background: Pal.lighter;
+        border-radius: 2px;
+        Text { text: "✓"; visible: root.checked; color: #ececec; font-size: 17px; horizontal-alignment: center; vertical-alignment: center; }
+    }
+    TouchArea { enabled: root.enabled; clicked => { root.toggled(); } }
+}
+
+component Board inherits Rectangle {
+    in property <int> bx: 19;
+    in property <int> by: 19;
+    in property <bool> coords: true;
+    in property <[Stone]> stones;
+    in property <[Hint]> hints;
+    in property <[Stone]> pvs;
+    in property <bool> insert;
+    in property <[Mark]> marks;
+    in property <[Own]> owns;
+    in property <[int]> stars;
+    in property <[string]> colnames;
+    in property <[string]> rownames;
+    in property <[bool]> occupied;
+    in property <int> next-color: 0;
+    in property <string> pass-text;
+    in property <[int]> region;
+    in property <bool> selecting: false;
+    in property <bool> locked: false;
+    in property <[int]> pad-cursor;
+    callback clicked(int, int);
+    callback wheel(float);
+    callback roi(int, int, int);
+    callback hover(int, int, float, float, float);
+    callback leave();
+    callback middle();
+    property <float> ml: coords ? 1.5 : 0.75;
+    property <float> mb: coords ? 1.5 : 0.75;
+    property <float> mr: 0.75;
+    property <float> mt: 0.75;
+    property <float> gx: bx - 1 + ml + mr;
+    property <float> gy: by - 1 + mb + mt;
+    out property <int> grid: floor(min(self.width / 1px / gx, self.height / 1px / gy) + 0.1);
+    property <length> extra-x: floor((self.width - gx * grid * 1px) / 2px) * 1px;
+    property <length> extra-y: (self.height - gy * grid * 1px) / 2;
+    pure function xs(c: int) -> length { return extra-x + floor((ml + c) * grid + 0.5) * 1px; }
+    pure function ys(r: int) -> length { return self.height - extra-y - floor((mb + r) * grid + 0.5) * 1px; }
+    out property <length> x0: xs(0);
+    out property <length> y0: ys(0);
+    property <length> stone-r: grid * 0.505px;
+    property <int> hov-col: floor((ta.mouse-x - xs(0)) / (grid * 1px) + 0.5);
+    property <int> hov-row: floor((ys(0) - ta.mouse-y) / (grid * 1px) + 0.5);
+    property <bool> hov-ok: ta.has-hover && !locked && hov-col >= 0 && hov-col < bx && hov-row >= 0 && hov-row < by
+        && !occupied[hov-row * bx + hov-col];
+
+    Image {
+        source: @image-url("img/board.png");
+        x: xs(0) - grid * ml * 1px;
+        y: ys(by - 1) - grid * mt * 1px;
+        width: grid * gx * 1px;
+        height: grid * gy * 1px;
+        image-fit: fill;
+        opacity: root.insert ? 0.6 : 1.0;
+    }
+    for c in bx: Rectangle { x: xs(c); y: ys(by - 1); width: 1px; height: ys(0) - ys(by - 1) + 1px; background: #000000; }
+    for r in by: Rectangle { x: xs(0); y: ys(r); width: xs(bx - 1) - xs(0) + 1px; height: 1px; background: #000000; }
+    if root.region.length == 4: Rectangle {
+        x: xs(root.region[0]) - grid * 0.37px;
+        y: ys(root.region[3]) - grid * 0.37px;
+        width: (root.region[1] - root.region[0] + 0.74) * grid * 1px;
+        height: (root.region[3] - root.region[2] + 0.74) * grid * 1px;
+        border-width: root.selecting ? 2px : 1.25px;
+        border-color: #00000090;
+    }
+    for s in stars: Rectangle {
+        width: grid * 0.2px;
+        height: grid * 0.2px;
+        x: xs(floor(s / 100)) - self.width / 2 + 0.5px;
+        y: ys(mod(s, 100)) - self.height / 2 + 0.5px;
+        border-radius: self.width / 2;
+        background: #000000;
+    }
+    if coords: Rectangle {
+        for c in bx: Text {
+            x: xs(c) - grid * 0.5px;
+            y: ys(0) + grid * 0.75px - grid * 0.4px;
+            width: grid * 1px;
+            height: grid * 0.8px;
+            text: colnames[c];
+            color: #404040;
+            font-size: grid / 1.5 * 1px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+        for r in by: Text {
+            x: xs(0) - grid * 0.75px - grid * 0.6px;
+            y: ys(r) - grid * 0.4px;
+            width: grid * 1.2px;
+            height: grid * 0.8px;
+            text: rownames[r];
+            color: #404040;
+            font-size: grid / 1.5 * 1px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+    for o in owns: Rectangle {
+        x: xs(o.x) - grid * 0.5px;
+        y: ys(o.y) - grid * 0.5px;
+        width: grid * 1px;
+        height: grid * 1px;
+        background: o.col;
+    }
+    if root.pad-cursor.length == 3: Rectangle {
+        x: xs(root.pad-cursor[0]) - grid * 0.5px;
+        y: ys(root.pad-cursor[1]) - grid * 0.5px;
+        width: grid * 1px;
+        height: grid * 1px;
+        border-width: root.pad-cursor[2] == 1 ? 3px : 1px;
+        border-color: root.pad-cursor[2] == 1 ? #e03030 : #e0303080;
+    }
+    for s in stones: Rectangle {
+        x: xs(s.x) - stone-r;
+        y: ys(s.y) - stone-r;
+        width: stone-r * 2;
+        height: stone-r * 2;
+        Image {
+            source: s.color == 0 ? @image-url("img/B_stone.png") : @image-url("img/W_stone.png");
+            width: parent.width;
+            height: parent.height;
+            opacity: s.alpha;
+        }
+        if s.mark.alpha > 0: Rectangle {
+            width: stone-r * 2 * 0.42 * s.mark-scale;
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            background: s.mark;
+            border-width: 1px;
+            border-color: s.mark;
+        }
+        if s.dot.alpha > 0: Image {
+            source: @image-url("img/dot.png");
+            colorize: s.dot;
+            width: stone-r * 2 * (0.25 + sqrt(s.dot-scale) * 0.25);
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+        }
+        if s.inner > 0: Image {
+            source: @image-url("img/inner.png");
+            colorize: s.inner == 1 ? #f2f2f2 : #0d0d0d;
+            width: stone-r * 2 * 0.8;
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+        }
+        if s.num != "": Text {
+            text: s.num;
+            color: #d9ad66cc;
+            font-size: stone-r * 0.9;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: parent.width;
+            height: parent.height;
+        }
+    }
+    for h in hints: Rectangle {
+        x: xs(h.x) - stone-r * h.scale;
+        y: ys(h.y) - stone-r * h.scale;
+        width: stone-r * h.scale * 2;
+        height: stone-r * h.scale * 2;
+        if h.l1 != "": Rectangle {
+            width: parent.width * 0.98;
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            background: #f2bf78;
+        }
+        Image {
+            source: @image-url("img/topmove.png");
+            colorize: h.col;
+            width: parent.width;
+            height: parent.height;
+        }
+        if h.l2 == "" && h.l1 != "": Text {
+            text: h.l1;
+            color: #0d0d0d;
+            font-size: grid * 0.3px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: parent.width;
+            height: parent.height;
+        }
+        if h.l2 != "": Text {
+            text: h.l1;
+            color: #0d0d0d;
+            font-size: grid * 0.3px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: parent.width;
+            y: -grid * 0.14px;
+            height: parent.height;
+        }
+        if h.l2 != "": Text {
+            text: h.l2;
+            color: #0d0d0d;
+            font-size: grid * 0.27px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: parent.width;
+            y: grid * 0.16px;
+            height: parent.height;
+        }
+        if h.best: Rectangle {
+            x: 1px;
+            y: 1px;
+            width: parent.width - 2px;
+            height: parent.height - 2px;
+            border-radius: self.width / 2;
+            border-width: 1.5px;
+            border-color: #0ac8fa;
+        }
+    }
+    for m in marks: Rectangle {
+        x: xs(m.x) - stone-r;
+        y: ys(m.y) - stone-r;
+        width: stone-r * 2;
+        height: stone-r * 2;
+        if m.kind == 0: Rectangle {
+            x: 1px;
+            y: 1px;
+            width: parent.width - 2px;
+            height: parent.height - 2px;
+            border-radius: self.width / 2;
+            border-width: 1.2px;
+            border-color: m.contrast;
+        }
+        if m.kind == 0: Path {
+            x: 1px;
+            y: 1px;
+            width: parent.width - 2px;
+            height: parent.height - 2px;
+            viewbox-width: 100;
+            viewbox-height: 100;
+            stroke: m.col;
+            stroke-width: 1.6px;
+            commands: "M 98.00 50.00 A 48 48 0 0 0 95.65 35.17 M 91.57 26.00 A 48 48 0 0 0 82.12 14.33 M 74.00 8.43 A 48 48 0 0 0 59.98 3.05 M 50.00 2.00 A 48 48 0 0 0 35.17 4.35 M 26.00 8.43 A 48 48 0 0 0 14.33 17.88 M 8.43 26.00 A 48 48 0 0 0 3.05 40.02 M 2.00 50.00 A 48 48 0 0 0 4.35 64.83 M 8.43 74.00 A 48 48 0 0 0 17.88 85.67 M 26.00 91.57 A 48 48 0 0 0 40.02 96.95 M 50.00 98.00 A 48 48 0 0 0 64.83 95.65 M 74.00 91.57 A 48 48 0 0 0 85.67 82.12 M 91.57 74.00 A 48 48 0 0 0 96.95 59.98";
+        }
+        if m.kind == 1 || m.kind == 2: Rectangle {
+            width: parent.width * (m.kind == 2 ? 1.12 : 1.0);
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            border-width: 2.4px;
+            border-color: m.col;
+        }
+        if m.kind == 4: Rectangle {
+            width: parent.width;
+            height: self.width;
+            border-radius: self.width / 2;
+            background: m.col;
+        }
+        if m.kind == 3: Rectangle {
+            width: parent.width * 0.8;
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            background: m.col;
+        }
+    }
+    for s in pvs: Rectangle {
+        x: s.x < 0 ? stone-r * 0.2 : xs(s.x) - stone-r;
+        y: s.x < 0 ? root.height - stone-r * 2.2 : ys(s.y) - stone-r;
+        width: stone-r * 2;
+        height: stone-r * 2;
+        Image {
+            source: s.color == 0 ? @image-url("img/B_stone.png") : @image-url("img/W_stone.png");
+            width: parent.width;
+            height: parent.height;
+        }
+        Text {
+            text: s.num;
+            color: s.color == 0 ? #ffffff : #000000;
+            font-size: grid * 0.55px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: parent.width;
+            height: parent.height;
+        }
+    }
+    if hov-ok: Image {
+        source: next-color == 0 ? @image-url("img/B_stone.png") : @image-url("img/W_stone.png");
+        x: xs(hov-col) - stone-r;
+        y: ys(hov-row) - stone-r;
+        width: stone-r * 2;
+        height: stone-r * 2;
+        opacity: 0.6;
+    }
+    if pass-text != "": Rectangle {
+        width: min(root.width, root.height) * 0.227;
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        border-radius: self.width / 2;
+        background: #73127399;
+        Text { text: root.pass-text; color: #d9d9d9; font-size: parent.width * 0.12; horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap; width: parent.width * 0.9; x: parent.width * 0.05; }
+    }
+    ta := TouchArea {
+        pointer-event(e) => {
+            if (root.selecting) {
+                if (e.button == PointerEventButton.left) {
+                    if (e.kind == PointerEventKind.down) { root.roi(0, root.hov-col, root.hov-row); }
+                    if (e.kind == PointerEventKind.up) { root.roi(2, root.hov-col, root.hov-row); }
+                }
+                if (e.kind == PointerEventKind.move && self.pressed) { root.roi(1, root.hov-col, root.hov-row); }
+            } else if (e.kind == PointerEventKind.up && e.button == PointerEventButton.left && !root.locked) {
+                root.clicked(root.hov-col, root.hov-row);
+            } else if (e.kind == PointerEventKind.down && e.button == PointerEventButton.middle) {
+                root.middle();
+            } else if (e.kind == PointerEventKind.move && !self.pressed) {
+                root.hover(root.hov-col, root.hov-row, self.mouse-x / 1px, self.mouse-y / 1px, stone-r / 1px);
+            }
+        }
+        changed has-hover => { if (!self.has-hover) { root.leave(); } }
+        scroll-event(e) => {
+            root.wheel(e.delta-y / 1px);
+            return accept;
+        }
+    }
+}
+
+component Modal inherits Rectangle {
+    in property <length> dw: 700px;
+    in property <length> dh: 200px;
+    in property <string> title;
+    out property <length> iw: min(root.dw, root.width - 40px);
+    background: #00000080;
+    TouchArea { }
+    Rectangle {
+        width: root.iw;
+        height: root.dh;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        background: Pal.bg;
+        border-color: Pal.lighter;
+        border-width: 2px;
+        border-radius: 4px;
+        Text { x: 16px; y: 10px; text: root.title; color: Pal.text; font-size: 20px; font-weight: 700; }
+        @children
+    }
+}
+
+component Field inherits Rectangle {
+    in-out property <string> text;
+    in property <bool> numeric: false;
+    callback accepted;
+    background: Pal.box;
+    border-color: Pal.lighter;
+    border-width: 1px;
+    ti := TextInput {
+        x: 8px;
+        width: parent.width - 16px;
+        height: parent.height;
+        text <=> root.text;
+        color: Pal.text;
+        font-size: 17px;
+        vertical-alignment: center;
+        single-line: true;
+        accepted => { root.accepted(); }
+    }
+}
+
+component ScrollView2 inherits Rectangle {
+    in property <[Row]> rows;
+    callback clicked(int);
+    Flickable {
+        width: parent.width;
+        height: parent.height;
+        content-height: col.preferred-height + 12px;
+        col := VerticalLayout {
+            y: 6px;
+            x: 0px;
+            width: parent.width;
+            spacing: 2px;
+            for r in root.rows: Rectangle {
+                background: r.cur ? #ffffff22 : transparent;
+                HorizontalLayout {
+                    padding-left: 10px + r.indent * 18px;
+                    padding-right: 8px;
+                    Text {
+                        text: r.text;
+                        color: r.col;
+                        font-size: r.size;
+                        font-weight: r.bold ? 700 : 400;
+                        wrap: word-wrap;
+                    }
+                }
+                if r.id >= 0: TouchArea { clicked => { root.clicked(r.id); } }
+            }
+        }
+    }
+}
+
+export component MainWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    in property <[PadRing]> pad-rings;
+    in property <string> window-title: "Go";
+    in property <string> seat-label;
+    in property <bool> seat-has-colour: false;
+    in property <color> seat-colour: #000000;
+    in property <bool> timer-canadian;
+    title: root.window-title;
+    default-font-size: 16px;
+    background: Pal.bg;
+    preferred-width: 1600px;
+    preferred-height: 960px;
+    min-width: 640px;
+    min-height: 420px;
+
+    in property <int> bx: 19;
+    in property <int> by: 19;
+    in property <[Stone]> stones;
+    in property <[Hint]> hints;
+    in property <[Mark]> marks;
+    in property <[Own]> owns;
+    in property <[int]> stars;
+    in property <[string]> colnames;
+    in property <[string]> rownames;
+    in property <[bool]> occupied;
+    in property <bool> pondering: false;
+    in property <int> next-color: 0;
+    in property <string> pass-text;
+    in property <[int]> region;
+    in property <bool> coords: true;
+    in property <bool> aid-next: true;
+    in property <bool> aid-dots: false;
+    in property <bool> aid-top: false;
+    in property <bool> aid-policy: false;
+    in property <bool> aid-own: false;
+    in property <bool> show-nums: false;
+    in property <string> cap-b: "0";
+    in property <string> cap-w: "0";
+    in property <string> name-b: "Human";
+    in property <string> name-w: "Human";
+    in property <string> sub-b: "Normal Game";
+    in property <string> sub-w: "Normal Game";
+    in property <bool> active-b: true;
+    in property <bool> active-w: false;
+    property <length> fw: min(root.form-w * 1px, root.width - 40px) - 24px;
+    in property <int> form-h: 300;
+    in property <int> form-w: 760;
+    in property <string> form-title;
+    in property <[FormRow]> form-rows;
+    in property <[string]> form-buttons;
+    callback player-clicked(int);
+    callback mode-changed(int);
+    callback form-edited(int, string);
+    callback form-accepted(int);
+    callback form-choice(int, int);
+    callback form-toggle(int);
+    callback form-action(int);
+    callback form-button(int);
+    in property <string> to-play: "";
+    in property <string> timer-text: "0:30";
+    in property <string> timer-periods: "5";
+    in property <bool> timer-paused: false;
+    in property <[ClockFace]> clocks;
+    in property <string> st-winrate: "...";
+    in property <string> st-score: "...";
+    in property <string> st-loss: "...";
+    in property <string> graph-score: "";
+    in property <string> graph-wr: "";
+    in property <string> graph-loss: "";
+    in property <float> graph-cursor: -1;
+    in property <[Row]> info-rows;
+    in property <[Row]> tree-rows;
+    in property <[TNode]> tnodes;
+    in property <[TLabel]> tlabels;
+    in property <string> tedge-on;
+    in property <string> tedge-on-faded;
+    in property <string> tedge-off;
+    in property <string> tedge-off-faded;
+    in property <length> tree-vw: 100px;
+    in property <length> tree-vh: 100px;
+    in property <length> tree-grid: 22px;
+    in property <[TNode]> mt-nodes;
+    in property <string> mt-e0;
+    in property <string> mt-e1;
+    in property <string> mt-e2;
+    in property <string> mt-e3;
+    in property <length> mt-vw: 100px;
+    in property <length> mt-vh: 80px;
+    in-out property <length> mt-vx: 0px;
+    in property <string> tree-tip;
+    in-out property <length> tree-vy: 0px;
+    callback tree-context(int);
+    callback tree-hover(int);
+    in property <string> notes;
+    in property <string> status;
+    in property <bool> game-over: false;
+    in property <string> game-over-text;
+    in property <string> commentary-help;
+    callback commentary-clicked();
+    in property <bool> review-on: false;
+    in property <bool> review-note-on: false;
+    in property <string> review-note;
+    in property <bool> review-keys: false;
+    in property <int> review-var: 0;
+    in property <string> review-var-text: "Engine's line (V)";
+    in property <string> review-saved;
+    in-out property <[PadBox]> rv-boxes: [{}, {}, {}, {}, {}, {}];
+    callback review-prev();
+    callback review-next();
+    callback review-var-clicked();
+    callback save-game-clicked();
+    callback replay-clicked();
+    in property <color> status-col: #f2f2f2;
+    in property <string> engine-state: "off";
+    in property <bool> can-undo: true;
+    in property <bool> watcher: false;
+    in property <[MenuEntry]> menu;
+    in property <int> dialog: 0;
+    in property <string> dialog-error;
+    in-out property <string> dialog-path;
+    in property <bool> fb-open: false;
+    in property <FileBrowserData> fb-data;
+    callback fb-select(int);
+    callback fb-open-row(int);
+    callback fb-up();
+    callback fb-place(int);
+    callback fb-navigate(int);
+    callback fb-activate();
+    callback fb-choose();
+    callback fb-name-edited(string);
+    callback fb-cancel();
+    callback fb-confirm-yes();
+    callback fb-confirm-no();
+    in-out property <bool> load-fast: false;
+    in-out property <bool> load-rewind: true;
+    in property <string> dialog-text;
+    in-out property <int> ng-size: 19;
+    in-out property <string> ng-komi: "6.5";
+    in-out property <int> ng-handicap: 0;
+    in-out property <string> ng-rules: "japanese";
+    in-out property <int> play-mode: 0;
+    in-out property <int> graph-tab: 0;
+    in-out property <int> stat-mask: 7;
+    in-out property <int> info-tab: 0;
+    in-out property <bool> menu-open: false;
+    in-out property <int> menu-sel: -1;
+    in property <int> form-sel: -1;
+    in property <int> form-sub: 0;
+    in-out property <[Stone]> pvs;
+    in property <bool> insert-mode;
+    in property <bool> card-open: false;
+    in property <string> card-text;
+    in property <bool> who-open: false;
+    in property <string> who-text;
+    callback tab-released();
+    in-out property <bool> zoomed: false;
+    in-out property <length> src-x: 0px;
+    in-out property <length> src-y: 0px;
+    in-out property <length> src-w: 0px;
+    in-out property <length> src-h: 0px;
+    in-out property <string> caption;
+    in-out property <bool> palette-open: false;
+    in-out property <[PaletteRow]> palette-rows;
+    in-out property <int> palette-selected: -1;
+    out property <bool> typing: dialog > 0 || palette-open || info-tab == 2 || ((chat-shown || chat-dock) && chat-focused);
+    in property <bool> chat-shown: false;
+    in property <bool> chat-drawer: false;
+    in property <string> chat-log;
+    in-out property <string> chat-input;
+    in property <bool> chat-can-write: true;
+    in property <string> chat-placeholder;
+    in property <string> chat-send-label: "Send (Enter)";
+    in property <string> chat-option-text;
+    in property <bool> chat-option-on: true;
+    in-out property <bool> chat-focused: false;
+    callback chat-send(string);
+    callback chat-option-toggled();
+    callback chat-close();
+    in property <bool> chat-dock: false;
+    in property <int> chat-focus-req: 0;
+    in property <string> text-size-label: "100%";
+    callback text-size(int);
+    in property <string> var-help;
+
+    callback key(string, bool, bool, bool, bool, bool, bool) -> bool;
+    callback board-clicked(int, int);
+    callback board-wheel(float);
+    callback board-roi(int, int, int);
+    callback board-hover(int, int, float, float, float);
+    callback board-leave();
+    callback board-middle();
+    in property <bool> roi-selecting: false;
+    in property <[int]> pad-cursor;
+    in property <string> pad-key;
+    in property <bool> lobby-open: false;
+    in property <LobbyData> lobby;
+    in-out property <string> lobby-port;
+    in-out property <string> lobby-password;
+    in-out property <string> lobby-address;
+    in-out property <string> lobby-join-name;
+    in-out property <string> lobby-join-password;
+    callback lobby-mode(int);
+    callback lobby-who(int, int);
+    in property <string> lobby-layout-text;
+    in property <string> lobby-mode-words;
+    in property <string> lobby-tell;
+    in property <SetupData> lobby-setup;
+    callback lobby-setup-act(string, int, int, string);
+    in property <bool> lobby-layout-focus;
+    callback lobby-layout(int);
+    callback lobby-name(int, string);
+    in property <[int]> lobby-pcolours;
+    in property <[int]> lobby-name-states;
+    in property <[int]> lobby-extra-name-states;
+    in property <[string]> lobby-name-typing;
+    in property <[string]> lobby-extra-name-typing;
+    in property <bool> lobby-join-name-need;
+    in property <string> lobby-ok-why;
+    in property <LetterBoardData> lobby-board;
+    callback lobby-board-pick(int);
+    in property <[int]> lobby-extra-pcolours;
+    in property <[int]> lobby-join-pcolours;
+    callback lobby-colour(int, int);
+    callback lobby-extra-colour(int, int);
+    callback lobby-join-colour(int);
+    callback lobby-extra-name(int, string);
+    callback lobby-extra(int, int);
+    callback lobby-found(int);
+    callback lobby-fields();
+    callback lobby-ok();
+    callback lobby-cancel();
+    in property <bool> room-open: false;
+    in property <string> room-title;
+    in property <[RoomRow]> room-rows;
+    in property <string> room-settings;
+    in property <string> room-head;
+    in property <string> room-addresses;
+    in property <string> room-error;
+    in property <bool> room-host;
+    in property <string> room-status;
+    in property <string> room-start-text;
+    in property <bool> room-can-start;
+    in property <bool> room-pick;
+    in property <string> room-leave-text;
+    in property <bool> room-show-colour;
+    in property <bool> room-show-extra;
+    in property <bool> room-ask-password;
+    in property <int> room-aids-rule;
+    callback room-aids-toggled(bool);
+    in property <[AidBadge]> aid-badges;
+    in property <[AidStripRow]> aid-rows;
+    in property <bool> aids-ruled-off;
+    in property <bool> analysis-shown: true;
+    in property <bool> analysis-switch: false;
+    in property <bool> aid-panel: false;
+    in property <string> analysis-note;
+    property <bool> compact: !root.analysis-shown || (root.analysis-switch && root.analysis-note != "");
+    property <bool> full-panel: !root.compact;
+    in property <string> room-password-why;
+    in property <string> room-task;
+    callback room-password-retry(string);
+    in property <string> room-add-text;
+    in property <bool> room-add-open;
+    in property <string> room-add-device;
+    in property <string> room-add-screen;
+    in property <string> room-add-name;
+    in property <string> room-add-note;
+    callback room-add-toggle();
+    callback room-add-step(int, int);
+    callback room-add-name-edited(string);
+    callback room-add-confirm();
+    callback room-kick(int);
+    callback room-start();
+    in property <bool> lp-open: false;
+    in property <string> lp-title;
+    in property <string> lp-text;
+    in property <string> lp-keys;
+    in property <int> lp-sel: 0;
+    in property <string> lp-continue: "Continue against a computer player (C)";
+    in property <string> lp-quit: "Quit to the menu (Q)";
+    callback lp-choose(int);
+    callback room-leave();
+    callback pass();
+    callback undo();
+    callback resign();
+    callback nav(int);
+    callback tree-clicked(int);
+    callback toggle(int);
+    callback menu-activated(int);
+    callback pause-clicked();
+    callback tab-changed();
+    callback notes-edited(string);
+    callback dialog-ok();
+    callback dialog-cancel();
+    callback info-clicked(int);
+    callback palette-edited(string);
+    callback palette-navigate(int);
+    callback palette-activate(int);
+    callback palette-close();
+
+    property <int> aid-n: root.analysis-switch ? 6 : 5;
+    property <length> opt-w: root.left-w < 760px ? 128px : 187px;
+    property <length> aid-room: root.left-w - 72px - root.opt-w - 12px - aid-n * 30px - (aid-n - 1) * 10px;
+    property <length> aid-text: probe1.preferred-width + probe2.preferred-width + probe3.preferred-width + probe4.preferred-width + probe5.preferred-width + (root.analysis-switch ? probe6.preferred-width : 0px);
+    property <float> aid-scale: aid-text > aid-room ? max(0.3, aid-room / aid-text) : 1.0;
+
+    init => { host.take-focus(); }
+    changed col-h => { col-flick.content-y = min(0px, max(min(0px, root.hh - root.chat-h - root.col-h), col-flick.content-y)); }
+    changed hh => { col-flick.content-y = min(0px, max(min(0px, root.hh - root.chat-h - root.col-h), col-flick.content-y)); }
+    changed lobby-open => { if (!root.lobby-open) { host.take-focus(); } }
+    public function focus-host() { host.take-focus(); }
+
+    property <length> bar-guess: max(50px, min(75px, root.width / 2 / 13.5));
+    property <length> right-raw: zen == 2 ? 0px : max(root.hh * 0.4, root.width - (root.hh - 2 * bar-guess));
+    in property <bool> tree-on: false;
+    in property <int> zen: 0;
+    property <length> tree-w: tree-on ? max(150px, min(260px, root.width * 0.11)) : 0px;
+    property <length> compact-w: max(300px, root.width - (root.hh - 2 * bar-guess));
+    property <length> right0: zen == 2 ? 0px : floor(min(root.analysis-shown ? right-raw : compact-w, root.width - 200px) / 1px) * 1px;
+    out property <length> right-w: tree-on && right0 - tree-w >= max(360px, root.hh * 0.4 * 0.8) ? right0 - tree-w : right0;
+    out property <length> left-w: root.width - right-w - tree-w;
+    out property <float> nk: min(1.0, root.left-w / 810px);
+    out property <length> bar: zen > 0 ? 0px : floor(max(50px, min(75px, left-w / 13.5)) / 1px) * 1px;
+    out property <length> board-x: 0px;
+    out property <length> board-y: bar;
+    out property <length> board-w: left-w;
+    out property <length> board-h: root.hh - 2 * bar;
+    out property <length> panel-x: left-w;
+    out property <length> panel-w: right-w;
+    out property <length> foot-h: hint.foot-h;
+    out property <length> hh: root.height - foot-h;
+    out property <PadBox> r-undo: { x: btn-undo.absolute-position.x, y: btn-undo.absolute-position.y, w: root.watcher ? 0px : btn-undo.width, h: btn-undo.height };
+    out property <PadBox> r-resign: { x: btn-resign.absolute-position.x, y: btn-resign.absolute-position.y, w: root.watcher ? 0px : btn-resign.width, h: btn-resign.height };
+    in-out property <[PadBox]> aid-boxes: [{}, {}, {}, {}, {}, {}];
+    in-out property <[PadBox]> tab-boxes: [{}, {}, {}];
+    out property <length> hamburger-w: 160px;
+    out property <int> grid: board.grid;
+    out property <length> g-x0: board-x + board.x0;
+    out property <length> g-y0: board-y + board.y0;
+    property <length> pm: 6px;
+    out property <float> pk: 1.0;
+    property <length> rv-need: root.review-on || root.game-over ? 230px : 50px;
+    out property <length> chat-h: root.chat-dock ? floor(max(150px, min(root.hh * 0.5, root.hh - root.rv-top - root.rv-need)) / 1px) * 1px : 0px;
+    property <length> var-w: root.panel-w - 2 * root.pm - 26px;
+    var-measure := Text { visible: false; width: root.var-w; text: root.var-help; font-size: 13px; wrap: word-wrap; }
+    out property <length> var-h: root.var-help != "" ? ceil((var-measure.preferred-height + 10px) / 1px) * 1px : 0px;
+    property <length> rv-top: (root.full-panel ? 586px : 68px + 308px * root.pk) + root.var-h;
+    out property <length> col-need: root.rv-top + (root.full-panel ? 160px : root.rv-need);
+    out property <length> col-h: max(root.hh - root.chat-h, root.col-need);
+    out property <bool> col-scroll: root.zen < 2 && root.col-h > root.hh - root.chat-h + 0.5px;
+    property <length> sb-w: 12px;
+
+    host := ZoomHost {
+        width: root.width;
+        height: root.hh;
+        zoomed: root.zoomed;
+        src-x: root.src-x;
+        src-y: root.src-y;
+        src-w: root.src-w;
+        src-h: root.src-h;
+        caption: root.caption;
+        typing: root.typing;
+        backdrop: #101820;
+        key(t, c, a, s, mm, r, ty) => { return root.key(t, c, a, s, mm, r, ty); }
+        key-released(t) => { if (t == Key.Tab) { root.tab-released(); } }
+
+        TouchArea {
+            enabled: root.dialog == 0 && root.form-title == "" && !root.palette-open && !root.menu-open && !root.lobby-open;
+            scroll-event(e) => {
+                root.board-wheel(e.delta-y / 1px);
+                return accept;
+            }
+        }
+
+        Rectangle {
+            visible: root.zen == 0;
+            x: 0px;
+            y: 0px;
+            width: root.left-w;
+            height: root.bar;
+            Rectangle {
+                x: 12px;
+                y: (parent.height - 46px) / 2;
+                width: 52px;
+                height: 46px;
+                for k in 3: Rectangle { x: 0px; y: 4px + k * 16px; width: 46px; height: 6px; border-radius: 3px; background: #f2f2f2; }
+                TouchArea { clicked => { root.menu-open = true; } }
+            }
+            probe1 := Text { visible: false; text: Tr.next-moves; font-size: 19px; }
+            probe2 := Text { visible: false; text: Tr.dots; font-size: 19px; }
+            probe3 := Text { visible: false; text: Tr.top-moves; font-size: 19px; }
+            probe4 := Text { visible: false; text: Tr.policy; font-size: 19px; }
+            probe5 := Text { visible: false; text: Tr.territory; font-size: 19px; }
+            probe6 := Text { visible: false; text: Tr.panel; font-size: 19px; }
+            HorizontalLayout {
+                x: 72px;
+                y: 0px;
+                width: parent.width - 72px - root.opt-w - 12px;
+                height: parent.height;
+                spacing: 10px;
+                alignment: start;
+                for it[i] in [
+                    { label: Tr.next-moves, on: root.aid-next, id: 1, aid: "" },
+                    { label: Tr.dots, on: root.aid-dots, id: 2, aid: "dots" },
+                    { label: Tr.top-moves, on: root.aid-top, id: 3, aid: "top" },
+                    { label: Tr.policy, on: root.aid-policy, id: 4, aid: "policy" },
+                    { label: Tr.territory, on: root.aid-own, id: 5, aid: "own" },
+                ]: Chk {
+                    label: it.label;
+                    checked: it.on;
+                    scale: root.aid-scale;
+                    enabled: it.aid == "" || !root.aids-ruled-off;
+                    toggled => { root.toggle(it.id); }
+                    AidDots { x: parent.width - 4px; y: 0px; height: parent.height; badges: root.aid-badges; aid: it.aid; size: 11px; }
+                    property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                    changed ab => { root.aid-boxes[i] = self.ab; }
+                    init => { root.aid-boxes[i] = self.ab; }
+                }
+                if root.analysis-switch: Chk {
+                    label: Tr.panel;
+                    checked: root.aid-panel;
+                    scale: root.aid-scale;
+                    enabled: !root.aids-ruled-off;
+                    toggled => { root.toggle(10); }
+                    AidDots { x: parent.width - 4px; y: 0px; height: parent.height; badges: root.aid-badges; aid: "analysis"; size: 11px; }
+                    property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                    changed ab => { root.aid-boxes[5] = self.ab; }
+                    init => { root.aid-boxes[5] = self.ab; }
+                }
+            }
+            GButton {
+                x: parent.width - root.opt-w - 2px;
+                y: (parent.height - 38px) / 2;
+                width: root.opt-w;
+                height: 38px;
+                text: "⋮ " + Tr.options;
+                font: root.opt-w < 187px ? 15px : 19px;
+                clicked => { root.menu-open = true; }
+            }
+        }
+
+        board := Board {
+            x: root.board-x;
+            y: root.board-y;
+            width: root.board-w;
+            height: root.board-h;
+            bx: root.bx;
+            by: root.by;
+            coords: root.coords;
+            stones: root.stones;
+            hints: root.hints;
+            pvs: root.pvs;
+            insert: root.insert-mode;
+            marks: root.marks;
+            owns: root.owns;
+            stars: root.stars;
+            colnames: root.colnames;
+            rownames: root.rownames;
+            occupied: root.occupied;
+            next-color: root.next-color;
+            pass-text: root.pass-text;
+            region: root.region;
+            pad-cursor: root.pad-cursor;
+            selecting: root.roi-selecting;
+            clicked(c, r) => { root.board-clicked(c, r); }
+            wheel(d) => { root.board-wheel(d); }
+            roi(p, c, r) => { root.board-roi(p, c, r); }
+            hover(c, r, x, y, st) => { root.board-hover(c, r, x, y, st); }
+            leave() => { root.board-leave(); }
+            middle() => { root.board-middle(); }
+        }
+        if root.aid-rows.length > 0: AidsLine {
+            width: min(root.board-w - 20px, 760px);
+            x: root.board-x + (root.board-w - self.width) / 2;
+            y: root.board-y + 2px;
+            rows: root.aid-rows;
+            font-size: 15px;
+        }
+
+        if root.seat-label != "": Rectangle {
+            x: root.board-x + 8px;
+            y: root.board-y + 6px;
+            width: seat-text.preferred-width + 24px;
+            height: 30px;
+            border-radius: 6px;
+            background: #000000b0;
+            border-color: root.seat-has-colour ? root.seat-colour : transparent;
+            border-width: root.seat-has-colour ? 2px : 0px;
+            if root.seat-has-colour: Rectangle { x: 4px; y: 5px; width: 5px; height: parent.height - 10px; border-radius: 2px; background: root.seat-colour; }
+            seat-text := Text { x: 14px; height: parent.height; text: root.seat-label; color: #ffffff; font-size: 17px; font-weight: 700; vertical-alignment: center; }
+        }
+
+        Rectangle {
+            visible: root.zen == 0;
+            x: 0px;
+            y: root.hh - root.bar;
+            width: root.left-w;
+            height: root.bar;
+            GButton { visible: !root.watcher; x: (30px) * root.nk; y: (parent.height - 30px) / 2; width: 58px * root.nk; height: 30px; text: Tr.pass; font: 15px; clicked => { root.pass(); } }
+            for ic[i] in [6, 0, 1, 2]: NavIcon {
+                x: (148px + i * 54px) * root.nk;
+                y: (parent.height - 38px) / 2;
+                width: 40px * root.nk;
+                height: 38px;
+                icon: ic;
+                clicked => { root.nav(ic == 6 ? -3 : (ic == 0 ? -2 : (ic == 1 ? -10 : -1))); }
+            }
+            Rectangle {
+                x: (357px) * root.nk;
+                y: (parent.height - 34px * root.nk) / 2;
+                width: 34px * root.nk;
+                height: 34px * root.nk;
+                border-radius: 17px * root.nk;
+                background: #0d0d0d;
+                border-width: 1px * root.nk;
+                border-color: #404040;
+            }
+            Rectangle {
+                x: (391px) * root.nk;
+                y: (parent.height - 34px * root.nk) / 2;
+                width: 34px * root.nk;
+                height: 34px * root.nk;
+                border-radius: 17px * root.nk;
+                background: #f2f2f2;
+            }
+            for ic[i] in [3, 4, 5, 7]: NavIcon {
+                x: (432px + i * 54px) * root.nk;
+                y: (parent.height - 38px) / 2;
+                width: 40px * root.nk;
+                height: 38px;
+                icon: ic;
+                clicked => { root.nav(ic == 7 ? 3 : (ic == 3 ? 1 : (ic == 4 ? 10 : 2))); }
+            }
+            Text { x: (652px) * root.nk; width: 34px * root.nk; y: 0px; height: parent.height; text: "⟳"; color: #f2f2f2; font-size: 30px; horizontal-alignment: center; vertical-alignment: center; }
+            TouchArea { x: (646px) * root.nk; width: 46px * root.nk; y: 0px; height: parent.height; clicked => { root.toggle(8); } }
+            Rectangle {
+                x: (764px) * root.nk;
+                y: (parent.height - 34px * root.nk) / 2;
+                width: 34px * root.nk;
+                height: 34px * root.nk;
+                border-radius: 17px * root.nk;
+                TouchArea { clicked => { root.toggle(9); } }
+                background: root.pondering && root.engine-state != "off" && root.engine-state != "error" ? #cccc1a : root.engine-state == "ready" ? #1e9600 : (root.engine-state == "busy" ? #e6661a : (root.engine-state == "starting" ? #cccc1a : #cc0000));
+            }
+        }
+
+        if root.tree-on: Rectangle {
+            x: root.width - root.tree-w;
+            y: 0px;
+            width: root.tree-w;
+            height: root.hh;
+            background: Pal.box;
+            Flickable {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.height - 24px;
+                content-width: root.tree-vw;
+                content-height: root.tree-vh;
+                content-y <=> root.tree-vy;
+                for l in root.tlabels: Text { x: 0px; y: l.y - root.tree-grid / 2; width: 24px; height: root.tree-grid; text: l.text; color: #f2f2f273; font-size: max(9px, root.tree-grid * 0.45); horizontal-alignment: right; vertical-alignment: center; }
+                Path { width: root.tree-vw; height: root.tree-vh; viewbox-width: root.tree-vw / 1px; viewbox-height: root.tree-vh / 1px; commands: root.tedge-off-faded; stroke: #b3b3b333; stroke-width: 1.4px; }
+                Path { width: root.tree-vw; height: root.tree-vh; viewbox-width: root.tree-vw / 1px; viewbox-height: root.tree-vh / 1px; commands: root.tedge-off; stroke: #b3b3b366; stroke-width: 1.4px; }
+                Path { width: root.tree-vw; height: root.tree-vh; viewbox-width: root.tree-vw / 1px; viewbox-height: root.tree-vh / 1px; commands: root.tedge-on-faded; stroke: #f2f2f279; stroke-width: 2px; }
+                Path { width: root.tree-vw; height: root.tree-vh; viewbox-width: root.tree-vw / 1px; viewbox-height: root.tree-vh / 1px; commands: root.tedge-on; stroke: #f2f2f2f2; stroke-width: 2px; }
+                for n in root.tnodes: Rectangle {
+                    x: n.x - n.r - 4px;
+                    y: n.y - n.r - 4px;
+                    width: 2 * n.r + 8px;
+                    height: 2 * n.r + 8px;
+                    if n.ring: Rectangle { border-radius: self.width / 2; border-width: 2.2px; border-color: #cccc1a; }
+                    Rectangle {
+                        x: 4px;
+                        y: 4px;
+                        width: 2 * n.r;
+                        height: 2 * n.r;
+                        border-radius: n.square ? 0px : self.width / 2;
+                        background: n.fill;
+                        border-width: 1px;
+                        border-color: n.edge;
+                    }
+                    ta := TouchArea {
+                        width: root.tree-grid;
+                        height: root.tree-grid;
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        pointer-event(e) => {
+                            if (e.kind == PointerEventKind.up) {
+                                if (e.button == PointerEventButton.left) { root.tree-clicked(n.id); }
+                                if (e.button == PointerEventButton.right) { root.tree-context(n.id); }
+                            }
+                        }
+                        changed has-hover => { root.tree-hover(self.has-hover ? n.id : -1); }
+                    }
+                }
+            }
+            Text { x: 4px; y: parent.height - 24px; width: parent.width - 8px; height: 24px; text: root.tree-tip; color: #b3b3b3; font-size: 11px; overflow: elide; vertical-alignment: center; }
+        }
+
+        Rectangle {
+            visible: root.zen < 2;
+            x: root.panel-x;
+            y: 0px;
+            width: root.panel-w;
+            height: root.hh;
+            col-flick := Flickable {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.height - root.chat-h;
+                content-width: self.width;
+                content-height: root.col-h;
+                interactive: root.col-scroll;
+            Rectangle {
+                x: 0px;
+                y: 0px;
+                width: root.panel-w - (root.col-scroll ? root.sb-w : 0px);
+                height: root.col-h;
+
+            Rectangle {
+                x: 20px;
+                y: 14px;
+                width: parent.width - 40px - 2 * 62px - 8px;
+                height: 36px;
+                Tab { x: 0px; width: parent.width / 2; height: parent.height; text: Tr.play; fg: root.play-mode == 0 ? #6b6b6b : Pal.yellow; active: root.play-mode == 0; background: root.play-mode == 0 ? Pal.yellow : Pal.box; clicked => { root.play-mode = 0; root.mode-changed(0); } }
+                Tab { x: parent.width / 2; width: parent.width / 2; height: parent.height; text: Tr.analysis; fg: root.play-mode == 1 ? #6b6b6b : Pal.yellow; active: root.play-mode == 1; background: root.play-mode == 1 ? Pal.yellow : Pal.box; clicked => { root.play-mode = 1; root.mode-changed(1); } }
+            }
+            txt-minus := GButton {
+                x: parent.width - 20px - 2 * 62px - 4px; y: 14px; width: 62px; height: 36px; font: 14px;
+                text: "Text -"; accessible-label: "Smaller text (Ctrl minus); now " + root.text-size-label;
+                clicked => { root.text-size(-1); }
+            }
+            GButton {
+                x: parent.width - 20px - 62px; y: 14px; width: 62px; height: 36px; font: 14px;
+                text: "Text +"; accessible-label: "Larger text (Ctrl plus); now " + root.text-size-label;
+                clicked => { root.text-size(1); }
+            }
+            for pl[i] in [0, 1]: Rectangle {
+                x: root.pm + i * (parent.width - 2 * root.pm) / 2 + (i == 1 ? 2px : 0px);
+                y: 68px;
+                width: (parent.width - 2 * root.pm) / 2 - 2px;
+                height: 65px * root.pk;
+                background: (i == 0 ? root.active-b : root.active-w) ? Pal.box : Pal.bg;
+                border-width: 2px;
+                border-color: Pal.box;
+                TouchArea { clicked => { root.player-clicked(i); } }
+                Rectangle {
+                    x: i == 0 ? 14px : parent.width - 14px - 46px * root.pk;
+                    y: 9px * root.pk;
+                    width: 46px * root.pk;
+                    height: 46px * root.pk;
+                    border-radius: 23px * root.pk;
+                    background: i == 0 ? #0d0d0d : #f2f2f2;
+                    border-width: 1px;
+                    border-color: #202020;
+                    Text { text: i == 0 ? root.cap-b : root.cap-w; color: i == 0 ? #f2f2f2 : #0d0d0d; font-size: 24px * root.pk; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                }
+                property <length> tx: i == 0 ? 20px + 46px * root.pk : 6px;
+                property <length> tw: self.width - 26px - 46px * root.pk;
+                Text { x: tx; y: 12px * root.pk; width: tw; text: i == 0 ? root.name-b : root.name-w; color: Pal.text; font-size: 19px * root.pk; font-weight: 700; horizontal-alignment: center; overflow: elide; }
+                Text { x: tx; y: 36px * root.pk; width: tw; text: i == 0 ? root.sub-b : root.sub-w; color: Pal.text; font-size: 14px * root.pk; horizontal-alignment: center; overflow: elide; }
+            }
+            clockbox := Rectangle {
+                x: root.pm;
+                y: 68px + 72px * root.pk;
+                width: parent.width * 0.633;
+                height: 88px * root.pk;
+                background: Pal.box;
+                property <length> pb: max(34px, min(62px * root.pk, self.width * 0.13));
+                property <length> dial-w: (self.width - self.pb - 16px) / 2;
+                for f[i] in root.clocks: ClockDial {
+                    x: 4px + i * (clockbox.dial-w + 4px);
+                    y: 4px;
+                    width: clockbox.dial-w;
+                    height: parent.height - 8px;
+                    c: f;
+                    white: i == 1;
+                    k: root.pk;
+                }
+                if !root.watcher: Rectangle {
+                    x: parent.width - clockbox.pb - 4px;
+                    y: (parent.height - clockbox.pb) / 2;
+                    width: clockbox.pb;
+                    height: clockbox.pb;
+                    border-radius: clockbox.pb / 2;
+                    border-width: 3px;
+                    border-color: root.timer-paused ? Pal.orange : #f2f2f2;
+                    accessible-role: button;
+                    accessible-label: root.timer-paused ? "Resume the clock" : "Pause the clock";
+                    accessible-action-default => { root.pause-clicked(); }
+                    if !root.timer-paused: Rectangle { x: parent.width * 0.32; y: parent.height * 0.29; width: max(3px, parent.width * 0.08); height: parent.height * 0.39; background: #f2f2f2; }
+                    if !root.timer-paused: Rectangle { x: parent.width * 0.56; y: parent.height * 0.29; width: max(3px, parent.width * 0.08); height: parent.height * 0.39; background: #f2f2f2; }
+                    if root.timer-paused: Path {
+                        x: parent.width * 0.36; y: parent.height * 0.27; width: parent.width * 0.36; height: parent.height * 0.46;
+                        viewbox-width: 10; viewbox-height: 12;
+                        fill: Pal.orange;
+                        commands: "M 0 0 L 10 6 L 0 12 Z";
+                    }
+                    TouchArea { clicked => { root.pause-clicked(); } }
+                }
+                if root.play-mode == 1: Rectangle {
+                    background: Pal.box;
+                    TouchArea { }
+                    Flickable {
+                        x: 2px;
+                        y: 2px;
+                        width: parent.width - 4px;
+                        height: parent.height - 4px;
+                        content-width: root.mt-vw;
+                        content-height: root.mt-vh;
+                        content-x <=> root.mt-vx;
+                        Path { width: root.mt-vw; height: root.mt-vh; viewbox-width: root.mt-vw / 1px; viewbox-height: root.mt-vh / 1px; commands: root.mt-e0; stroke: #b3b3b333; stroke-width: 1.4px; }
+                        Path { width: root.mt-vw; height: root.mt-vh; viewbox-width: root.mt-vw / 1px; viewbox-height: root.mt-vh / 1px; commands: root.mt-e1; stroke: #b3b3b366; stroke-width: 1.4px; }
+                        Path { width: root.mt-vw; height: root.mt-vh; viewbox-width: root.mt-vw / 1px; viewbox-height: root.mt-vh / 1px; commands: root.mt-e2; stroke: #f2f2f279; stroke-width: 2px; }
+                        Path { width: root.mt-vw; height: root.mt-vh; viewbox-width: root.mt-vw / 1px; viewbox-height: root.mt-vh / 1px; commands: root.mt-e3; stroke: #f2f2f2f2; stroke-width: 2px; }
+                        for n in root.mt-nodes: Rectangle {
+                            x: n.x - n.r - 4px;
+                            y: n.y - n.r - 4px;
+                            width: 2 * n.r + 8px;
+                            height: 2 * n.r + 8px;
+                            if n.ring: Rectangle { border-radius: self.width / 2; border-width: 2.2px; border-color: #cccc1a; }
+                            Rectangle {
+                                x: 4px;
+                                y: 4px;
+                                width: 2 * n.r;
+                                height: 2 * n.r;
+                                border-radius: n.square ? 0px : self.width / 2;
+                                background: n.fill;
+                                border-width: 1px;
+                                border-color: n.edge;
+                            }
+                            TouchArea {
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.up) {
+                                        if (e.button == PointerEventButton.left) { root.tree-clicked(n.id); }
+                                        if (e.button == PointerEventButton.right) { root.tree-context(n.id); }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            btn-undo := GButton { visible: !root.watcher; x: parent.width * 0.6663; y: 68px + 78px * root.pk; width: parent.width * 0.31; height: 35px * root.pk; font: 16px * root.pk; text: Tr.undo; enabled: root.can-undo; clicked => { root.undo(); } }
+            btn-resign := GButton { visible: !root.watcher; x: parent.width * 0.6663; y: 68px + 120px * root.pk; width: parent.width * 0.31; height: 35px * root.pk; font: 16px * root.pk; text: Tr.resign; clicked => { root.resign(); } }
+
+            if root.full-panel && root.analysis-note == "": Rectangle {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.height;
+                for t[i] in [{ n: Tr.tab-score, c: Pal.blue }, { n: Tr.tab-winrate, c: Pal.green }, { n: Tr.tab-points, c: Pal.yellow }]: Tab {
+                    x: root.pm + i * (parent.width - 2 * root.pm - 30px) / 3;
+                    y: 235px;
+                    width: (parent.width - 2 * root.pm - 30px) / 3 - 6px;
+                    height: 29px;
+                    text: t.n;
+                    fg: t.c;
+                    active: root.graph-tab == i;
+                    clicked => { root.graph-tab = i; }
+                    property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                    changed ab => { root.tab-boxes[i] = self.ab; }
+                    init => { root.tab-boxes[i] = self.ab; }
+                }
+                NavIcon { x: parent.width - 34px; y: 238px; width: 24px; height: 24px; icon: 4; }
+                Rectangle {
+                    x: root.pm;
+                    y: 265px;
+                    width: parent.width - 2 * root.pm;
+                    height: 151px;
+                    background: Pal.box;
+                    clip: true;
+                    for k[i] in 3: Path {
+                        x: 0px;
+                        y: 36px + i * 38px;
+                        width: parent.width;
+                        height: 2px;
+                        viewbox-width: 1000;
+                        viewbox-height: 1;
+                        stroke: #ffffff50;
+                        stroke-width: 1px;
+                        commands: "M 0 0.5 L 9 0.5 M 20 0.5 L 29 0.5 M 40 0.5 L 49 0.5 M 60 0.5 L 69 0.5 M 80 0.5 L 89 0.5 M 100 0.5 L 109 0.5 M 120 0.5 L 129 0.5 M 140 0.5 L 149 0.5 M 160 0.5 L 169 0.5 M 180 0.5 L 189 0.5 M 200 0.5 L 209 0.5 M 220 0.5 L 229 0.5 M 240 0.5 L 249 0.5 M 260 0.5 L 269 0.5 M 280 0.5 L 289 0.5 M 300 0.5 L 309 0.5 M 320 0.5 L 329 0.5 M 340 0.5 L 349 0.5 M 360 0.5 L 369 0.5 M 380 0.5 L 389 0.5 M 400 0.5 L 409 0.5 M 420 0.5 L 429 0.5 M 440 0.5 L 449 0.5 M 460 0.5 L 469 0.5 M 480 0.5 L 489 0.5 M 500 0.5 L 509 0.5 M 520 0.5 L 529 0.5 M 540 0.5 L 549 0.5 M 560 0.5 L 569 0.5 M 580 0.5 L 589 0.5 M 600 0.5 L 609 0.5 M 620 0.5 L 629 0.5 M 640 0.5 L 649 0.5 M 660 0.5 L 669 0.5 M 680 0.5 L 689 0.5 M 700 0.5 L 709 0.5 M 720 0.5 L 729 0.5 M 740 0.5 L 749 0.5 M 760 0.5 L 769 0.5 M 780 0.5 L 789 0.5 M 800 0.5 L 809 0.5 M 820 0.5 L 829 0.5 M 840 0.5 L 849 0.5 M 860 0.5 L 869 0.5 M 880 0.5 L 889 0.5 M 900 0.5 L 909 0.5 M 920 0.5 L 929 0.5 M 940 0.5 L 949 0.5 M 960 0.5 L 969 0.5 M 980 0.5 L 989 0.5";
+                    }
+                    if root.graph-tab == 0: Text { x: parent.width - 40px; y: 2px; text: "B+5"; color: Pal.blue; font-size: 13px; }
+                    if root.graph-tab == 0: Text { x: parent.width - 36px; y: 66px; text: "jigo"; color: Pal.blue; font-size: 13px; }
+                    if root.graph-tab == 0: Text { x: parent.width - 40px; y: 136px; text: "W+5"; color: Pal.blue; font-size: 13px; }
+                    Path {
+                        width: parent.width;
+                        height: parent.height;
+                        viewbox-width: 1000;
+                        viewbox-height: 100;
+                        stroke: root.graph-tab == 0 ? Pal.blue : (root.graph-tab == 1 ? Pal.green : Pal.yellow);
+                        stroke-width: 2px;
+                        commands: root.graph-tab == 0 ? root.graph-score : (root.graph-tab == 1 ? root.graph-wr : root.graph-loss);
+                    }
+                    Rectangle { x: root.graph-cursor * parent.width; width: 2px; height: parent.height; background: #d94d4d; visible: root.graph-cursor >= 0 && (root.graph-score != "" || root.graph-wr != ""); }
+                }
+                for t[i] in [{ n: Tr.tab-score, c: Pal.blue, m: 1 }, { n: Tr.tab-winrate, c: Pal.green, m: 2 }, { n: Tr.tab-points, c: Pal.yellow, m: 4 }]: Tab {
+                    x: root.pm + i * (parent.width - 2 * root.pm - 30px) / 3;
+                    y: 423px;
+                    width: (parent.width - 2 * root.pm - 30px) / 3 - 6px;
+                    height: 27px;
+                    text: t.n;
+                    fg: t.c;
+                    active: mod(floor(root.stat-mask / t.m), 2) == 1;
+                    clicked => { root.stat-mask = mod(floor(root.stat-mask / t.m), 2) == 1 ? root.stat-mask - t.m : root.stat-mask + t.m; }
+                }
+                NavIcon { x: parent.width - 34px; y: 425px; width: 24px; height: 24px; icon: 4; }
+                Rectangle {
+                    x: root.pm + 2px;
+                    y: 453px;
+                    width: parent.width - 2 * root.pm - 4px;
+                    height: 93px;
+                    Rectangle { x: 0px; width: parent.width * 0.6 - 4px; background: Pal.box; }
+                    Rectangle { x: parent.width * 0.6; width: parent.width * 0.4; background: Pal.box; }
+                    for r[i] in [
+                        { l: Tr.stat-winrate, v: root.st-winrate, c: Pal.green },
+                        { l: Tr.stat-score, v: root.st-score, c: Pal.blue },
+                        { l: Tr.stat-loss, v: root.st-loss, c: Pal.yellow },
+                    ]: Rectangle {
+                        y: i * 31px;
+                        height: 31px;
+                        Text { x: 0px; width: parent.width * 0.6 - 4px; height: parent.height; text: r.l; color: Pal.text; font-size: 19px; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: parent.width * 0.6; width: parent.width * 0.4; height: parent.height; text: r.v; color: r.c; font-size: 19px; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                }
+            }
+            if root.full-panel && root.analysis-note != "": Rectangle {
+                x: root.pm;
+                y: 235px;
+                width: parent.width - 2 * root.pm;
+                height: 311px;
+                background: Pal.box;
+                Text { x: 16px; y: 12px; width: parent.width - 32px; height: parent.height - 24px; text: root.analysis-note; color: Pal.text; font-size: 18px; wrap: word-wrap; horizontal-alignment: center; vertical-alignment: center; }
+            }
+            if root.compact: Rectangle {
+                x: root.pm;
+                y: 68px + 168px * root.pk;
+                width: parent.width - 2 * root.pm;
+                height: 132px * root.pk;
+                background: Pal.box;
+                border-radius: 3px;
+                Text { x: 12px; y: 8px * root.pk; width: parent.width - 24px; height: 26px * root.pk; text: root.analysis-shown ? "Analysis panel: on" : "Analysis panel: off"; color: Pal.text; font-size: 19px * root.pk; font-weight: 700; overflow: elide; }
+                Text {
+                    x: 12px; y: 36px * root.pk; width: parent.width - 24px; height: 46px * root.pk;
+                    text: root.analysis-shown ? root.analysis-note : root.aids-ruled-off ? "The host has turned aids off for both players." : "Win rate, score, point loss, notes and advice. An aid: only you see it.";
+                    color: #c8c8c8; font-size: 14px * root.pk; wrap: word-wrap; overflow: elide;
+                }
+                GButton {
+                    x: 12px; y: parent.height - 44px * root.pk; width: parent.width - 24px; height: 36px * root.pk; font: 17px * root.pk;
+                    text: root.analysis-shown ? "Hide analysis" : "Show analysis";
+                    enabled: root.analysis-switch && !root.aids-ruled-off;
+                    clicked => { root.toggle(10); }
+                }
+            }
+            for t[i] in [Tr.tab-info, Tr.tab-details, Tr.tab-notes, Tr.tab-advice, Tr.tab-tree]: Tab {
+                visible: root.full-panel;
+                x: root.pm + i * (parent.width - 2 * root.pm - 30px) / 5;
+                y: 555px;
+                width: (parent.width - 2 * root.pm - 30px) / 5 - 6px;
+                height: 29px;
+                text: t;
+                fg: Pal.text;
+                active: root.info-tab == i;
+                clicked => { root.info-tab = i; root.tab-changed(); }
+            }
+            if root.full-panel: NavIcon { x: parent.width - 34px; y: 558px; width: 24px; height: 24px; icon: 4; }
+            if root.var-h > 0: Rectangle {
+                x: root.pm;
+                y: root.rv-top - root.var-h;
+                width: parent.width - 2 * root.pm;
+                height: root.var-h - 4px;
+                background: #22303e;
+                border-color: Pal.lighter;
+                border-width: 1px;
+                border-radius: 3px;
+                Text { x: 8px; y: 4px; width: parent.width - 16px; height: parent.height - 6px; text: root.var-help; color: #dcdcdc; font-size: 13px; wrap: word-wrap; }
+            }
+            rv := Rectangle {
+                x: root.pm;
+                y: root.rv-top;
+                width: parent.width - 2 * root.pm;
+                height: root.col-h - self.y - 5px;
+                background: root.full-panel ? Pal.box : transparent;
+                clip: true;
+                property <bool> card: root.review-on || root.game-over;
+                property <length> t-h: root.game-over ? 30px : 0px;
+                property <length> a-h: root.review-on && (root.review-note-on || root.review-keys || root.review-var != 0) ? 38px : 0px;
+                property <length> b-h: 38px;
+                property <length> s-h: root.review-saved != "" ? 22px : 0px;
+                property <length> c-h: root.game-over ? 78px : 0px;
+                property <length> fixed-h: 8px + t-h + a-h + b-h + s-h + c-h;
+                property <length> note-max: max(64px, self.height - 26px - fixed-h - 4px);
+                property <length> note-h: root.review-on && root.review-note-on ? min(note-max, note-measure.preferred-height + 12px) : 0px;
+                property <length> card-h: card ? fixed-h + note-h : 0px;
+                note-measure := Text { visible: false; x: 0px; width: parent.width - 32px; text: root.review-note; font-size: 17px; wrap: word-wrap; }
+                if root.full-panel && root.info-tab != 2 && parent.height - 26px - rv.card-h > 30px: ScrollView2 {
+                    x: 0px;
+                    y: rv.card-h;
+                    width: parent.width;
+                    height: parent.height - 26px - rv.card-h;
+                    rows: root.info-tab == 4 ? root.tree-rows : root.info-rows;
+                    clicked(id) => { if (root.info-tab == 4) { root.tree-clicked(id); } else { root.info-clicked(id); } }
+                }
+                if root.full-panel && root.info-tab == 2 && parent.height - 32px - rv.card-h > 30px: notes-input := TextInput {
+                    x: 8px;
+                    y: 6px + rv.card-h;
+                    width: parent.width - 16px;
+                    height: parent.height - 32px - rv.card-h;
+                    text: root.notes;
+                    color: Pal.text;
+                    font-size: 18px;
+                    wrap: word-wrap;
+                    single-line: false;
+                    edited => { root.notes-edited(self.text); }
+                }
+                if rv.card: rc := Rectangle {
+                    x: 4px;
+                    y: 2px;
+                    width: parent.width - 8px;
+                    height: rv.card-h - 4px;
+                    background: Pal.bg;
+                    border-color: Pal.lighter;
+                    border-width: 1px;
+                    border-radius: 3px;
+                    property <length> bw: (self.width - 16px - 12px) / 3;
+                    property <length> bw2: (self.width - 16px - 6px) / 2;
+                    if root.game-over: Text { x: 8px; y: 4px; width: parent.width - 16px; height: 24px; text: root.game-over-text; color: Pal.text; font-size: 18px; font-weight: 700; overflow: elide; }
+                    if root.review-on && root.review-note-on: Flickable {
+                        x: 8px;
+                        y: 4px + rv.t-h;
+                        width: parent.width - 16px;
+                        height: rv.note-h;
+                        content-height: max(self.height, note-t.preferred-height + 8px);
+                        note-t := Text { x: 4px; y: 4px; width: parent.width - 16px; text: root.review-note; color: Pal.text; font-size: 17px; wrap: word-wrap; }
+                    }
+                    if rv.a-h > 0: GButton {
+                        x: 8px; y: 4px + rv.t-h + rv.note-h; width: rc.bw; height: 32px; font: 15px;
+                        text: "< Key moment (Shift+J)"; enabled: root.review-keys;
+                        clicked => { root.review-prev(); }
+                        property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                        changed ab => { root.rv-boxes[0] = self.ab; }
+                        init => { root.rv-boxes[0] = self.ab; }
+                    }
+                    if rv.a-h > 0: GButton {
+                        x: 8px + rc.bw + 6px; y: 4px + rv.t-h + rv.note-h; width: rc.bw; height: 32px; font: 15px;
+                        text: "Key moment (J) >"; enabled: root.review-keys;
+                        clicked => { root.review-next(); }
+                        property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                        changed ab => { root.rv-boxes[1] = self.ab; }
+                        init => { root.rv-boxes[1] = self.ab; }
+                    }
+                    if rv.a-h > 0: GButton {
+                        x: 8px + 2 * (rc.bw + 6px); y: 4px + rv.t-h + rv.note-h; width: rc.bw; height: 32px; font: 15px;
+                        text: root.review-var-text; enabled: root.review-var != 0;
+                        fg: root.review-var == 2 ? Pal.yellow : Pal.text;
+                        clicked => { root.review-var-clicked(); }
+                        property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                        changed ab => { root.rv-boxes[2] = self.ab; }
+                        init => { root.rv-boxes[2] = self.ab; }
+                    }
+                    GButton {
+                        x: 8px; y: 4px + rv.t-h + rv.note-h + rv.a-h; width: rc.bw2; height: 32px; font: 15px;
+                        text: "Save with variations (SGF + PDF)";
+                        clicked => { root.save-game-clicked(); }
+                        property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                        changed ab => { root.rv-boxes[3] = self.ab; }
+                        init => { root.rv-boxes[3] = self.ab; }
+                    }
+                    GButton {
+                        x: 8px + rc.bw2 + 6px; y: 4px + rv.t-h + rv.note-h + rv.a-h; width: rc.bw2; height: 32px; font: 15px;
+                        text: "Open saved game / Replay";
+                        clicked => { root.replay-clicked(); }
+                        property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                        changed ab => { root.rv-boxes[4] = self.ab; }
+                        init => { root.rv-boxes[4] = self.ab; }
+                    }
+                    if rv.s-h > 0: Text { x: 8px; y: 4px + rv.t-h + rv.note-h + rv.a-h + rv.b-h; width: parent.width - 16px; height: 20px; text: root.review-saved; color: #c8c8c8; font-size: 14px; overflow: elide; }
+                    if root.game-over: GButton {
+                        x: 8px; y: 4px + rv.t-h + rv.note-h + rv.a-h + rv.b-h + rv.s-h; width: parent.width - 16px; height: 34px; text: "Language-model commentary on this game"; font: 17px;
+                        clicked => { root.commentary-clicked(); }
+                        property <PadBox> ab: { x: self.absolute-position.x, y: self.absolute-position.y, w: self.width, h: self.height };
+                        changed ab => { root.rv-boxes[5] = self.ab; }
+                        init => { root.rv-boxes[5] = self.ab; }
+                    }
+                    if root.game-over: Text { x: 8px; y: 4px + rv.t-h + rv.note-h + rv.a-h + rv.b-h + rv.s-h + 38px; width: parent.width - 16px; height: 36px; text: root.commentary-help; color: #c8c8c8; font-size: 14px; wrap: word-wrap; }
+                }
+                Text { x: 8px; y: parent.height - 24px; width: parent.width - 16px; height: 22px; text: root.status; color: root.status-col; font-size: 15px; overflow: elide; }
+            }
+            }
+            }
+            if root.col-scroll: Rectangle {
+                x: parent.width - root.sb-w;
+                y: 0px;
+                width: root.sb-w;
+                height: parent.height - root.chat-h;
+                background: #1a2430;
+                property <length> th: max(30px, self.height * self.height / root.col-h);
+                property <length> span: root.col-h - self.height;
+                Rectangle {
+                    x: 2px;
+                    width: parent.width - 4px;
+                    y: (parent.height - parent.th) * (-col-flick.content-y / max(1px, parent.span));
+                    height: parent.th;
+                    border-radius: 4px;
+                    background: sb-ta.pressed || sb-ta.has-hover ? #9fb3c8 : #6f8396;
+                }
+                sb-ta := TouchArea {
+                    property <length> grab-y;
+                    property <length> grab-v;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down) { self.grab-y = self.mouse-y; self.grab-v = col-flick.content-y; }
+                    }
+                    moved => {
+                        if (self.pressed) {
+                            col-flick.content-y = max(-parent.span, min(0px, self.grab-v - (self.mouse-y - self.grab-y) * root.col-h / parent.height));
+                        }
+                    }
+                    clicked => {
+                        if (self.mouse-y < (parent.height - parent.th) * (-col-flick.content-y / max(1px, parent.span))) {
+                            col-flick.content-y = min(0px, col-flick.content-y + parent.height * 0.9);
+                        } else if (self.mouse-y > (parent.height - parent.th) * (-col-flick.content-y / max(1px, parent.span)) + parent.th) {
+                            col-flick.content-y = max(-parent.span, col-flick.content-y - parent.height * 0.9);
+                        }
+                    }
+                }
+            }
+            if root.chat-dock: ChatPanel {
+                x: root.pm;
+                y: root.hh - root.chat-h;
+                width: parent.width - 2 * root.pm;
+                height: root.chat-h - 6px;
+                title: root.chat-can-write ? "Chat (Enter)" : "Chat";
+                log: root.chat-log;
+                input <=> root.chat-input;
+                can-write: root.chat-can-write;
+                placeholder: root.chat-placeholder;
+                send-label: root.chat-send-label;
+                option-text: root.chat-option-text;
+                option-on: root.chat-option-on;
+                focus-req: root.chat-focus-req;
+                changed focused => { root.chat-focused = self.focused; }
+                send(t) => { root.chat-send(t); }
+                option-toggled => { root.chat-option-toggled(); }
+            }
+        }
+
+        PadRings { width: parent.width; height: parent.height; rings: root.pad-rings; }
+    }
+
+    if root.who-open: Rectangle {
+        x: (root.width - self.width) / 2;
+        y: root.height * 0.3;
+        width: min(620px, root.width - 60px);
+        height: who-t.preferred-height + 40px;
+        background: #0c1218e8;
+        border-color: #7aa0d0;
+        border-width: 2px;
+        border-radius: 8px;
+        who-t := Text { x: 20px; y: 20px; width: parent.width - 40px; text: root.who-text; color: #f2f2f2; font-size: 22px; wrap: word-wrap; }
+    }
+
+    if root.menu-open: Rectangle {
+        width: root.width;
+        height: root.height;
+        TouchArea { clicked => { root.menu-open = false; } }
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: max(380px, root.height * 0.5 * 0.9);
+            height: root.height;
+            background: Pal.bg;
+            border-color: Pal.lighter;
+            border-width: 1px;
+            TouchArea { }
+            Text { x: 16px; y: 8px; text: "Go"; color: Pal.text; font-size: 22px; font-weight: 700; }
+            Flickable {
+                x: 0px;
+                y: 44px;
+                width: parent.width;
+                height: parent.height - 44px;
+                content-height: root.menu.length * 34px + 16px;
+                for it[i] in root.menu: Rectangle {
+                    x: 6px;
+                    y: i * 34px;
+                    width: parent.width - 12px;
+                    height: it.separator ? 12px : 34px;
+                    if it.separator: Rectangle { y: 5px; height: 1px; background: Pal.lighter; }
+                    if !it.separator: Rectangle {
+                        background: (mt.has-hover || i == root.menu-sel) && it.enabled ? Pal.lighter : transparent;
+                        border-color: i == root.menu-sel ? Pal.yellow : transparent;
+                        border-width: 2px;
+                        Text { x: 28px; text: it.text; color: it.enabled ? Pal.text : #808080; font-size: 18px; vertical-alignment: center; height: parent.height; }
+                        Text { x: 8px; text: it.checked ? "✓" : ""; color: Pal.text; font-size: 18px; vertical-alignment: center; height: parent.height; }
+                        Text { x: parent.width - self.preferred-width - 10px; text: it.key; color: Pal.grey; font-size: 15px; vertical-alignment: center; height: parent.height; }
+                        mt := TouchArea { clicked => { if (it.enabled) { root.menu-open = false; root.menu-activated(it.id); } } }
+                    }
+                }
+            }
+        }
+    }
+
+    if root.fb-open: FileBrowser {
+        width: root.width;
+        height: root.height;
+        d: root.fb-data;
+        extras-h: root.dialog == 2 ? 32px : 0px;
+        select(i) => { root.fb-select(i); }
+        open(i) => { root.fb-open-row(i); }
+        up => { root.fb-up(); }
+        place(i) => { root.fb-place(i); }
+        navigate(n) => { root.fb-navigate(n); }
+        activate => { root.fb-activate(); }
+        choose => { root.fb-choose(); }
+        name-edited(t) => { root.fb-name-edited(t); }
+        cancel => { root.fb-cancel(); }
+        confirm-yes => { root.fb-confirm-yes(); }
+        confirm-no => { root.fb-confirm-no(); }
+        if root.dialog == 2: Chk { x: 16px; y: parent.height - 132px; height: 28px; label: "Fast analysis"; checked: root.load-fast; toggled => { root.load-fast = !root.load-fast; } }
+        if root.dialog == 2: Chk { x: 240px; y: parent.height - 132px; height: 28px; label: "Rewind to the start"; checked: root.load-rewind; toggled => { root.load-rewind = !root.load-rewind; } }
+    }
+    if root.dialog == 3: m3 := Modal {
+        width: root.width;
+        height: root.height;
+        dh: 330px;
+        dw: 560px;
+        title: "New Game";
+        Text { x: 16px; y: 56px; text: "Board size"; color: Pal.text; font-size: 18px; }
+        for sz[i] in [9, 13, 19]: GButton { x: 190px + i * 76px; y: 50px; width: 68px; height: 34px; text: sz; fg: root.ng-size == sz ? Pal.yellow : Pal.text; clicked => { root.ng-size = sz; } }
+        Text { x: 16px; y: 104px; text: "Komi"; color: Pal.text; font-size: 18px; }
+        Field { x: 190px; y: 98px; width: 120px; height: 34px; text <=> root.ng-komi; }
+        Text { x: 16px; y: 152px; text: "Handicap"; color: Pal.text; font-size: 18px; }
+        GButton { x: 190px; y: 146px; width: 40px; height: 34px; text: "-"; clicked => { root.ng-handicap = max(0, root.ng-handicap - 1); } }
+        Text { x: 234px; y: 146px; width: 40px; height: 34px; text: root.ng-handicap; color: Pal.text; font-size: 20px; horizontal-alignment: center; vertical-alignment: center; }
+        GButton { x: 278px; y: 146px; width: 40px; height: 34px; text: "+"; clicked => { root.ng-handicap = min(9, root.ng-handicap + 1); } }
+        Text { x: 16px; y: 200px; text: "Rules"; color: Pal.text; font-size: 18px; }
+        for ru[i] in ["japanese", "chinese", "korean", "aga", "tromp-taylor"]: GButton {
+            x: 190px + mod(i, 3) * 120px;
+            y: 194px + floor(i / 3) * 40px;
+            width: 114px;
+            height: 34px;
+            text: ru;
+            font: 15px;
+            fg: root.ng-rules == ru ? Pal.yellow : Pal.text;
+            clicked => { root.ng-rules = ru; }
+        }
+        Text { x: 16px; y: 276px; width: m3.iw - 32px; text: root.dialog-error; color: #e06666; font-size: 15px; wrap: word-wrap; }
+        GButton { x: m3.iw - 2 * 108px - 20px; y: m3.dh - 50px; width: 100px; height: 36px; text: Tr.ok; clicked => { root.dialog-ok(); } }
+        GButton { x: m3.iw - 108px - 12px; y: m3.dh - 50px; width: 100px; height: 36px; text: Tr.cancel; clicked => { root.dialog-cancel(); } }
+    }
+    if root.dialog == 4: AboutDialog {
+        width: root.width;
+        height: root.height;
+        title: "Go";
+        text: root.dialog-text;
+        close => { root.dialog-cancel(); }
+    }
+    if root.dialog == 5: m5 := Modal {
+        width: root.width;
+        height: root.height;
+        dh: 200px;
+        dw: 760px;
+        title: "Go";
+        Text { x: 16px; y: 46px; width: m5.iw - 32px; height: m5.dh - 100px; text: root.dialog-text; color: Pal.text; font-size: 16px; wrap: word-wrap; }
+        GButton { x: m5.iw - 108px - 12px; y: m5.dh - 50px; width: 100px; height: 36px; text: "Close"; clicked => { root.dialog-cancel(); } }
+    }
+
+    if root.dialog == 7: m7 := Modal {
+        width: root.width;
+        height: root.height;
+        dh: min(root.height - 40px, 640px);
+        dw: 900px;
+        title: "Language-model commentary";
+        Flickable {
+            x: 16px;
+            y: 46px;
+            width: m7.iw - 32px;
+            height: m7.dh - 46px - 62px;
+            content-height: ct.preferred-height;
+            ct := Text { x: 0px; y: 0px; width: parent.width - 6px; text: root.dialog-text; color: Pal.text; font-size: 18px; wrap: word-wrap; }
+        }
+        GButton { x: m7.iw - 108px - 12px; y: m7.dh - 50px; width: 100px; height: 36px; text: "Close"; clicked => { root.dialog-cancel(); } }
+    }
+
+    if root.dialog == 6: m6 := Modal {
+        width: root.width;
+        height: root.height;
+        dh: min(root.height - 30px, root.form-h * 1px);
+        dw: root.form-w * 1px;
+        title: root.form-title;
+        Flickable {
+            x: 12px;
+            y: 44px;
+            width: m6.iw - 24px;
+            height: m6.dh - 44px - 56px;
+            content-height: fcol.preferred-height;
+            content-width: root.fw;
+            fcol := VerticalLayout {
+                width: root.fw;
+                spacing: 2px;
+                for r[i] in root.form-rows: Rectangle {
+                    height: r.h > 0 ? r.h * 1px : 36px;
+                    if i == root.form-sel: Rectangle { border-color: Pal.yellow; border-width: 2px; border-radius: 3px; }
+                    if r.kind == 0: Text { y: 6px; width: parent.width; text: r.label; color: r.checked ? Pal.text : Pal.yellow; font-size: 18px; font-weight: 700; horizontal-alignment: r.checked ? TextHorizontalAlignment.center : TextHorizontalAlignment.left; }
+                    if r.kind == 1: Text { width: parent.width; height: parent.height; text: r.label; color: Pal.text; font-size: 15px; wrap: word-wrap; }
+                    if r.kind == 7: Text { width: parent.width; height: parent.height; text: r.label + ":  " + r.text; color: Pal.text; font-size: 17px; vertical-alignment: center; horizontal-alignment: left; overflow: elide; }
+                    if r.kind == 2: Rectangle {
+                        Text { x: 0px; y: 0px; width: root.fw * 0.4 - 6px; height: parent.height; text: r.label; color: Pal.text; font-size: 17px; vertical-alignment: center; horizontal-alignment: left; overflow: elide; }
+                        Rectangle {
+                            x: parent.width * 0.4 + 4px;
+                            width: parent.width * 0.6 - 4px;
+                            height: parent.height - 2px;
+                            background: Pal.box;
+                            border-color: Pal.lighter;
+                            border-width: 1px;
+                            TextInput {
+                                x: 8px;
+                                width: parent.width - 16px;
+                                height: parent.height;
+                                text: r.text;
+                                color: Pal.text;
+                                font-size: 17px;
+                                vertical-alignment: center;
+                                single-line: true;
+                                input-type: r.secret ? InputType.password : InputType.text;
+                                edited => { root.form-edited(i, self.text); }
+                                accepted => { root.form-accepted(i); }
+                            }
+                        }
+                    }
+                    if r.kind == 3: Rectangle {
+                        Text { x: 0px; y: 0px; width: root.fw * 0.4 - 6px; height: parent.height; text: r.label; color: Pal.text; font-size: 17px; vertical-alignment: center; horizontal-alignment: left; overflow: elide; }
+                        GButton { x: parent.width * 0.4 + 4px; width: 34px; height: parent.height - 2px; text: "<"; clicked => { root.form-choice(i, -1); } }
+                        Rectangle {
+                            x: parent.width * 0.4 + 42px;
+                            width: parent.width * 0.6 - 84px;
+                            height: parent.height - 2px;
+                            background: Pal.box;
+                            Text { text: r.text; color: Pal.text; font-size: 17px; horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
+                        }
+                        GButton { x: parent.width - 34px; width: 34px; height: parent.height - 2px; text: ">"; clicked => { root.form-choice(i, 1); } }
+                    }
+                    if r.kind == 4: Rectangle {
+                        Rectangle {
+                            x: 2px;
+                            y: (parent.height - 24px) / 2;
+                            width: 24px;
+                            height: 24px;
+                            background: Pal.lighter;
+                            border-radius: 2px;
+                            Text { text: "✓"; visible: r.checked; color: #ececec; font-size: 18px; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                        Text { x: 36px; width: parent.width - 36px; height: parent.height; text: r.label; color: Pal.text; font-size: 17px; vertical-alignment: center; horizontal-alignment: left; overflow: elide; }
+                        TouchArea { clicked => { root.form-toggle(i); } }
+                    }
+                    if r.kind == 5: Rectangle {
+                        Rectangle { x: 0px; width: parent.width / 3 - 1px; height: parent.height - 1px; background: Pal.box;
+                            Rectangle { x: parent.width * (1 - r.fa); width: parent.width * r.fa; background: r.col; }
+                            Text { text: r.text; color: Pal.text; font-size: 16px; font-weight: r.checked ? 700 : 400; horizontal-alignment: center; vertical-alignment: center; } }
+                        Rectangle { x: parent.width / 3; width: parent.width / 3 - 1px; height: parent.height - 1px; background: r.secret ? transparent : r.col;
+                            Text { text: r.label; color: Pal.text; font-size: 16px; font-weight: r.checked ? 700 : 400; horizontal-alignment: center; vertical-alignment: center; } }
+                        Rectangle { x: parent.width * 2 / 3; width: parent.width / 3; height: parent.height - 1px; background: Pal.box;
+                            Rectangle { x: 0px; width: parent.width * r.fb; background: r.col2; }
+                            Text { text: r.text2; color: Pal.text; font-size: 16px; font-weight: r.checked ? 700 : 400; horizontal-alignment: center; vertical-alignment: center; } }
+                    }
+                    if r.kind == 8: GButton { width: parent.width; height: parent.height - 2px; text: r.label; clicked => { root.form-action(i * 8); } }
+                    if r.kind == 9: Rectangle {
+                        for b[j] in r.btns: GButton {
+                            x: j * parent.width / r.btns.length;
+                            width: parent.width / r.btns.length - 4px;
+                            height: parent.height - 2px;
+                            text: b;
+                            fg: i == root.form-sel && j == root.form-sub ? Pal.yellow : Pal.text;
+                            clicked => { root.form-action(i * 8 + j); }
+                        }
+                    }
+                    if r.kind == 10: Rectangle {
+                        Text { x: 4px; text: r.label; color: Pal.text; font-size: 17px; font-weight: 700; vertical-alignment: center; }
+                        Text { x: parent.width - self.preferred-width - 4px; text: r.text; color: Pal.text; font-size: 17px; font-weight: 700; vertical-alignment: center; }
+                    }
+                }
+            }
+        }
+        for b[j] in root.form-buttons: GButton {
+            x: m6.iw - (root.form-buttons.length - j) * 138px - 8px;
+            y: m6.dh - 48px;
+            width: 130px;
+            height: 36px;
+            text: b;
+            clicked => { root.form-button(j); }
+        }
+    }
+
+    hint := PadHintLine { x: 0px; y: root.height - self.height; width: root.width; text: root.pad-key; }
+    if root.room-open: Rectangle {
+        background: #3a4250;
+        TouchArea { }
+        RoomDialog {
+            x: (parent.width - self.width) / 2;
+            y: max(8px, (parent.height - self.height) / 2);
+            max-h: parent.height - 16px;
+            title: root.room-title; head: root.room-head; addresses: root.room-addresses; rows: root.room-rows;
+            settings: root.room-settings; status: root.room-status; error: root.room-error; host: root.room-host; pick: root.room-pick;
+            start-text: root.room-start-text; leave-text: root.room-leave-text; can-start: root.room-can-start;
+            show-colour: root.room-show-colour; extra-width: root.room-show-extra ? 120px : 0px;
+            ask-password: root.room-ask-password; password-why: root.room-password-why;
+            task: root.room-task;
+            aids-rule: root.room-aids-rule;
+            aids-toggled(off) => { root.room-aids-toggled(off); }
+            password-retry(t) => { root.room-password-retry(t); }
+            add-text: root.room-add-text; add-open: root.room-add-open; add-device: root.room-add-device;
+            add-screen: root.room-add-screen; add-name: root.room-add-name; add-note: root.room-add-note;
+            add-toggle => { root.room-add-toggle(); }
+            add-step(w, d) => { root.room-add-step(w, d); }
+            add-name-edited(t) => { root.room-add-name-edited(t); }
+            add-confirm => { root.room-add-confirm(); }
+            kick-clicked(i) => { root.room-kick(i); }
+            start => { root.room-start(); }
+            cancel => { root.room-leave(); }
+        }
+    }
+    if root.chat-shown && !root.chat-dock: ChatPanel {
+        width: root.chat-drawer ? min(380px, root.width - 24px) : max(260px, min(380px, (root.width - 600px) / 2 - 12px));
+        height: min(280px, root.height * 0.45);
+        x: root.width - self.width - 12px;
+        y: root.height - self.height - 12px;
+        log: root.chat-log;
+        input <=> root.chat-input;
+        can-write: root.chat-can-write;
+        placeholder: root.chat-placeholder;
+        send-label: root.chat-send-label;
+        option-text: root.chat-option-text;
+        option-on: root.chat-option-on;
+        grab: root.chat-drawer;
+        close-label: root.chat-drawer ? "Close" : "";
+        changed focused => { root.chat-focused = self.focused; }
+        send(t) => { root.chat-send(t); }
+        option-toggled => { root.chat-option-toggled(); }
+        close => { root.chat-focused = false; root.chat-close(); }
+    }
+    if root.lobby-open: Rectangle {
+        background: #00000070;
+        TouchArea { }
+        LobbyPanel {
+            width: min(820px, root.width - 40px);
+            height: min(640px, root.height - 40px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            d: root.lobby;
+            port <=> root.lobby-port;
+            password <=> root.lobby-password;
+            address <=> root.lobby-address;
+            join-name <=> root.lobby-join-name;
+            join-password <=> root.lobby-join-password;
+            mode-picked(i) => { root.lobby-mode(i); }
+            who-step(r, d) => { root.lobby-who(r, d); }
+            layout-text: root.lobby-layout-text;
+            mode-words: root.lobby-mode-words;
+            tell: root.lobby-tell;
+            setup: root.lobby-setup;
+            setup-act(a, r, v, t) => { root.lobby-setup-act(a, r, v, t); }
+            layout-focus: root.lobby-layout-focus;
+            layout-step(d) => { root.lobby-layout(d); }
+            name-edited(r, t) => { root.lobby-name(r, t); }
+            pcolour-states: root.lobby-pcolours;
+            extra-pcolour-states: root.lobby-extra-pcolours;
+            join-pcolour-states: root.lobby-join-pcolours;
+            colour-picked(r, k) => { root.lobby-colour(r, k); }
+            extra-colour-picked(r, k) => { root.lobby-extra-colour(r, k); }
+            join-colour-picked(k) => { root.lobby-join-colour(k); }
+            extra-name-edited(r, t) => { root.lobby-extra-name(r, t); }
+            name-states: root.lobby-name-states;
+            extra-name-states: root.lobby-extra-name-states;
+            name-typing: root.lobby-name-typing;
+            extra-name-typing: root.lobby-extra-name-typing;
+            join-name-need: root.lobby-join-name-need;
+            ok-why: root.lobby-ok-why;
+            board: root.lobby-board;
+            board-pick(i) => { root.lobby-board-pick(i); }
+            extra-step(r, d) => { root.lobby-extra(r, d); }
+            found-picked(i) => { root.lobby-found(i); }
+            fields-changed() => { root.lobby-fields(); }
+            ok() => { root.lobby-ok(); }
+            cancel() => { root.lobby-cancel(); }
+        }
+    }
+
+    CommandPalette {
+        width: root.width;
+        height: root.height;
+        open: root.palette-open;
+        rows: root.palette-rows;
+        selected: root.palette-selected;
+        placeholder: "Type a command (new game, undo, pass, save...)";
+        query-edited(q) => { root.palette-edited(q); }
+        navigate(s) => { root.palette-navigate(s); }
+        activate(i) => { root.palette-activate(i); }
+        close => { root.palette-close(); }
+    }
+
+    if root.lp-open: LeftPrompt {
+        x: 0px; y: 0px; width: root.width; height: root.height;
+        title: root.lp-title; text: root.lp-text; keys: root.lp-keys; sel: root.lp-sel;
+        continue-text: root.lp-continue; quit-text: root.lp-quit;
+        choose(i) => { root.lp-choose(i); }
+    }
+
+    if root.card-open: HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+}

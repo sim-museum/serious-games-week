@@ -1,0 +1,19 @@
+# seat pick, the second joiner (run_three.sh): its ring walks one step further down than the first joiner's, so it
+# takes another player of the host's team; it steers its player LEFT (x) while the first steers right, then it leaves
+# early (its run is shorter) so the host must free only its seat while the first joiner keeps playing.
+100 pad 0 axis lx 1.0
+110 pad 0 axis lx 0
+150 pad 0 axis ly 1.0
+160 pad 0 axis ly 0
+170 pad 0 axis ly 1.0
+180 pad 0 axis ly 0
+190 pad 0 axis ly 1.0
+200 pad 0 axis ly 0
+220 pad 0 axis lx 1.0
+230 pad 0 axis lx 0
+250 pad 0 a tap
+260 log join2_took
+450 pad 0 a tap
+480 pad 0 a tap
+600 pad 0 axis lx -1.0
+800 pad 0 axis lx 0

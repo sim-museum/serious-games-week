@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "kramnik_ui"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+kramnik = { path = "../kramnik" }
+iq_common = { path = "../../iq_common" }
+iq_ui = { path = "../../iq_ui" }
+iq_pad = { path = "../../iq_pad" }
+iq_help = { path = "../../iq_help" }
+iq_engine = { path = "../../iq_engine" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_lobby = { path = "../../iq_lobby" }
+iq_llm = { path = "../../iq_llm" }
+iq_vision = { path = "../../iq_vision" }
+slint = { workspace = true, features = ["renderer-software", "software-renderer-systemfonts"] }
+png = "0.18"
+serde_json = { workspace = true }
+
+[build-dependencies]
+slint-build = { workspace = true }
+
+[dev-dependencies]
+iq_report = { path = "../../iq_report" }
+i-slint-backend-testing = "1.19"

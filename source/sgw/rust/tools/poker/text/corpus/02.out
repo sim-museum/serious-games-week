@@ -1,0 +1,83 @@
+======================================================================
+                         POKERIQ - Text Mode                          
+======================================================================
+  Active modes: Tells Visible
+
+  A poker training application with AI opponents.
+
+  Players:
+    - Hero (You): You
+    - Aggro Angela: Bets and raises frequently
+    - Sharkey Steve: Solid, well-sized value betting
+    - Fluid Fiona: Adapts to opponents
+    - Tight Tim: Only plays premium hands
+    - Loose Bruce: Plays many hands
+
+======================================================================
+
+Press Enter to start...======================================================================
+                         POKERIQ - Text Mode                          
+Hand #0  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      200
+  Aggro Angela         $      200
+  Sharkey Steve        $      200
+  Fluid Fiona          $      200
+  Tight Tim            $      200
+  Loose Bruce          $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > ======================================================================
+                             POKERIQ HELP                             
+======================================================================
+
+COMMANDS:
+  n, new     - Deal a new hand (Enter does the same)
+  h, help    - Show this help screen
+  q, quit    - Exit the game
+
+DURING A HAND:
+  f          - Fold
+  c          - Call or Check
+  r          - Raise (you'll be prompted for the total)
+  r <total>  - Raise to a total bet, e.g. r 20
+  a          - All-in
+  q          - Quit
+
+POKER BASICS:
+  - Blinds increase after every 10 hands
+  - Best 5-card hand wins at showdown
+  - Hand rankings: High Card < Pair < Two Pair < Three of a Kind
+    < Straight < Flush < Full House < Four of a Kind < Straight Flush
+
+
+======================================================================
+
+Press Enter to continue...======================================================================
+                         POKERIQ - Text Mode                          
+Hand #0  |  Blinds: $1/$2
+======================================================================
+
+PLAYER STACKS:
+  Name                      Stack
+  --------------------------------
+  Hero (You)           $      200
+  Aggro Angela         $      200
+  Sharkey Steve        $      200
+  Fluid Fiona          $      200
+  Tight Tim            $      200
+  Loose Bruce          $      200
+
+----------------------------------------------------------------------
+  Commands: (N)ew hand [Enter]  (H)elp  (Q)uit
+----------------------------------------------------------------------
+
+  > 
+Thanks for playing PokerIQ!

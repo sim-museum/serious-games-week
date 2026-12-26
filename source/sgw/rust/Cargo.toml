@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[workspace]
+resolver = "3"
+members = [
+  "crates/iq_common",
+  "crates/iq_llm",
+  "crates/iq_books",
+  "crates/iq_report",
+  "crates/iq_engine",
+  "crates/iq_ui",
+  "crates/iq_audio",
+  "crates/iq_sgwplay",
+  "crates/iq_joinauth",
+  "crates/iq_pad",
+  "crates/iq_vision",
+  "crates/iq_lobby",
+  "crates/iq_help",
+  "crates/replay_analyst",
+  "crates/games/kramnik",
+  "crates/games/kramnik_ui",
+  "crates/games/poker",
+  "crates/games/poker_ui",
+  "crates/games/go",
+  "crates/games/go_ui",
+  "crates/games/racer_coach",
+  "crates/sgw",
+  "crates/games/racer_phys",
+  "crates/games/racer_sim",
+  "crates/games/racer_ai",
+  "crates/games/racer_race",
+  "crates/games/racer_telem",
+  "crates/games/racer_data",
+  "crates/games/bob",
+  "crates/games/bob_launcher",
+  "crates/games/bob_screens",
+  "crates/games/racer_launcher",
+  "crates/games/racer_net",
+  "crates/games/racer_game",
+  "crates/games/racer_view",
+  "crates/games/racer_session",
+  "crates/games/racer_fx",
+  "crates/games/racer_build",
+  "crates/games/racer_glue",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+slint = "1.19"
+slint-build = "1.19"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = { version = "2", features = ["serde"] }
+anyhow = "1"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+debug = 1
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.release.package."*"]
+debug = false

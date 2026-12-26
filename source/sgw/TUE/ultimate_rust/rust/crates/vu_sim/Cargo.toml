@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "vu_sim"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vu_gd = { path = "../vu_gd" }
+indexmap = "2"
+
+[features]
+match = []
+
+[[example]]
+name = "vu_trace"
+required-features = ["match"]
+
+[[example]]
+name = "vu_stage_trace"
+required-features = ["match"]

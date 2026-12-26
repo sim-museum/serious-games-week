@@ -1,0 +1,92 @@
+
+45
+c
+r 30
+r a
+r 60
+r 60
+n
+c
+r +30
+r 60
+n
+
+r 30
+r 60
+
+c
+r 0
+c
+r 60
+r 30
+
+y
+r 30
+45
+45
+r 30
+r 60
+r a
+r 60
+c
+r 30
+r -5
+r -5
+r 30
+r -5
+r 30
+45
+r 30
+n
+r -5
+r 60
+c
+45
+r a
+r
+n
+c
+r
+r 60
+a
+45
+r
+45
+r 60
+r 30
+r
+r 60
+
+r a
+
+c
+c
+r 30
+r 60
+c
+n
+c
+c
+r 0
+c
+r 0
+f
+r 30
+n
+r -5
+f
+c
+c
+n
+r
+n
+r 60
+a
+45
+r
+c
+r 0
+r a
+r 30
+45
+quit

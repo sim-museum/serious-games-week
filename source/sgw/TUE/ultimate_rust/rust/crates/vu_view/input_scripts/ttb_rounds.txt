@@ -1,0 +1,35 @@
+# throw bundle practice (--practice=ttb): make all six basic throws' commands, then a second round starts (VB-16)
+0 set show_path 0
+600 pad 0 left tap
+620 pad 0 x down
+622 pad 0 left tap
+632 pad 0 x up
+640 pad 0 rb down
+642 pad 0 axis lt 0
+643 pad 0 left down
+646 pad 0 axis lt 0.1
+650 pad 0 axis lt 0.3
+655 pad 0 axis lt 0.6
+660 pad 0 axis lt 0.9
+665 pad 0 axis lt 1.0
+668 pad 0 axis lt 0.0
+671 pad 0 left up
+672 pad 0 rb up
+673 pad 0 axis lt 0
+690 pad 0 right tap
+710 pad 0 x down
+712 pad 0 right tap
+722 pad 0 x up
+730 pad 0 rb down
+732 pad 0 axis lt 0
+733 pad 0 right down
+736 pad 0 axis lt 0.1
+740 pad 0 axis lt 0.3
+745 pad 0 axis lt 0.6
+750 pad 0 axis lt 0.9
+755 pad 0 axis lt 1.0
+758 pad 0 axis lt 0.0
+761 pad 0 right up
+762 pad 0 rb up
+763 pad 0 axis lt 0
+1300 pad 0 a tap

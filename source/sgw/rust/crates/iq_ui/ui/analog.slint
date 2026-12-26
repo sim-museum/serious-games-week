@@ -1,0 +1,570 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { WindowKeys } from "iq_ui.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { FileBrowser, FileBrowserData } from "filebrowser.slint";
+
+export struct AnalogButton { id: string, label: string, pre: string, mn: string, post: string, enabled: bool, primary: bool }
+export struct AnalogRow { label: string, pre: string, mn: string, post: string, note: string, chosen: bool, enabled: bool }
+export struct CornerMark { fx: float, fy: float, label: string }
+export struct CorrectionView { what: string, read: string, unsure: bool }
+
+component AltText inherits Rectangle {
+    in property <string> pre;
+    in property <string> mn;
+    in property <string> post;
+    in property <color> fg: #202020;
+    in property <length> font-size: 14px;
+    in property <int> font-weight: 400;
+    in property <bool> centred: true;
+    out property <length> w: c1.preferred-width + c2.preferred-width + c3.preferred-width;
+    min-width: root.w;
+    preferred-width: root.w;
+    min-height: c1.preferred-height;
+    c1 := Text { x: root.centred ? (root.width - root.w) / 2 : 0px; height: root.height; text: root.pre; color: root.fg; font-size: root.font-size; font-weight: root.font-weight; vertical-alignment: center; }
+    c2 := Text { x: c1.x + c1.preferred-width; height: root.height; text: root.mn; color: root.fg; font-size: root.font-size; font-weight: root.font-weight; vertical-alignment: center; }
+    c3 := Text { x: c2.x + c2.preferred-width; height: root.height; text: root.post; color: root.fg; font-size: root.font-size; font-weight: root.font-weight; vertical-alignment: center; }
+    if root.mn != "": Rectangle { x: c2.x; y: root.height / 2 + root.font-size * 0.62; width: c2.preferred-width; height: 2px; background: root.fg; }
+}
+
+export component AltButton inherits Rectangle {
+    in property <AnalogButton> b;
+    callback pressed(string);
+    accessible-role: button;
+    accessible-label: root.b.label;
+    accessible-action-default => { if (root.b.enabled) { root.pressed(root.b.id); } }
+    min-width: t.w + 20px;
+    preferred-width: t.w + 28px;
+    min-height: 34px;
+    preferred-height: 34px;
+    max-height: 40px;
+    vertical-stretch: 0;
+    border-radius: 4px;
+    border-width: root.b.primary ? 2px : 1px;
+    border-color: root.b.primary ? #1d4f80 : #808080;
+    background: !root.b.enabled ? #dddddd : ta.pressed ? #a8c4e0 : root.b.primary ? #d6e6f6 : ta.has-hover ? #ffffff : #f4f4f4;
+    ta := TouchArea {
+        enabled: root.b.enabled;
+        clicked => { root.pressed(root.b.id); }
+    }
+    t := AltText {
+        pre: root.b.pre;
+        mn: root.b.mn;
+        post: root.b.post;
+        fg: root.b.enabled ? #202020 : #808080;
+        font-weight: root.b.primary ? 700 : 400;
+    }
+}
+
+component ButtonRow inherits HorizontalLayout {
+    in property <[AnalogButton]> buttons;
+    callback pressed(string);
+    spacing: 8px;
+    alignment: start;
+    for bt in root.buttons: AltButton {
+        b: bt;
+        pressed(id) => { root.pressed(id); }
+    }
+}
+
+component Title inherits Text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #202020;
+}
+
+component Line inherits Text {
+    font-size: 14px;
+    color: #202020;
+    wrap: word-wrap;
+}
+
+export component CameraSetupPage inherits Rectangle {
+    in property <[AnalogRow]> cameras;
+    in property <image> preview;
+    in property <bool> has-preview;
+    in property <string> status-line;
+    in property <string> light-line;
+    in property <string> message;
+    in property <[AnalogButton]> buttons;
+    callback pick(int);
+    callback pressed(string);
+    HorizontalLayout {
+        padding: 10px;
+        spacing: 12px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 180px;
+            spacing: 6px;
+            Title { text: "Cameras"; }
+            for c[i] in root.cameras: Rectangle {
+                min-height: c.note == "" ? 36px : 52px;
+                accessible-role: list-item;
+                accessible-label: c.label;
+                accessible-item-selected: c.chosen;
+                border-radius: 4px;
+                border-width: c.chosen ? 2px : 1px;
+                border-color: c.chosen ? #1d4f80 : #a0a0a0;
+                background: c.chosen ? #d6e6f6 : #fafafa;
+                TouchArea { clicked => { root.pick(i); } }
+                VerticalLayout {
+                    padding: 6px;
+                    spacing: 2px;
+                    Text { text: (c.chosen ? "Chosen: " : "") + c.label; font-size: 14px; font-weight: c.chosen ? 700 : 400; color: #202020; }
+                    if c.note != "": Text { text: c.note; font-size: 12px; color: #a01010; wrap: word-wrap; }
+                }
+            }
+            if root.cameras.length == 0: Line { text: "No camera found. Connect a camera and press Look again."; }
+            Rectangle { vertical-stretch: 1; }
+        }
+        VerticalLayout {
+            horizontal-stretch: 2;
+            spacing: 6px;
+            Rectangle {
+                vertical-stretch: 1;
+                min-height: 160px;
+                background: #202020;
+                accessible-role: image;
+                accessible-label: "Camera picture";
+                Image { width: parent.width; height: parent.height; source: root.preview; image-fit: contain; }
+                if !root.has-preview: Text { text: "No picture yet"; color: #ffffff; font-size: 16px; }
+            }
+            Line { text: root.status-line; font-weight: 700; }
+            if root.light-line != "": Line { text: root.light-line; }
+            if root.message != "": Line { text: "Problem: " + root.message; color: #a01010; }
+            ButtonRow { buttons: root.buttons; pressed(id) => { root.pressed(id); } }
+        }
+    }
+}
+
+export component CalibrationPage inherits Rectangle {
+    in property <image> preview;
+    in property <int> pic-w: 640;
+    in property <int> pic-h: 480;
+    in property <[CornerMark]> corners;
+    in property <string> outline;
+    in property <string> grid;
+    in property <string> warning;
+    in property <string> instruction;
+    in property <string> size-line;
+    in property <string> result;
+    in property <int> result-kind;
+    in property <[AnalogButton]> nudges;
+    in property <[AnalogButton]> buttons;
+    callback mark(float, float);
+    callback pressed(string);
+    VerticalLayout {
+        padding: 10px;
+        spacing: 6px;
+        if root.warning != "": Line { text: root.warning; color: #a05000; font-weight: 700; }
+        Line { text: root.instruction; font-weight: 700; }
+        Rectangle {
+            vertical-stretch: 1;
+            min-height: 160px;
+            background: #202020;
+            property <float> ar: root.pic-h > 0 ? root.pic-w / root.pic-h : 1.333;
+            pic := Rectangle {
+                width: min(parent.width, parent.height * parent.ar);
+                height: self.width / parent.ar;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                accessible-role: image;
+                accessible-label: "Camera picture: click the corners here";
+                Image { width: parent.width; height: parent.height; source: root.preview; image-fit: fill; }
+                if root.grid != "": Path {
+                    width: parent.width;
+                    height: parent.height;
+                    commands: root.grid;
+                    viewbox-width: root.pic-w;
+                    viewbox-height: root.pic-h;
+                    stroke: #20a0ff;
+                    stroke-width: 1.5px;
+                }
+                if root.outline != "": Path {
+                    width: parent.width;
+                    height: parent.height;
+                    commands: root.outline;
+                    viewbox-width: root.pic-w;
+                    viewbox-height: root.pic-h;
+                    stroke: #ffd000;
+                    stroke-width: 3px;
+                }
+                for s[i] in 48: TouchArea {
+                    x: mod(i, 8) * pic.width / 8;
+                    y: floor(i / 8) * pic.height / 6;
+                    width: pic.width / 8;
+                    height: pic.height / 6;
+                    clicked => { root.mark((self.x + self.mouse-x) / pic.width, (self.y + self.mouse-y) / pic.height); }
+                }
+                for c in root.corners: Rectangle {
+                    x: c.fx * pic.width - 13px;
+                    y: c.fy * pic.height - 13px;
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 13px;
+                    border-width: 3px;
+                    border-color: #ffd000;
+                    background: #000000b0;
+                    Text { text: c.label; color: #ffffff; font-size: 14px; font-weight: 700; }
+                }
+            }
+        }
+        Line { text: root.size-line; font-size: 12px; }
+        if root.result != "": Line {
+            text: (root.result-kind == 2 ? "Problem: " : "") + root.result;
+            color: root.result-kind == 2 ? #a01010 : root.result-kind == 1 ? #106010 : #202020;
+        }
+        HorizontalLayout {
+            spacing: 16px;
+            ButtonRow { buttons: root.nudges; pressed(id) => { root.pressed(id); } }
+            ButtonRow { buttons: root.buttons; pressed(id) => { root.pressed(id); } }
+            Rectangle { horizontal-stretch: 1; }
+        }
+    }
+}
+
+export component PictureReadingPanel inherits Rectangle {
+    in property <[AnalogRow]> choices;
+    in property <string> explanation;
+    in property <string> note;
+    in property <string> message;
+    in property <[AnalogButton]> buttons;
+    callback choose(int);
+    callback pressed(string);
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+        alignment: start;
+        Title { text: "Picture reading"; }
+        Line { text: root.explanation; }
+        for c[i] in root.choices: Rectangle {
+            min-height: 58px;
+            accessible-role: radio-button;
+            accessible-label: c.label;
+            accessible-checked: c.chosen;
+            border-radius: 4px;
+            border-width: c.chosen ? 2px : 1px;
+            border-color: c.chosen ? #1d4f80 : #a0a0a0;
+            background: c.chosen ? #d6e6f6 : #fafafa;
+            TouchArea { clicked => { root.choose(i); } }
+            HorizontalLayout {
+                padding: 6px;
+                spacing: 10px;
+                Rectangle {
+                    width: 20px;
+                    height: 20px;
+                    y: (parent.height - self.height) / 2;
+                    border-radius: 10px;
+                    border-width: 2px;
+                    border-color: #404040;
+                    background: #ffffff;
+                    if c.chosen: Rectangle { width: 10px; height: 10px; border-radius: 5px; background: #1d4f80; }
+                }
+                VerticalLayout {
+                    spacing: 2px;
+                    HorizontalLayout {
+                        alignment: start;
+                        spacing: 6px;
+                        AltText { pre: c.pre; mn: c.mn; post: c.post; centred: false; font-weight: c.chosen ? 700 : 400; }
+                        if c.chosen: Text { text: "(chosen)"; font-size: 14px; color: #1d4f80; vertical-alignment: center; }
+                    }
+                    Text { text: c.note; font-size: 12px; color: #404040; wrap: word-wrap; }
+                }
+            }
+        }
+        Line { text: root.note; font-weight: 700; }
+        if root.message != "": Line { text: root.message; color: #106010; }
+        ButtonRow { buttons: root.buttons; pressed(id) => { root.pressed(id); } }
+    }
+}
+
+export component CorrectionList inherits Rectangle {
+    in property <string> title: "What the camera read";
+    in property <[CorrectionView]> rows;
+    in property <string> empty-text: "Nothing read yet.";
+    in property <[AnalogButton]> buttons;
+    callback change(int);
+    callback pressed(string);
+    VerticalLayout {
+        padding: 10px;
+        spacing: 6px;
+        Title { text: root.title; }
+        Flickable {
+            vertical-stretch: 1;
+            min-height: 80px;
+            VerticalLayout {
+                alignment: start;
+                spacing: 4px;
+                for r[i] in root.rows: Rectangle {
+                    min-height: 38px;
+                    background: mod(i, 2) == 0 ? #fafafa : #eeeeee;
+                    HorizontalLayout {
+                        padding-left: 6px;
+                        padding-right: 6px;
+                        spacing: 10px;
+                        Text { text: r.what; font-size: 14px; color: #202020; vertical-alignment: center; horizontal-stretch: 1; preferred-width: 0px; min-width: 120px; }
+                        Text {
+                            text: r.read + (r.unsure ? "  (not sure)" : "");
+                            font-size: 14px;
+                            font-weight: 700;
+                            color: r.unsure ? #a05000 : #202020;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                            preferred-width: 0px;
+                            min-width: 120px;
+                        }
+                        AltButton {
+                            horizontal-stretch: 0;
+                            b: { id: "change", label: "Change: " + r.what, pre: "Change", mn: "", post: "", enabled: true, primary: false };
+                            pressed => { root.change(i); }
+                        }
+                    }
+                }
+                if root.rows.length == 0: Line { text: root.empty-text; }
+            }
+        }
+        ButtonRow { buttons: root.buttons; pressed(id) => { root.pressed(id); } }
+    }
+}
+
+export component StickerSheetPanel inherits Rectangle {
+    in property <string> explanation;
+    in property <string> folder-line;
+    in property <string> message;
+    in property <bool> message-bad;
+    in property <[AnalogButton]> buttons;
+    callback pressed(string);
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+        alignment: start;
+        Title { text: "Sticker sheet"; }
+        Line { text: root.explanation; }
+        Line { text: root.folder-line; }
+        if root.message != "": Line { text: (root.message-bad ? "Problem: " : "") + root.message; color: root.message-bad ? #a01010 : #106010; }
+        ButtonRow { buttons: root.buttons; pressed(id) => { root.pressed(id); } }
+    }
+}
+
+export component GamePage inherits Rectangle {
+    in property <string> title;
+    in property <string> text;
+    in property <[AnalogButton]> buttons;
+    in property <bool> picture;
+    in property <image> preview;
+    in property <int> pic-w: 640;
+    in property <int> pic-h: 480;
+    in property <string> grid;
+    callback pressed(string);
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+        Title { text: root.title; vertical-stretch: 0; }
+        if root.text != "": Line { text: root.text; vertical-stretch: 0; }
+        ButtonRow { buttons: root.buttons; vertical-stretch: 0; pressed(id) => { root.pressed(id); } }
+        if !root.picture: Rectangle { vertical-stretch: 1; }
+        if root.picture: Rectangle {
+            vertical-stretch: 1;
+            min-height: 160px;
+            background: #202020;
+            property <float> ar: root.pic-h > 0 ? root.pic-w / root.pic-h : 1.333;
+            Rectangle {
+                width: min(parent.width, parent.height * parent.ar);
+                height: self.width / parent.ar;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                accessible-role: image;
+                accessible-label: "Camera picture with the board's lines";
+                Image { width: parent.width; height: parent.height; source: root.preview; image-fit: fill; }
+                if root.grid != "": Path {
+                    width: parent.width;
+                    height: parent.height;
+                    commands: root.grid;
+                    viewbox-width: root.pic-w;
+                    viewbox-height: root.pic-h;
+                    stroke: #20a0ff;
+                    stroke-width: 1.5px;
+                }
+            }
+        }
+    }
+}
+
+export component AnalogTableWindow inherits Window {
+    icon: @image-url("../../sgw/ui/art/icon/sgw-128.png");
+    title: "Table camera";
+    preferred-width: 960px;
+    preferred-height: 680px;
+    min-width: 620px;
+    min-height: 460px;
+    background: #efefef;
+    in property <int> page;
+    in property <[AnalogButton]> tabs;
+    in property <[AnalogRow]> cameras;
+    in property <image> preview;
+    in property <bool> has-preview;
+    in property <string> status-line;
+    in property <string> light-line;
+    in property <string> setup-message;
+    in property <[AnalogButton]> setup-buttons;
+    in property <int> pic-w: 640;
+    in property <int> pic-h: 480;
+    in property <[CornerMark]> corners;
+    in property <string> outline;
+    in property <string> grid;
+    in property <string> calib-warning;
+    in property <string> instruction;
+    in property <string> size-line;
+    in property <string> calib-result;
+    in property <int> calib-kind;
+    in property <[AnalogButton]> nudges;
+    in property <[AnalogButton]> calib-buttons;
+    in property <[AnalogRow]> choices;
+    in property <string> explanation;
+    in property <string> reading-note;
+    in property <string> reading-message;
+    in property <[AnalogButton]> reading-buttons;
+    in property <string> corr-title: "What the camera read";
+    in property <[CorrectionView]> corr-rows;
+    in property <[AnalogButton]> corr-buttons;
+    in property <string> sheet-explanation;
+    in property <string> sheet-folder;
+    in property <string> sheet-message;
+    in property <bool> sheet-bad;
+    in property <[AnalogButton]> sheet-buttons;
+    in property <string> game-title;
+    in property <string> game-text;
+    in property <[AnalogButton]> game-page-buttons;
+    in property <bool> game-picture;
+    in property <string> game-grid;
+    in property <[AnalogButton]> game-buttons;
+    in property <bool> browser-open;
+    in property <FileBrowserData> browser;
+    in property <[PadRing]> pad-rings;
+    in property <float> text-k: 1.0;
+    in property <string> pad-hint;
+
+    callback pressed(string);
+    callback pick(int);
+    callback mark(float, float);
+    callback choose(int);
+    callback change(int);
+    callback key(string, bool, bool) -> bool;
+    callback size-key(string, bool, bool) -> bool;
+    callback fb(string, int, string);
+
+    forward-focus: fs;
+    WindowKeys {
+        size-key(t, c, a) => { return root.size-key(t, c, a); }
+        fs := FocusScope {
+            key-pressed(e) => {
+                if (root.key(e.text, e.modifiers.control, e.modifiers.alt)) { return accept; }
+                return reject;
+            }
+            VerticalLayout {
+                HorizontalLayout {
+                    padding: 6px;
+                    spacing: 6px;
+                    alignment: start;
+                    vertical-stretch: 0;
+                    for t in root.tabs: AltButton {
+                        b: t;
+                        accessible-role: tab;
+                        pressed(id) => { root.pressed(id); }
+                    }
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                    background: #f7f7f7;
+                    border-width: 1px;
+                    border-color: #c0c0c0;
+                    if root.page == 0: CameraSetupPage {
+                        cameras: root.cameras;
+                        preview: root.preview;
+                        has-preview: root.has-preview;
+                        status-line: root.status-line;
+                        light-line: root.light-line;
+                        message: root.setup-message;
+                        buttons: root.setup-buttons;
+                        pick(i) => { root.pick(i); }
+                        pressed(id) => { root.pressed(id); }
+                    }
+                    if root.page == 1: CalibrationPage {
+                        preview: root.preview;
+                        pic-w: root.pic-w;
+                        pic-h: root.pic-h;
+                        corners: root.corners;
+                        outline: root.outline;
+                        grid: root.grid;
+                        warning: root.calib-warning;
+                        instruction: root.instruction;
+                        size-line: root.size-line;
+                        result: root.calib-result;
+                        result-kind: root.calib-kind;
+                        nudges: root.nudges;
+                        buttons: root.calib-buttons;
+                        mark(x, y) => { root.mark(x, y); }
+                        pressed(id) => { root.pressed(id); }
+                    }
+                    if root.page == 2: PictureReadingPanel {
+                        choices: root.choices;
+                        explanation: root.explanation;
+                        note: root.reading-note;
+                        message: root.reading-message;
+                        buttons: root.reading-buttons;
+                        choose(i) => { root.choose(i); }
+                        pressed(id) => { root.pressed(id); }
+                    }
+                    if root.page == 3: CorrectionList {
+                        title: root.corr-title;
+                        rows: root.corr-rows;
+                        buttons: root.corr-buttons;
+                        change(i) => { root.change(i); }
+                        pressed(id) => { root.pressed(id); }
+                    }
+                    if root.page == 4: StickerSheetPanel {
+                        explanation: root.sheet-explanation;
+                        folder-line: root.sheet-folder;
+                        message: root.sheet-message;
+                        message-bad: root.sheet-bad;
+                        buttons: root.sheet-buttons;
+                        pressed(id) => { root.pressed(id); }
+                    }
+                    if root.page == 5: GamePage {
+                        title: root.game-title;
+                        text: root.game-text;
+                        buttons: root.game-page-buttons;
+                        picture: root.game-picture;
+                        preview: root.preview;
+                        pic-w: root.pic-w;
+                        pic-h: root.pic-h;
+                        grid: root.game-grid;
+                        pressed(id) => { root.pressed(id); }
+                    }
+                }
+                if root.game-buttons.length > 0: HorizontalLayout {
+                    padding: 6px;
+                    vertical-stretch: 0;
+                    ButtonRow { buttons: root.game-buttons; pressed(id) => { root.pressed(id); } }
+                }
+                if root.pad-hint != "": Text { text: root.pad-hint; font-size: 12px; color: #404040; }
+            }
+        }
+        if root.browser-open: FileBrowser {
+            d: root.browser;
+            select(i) => { root.fb("select", i, ""); }
+            open(i) => { root.fb("open", i, ""); }
+            up => { root.fb("up", 0, ""); }
+            place(i) => { root.fb("place", i, ""); }
+            navigate(i) => { root.fb("navigate", i, ""); }
+            activate => { root.fb("activate", 0, ""); }
+            choose => { root.fb("choose", 0, ""); }
+            name-edited(t) => { root.fb("name", 0, t); }
+            cancel => { root.fb("cancel", 0, ""); }
+            confirm-yes => { root.fb("yes", 0, ""); }
+            confirm-no => { root.fb("no", 0, ""); }
+        }
+        PadRings { rings: root.pad-rings; k: root.text-k; }
+    }
+}

@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+export struct InfBox { open: bool, name: string, points: string, s: string, h: string, d: string, c: string, why: string }
+
+component InfBtn inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    height: 20px;
+    width: max(30px, lbl.preferred-width + 10px);
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: #9a9a9a;
+    background: !enabled ? #e4e4e4 : (ta.has-hover ? #dfe6ee : #fbfbf6);
+    lbl := Text { text: root.text; color: root.enabled ? #202020 : #a0a0a0; font-size: 12px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+    ta := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+export component InferenceBox inherits Rectangle {
+    in property <InfBox> b;
+    in property <float> f: 1.0;
+    callback text-size(int);
+    width: max(132px * root.f, tsz.preferred-width + 12px);
+    height: lines.preferred-height + 26px;
+    background: #f4f4ee;
+    border-width: 1px;
+    border-color: #8a8a82;
+    border-radius: 3px;
+    ta := TouchArea { }
+    lines := VerticalLayout {
+        y: 0px; height: self.preferred-height;
+        padding-left: 6px; padding-right: 6px; padding-top: 4px; padding-bottom: 4px;
+        spacing: 1px;
+        Text { text: root.b.name; font-size: 13px * root.f; font-weight: 700; color: #111111; }
+        Text { text: root.b.points; font-size: 12px * root.f; color: #111111; }
+        Text { text: root.b.s; font-size: 12px * root.f; color: #101010; }
+        Text { text: root.b.h; font-size: 12px * root.f; color: #c01010; }
+        Text { text: root.b.d; font-size: 12px * root.f; color: #c01010; }
+        Text { text: root.b.c; font-size: 12px * root.f; color: #101010; }
+    }
+    tsz := HorizontalLayout {
+        x: 6px; y: root.height - 23px; height: 20px; spacing: 4px; alignment: start;
+        InfBtn { text: "Text \u{2212}"; enabled: root.f > 0.71; clicked => { root.text-size(-1); } }
+        InfBtn { text: "Text +"; enabled: root.f < 1.99; clicked => { root.text-size(1); } }
+    }
+    if ta.has-hover && root.b.why != "": Rectangle {
+        x: 0px;
+        y: root.height + 4px;
+        width: 300px * max(1.0, root.f);
+        height: why-t.preferred-height + 12px;
+        background: #fffbe0;
+        border-width: 1px;
+        border-color: #8a8a82;
+        border-radius: 3px;
+        why-t := SuitText { x: 6px; y: 6px; width: parent.width - 12px; plain: root.b.why; default-font-size: 12px * root.f; default-color: #111111; }
+    }
+}

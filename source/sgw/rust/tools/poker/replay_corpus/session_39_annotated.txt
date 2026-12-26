@@ -1,0 +1,83 @@
+Annotated session
+
+============================================================
+HAND #176 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Ks Tc
+  Sharkey Steve: 5c Kh
+  Tight Tim: 8c 3s
+  Loose Bruce: 6c 7s
+Sharkey Steve posts $5
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #177 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: Qd 3c
+  Sharkey Steve: As 5c
+  Tight Tim: Th Qh
+  Loose Bruce: 9c 7c
+Tight Tim posts $5
+commentary: fold earlier
+Second line
+
+
+============================================================
+HAND #178 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Exploit Eli: 5d 5h
+  Sharkey Steve: Ah Th
+  Tight Tim: 6c 2h
+  Loose Bruce: 4h 4c
+Loose Bruce posts $5
+nothing special here
+
+============================================================
+HAND #179 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Exploit Eli: 5d 8s
+  Sharkey Steve: 6h Ad
+  Tight Tim: 9s Js
+  Loose Bruce: Jd 8h
+Exploit Eli posts $5
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #180 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: 5d Th
+  Sharkey Steve: 4c 9d
+  Tight Tim: Kh 7s
+  Loose Bruce: Ts As
+Sharkey Steve posts $5
+commentary: fold earlier
+Second line
+

@@ -1,0 +1,18 @@
+[Event "BridgeIQ Session"]
+[Board "112"]
+[Dealer "W"]
+[Vulnerable "EW"]
+[Deal "N:2357.4Q.25789.68 QA.23568JKA.36K. 468J.9T.TQ.2357J 9TK.7.4JA.49TQKA"]
+[Contract "4NT"]
+[Declarer "W"]
+[Result "13"]
+
+[Event "BridgeIQ Session"]
+[Board "113"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:28A.78QA.4TK.57J 56K.39T.5J.38TQK 39TJ.26JK.27.26A 47Q.45.3689QA.49"]
+[Contract "3H"]
+[Declarer "N"]
+[Result "10"]
+

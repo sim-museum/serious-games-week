@@ -1,0 +1,19 @@
+Annotated session
+
+============================================================
+HAND #474 - 10:00:00
+============================================================
+
+============================================================
+Dealer: ICM Ian
+Hole Cards Dealt:
+  ICM Ian: Ks 4h
+  Fluid Fiona: 7h 8s
+  Loose Bruce: 2c Qc
+  Station Stan: Kc Tc
+Fluid Fiona posts $2
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.

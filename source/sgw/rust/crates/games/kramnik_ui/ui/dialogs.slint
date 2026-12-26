@@ -1,0 +1,522 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { WindowKeys } from "iq_ui.slint";
+import { Button, ScrollView } from "std-widgets.slint";
+import { Cell, Board } from "board.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { HelpLayer } from "help_layer.slint";
+
+export struct MomentItem { text: string, sel: bool }
+export struct RatingRow { c0: string, c1: string, c2: string, c3: string, c4: string }
+export struct ChartDot { x: length, y: length, hollow: bool }
+
+component WrapButton inherits Rectangle {
+    in property <string> text;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    height: max(32px, t.preferred-height + 10px);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: #d0d0d0;
+    background: ta.pressed ? #e4e4e4 : ta.has-hover ? #f6f6f6 : #fdfdfd;
+    t := Text { x: 8px; y: (parent.height - self.height) / 2; width: parent.width - 16px; height: self.preferred-height; text: root.text; wrap: word-wrap; horizontal-alignment: center; }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+export component AcademyWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    in property <int> kind;
+    in property <string> win-title;
+    title: root.win-title;
+    default-font-size: 16.7px;
+    background: #efefef;
+    preferred-width: root.kind == 0 ? 1000px : (root.kind == 2 ? 820px : 880px);
+    preferred-height: root.kind == 0 ? 640px : (root.kind == 2 ? 520px : 560px);
+    min-width: 640px;
+    min-height: 420px;
+
+    in property <string> head;
+    in property <[string]> list;
+    in property <int> list-sel: 0;
+    in property <string> text;
+    in property <styled-text> rich;
+    in property <bool> text-visible: true;
+    in property <bool> view-visible: true;
+    in property <[Cell]> cells;
+    in property <[string]> files;
+    in property <[string]> ranks;
+    in property <string> counter;
+    in property <string> prompt;
+    in property <string> fb-lead;
+    in property <color> fb-color: #1a7f37;
+    in property <string> fb-rest;
+    in property <bool> fb-italic: false;
+    in property <bool> prev-visible: false;
+    in property <bool> prev-enabled: false;
+    in property <bool> show-visible: true;
+    in property <bool> next-visible: true;
+    in property <bool> next-enabled: true;
+    in property <string> next-text: "Next ▶";
+    in property <string> play-text;
+    in property <bool> play-visible: false;
+    in property <bool> later-visible: false;
+    callback board-pressed(int, int);
+    callback list-picked(int);
+    callback prev();
+    callback show-solution();
+    callback next();
+    callback play();
+    callback later();
+    callback closed();
+
+    property <length> m: 9px;
+    property <length> head-h: (root.kind == 1 || root.kind == 3) ? 28px : 0px;
+    property <length> btn-h: root.kind == 3 ? 44px : 0px;
+    property <length> lw: root.kind == 0 ? 340px : 0px;
+    property <length> rx: m + lw + (root.kind == 0 ? 6px : 0px);
+    property <length> rw: root.width - rx - m;
+    property <length> area-y: m + head-h;
+    property <length> area-h: root.height - 2 * m - head-h - btn-h;
+    property <length> text-h: root.kind == 0 ? (area-h - 6px) * 2 / 7 : area-h;
+    property <length> view-y: area-y + (root.kind == 0 ? text-h + 6px : 0px);
+    property <length> view-h: root.kind == 0 ? area-h - text-h - 6px : area-h;
+    property <length> board-w: root.rw * 0.6 - 3px;
+    property <length> side-x: root.rx + root.rw * 0.6 + 3px;
+    property <length> side-w: root.rw * 0.4 - 3px;
+
+    in property <[PadRing]> pad-rings;
+    callback size-key(string, bool, bool) -> bool;
+    in property <bool> help-open;
+    callback help-key(string, bool, bool) -> bool;
+    changed help-open => { if (!self.help-open) { wk.focus(); } }
+    forward-focus: wk;
+    wk := WindowKeys {
+        size-key(t, c, a) => { return root.size-key(t, c, a); }
+        if root.head-h > 0: Text { x: m + 2px; y: m; height: 24px; text: root.head; vertical-alignment: center; font-weight: 700; }
+        if root.kind == 0: Rectangle {
+            x: m;
+            y: m;
+            width: root.lw;
+            height: root.height - 2 * m;
+            background: #ffffff;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            ScrollView {
+                x: 1px;
+                y: 1px;
+                width: parent.width - 2px;
+                height: parent.height - 2px;
+                viewport-height: root.list.length * 26px + 4px;
+                for t[i] in root.list: Rectangle {
+                    y: i * 26px;
+                    height: 26px;
+                    width: parent.width;
+                    background: i == root.list-sel ? #3f8cff : transparent;
+                    accessible-role: list-item;
+                    accessible-label: t;
+                    accessible-action-default => { root.list-picked(i); }
+                    Text { x: 6px; text: t; color: i == root.list-sel ? #ffffff : #000000; vertical-alignment: center; overflow: elide; width: parent.width - 8px; }
+                    TouchArea { clicked => { root.list-picked(i); } }
+                }
+            }
+        }
+        if root.text-visible: Rectangle {
+            x: root.rx;
+            y: root.area-y;
+            width: root.rw;
+            height: root.text-h;
+            background: #ffffff;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            ScrollView {
+                x: 1px;
+                y: 1px;
+                width: parent.width - 2px;
+                height: parent.height - 2px;
+                StyledText { x: 6px; y: 4px; width: parent.width - 28px; text: root.rich; default-color: #000000; }
+            }
+        }
+        if root.view-visible: Rectangle {
+            x: root.rx;
+            y: root.view-y;
+            width: root.rw;
+            height: root.view-h;
+            Board {
+                x: 0px;
+                y: 0px;
+                width: root.board-w;
+                height: parent.height;
+                cells: root.cells;
+                files: root.files;
+                ranks: root.ranks;
+                pressed(c, r) => { root.board-pressed(c, r); }
+            }
+            Rectangle {
+                x: root.board-w + 6px;
+                width: root.side-w;
+                Text { y: 2px; width: parent.width; text: root.counter; wrap: word-wrap; }
+                Text { y: 2px + (root.counter.character-count > 40 ? 48px : 26px); width: parent.width; text: root.prompt; wrap: word-wrap; font-weight: 700; }
+                Text { y: 160px; width: parent.width; text: root.fb-lead; color: root.fb-color; wrap: word-wrap; font-weight: 700; visible: root.fb-lead != ""; }
+                Text { y: root.fb-lead != "" ? 160px + 52px : 160px; width: parent.width; text: root.fb-rest; wrap: word-wrap; font-italic: root.fb-italic; }
+                if root.kind != 3: HorizontalLayout {
+                    x: 0px;
+                    width: parent.width;
+                    y: parent.height - 32px - (root.play-visible ? max(32px, play-probe.preferred-height + 10px) + 6px : 0px);
+                    height: 32px;
+                    spacing: 6px;
+                    if root.prev-visible: Button { text: root.side-w < 300px ? "◀ Back" : "◀ Previous"; enabled: root.prev-enabled; clicked => { root.prev(); } }
+                    Button { text: "Show"; visible: root.show-visible; clicked => { root.show-solution(); } }
+                    Button { text: root.next-text; enabled: root.next-enabled; clicked => { root.next(); } }
+                }
+                if root.kind != 3 && root.play-visible: WrapButton { x: 0px; y: parent.height - self.height; width: parent.width; text: root.play-text; clicked => { root.play(); } }
+                play-probe := Text { visible: false; width: root.side-w - 16px; text: root.play-text; wrap: word-wrap; }
+            }
+        }
+        if root.kind == 3: HorizontalLayout {
+            x: m;
+            y: root.height - m - 36px;
+            width: root.width - 2 * m;
+            height: 32px;
+            spacing: 6px;
+            alignment: start;
+            if root.show-visible && root.view-visible: Button { text: "Show"; clicked => { root.show-solution(); } }
+            if root.next-visible: Button { text: root.next-text; enabled: root.next-enabled; clicked => { root.next(); } }
+            if root.play-visible: Button { text: root.play-text; clicked => { root.play(); } }
+            if root.later-visible: Button { text: "Later"; clicked => { root.later(); } }
+        }
+        PadRings { x: 0; y: 0; width: root.width; height: root.height; rings: root.pad-rings; }
+        if root.help-open: HelpLayer { width: root.width; height: root.height; key(t, c, s) => { return root.help-key(t, c, s); } }
+    }
+}
+
+export struct TextRow { text: string, ply: int }
+
+export component PostGameWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Post-Game Analysis";
+    default-font-size: 16.7px;
+    background: #efefef;
+    preferred-width: 560px;
+    min-width: 480px;
+    in property <string> head;
+    in property <bool> chart-on: false;
+    in property <string> chart-line;
+    in property <string> chart-mid;
+    in property <length> hover-x: -100px;
+    in property <length> hover-y: -100px;
+    in property <string> readout;
+    in property <string> kansas;
+    in property <[MomentItem]> moments;
+    in property <string> practice-text;
+    in property <string> suggest-text;
+    in property <bool> suggest-enabled: false;
+    out property <length> content-h: 9px + head-h + 6px + (chart-on ? 200px + 6px + 56px + 6px : 0px) + kansas-h + 6px + (moments.length > 0 ? list-h + 6px : 0px) + (practice-text != "" ? 38px : 0px) + 40px + 9px;
+    in property <length> head-h: 48px;
+    in property <length> kansas-h: 24px;
+    property <length> list-h: min(180px, max(90px, root.moments.length * 26px + 4px));
+    callback chart-hover(length);
+    callback chart-clicked(length);
+    callback moment-picked(int);
+    callback practise();
+    callback suggest();
+    callback close();
+    callback closed();
+    in property <bool> summary-on: false;
+    in property <bool> summary-ready: false;
+    in property <string> sum-head;
+    in property <length> sum-head-h: 24px;
+    in property <string> sum-text;
+    in property <length> sum-text-h: 24px;
+    in property <string> save-status;
+    in property <string> save-label: "Save annotated PGN and PDF";
+    in property <string> saved-folder;
+    callback open-folder();
+    callback show-summary();
+    callback show-analysis();
+    callback save-summary();
+    in property <string> coach-text;
+    in property <length> coach-text-h: 24px;
+    in property <[TextRow]> sum-rows;
+    in property <[TextRow]> coach-rows;
+    callback text-move(int);
+    in property <bool> coach-can-ask: false;
+    callback write-coach();
+    callback open-viewer();
+
+    in property <[PadRing]> pad-rings;
+    callback size-key(string, bool, bool) -> bool;
+    in property <bool> help-open;
+    callback help-key(string, bool, bool) -> bool;
+    changed help-open => { if (!self.help-open) { wk.focus(); } }
+    forward-focus: wk;
+    wk := WindowKeys {
+        size-key(t, c, a) => { return root.size-key(t, c, a); }
+        Text { x: 9px; y: 9px; width: root.width - 18px; height: root.head-h; text: root.head; wrap: word-wrap; }
+        if root.chart-on: Rectangle {
+            x: 9px;
+            y: 9px + root.head-h + 6px;
+            width: root.width - 18px;
+            height: 200px;
+            background: #fbfbf8;
+            Path { width: parent.width; height: parent.height; viewbox-width: 542; viewbox-height: 200; commands: root.chart-mid; stroke: #999999; stroke-width: 1px; }
+            Path { width: parent.width; height: parent.height; viewbox-width: 542; viewbox-height: 200; commands: root.chart-line; stroke: #2f7de1; stroke-width: 2px; }
+            Rectangle { x: root.hover-x - 4px; y: root.hover-y - 4px; width: 8px; height: 8px; border-radius: 4px; border-color: #e06666; border-width: 1px; visible: root.hover-x >= 0px; }
+            TouchArea { pointer-event(e) => { if (e.kind == PointerEventKind.move) { root.chart-hover(self.mouse-x); } } clicked => { root.chart-clicked(self.mouse-x); } }
+        }
+        if root.chart-on: Text { x: 9px; y: 9px + root.head-h + 6px + 200px + 6px; width: root.width - 18px; height: 56px; text: root.readout; wrap: word-wrap; vertical-alignment: center; }
+        Text {
+            x: 9px;
+            y: 9px + root.head-h + 6px + (root.chart-on ? 200px + 6px + 56px + 6px : 0px);
+            width: root.width - 18px;
+            height: root.kansas-h;
+            text: root.kansas;
+            wrap: word-wrap;
+        }
+        if root.moments.length > 0: Rectangle {
+            x: 9px;
+            y: 9px + root.head-h + 6px + (root.chart-on ? 200px + 6px + 56px + 6px : 0px) + root.kansas-h + 6px;
+            width: root.width - 18px;
+            height: root.list-h;
+            background: #ffffff;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            ScrollView {
+                x: 1px;
+                y: 1px;
+                width: parent.width - 2px;
+                height: parent.height - 2px;
+                viewport-height: root.moments.length * 26px;
+                for it[i] in root.moments: Rectangle {
+                    y: i * 26px;
+                    height: 26px;
+                    width: parent.width;
+                    background: it.sel ? #3f8cff : transparent;
+                    accessible-role: list-item;
+                    accessible-label: it.text;
+                    accessible-action-default => { root.moment-picked(i); }
+                    Text { x: 6px; text: it.text; color: it.sel ? #ffffff : #000000; vertical-alignment: center; overflow: elide; width: parent.width - 8px; }
+                    TouchArea { clicked => { root.moment-picked(i); } }
+                }
+            }
+        }
+        if root.practice-text != "": Button {
+            x: 9px;
+            y: 9px + root.head-h + 6px + (root.chart-on ? 200px + 6px + 56px + 6px : 0px) + root.kansas-h + 6px + (root.moments.length > 0 ? root.list-h + 6px : 0px);
+            width: root.width - 18px;
+            height: 32px;
+            text: root.practice-text;
+            clicked => { root.practise(); }
+        }
+        HorizontalLayout {
+            x: 9px;
+            y: root.height - 9px - 32px;
+            width: root.width - 18px;
+            height: 32px;
+            spacing: 6px;
+            alignment: end;
+            Button { text: "Game viewer"; enabled: root.summary-ready; clicked => { root.open-viewer(); } }
+            Button { text: "Game summary"; clicked => { root.show-summary(); } }
+            Button { text: root.suggest-text; enabled: root.suggest-enabled; clicked => { root.suggest(); } }
+            Button { text: "Close"; clicked => { root.close(); } }
+        }
+        if root.summary-on: Rectangle {
+            x: 0px;
+            y: 0px;
+            width: root.width;
+            height: root.height;
+            background: #efefef;
+            property <length> lh: head-line.preferred-height;
+            property <length> tp-h: head-txt.preferred-height <= 230px ? head-txt.preferred-height : floor(230px / self.lh) * self.lh;
+            property <length> box-y: 9px + 26px + 6px + self.tp-h + 6px;
+            property <length> room: root.height - self.box-y - 6px - 20px - 4px - 6px - 24px - 6px - 32px - 9px;
+            property <length> box-h: max(min(120px, self.room / 2), self.room - 330px);
+            property <length> coach-h: max(0px, min(330px, self.room - self.box-h));
+            head-line := Text { visible: false; text: "Ag"; }
+            Text { x: 9px; y: 9px; width: parent.width - 18px; height: 26px; text: "Game summary"; font-size: 20px; font-weight: 700; vertical-alignment: center; }
+            Rectangle {
+                x: 9px;
+                y: 9px + 26px + 6px;
+                width: parent.width - 18px;
+                height: parent.tp-h;
+                clip: true;
+                ScrollView {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: head-txt.preferred-height;
+                    head-txt := Text { x: 0px; y: 0px; width: parent.width - 14px; text: root.sum-head; wrap: word-wrap; }
+                }
+            }
+            Text { x: 9px; y: parent.box-y - 2px; width: parent.width - 18px; height: 20px; text: "Annotated moves  (?! inaccuracy, ? mistake, ?? blunder)"; vertical-alignment: center; }
+            Rectangle {
+                x: 9px;
+                y: parent.box-y + 20px;
+                width: parent.width - 18px;
+                height: parent.box-h;
+                background: #ffffff;
+                border-color: #a0a0a0;
+                border-width: 1px;
+                ScrollView {
+                    x: 1px;
+                    y: 1px;
+                    width: parent.width - 2px;
+                    height: parent.height - 2px;
+                    viewport-height: sum-vl.preferred-height + 8px;
+                    sum-vl := VerticalLayout {
+                        x: 6px;
+                        y: 4px;
+                        width: parent.width - 26px;
+                        for r in root.sum-rows: Rectangle {
+                            height: st.preferred-height + 2px;
+                            background: r.ply >= 0 && sta.has-hover ? #dfeaff : transparent;
+                            accessible-role: list-item;
+                            accessible-enabled: r.ply >= 0;
+                            accessible-label: r.text;
+                            accessible-action-default => { if (r.ply >= 0) { root.text-move(r.ply); } }
+                            st := Text { y: 1px; width: parent.width; text: r.text; wrap: word-wrap; font-size: 18px; color: r.ply >= 0 ? #12306a : #000000; }
+                            sta := TouchArea { mouse-cursor: r.ply >= 0 ? pointer : default; clicked => { if (r.ply >= 0) { root.text-move(r.ply); } } }
+                        }
+                    }
+                }
+            }
+            Rectangle {
+                x: 9px;
+                y: parent.box-y + 20px + parent.box-h + 6px;
+                width: parent.width - 18px;
+                height: parent.coach-h;
+                clip: true;
+                background: #f8f8f2;
+                border-color: #b8b8a8;
+                border-width: 1px;
+                Text { x: 8px; y: 6px; height: 28px; text: "Coach notes"; font-weight: 700; vertical-alignment: center; }
+                Button { x: parent.width - 8px - 150px; y: 3px; width: 150px; height: 28px; text: "Write coach notes"; enabled: root.coach-can-ask; clicked => { root.write-coach(); } }
+                ScrollView {
+                    x: 1px;
+                    y: 38px;
+                    width: parent.width - 2px;
+                    height: parent.height - 40px;
+                    viewport-height: coach-vl.preferred-height + 8px;
+                    coach-vl := VerticalLayout {
+                        x: 8px;
+                        y: 2px;
+                        width: parent.width - 30px;
+                        for r in root.coach-rows: Rectangle {
+                            height: ct.preferred-height + 2px;
+                            background: r.ply >= 0 && cta.has-hover ? #dfeaff : transparent;
+                            accessible-role: list-item;
+                            accessible-enabled: r.ply >= 0;
+                            accessible-label: r.text;
+                            accessible-action-default => { if (r.ply >= 0) { root.text-move(r.ply); } }
+                            ct := Text { y: 1px; width: parent.width; text: r.text; wrap: word-wrap; font-size: 18px; color: r.ply >= 0 ? #12306a : #222222; }
+                            cta := TouchArea { mouse-cursor: r.ply >= 0 ? pointer : default; clicked => { if (r.ply >= 0) { root.text-move(r.ply); } } }
+                        }
+                    }
+                }
+            }
+            Text { x: 9px; y: root.height - 9px - 32px - 6px - 24px; width: parent.width - 18px; height: 24px; text: root.save-status; vertical-alignment: center; overflow: elide; color: #1a7f37; }
+            HorizontalLayout {
+                x: 9px;
+                y: root.height - 9px - 32px;
+                width: parent.width - 18px;
+                height: 32px;
+                spacing: 6px;
+                alignment: end;
+                Button { text: "Game viewer"; enabled: root.summary-ready; clicked => { root.open-viewer(); } }
+                Button { text: root.save-label; enabled: root.summary-ready; clicked => { root.save-summary(); } }
+                Button { text: "Open folder"; enabled: root.saved-folder != ""; clicked => { root.open-folder(); } }
+                Button { text: "Back to analysis"; clicked => { root.show-analysis(); } }
+                Button { text: "Close"; clicked => { root.close(); } }
+            }
+        }
+        PadRings { x: 0; y: 0; width: root.width; height: root.height; rings: root.pad-rings; }
+        if root.help-open: HelpLayer { width: root.width; height: root.height; key(t, c, s) => { return root.help-key(t, c, s); } }
+    }
+}
+
+export component RatingWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Rating history";
+    default-font-size: 16.7px;
+    background: #efefef;
+    preferred-width: 640px;
+    preferred-height: 520px;
+    in property <string> head;
+    in property <string> chart-line;
+    in property <[ChartDot]> dots;
+    in property <string> lo-text;
+    in property <string> hi-text;
+    in property <length> lo-y;
+    in property <length> hi-y;
+    in property <[RatingRow]> rows;
+    callback close();
+    callback closed();
+
+    in property <[PadRing]> pad-rings;
+    callback size-key(string, bool, bool) -> bool;
+    in property <bool> help-open;
+    callback help-key(string, bool, bool) -> bool;
+    changed help-open => { if (!self.help-open) { wk.focus(); } }
+    forward-focus: wk;
+    wk := WindowKeys {
+        size-key(t, c, a) => { return root.size-key(t, c, a); }
+        Text { x: 9px; y: 9px; height: 24px; text: root.head; vertical-alignment: center; }
+        Rectangle {
+            x: 9px;
+            y: 39px;
+            width: root.width - 18px;
+            height: 200px;
+            background: #fbfbf8;
+            Path { width: parent.width; height: parent.height; viewbox-width: 622; viewbox-height: 200; commands: root.chart-line; stroke: #2f7de1; stroke-width: 2px; }
+            for d in root.dots: Rectangle {
+                x: d.x - 3.5px;
+                y: d.y - 3.5px;
+                width: 7px;
+                height: 7px;
+                border-radius: 3.5px;
+                background: d.hollow ? #fbfbf8 : #2f7de1;
+                border-color: #2f7de1;
+                border-width: 2px;
+            }
+            Text { x: 4px; y: root.hi-y - 9px; text: root.hi-text; color: #555555; font-size: 13px; }
+            Text { x: 4px; y: root.lo-y - 9px; text: root.lo-text; color: #555555; font-size: 13px; }
+        }
+        Rectangle {
+            x: 9px;
+            y: 245px;
+            width: root.width - 18px;
+            height: root.height - 245px - 9px - 38px;
+            background: #ffffff;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            for h[k] in ["Date", "Opponent", "Colour", "Result", "Rating"]: Text {
+                x: k == 0 ? 8px : (k == 1 ? 108px : (k == 2 ? 300px : (k == 3 ? 380px : 450px)));
+                y: 3px;
+                text: h;
+                font-weight: 700;
+                font-size: 15px;
+            }
+            Rectangle { y: 26px; height: 1px; background: #c8c8c8; }
+            ScrollView {
+                y: 28px;
+                width: parent.width - 2px;
+                height: parent.height - 30px;
+                viewport-height: root.rows.length * 24px;
+                for r[i] in root.rows: Rectangle {
+                    y: i * 24px;
+                    height: 24px;
+                    width: parent.width;
+                    Text { x: 8px; text: r.c0; vertical-alignment: center; font-size: 15px; }
+                    Text { x: 108px; text: r.c1; vertical-alignment: center; font-size: 15px; }
+                    Text { x: 300px; text: r.c2; vertical-alignment: center; font-size: 15px; }
+                    Text { x: 380px; text: r.c3; vertical-alignment: center; font-size: 15px; }
+                    Text { x: 450px; text: r.c4; vertical-alignment: center; font-size: 15px; }
+                }
+            }
+        }
+        Button { x: 9px; y: root.height - 9px - 32px; width: root.width - 18px; height: 32px; text: "Close"; clicked => { root.close(); } }
+        PadRings { x: 0; y: 0; width: root.width; height: root.height; rings: root.pad-rings; }
+        if root.help-open: HelpLayer { width: root.width; height: root.height; key(t, c, s) => { return root.help-key(t, c, s); } }
+    }
+}

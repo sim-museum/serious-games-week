@@ -1,0 +1,552 @@
+{
+ "about": "Item 23 field mosaic parameters. Shares of farmland per region (arable, permanent pasture, orchard, rough grazing) and field sizes. status \"sourced\" names its citation; \"assumed\" is a coarse estimate (LICENCES entry 6, PO 12-08). England figures (status \"sourced\") come from the Vision of Britain county tables (1931 and 1941, moved 1/5 of the way to 1941 for mid-1939); credit: \"based on data provided through www.VisionofBritain.org.uk\". TERRAIN-1217: continental regions use the furlong pattern (fields.py furlong_ids); their orchards come from the map and the village garden rings, not from the mosaic (orchard share 0); hedge_lines / hedge_trees: the share of field boundaries with a painted hedge line / hedgerow trees (England: 1 and 0.25, the 12-14 rule).",
+ "regions": [
+  {
+   "name": "Kent",
+   "country": 0,
+   "lat": 51.19,
+   "lon": 0.73,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.402,
+    "pasture": 0.459,
+    "orchard": 0.088,
+    "rough": 0.051
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Kent\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "East Sussex",
+   "country": 0,
+   "lat": 50.92,
+   "lon": 0.25,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.201,
+    "pasture": 0.649,
+    "orchard": 0.009,
+    "rough": 0.141
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"East Sussex\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "West Sussex",
+   "country": 0,
+   "lat": 50.93,
+   "lon": -0.46,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.337,
+    "pasture": 0.526,
+    "orchard": 0.007,
+    "rough": 0.129
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"West Sussex\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "Surrey",
+   "country": 0,
+   "lat": 51.25,
+   "lon": -0.42,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.277,
+    "pasture": 0.602,
+    "orchard": 0.008,
+    "rough": 0.112
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Surrey\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "Essex",
+   "country": 0,
+   "lat": 51.77,
+   "lon": 0.55,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.56,
+    "pasture": 0.392,
+    "orchard": 0.007,
+    "rough": 0.041
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Essex\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "Middlesex",
+   "country": 0,
+   "lat": 51.55,
+   "lon": -0.35,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.32,
+    "pasture": 0.553,
+    "orchard": 0.051,
+    "rough": 0.076
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Middlesex\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing; Middlesex and London are one unit on the site"
+  },
+  {
+   "name": "Hertfordshire",
+   "country": 0,
+   "lat": 51.81,
+   "lon": -0.24,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.535,
+    "pasture": 0.428,
+    "orchard": 0.005,
+    "rough": 0.032
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Hertfordshire\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "East Suffolk",
+   "country": 0,
+   "lat": 52.2,
+   "lon": 1.3,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.647,
+    "pasture": 0.291,
+    "orchard": 0.005,
+    "rough": 0.057
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"East Suffolk\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "West Suffolk",
+   "country": 0,
+   "lat": 52.25,
+   "lon": 0.7,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.711,
+    "pasture": 0.214,
+    "orchard": 0.004,
+    "rough": 0.07
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"West Suffolk\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "Hampshire",
+   "country": 0,
+   "lat": 51.06,
+   "lon": -1.31,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.414,
+    "pasture": 0.404,
+    "orchard": 0.003,
+    "rough": 0.179
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Hampshire\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "Berkshire",
+   "country": 0,
+   "lat": 51.45,
+   "lon": -1.2,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.397,
+    "pasture": 0.519,
+    "orchard": 0.006,
+    "rough": 0.077
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Berkshire\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing"
+  },
+  {
+   "name": "London",
+   "country": 0,
+   "lat": 51.5,
+   "lon": -0.11,
+   "status": "sourced",
+   "shares": {
+    "arable": 0.32,
+    "pasture": 0.553,
+    "orchard": 0.051,
+    "rough": 0.076
+   },
+   "field": {
+    "width_m": 160,
+    "length_m": 230,
+    "status": "assumed",
+    "note": "SE England hedged fields, about 3-4 ha; no sourced 1930s field-size figure (agri_sources.md section 5)",
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.25
+   },
+   "source": "Vision of Britain, county \"Middlesex\": AGCEN_FARM arable and permanent grass, AGCEN_LAND rough grazing, 1931 and 1941, moved 1/5 of the way from 1931 to 1941 for mid-1939; orchards (inside permanent grass here) 1931, the 1941 figure being missing; Middlesex and London are one unit on the site (the county of London itself has no farm unit; it takes these)"
+  },
+  {
+   "name": "Pas-de-Calais",
+   "country": 1,
+   "lat": 50.49,
+   "lon": 2.29,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.78,
+    "pasture": 0.2,
+    "orchard": 0.0,
+    "rough": 0.02
+   },
+   "field": {
+    "width_m": 40,
+    "length_m": 300,
+    "status": "assumed",
+    "note": "Artois open field: elongated parcels 20-110 m wide in furlongs; no hedges. TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong",
+    "furlong_m": 520,
+    "band_m": 110,
+    "strips": [
+     0.18,
+     0.22,
+     0.25,
+     0.2,
+     0.15
+    ],
+    "split": 0.35,
+    "sole": 0.45,
+    "hedge_lines": 0.0,
+    "hedge_trees": 0.0
+   },
+   "shares_1208": {
+    "arable": 0.74,
+    "pasture": 0.22,
+    "orchard": 0.03,
+    "rough": 0.01
+   }
+  },
+  {
+   "name": "Nord",
+   "country": 1,
+   "lat": 50.53,
+   "lon": 3.08,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.7,
+    "pasture": 0.28,
+    "orchard": 0.0,
+    "rough": 0.02
+   },
+   "field": {
+    "width_m": 45,
+    "length_m": 280,
+    "status": "assumed",
+    "note": "Cambresis / Pevele: open field, smaller parcels, more grass and the odd tree row near Lille. TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong",
+    "furlong_m": 420,
+    "band_m": 100,
+    "strips": [
+     0.25,
+     0.3,
+     0.25,
+     0.15,
+     0.05
+    ],
+    "split": 0.4,
+    "sole": 0.4,
+    "hedge_lines": 0.15,
+    "hedge_trees": 0.08
+   },
+   "shares_1208": {
+    "arable": 0.7,
+    "pasture": 0.26,
+    "orchard": 0.03,
+    "rough": 0.01
+   }
+  },
+  {
+   "name": "Somme",
+   "country": 1,
+   "lat": 49.92,
+   "lon": 2.3,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.82,
+    "pasture": 0.16,
+    "orchard": 0.0,
+    "rough": 0.02
+   },
+   "field": {
+    "width_m": 40,
+    "length_m": 320,
+    "status": "assumed",
+    "note": "Picardy / Santerre open field: larger farms, wider parcels; no hedges. TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong",
+    "furlong_m": 600,
+    "band_m": 130,
+    "strips": [
+     0.3,
+     0.25,
+     0.2,
+     0.15,
+     0.1
+    ],
+    "split": 0.3,
+    "sole": 0.5,
+    "hedge_lines": 0.0,
+    "hedge_trees": 0.0
+   },
+   "shares_1208": {
+    "arable": 0.78,
+    "pasture": 0.18,
+    "orchard": 0.03,
+    "rough": 0.01
+   }
+  },
+  {
+   "name": "Seine-Inferieure",
+   "country": 1,
+   "lat": 49.65,
+   "lon": 1.0,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.66,
+    "pasture": 0.32,
+    "orchard": 0.0,
+    "rough": 0.02
+   },
+   "field": {
+    "width_m": 110,
+    "length_m": 220,
+    "status": "assumed",
+    "note": "Pays de Caux: open arable in large parcels (the trees stand round the farmsteads, the clos-masures). TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong",
+    "furlong_m": 600,
+    "band_m": 150,
+    "strips": [
+     0.45,
+     0.3,
+     0.15,
+     0.1,
+     0.0
+    ],
+    "split": 0.3,
+    "sole": 0.5,
+    "hedge_lines": 0.0,
+    "hedge_trees": 0.03
+   },
+   "shares_1208": {
+    "arable": 0.6,
+    "pasture": 0.33,
+    "orchard": 0.06,
+    "rough": 0.01
+   }
+  },
+  {
+   "name": "West Flanders",
+   "country": 1,
+   "lat": 51.05,
+   "lon": 3.0,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.62,
+    "pasture": 0.36,
+    "orchard": 0.0,
+    "rough": 0.02
+   },
+   "field": {
+    "width_m": 60,
+    "length_m": 160,
+    "status": "assumed",
+    "note": "interior Flanders: small parcels, dispersed farms, tree rows and hedges on many boundaries. TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong",
+    "furlong_m": 300,
+    "band_m": 90,
+    "strips": [
+     0.45,
+     0.35,
+     0.2,
+     0.0,
+     0.0
+    ],
+    "split": 0.4,
+    "sole": 0.3,
+    "hedge_lines": 0.5,
+    "hedge_trees": 0.35
+   },
+   "shares_1208": {
+    "arable": 0.6,
+    "pasture": 0.36,
+    "orchard": 0.03,
+    "rough": 0.01
+   }
+  },
+  {
+   "name": "Boulonnais",
+   "country": 1,
+   "lat": 50.7,
+   "lon": 1.78,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.35,
+    "pasture": 0.62,
+    "orchard": 0.0,
+    "rough": 0.03
+   },
+   "field": {
+    "width_m": 140,
+    "length_m": 230,
+    "furlong_m": 230,
+    "band_m": 140,
+    "strips": [
+     0.7,
+     0.3
+    ],
+    "split": 0.5,
+    "sole": 0.25,
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.6,
+    "note": "bocage: small irregular hedged fields, mostly grass (cattle and the Boulonnais horse). TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong"
+   }
+  },
+  {
+   "name": "Flandre maritime",
+   "country": 1,
+   "lat": 51.0,
+   "lon": 2.35,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.6,
+    "pasture": 0.38,
+    "orchard": 0.0,
+    "rough": 0.02
+   },
+   "field": {
+    "width_m": 120,
+    "length_m": 300,
+    "furlong_m": 380,
+    "band_m": 120,
+    "strips": [
+     0.35,
+     0.35,
+     0.3
+    ],
+    "split": 0.3,
+    "sole": 0.4,
+    "hedge_lines": 0.0,
+    "hedge_trees": 0.05,
+    "note": "the drained polders (wateringues) of Dunkirk, Bergues and Calais: rectangular parcels between ditches, few trees. TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong"
+   }
+  },
+  {
+   "name": "Pays de Bray",
+   "country": 1,
+   "lat": 49.62,
+   "lon": 1.62,
+   "status": "assumed",
+   "shares": {
+    "arable": 0.25,
+    "pasture": 0.72,
+    "orchard": 0.0,
+    "rough": 0.03
+   },
+   "field": {
+    "width_m": 140,
+    "length_m": 230,
+    "furlong_m": 240,
+    "band_m": 140,
+    "strips": [
+     0.7,
+     0.3
+    ],
+    "split": 0.5,
+    "sole": 0.25,
+    "hedge_lines": 1.0,
+    "hedge_trees": 0.55,
+    "note": "bocage of the Bray hollow: hedged pastures (dairy). TERRAIN-1217 (PO 12-17): open-field parcels in furlongs, not uniform 40 m strips; assumed values (no sourced 1930s parcel survey on this PC): unenclosed open field of elongated parcels in furlongs of different orientation before the consolidation (remembrement) that began with the law of 9 March 1941 and ran mostly after 1950",
+    "pattern": "furlong"
+   }
+  }
+ ]
+}

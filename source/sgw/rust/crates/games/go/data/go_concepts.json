@@ -1,0 +1,460 @@
+{
+"CONCEPTS": {
+"Pass": [
+"Pass",
+"Declining to play a stone.",
+"A pass is right only when no move gains anything: every boundary is closed and no dame point would change the score. Two passes in a row end the game. Passing earlier simply gives the opponent a free move."
+],
+"Take": [
+"Capture",
+"Removing stones that have no liberties left.",
+"A capture removes the opponent's stones and turns their points into yours. Small captures early in a fight are often less important than they look: ask whether the captured stones were cutting stones (keystones that held your groups apart). Capturing a cutting stone is usually big; capturing a stone that was already dead only spends a move."
+],
+"Atari": [
+"Atari",
+"A move that leaves an opponent's chain with one liberty.",
+"Atari threatens to capture next move. It is forcing, but forcing is not the same as good: an atari that the opponent answers by connecting often strengthens them and removes your own options (aji). Play atari when it gains something: it drives stones toward your strength, starts a ladder or net that works, or is a ko threat. Proverb: \"Don't play atari just because you can.\""
+],
+"Suicide": [
+"Suicide",
+"A move that would leave your own chain without liberties.",
+"Under most rules (Japanese, Chinese, AGA) suicide is illegal. Under the few rule sets that allow multi-stone suicide it can, rarely, serve as a ko threat."
+],
+"Fill": [
+"Filling your own eye",
+"A stone surrounded on every side by your own stones.",
+"Filling a point that is entirely your own usually fills an eye or your own territory. In a life-and-death fight it can destroy one of the two eyes your group needs. Check before you fill: is this point an eye?"
+],
+"Connect": [
+"Connection",
+"A stone that joins two or more of your chains.",
+"Connected stones share liberties and cannot be attacked separately. A solid connection is the safest answer to a cutting threat, but it is slow; a hanging connection (tiger's mouth) or a bamboo joint often protects the same cut while covering more ground. Proverb: \"Connect against a peep\" (even a fool connects when the opponent pushes a stone into the cutting point)."
+],
+"Tengen": [
+"Tengen",
+"The centre point of the board.",
+"As an opening move, tengen works on the whole board at once (ladders, the centre) but gains no territory. Later in the game the centre point is often a natural meeting place of frameworks."
+],
+"Hoshi": [
+"Star point",
+"One of the marked points on the board.",
+"The side star points on a 19x19 board are good extension points from corner stones on the fourth line; they are high and look to the centre."
+],
+"Low Chinese Opening": [
+"Low Chinese Opening",
+"Star point, 3-4 point and a third-line stone on the side between them.",
+"One of the most popular plans for Black. The side stone turns the two corners into a quick, balanced framework that leans toward territory. White usually approaches the 3-4 corner from the open side or plays inside the framework early. Black's aim: attack any approach toward the side stone and make profit while doing it."
+],
+"High Chinese Opening": [
+"High Chinese Opening",
+"The Chinese opening with the side stone on the fourth line.",
+"The high side stone builds a larger framework facing the centre, at the cost of an open side underneath. It suits a player who likes to attack invaders; the opponent often invades under the side stone early."
+],
+"Orthodox Opening": [
+"Orthodox Opening",
+"The classical territorial opening on 3-4 points.",
+"Built from 3-4 points, approaches and enclosures. It is solid and low: it secures corners first and lets the opponent make the larger framework, aiming to invade or reduce later. With komi it is considered a little slow but very safe."
+],
+"Enclosure Opening": [
+"Enclosure Opening",
+"A parallel opening in which Black spends an early move on an enclosure.",
+"The enclosure makes one corner secure at once and becomes the base for an extension along the side. It gives White time to take the remaining big points, so the game becomes a balance of Black's solidity against White's speed."
+],
+"Kobayashi Opening": [
+"Kobayashi Opening",
+"A low 3-4 point setup made famous by Kobayashi Koichi.",
+"The stones are placed so that White's natural approach can be pincered at once while Black's other stones are already working. It is territorial and practical: Black gains while attacking the approach stone."
+],
+"Small Chinese Opening": [
+"Small Chinese Opening",
+"A 3-4 point with a side stone close to it, plus another corner stone.",
+"A compact version of the Chinese opening that is very efficient against approaches: an approach stone lands between Black stones and is attacked at once. Flexible and popular in modern play."
+],
+"Micro Chinese Opening": [
+"Micro Chinese Opening",
+"An even tighter Chinese-style setup.",
+"The side stone sits very close to the 3-4 point, so the corner and side form one unit. It is solid and aims to punish an approach; the price is a smaller framework."
+],
+"Sanrensei Opening": [
+"Sanrensei Opening",
+"Three star points along one side.",
+"A fast, influence-oriented opening that builds a large framework (moyo) on one side and toward the centre. The corners stay open underneath (3-3 invasions), so the plan is to answer invasions by building outside thickness and then make the centre count."
+],
+"Nirensei Opening": [
+"Nirensei Opening",
+"Two star points on the same side.",
+"Fast and flexible: it can become sanrensei, or turn to enclosures and territory depending on how the opponent plays."
+],
+"Shūsaku Opening": [
+"Shusaku Opening",
+"The classical opening of 3-4 points associated with Honinbo Shusaku.",
+"Three 3-4 points, with the famous diagonal (kosumi) answer to White's approach. Without komi it was considered almost unbeatable; with modern komi it is solid but a little slow."
+],
+"Low Approach": [
+"Low Approach",
+"A third-line approach to an opponent's corner stone.",
+"An approach (kakari) prevents the opponent's enclosure and aims to make a base on the side. The corner player chooses between answering (keeping the corner), pincering (attacking the approach), or playing elsewhere (tenuki). The low approach takes more of the corner and side; it can be pressed low from above."
+],
+"High Approach": [
+"High Approach",
+"A fourth-line approach to an opponent's corner stone.",
+"Higher and lighter than the low approach: it looks toward the centre and avoids being pressed low, but leaves the corner and side territory to the opponent. Common when the opponent has strength on the side you would otherwise approach toward."
+],
+"Low Enclosure": [
+"Low Enclosure",
+"Two stones securing a corner, the second on the third line.",
+"An enclosure (shimari) turns a corner into reliable territory and becomes a base for extending along the side. The low enclosure is the most solid; it is worth a lot early in the game, roughly as much as a big side point."
+],
+"High Enclosure": [
+"High Enclosure",
+"Two stones securing a corner, the second on the fourth line.",
+"Faces the centre and the side more than the low enclosure, so it works well with a framework, at the cost of a weaker corner underneath."
+],
+"3-3 Point Invasion": [
+"3-3 Invasion",
+"Playing under a star point stone to take the corner.",
+"The invader lives small in the corner; the defender builds outside thickness. Since strong programs made it popular, an early 3-3 invasion is standard play. Choose the side you block from so that the outside wall works with your other stones."
+],
+"3-4 Point": [
+"3-4 Point (komoku)",
+"The balanced corner point.",
+"Equally good for territory and development, and the most common corner move in classical play. A second move (an enclosure) secures the corner."
+],
+"4-4 Point": [
+"4-4 Point (hoshi)",
+"The star point in the corner.",
+"Fast: one move claims the corner loosely and looks toward both sides and the centre. The 3-3 point underneath stays open to invasion."
+],
+"3-3 Point": [
+"3-3 Point (sansan)",
+"The low, secure corner point.",
+"Takes the corner in one move with no weakness underneath, but it is low and gives the opponent room to build outside."
+],
+"3-5 Point": [
+"3-5 Point (mokuhazushi)",
+"An off-centre third-line corner point.",
+"Aims at one side rather than the corner; it invites joseki fights in which the opponent can take the corner and you take the outside."
+],
+"4-5 Point": [
+"4-5 Point (takamoku)",
+"An off-centre fourth-line corner point.",
+"Influence-oriented toward one side, giving the opponent the corner if they want it."
+],
+"6-3 Point": [
+"6-3 Point (o-mokuhazushi)",
+"A wide third-line corner point.",
+"Rare in modern play; it emphasises the side over the corner and gives the opponent an easy approach to the corner."
+],
+"6-4 Point": [
+"6-4 Point (o-takamoku)",
+"A wide fourth-line corner point.",
+"Rare in modern play; it emphasises the side and the centre, leaving the corner for the opponent."
+],
+"5-5 Point": [
+"5-5 Point (gonogo)",
+"A high corner point.",
+"Very centre-oriented; the corner underneath is left almost entirely open, so it suits a whole-board influence plan."
+],
+"Mouth Shape": [
+"Mouth Shape",
+"Stones surrounding an empty point, open to one side.",
+"A strong, efficient shape for making an eye: the stones cover each other and the inside point is hard for the opponent to use."
+],
+"Table Shape": [
+"Table Shape",
+"A tiger's mouth with a stone at the corner of the table.",
+"Solid good shape: it closes a cutting point, has room for an eye, and is hard to attack."
+],
+"Tippy Table": [
+"Tippy Table",
+"A table shape with one stone a knight's move off.",
+"Lighter and faster than the table, with a little more risk of being cut; good when speed matters more than solidity."
+],
+"Bamboo Joint": [
+"Bamboo Joint",
+"Two pairs of stones with two empty points between them.",
+"It cannot be cut: if the opponent plays in one of the two points you connect at the other (they are miai). Strong and efficient."
+],
+"Trapezium": [
+"Trapezium",
+"An efficient extension shape.",
+"Covers ground along the side while staying connected, so it is good shape for making a base. Hard to attack because it already has the beginnings of eye space."
+],
+"Diamond": [
+"Diamond",
+"Four stones around one empty point.",
+"Very thick, with no cutting points. Made by capturing a stone, it is a ponnuki, and the proverb says \"a ponnuki is worth thirty points\" in the opening. Built stone by stone it can be overconcentrated (slow)."
+],
+"Tiger’s Mouth": [
+"Tiger's Mouth",
+"Three stones around an empty point.",
+"A flexible, hanging connection: a stone played into the mouth is in atari at once. It is faster than a solid connection and helps make an eye; watch out for ko or a throw-in at the edge."
+],
+"Empty Triangle": [
+"Empty Triangle",
+"Three stones bent in an L with the fourth point empty.",
+"The classic bad shape: the stones overlap in liberties and cover little ground. Sometimes it is the right move (when it is the vital point for both sides), but usually a better-shaped move exists."
+],
+"Turn": [
+"Turn (magari)",
+"Bending around an opponent's stone.",
+"Often strong when it blocks the opponent's direction of growth or takes away their eye shape. Hane at the head of two stones is a famous example of a turn that matters."
+],
+"Stretch": [
+"Stretch (nobi)",
+"Extending in a straight line from your own stone.",
+"Solid and hard to attack, but slow. Stretching is right when a hane would leave a cut you cannot afford."
+],
+"Diagonal": [
+"Diagonal (kosumi)",
+"A stone diagonally next to your own.",
+"The two empty points beside a diagonal are miai, so it is almost impossible to cut. It is solid, often secures a base or takes the opponent's eye space, but it is slow."
+],
+"Wedge": [
+"Wedge (warikomi)",
+"Playing between two opponent stones that are one point apart.",
+"It creates two cutting points at once; the opponent can only protect one. A tesuji when the cuts work, a wasted stone when they do not."
+],
+"Hane": [
+"Hane",
+"Bending around the end of an opponent stone in contact.",
+"Aggressive and efficient: it stops the opponent's growth and claims space. It leaves a cutting point behind it, so check that the cut does not work before you play it. Proverb: \"Hane at the head of two stones.\""
+],
+"Cut": [
+"Cut",
+"Separating opponent stones that touch diagonally.",
+"A cut turns one group into two, and two weak groups are hard to look after. Cut when both separated parts become weak; do not cut when it only strengthens the opponent. Proverb: \"There is death in the hane\" (a hane can leave a cut)."
+],
+"Square": [
+"Square",
+"Four stones at the corners of a 3x3 square.",
+"Light and wide: it covers a lot of space and is hard to attack, though the middle can be pierced."
+],
+"Throwing Star": [
+"Throwing Star",
+"Four stones in a pinwheel around an empty block.",
+"A wide, efficient shape that is hard to cut cleanly: every cut leaves the cutting stone short of liberties. Good for settling quickly."
+],
+"Parallelogram": [
+"Parallelogram",
+"Two pairs of knight's moves side by side.",
+"Efficient and wide; a good shape for making a base, with the empty points inside it hard for the opponent to use."
+],
+"Dog’s Head": [
+"Dog's Head",
+"A wide shape with a knight's move at the front.",
+"Very good shape for making eyes quickly when a group needs to settle."
+],
+"Horse’s Head": [
+"Horse's Head",
+"Like the dog's head, one line wider.",
+"Even more space for eyes, a little looser: useful on a wide side when the opponent is not yet close."
+],
+"Attachment": [
+"Attachment (tsuke)",
+"Playing in contact with an opponent stone.",
+"Contact makes both sides stronger, so attach to settle your own weak stones, not to attack theirs. Proverb: \"Don't attach to the stones you want to attack.\""
+],
+"One-Point Jump": [
+"One-Point Jump",
+"A stone two points from your own along a line.",
+"Fast and hard to cut. Proverb: \"The one-point jump is never bad.\" The natural way to run a weak group into the centre."
+],
+"Big Bulge": [
+"Big Bulge",
+"A wide, round group of stones.",
+"Covers a lot of area with few stones and makes good eye shape; the opponent has no single point that cuts it apart."
+],
+"Small Knight": [
+"Knight's Move (keima)",
+"A stone a knight's move from your own.",
+"Faster than the one-point jump but easier to cut. Proverb: \"Strike at the waist of the knight's move\" (the cutting point between the two stones)."
+],
+"Two-Point Jump": [
+"Two-Point Jump",
+"A stone three points from your own along a line.",
+"Fast; the opponent can push between. Good along the side when the stones are not under attack."
+],
+"Large Knight": [
+"Large Knight's Move (ogeima)",
+"A stone a large knight's move from your own.",
+"Very fast and loose: good for reaching a base or closing a side, weak when attacked."
+],
+"Shoulder Hit": [
+"Shoulder Hit (kata)",
+"Playing diagonally above an opponent stone, on its outside.",
+"Presses the opponent low and builds your strength outside; the standard way to reduce a stone on the third line."
+],
+"Diagonal Jump": [
+"Diagonal Jump",
+"A stone two points diagonally from your own.",
+"Fast and good for reaching the centre or reducing a framework; the opponent can push through between the two stones, so use it when you can afford to be cut or the cut does not work."
+],
+"eyes": [
+"Eyes and life",
+"A group with two real eyes can never be captured.",
+"An eye is an empty point (or space) the opponent cannot fill without being captured. One eye is not enough: the opponent fills the outside liberties and then the eye. Two separate eyes make a group alive for ever. A false eye looks like an eye but has a cutting point at its corner. When a group is short of eyes, first look for the vital point: the point that makes eyes for you and destroys them for the opponent."
+],
+"vital_point": [
+"The vital point",
+"The key point of eye shape.",
+"In most life-and-death shapes there is one point that makes two eyes for the defender and kills for the attacker. Straight three, bent three, bulky five and the flower shapes all have a centre point: whoever plays it first decides the group. Proverb: \"Your opponent's vital point is your vital point.\""
+],
+"bulky_five": [
+"Bulky Five",
+"A five-point eye space shaped like a fat cross missing a corner.",
+"A bulky five is dead if the attacker plays its vital point (the middle) first, and alive if the defender does. When you count a group's eyes, recognise bulky five, bent three, straight three and the cross-shaped five: each has one vital point."
+],
+"l_group": [
+"The L Group",
+"Six stones in an L on the second line in the corner.",
+"The L group (with its outside liberties filled) is dead as it stands: the attacker can always reduce the eye space to a single eye. Adding one stone or one more liberty changes the result, so it is a key shape to memorise. Related proverb: \"Six die, eight live\" (for stones on the second line)."
+],
+"bent_four": [
+"Bent Four in the Corner",
+"A four-point bent eye space in the corner.",
+"Under Japanese rules, bent four in the corner is dead: the defender cannot start the ko, and the attacker can remove all ko threats first and then capture. Under Chinese and AGA rules the ko must actually be played out. Either way it is not alive."
+],
+"seki": [
+"Seki",
+"Mutual life: neither side can attack the other.",
+"Two groups share liberties so that whoever plays inside first is captured. Both live without two eyes. Under Japanese rules a seki's empty points count for nobody. If you can choose between seki and a risky ko, seki is often good enough."
+],
+"mannen_ko": [
+"Ten-thousand-year ko (mannen ko)",
+"A ko neither side wants to start.",
+"Starting the ko costs a move and a risk for whoever starts it, so it often sits until the end of the game. Under Japanese rules it is settled by special rules (it is often treated like seki); under area scoring it can be played out."
+],
+"problems": [
+"Go problems (tsumego)",
+"Short life-and-death and tesuji exercises.",
+"Solving a few problems a day is the quickest way to read better. KaTrain's Learn menu has problems that are checked by the engine; the bundled problem files (Go Game Guru weekly problems) have easy, intermediate and hard sets."
+],
+"liberties": [
+"Liberties",
+"The empty points next to a chain.",
+"A chain with one liberty is in atari; with two it can be chased. In a race to capture (semeai), count liberties: outside liberties first, shared liberties last, and remember that a big eye has more liberties than it looks."
+],
+"ladder": [
+"Ladder",
+"Chasing a chain with repeated ataris toward the edge.",
+"A ladder works if no friendly stone of the runner is in its path. Before running out of a ladder, read it to the end; a broken ladder leaves many cutting points behind. A ladder breaker played elsewhere can also be a threat."
+],
+"net": [
+"Net (geta)",
+"Capturing a stone loosely, without a chain of ataris.",
+"A net blocks every escape at once. It is often more reliable than a ladder because it does not depend on stones elsewhere."
+],
+"snapback": [
+"Snapback",
+"Letting the opponent capture one stone, then recapturing more.",
+"Before capturing a single stone, check that you are not capturing into a snapback."
+],
+"ko": [
+"Ko",
+"A single stone that can be taken back and forth.",
+"After one side takes a ko, the other may not retake at once: they must first play elsewhere (a ko threat) that the opponent has to answer. Before starting a ko, count threats on both sides and ask how big the ko is. If you are winning the ko, resolve it when you can; if you are losing it, take something big in exchange."
+],
+"aji": [
+"Aji (latent possibilities)",
+"Leftover weaknesses that may be useful later.",
+"Dead stones and cutting points can still help: a sacrificed stone may later serve as a ko threat or a ladder breaker. Do not use up your own aji with forcing moves that gain nothing, and do not leave yourself so much bad aji that the opponent's moves become threats everywhere."
+],
+"weak_group": [
+"Weak groups",
+"Groups that are not yet alive and not safely connected.",
+"A weak group costs moves: every time the opponent attacks it, they gain something while you defend. Look after your weak group before taking a big point, unless the big point also helps it. Three ways to save a group: make a base on the side (two eyes), run toward the centre (one-point jumps, toward your own strength), or connect it to a strong group. Two weak groups at once is usually too many."
+],
+"attack": [
+"Attacking",
+"Chasing a weak group to gain elsewhere.",
+"The aim of an attack is profit, not usually the kill: while the opponent runs, you build territory or a wall where the chase goes. Attack from a distance (contact strengthens them), take away their base first, and chase them toward your strength. Proverbs: \"Don't attach to the stones you want to attack\"; \"Make a fist before you strike\" (strengthen your own weak stones first)."
+],
+"running": [
+"Running toward the centre",
+"Saving a weak group by escaping.",
+"When a group cannot make a base, run into the open: one-point jumps and diagonal moves toward the centre, away from the opponent's strength, ideally toward your own stones."
+],
+"big_points": [
+"Big points: corners, sides, centre",
+"The order of value in the opening.",
+"Corners are easiest to secure (two edges help), then the sides (one edge), then the centre. Proverb: \"Gold corner, silver side, grass belly.\" An empty corner is usually the biggest point on the board, then an extension that makes a base or blocks the opponent's."
+],
+"extension": [
+"Extensions and bases",
+"How far to extend along the side.",
+"A group on the side wants room for two eyes: the traditional rule is a two-point extension from a two-stone wall, three from three, and so on. Extend toward the opponent to limit them, away from their thickness."
+],
+"moyo": [
+"Frameworks (moyo)",
+"A large area loosely surrounded, not yet territory.",
+"A framework is potential: it becomes territory only if the opponent never gets in. The owner can enlarge it, or wait and attack an invader. The opponent must decide early whether to invade (go deep and live inside) or reduce (press it from outside without getting into danger). A framework that grows too big has to be invaded."
+],
+"invasion": [
+"Invasion",
+"Playing deep inside the opponent's sphere to live or escape.",
+"Invade where there is room for a base (the third line on a wide side, the 3-3 point under a star point) and where escape is possible. An invader that cannot live and cannot run gives the opponent a strong attack."
+],
+"reduction": [
+"Reduction",
+"Shrinking a framework from the outside.",
+"A shoulder hit or a cap on the fourth or fifth line reduces a framework while staying light and able to run. Reduce when invasion is too risky, especially when you are ahead."
+],
+"thickness": [
+"Thickness and influence",
+"Strong walls facing the open board.",
+"Thickness is not territory: use it to attack, not to surround. Proverbs: \"Don't use thickness to make territory\"; \"Play away from thickness\" (your own: the opponent will not come close; theirs: do not drive your stones toward it)."
+],
+"overconcentration": [
+"Overconcentration",
+"Too many stones doing the same job.",
+"A strong group with yet another stone added gains almost nothing. When a position is secure, tenuki (play elsewhere)."
+],
+"sente_gote": [
+"Sente and gote",
+"Keeping the initiative.",
+"A move is sente if the opponent must answer it, so you play again; gote if it ends your turn. In the endgame, play double sente (sente for both) first, then sente moves, then the biggest gote moves. Proverb: \"Lose the battle, win the war\": giving up something small for sente is often right."
+],
+"endgame": [
+"The endgame (yose)",
+"Closing the boundaries between territories.",
+"Count the size of each boundary move, then play the biggest; sente moves before gote moves of the same size. First-line hane and connections are typical small endgame moves; moves that threaten a group's life are the largest. Watch for dame (neutral points) that must be filled before the game ends."
+],
+"ahead": [
+"When you are ahead",
+"Play safe and simplify.",
+"A lead means the opponent must take risks. Defend your weaknesses, settle your groups, reduce rather than invade, and accept small losses that remove complications. Do not start a ko or a capturing race you do not need."
+],
+"behind": [
+"When you are behind",
+"Make the game complicated.",
+"Quiet moves will not catch up. Invade frameworks, attack weak groups, start fights where the opponent can go wrong, and look for kos. Choose the fight where you have more stones nearby."
+],
+"score": [
+"What the score means",
+"KataGo's estimate of the final margin.",
+"The number is KataGo's estimate of the final result if both sides play well from here. It counts territory, captured and dead stones, and the komi (the points White receives for moving second). Early in the game it moves a lot from move to move; a lead of a few points is small until the middle game is over. Secure territory is the part KataGo is confident about: on the board, green squares are yours and red ones theirs, and the rest is still open."
+],
+"tenuki": [
+"Tenuki",
+"Playing elsewhere instead of answering.",
+"If the local move is small and the opponent's threat is not urgent, the biggest point elsewhere is worth more. Strong players tenuki often; ask what happens if the opponent plays twice locally."
+],
+"shape": [
+"Good and bad shape",
+"Efficient stone arrangements.",
+"Good shape gives stones many liberties, room for eyes and no cutting points (tiger's mouth, bamboo joint, one-point jump). Bad shape wastes moves (empty triangle, dumpling shapes). When in doubt, play good shape."
+]
+},
+"PAGE_CONCEPTS": {
+"BentFourInTheCorner": "bent_four",
+"BentFourInTheCornerIsDead": "bent_four",
+"MannenKo": "mannen_ko",
+"TenThousandYearKo": "mannen_ko",
+"LGroup": "l_group",
+"seki": "seki",
+"Seki": "seki",
+"BulkyFive": "bulky_five",
+"GoProblemsOnTheInternet": "problems"
+}
+}

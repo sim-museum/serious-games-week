@@ -1,0 +1,395 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #734 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: Td Ks
+  Sharkey Steve: 5h 4d
+  Exploit Eli: Qc 4c
+Sharkey Steve posts $10
+Exploit Eli posts $20
+Tight Tim: Folds
+Sharkey Steve: Calls $10
+Exploit Eli: Checks
+--- Flop ---
+Board: 9h Ts 7d
+Sharkey Steve: Checks
+Exploit Eli: Checks
+--- Turn ---
+Board: 9h Ts 7d 5c
+Sharkey Steve: Checks
+Exploit Eli: Checks
+--- River ---
+Board: 9h Ts 7d 5c 6d
+Sharkey Steve: Checks
+Exploit Eli: Checks
+Sharkey Steve: Pair
+Exploit Eli: High Card
+  Main pot: $40 -> Sharkey Steve
+WINNER: Sharkey Steve ($20)!
+Final Stacks:
+  Tight Tim: $531
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $443
+  Fluid Fiona: $0
+  Exploit Eli: $226
+Hand Results (Gain/Loss):
+  Tight Tim: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$20
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: -$20
+
+============================================================
+HAND #735 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Tight Tim: Qc 5s
+  Sharkey Steve: Kd 2c
+  Exploit Eli: Qd 3c
+Exploit Eli posts $10
+Tight Tim posts $20
+Sharkey Steve: Folds
+Exploit Eli: Calls $10
+Tight Tim: Checks
+--- Flop ---
+Board: 5c 5h 9h
+Exploit Eli: Checks
+Tight Tim: Raises to $30
+Exploit Eli: Calls $30
+--- Turn ---
+Board: 5c 5h 9h Th
+Exploit Eli: Checks
+Tight Tim: Raises to $75
+Exploit Eli: Folds
+Tight Tim wins $50!
+Winner: Tight Tim - $50 (others folded)
+Final Stacks:
+  Tight Tim: $581
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $443
+  Fluid Fiona: $0
+  Exploit Eli: $176
+Hand Results (Gain/Loss):
+  Tight Tim: +$50
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: -$50
+
+============================================================
+HAND #736 - 10:02:14
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Tight Tim: As Qc
+  Sharkey Steve: Ks 5c
+  Exploit Eli: 9h Ts
+Tight Tim posts $10
+Sharkey Steve posts $20
+Exploit Eli: Folds
+Tight Tim: Calls $10
+Sharkey Steve: Raises to $40
+Tight Tim: Calls $20
+--- Flop ---
+Board: Qd Th 7h
+Tight Tim: Raises to $60
+Sharkey Steve: Calls $60
+--- Turn ---
+Board: Qd Th 7h Ac
+Tight Tim: Raises to $481 (ALL-IN)
+Sharkey Steve: Folds
+Tight Tim wins $100!
+Winner: Tight Tim - $100 (others folded)
+Final Stacks:
+  Tight Tim: $681
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $343
+  Fluid Fiona: $0
+  Exploit Eli: $176
+Hand Results (Gain/Loss):
+  Tight Tim: +$100
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: -$100
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #737 - 10:03:21
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 7d Jh
+  Sharkey Steve: Ah Ac
+  Exploit Eli: 7s 7c
+Sharkey Steve posts $10
+Exploit Eli posts $20
+Tight Tim: Folds
+Sharkey Steve: Raises to $60
+Exploit Eli: Raises to $176 (ALL-IN)
+Sharkey Steve: Raises to $343 (ALL-IN)
+--- Flop ---
+Board: Kd As 6c
+--- Turn ---
+Board: Kd As 6c 8s
+--- River ---
+Board: Kd As 6c 8s Ad
+Sharkey Steve: Quads
+Exploit Eli: Two Pair
+  Main pot: $352 -> Sharkey Steve
+  Side pot 1: $167 returned to Sharkey Steve (uncalled)
+WINNER: Sharkey Steve ($176)!
+Final Stacks:
+  Tight Tim: $681
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $519
+  Fluid Fiona: $0
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$176
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: -$176
+
+============================================================
+HAND #738 - 10:04:28
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Tight Tim: Tc 4h
+  Sharkey Steve: Jc 9s
+Tight Tim posts $10
+Sharkey Steve posts $20
+Tight Tim: Calls $10
+Sharkey Steve: Checks
+--- Flop ---
+Board: Qc 4s 8c
+Tight Tim: Checks
+Sharkey Steve: Checks
+--- Turn ---
+Board: Qc 4s 8c Js
+Tight Tim: Checks
+Sharkey Steve: Checks
+--- River ---
+Board: Qc 4s 8c Js 5c
+Tight Tim: Checks
+Sharkey Steve: Raises to $40
+Tight Tim: Folds
+Sharkey Steve wins $20!
+Winner: Sharkey Steve - $20 (others folded)
+Final Stacks:
+  Tight Tim: $661
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $539
+  Fluid Fiona: $0
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: -$20
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$20
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #739 - 10:05:35
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 6h 6c
+  Sharkey Steve: 5c As
+Sharkey Steve posts $10
+Tight Tim posts $20
+*** BLINDS INCREASE: $15/$30 (next hand) ***
+Sharkey Steve: Calls $10
+Tight Tim: Checks
+--- Flop ---
+Board: Qs Kc Jd
+Sharkey Steve: Checks
+Tight Tim: Checks
+--- Turn ---
+Board: Qs Kc Jd Jh
+Sharkey Steve: Raises to $30
+Tight Tim: Calls $30
+--- River ---
+Board: Qs Kc Jd Jh Qh
+Sharkey Steve: Raises to $50
+Tight Tim: Folds
+Sharkey Steve wins $50!
+Winner: Sharkey Steve - $50 (others folded)
+Final Stacks:
+  Tight Tim: $611
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $589
+  Fluid Fiona: $0
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: -$50
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$50
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #740 - 10:06:42
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Tight Tim: 6s Qd
+  Sharkey Steve: 3d Jc
+Tight Tim posts $15
+Sharkey Steve posts $30
+Tight Tim: Calls $15
+Sharkey Steve: Checks
+--- Flop ---
+Board: Tc 9c 7s
+Tight Tim: Checks
+Sharkey Steve: Checks
+--- Turn ---
+Board: Tc 9c 7s 8d
+Tight Tim: Checks
+Sharkey Steve: Raises to $60
+Tight Tim: Raises to $120
+Sharkey Steve: Raises to $559 (ALL-IN)
+Tight Tim: Raises to $581 (ALL-IN)
+--- River ---
+Board: Tc 9c 7s 8d 7h
+Tight Tim: Straight
+Sharkey Steve: Straight
+  Main pot: $1178 -> Sharkey Steve
+  Side pot 1: $22 returned to Tight Tim (uncalled)
+WINNER: Sharkey Steve ($589)!
+Final Stacks:
+  Tight Tim: $22
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $1178
+  Fluid Fiona: $0
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: -$589
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$589
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #741 - 10:07:49
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: Ac Tc
+  Sharkey Steve: 8d 8h
+Sharkey Steve posts $15
+Tight Tim posts $22
+Sharkey Steve: Calls $15
+--- Flop ---
+Board: Kh 3h 4c
+--- Turn ---
+Board: Kh 3h 4c 4s
+--- River ---
+Board: Kh 3h 4c 4s Kd
+Tight Tim: Two Pair
+Sharkey Steve: Two Pair
+  Main pot: $44 -> Sharkey Steve
+  Side pot 1: $8 returned to Sharkey Steve (uncalled)
+WINNER: Sharkey Steve ($22)!
+Final Stacks:
+  Tight Tim: $0
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $1200
+  Fluid Fiona: $0
+  Exploit Eli: $0
+Hand Results (Gain/Loss):
+  Tight Tim: -$22
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: +$22
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)
+
+============================================================
+HAND #742 - 10:08:56
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  Tight Tim: 8h 9c
+  Loose Bruce: 6c 2c
+  Aggro Angela: Ad 7d
+  Sharkey Steve: 3d Ac
+  Fluid Fiona: 3h Kd
+  Exploit Eli: As 4h
+Aggro Angela posts $1
+Sharkey Steve posts $2
+Fluid Fiona: Folds
+Exploit Eli: Folds
+Tight Tim: Folds
+Loose Bruce: Folds
+Aggro Angela: Raises to $6
+Sharkey Steve: Calls $4
+--- Flop ---
+Board: 5s Qh Tc
+Aggro Angela: Checks
+Sharkey Steve: Checks
+--- Turn ---
+Board: 5s Qh Tc 4s
+Aggro Angela: Raises to $6
+Sharkey Steve: Calls $6
+--- River ---
+Board: 5s Qh Tc 4s 8s
+Aggro Angela: Raises to $13
+Sharkey Steve: Folds
+Aggro Angela wins $12!
+Winner: Aggro Angela - $12 (others folded)
+Final Stacks:
+  Tight Tim: $200
+  Loose Bruce: $200
+  Aggro Angela: $212
+  Sharkey Steve: $188
+  Fluid Fiona: $200
+  Exploit Eli: $200
+Hand Results (Gain/Loss):
+  Tight Tim: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: +$12
+  Sharkey Steve: -$12
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: $0 (broke even)

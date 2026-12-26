@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Button, LineEdit, CheckBox } from "std-widgets.slint";
+
+export component ChatPanel inherits Rectangle {
+    in property <string> log;
+    in-out property <string> input;
+    in property <bool> can-write: true;
+    in property <string> title: "Chat";
+    in property <string> placeholder: "Type here; Enter sends";
+    in property <string> send-label: "Send (Enter)";
+    in property <string> option-text: "";
+    in property <bool> option-on: true;
+    out property <bool> focused: edit.has-focus;
+    in property <bool> grab: false;
+    in property <string> close-label: "";
+    callback send(string);
+    callback option-toggled();
+    callback close();
+    init => { if (root.grab) { edit.focus(); } }
+    public function focus-input() { edit.focus(); }
+    in property <int> focus-req: 0;
+    changed focus-req => { edit.focus(); }
+
+    background: #fbfbf7;
+    border-color: #8a8a80;
+    border-width: 1px;
+    border-radius: 6px;
+    min-width: 260px;
+    min-height: 150px;
+    VerticalLayout {
+        padding: 8px;
+        spacing: 6px;
+        HorizontalLayout {
+            spacing: 6px;
+            Text { text: root.title; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; }
+            if root.option-text != "": CheckBox { text: root.option-text; checked: root.option-on; toggled => { root.option-toggled(); } }
+            if root.close-label != "": Button { text: root.close-label; clicked => { root.close(); } }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            background: #ffffff;
+            border-color: #c0c0c0;
+            border-width: 1px;
+            clip: true;
+            log-view := Flickable {
+                x: 1px;
+                y: 1px;
+                width: parent.width - 2px;
+                height: parent.height - 2px;
+                content-width: self.width;
+                content-height: max(self.height, log-t.preferred-height + 4px);
+                property <string> shown: root.log;
+                changed shown => { self.content-y = min(0px, self.height - self.content-height); }
+                changed content-height => { self.content-y = min(0px, self.height - self.content-height); }
+                log-t := Text {
+                    x: 4px;
+                    y: max(2px, log-view.height - self.preferred-height - 2px);
+                    width: log-view.width - 14px;
+                    text: root.log;
+                    wrap: word-wrap;
+                    font-size: 14px;
+                }
+            }
+            if log-view.content-height > log-view.height + 1px: Rectangle {
+                x: parent.width - 9px;
+                y: 1px;
+                width: 8px;
+                height: parent.height - 2px;
+                background: #ececec;
+                property <length> th: max(18px, self.height * log-view.height / log-view.content-height);
+                property <length> span: log-view.content-height - log-view.height;
+                Rectangle {
+                    x: 1px;
+                    width: 6px;
+                    y: (parent.height - parent.th) * (-log-view.content-y / max(1px, parent.span));
+                    height: parent.th;
+                    border-radius: 3px;
+                    background: chat-sb.pressed ? #707070 : #a0a0a0;
+                }
+                chat-sb := TouchArea {
+                    property <length> grab-y;
+                    property <length> grab-v;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down) { self.grab-y = self.mouse-y; self.grab-v = log-view.content-y; }
+                    }
+                    moved => {
+                        if (self.pressed) {
+                            log-view.content-y = max(-parent.span, min(0px, self.grab-v - (self.mouse-y - self.grab-y) * log-view.content-height / parent.height));
+                        }
+                    }
+                }
+            }
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            edit := LineEdit {
+                horizontal-stretch: 1;
+                height: 32px;
+                enabled: root.can-write;
+                placeholder-text: root.placeholder;
+                accessible-label: "Chat message";
+                text <=> root.input;
+                accepted(t) => { root.send(t); }
+            }
+            Button {
+                height: 32px;
+                text: root.send-label;
+                enabled: root.can-write && root.input != "";
+                clicked => { root.send(root.input); }
+            }
+        }
+    }
+}

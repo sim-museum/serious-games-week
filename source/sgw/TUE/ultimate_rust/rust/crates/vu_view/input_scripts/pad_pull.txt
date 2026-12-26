@@ -1,0 +1,9 @@
+10 pad 0 a tap
+60 log menu
+70 pad 0 right tap
+80 log style_next
+90 pad 0 left tap
+100 log style_back
+110 pad 0 a tap
+115 log pulled
+600 log flight

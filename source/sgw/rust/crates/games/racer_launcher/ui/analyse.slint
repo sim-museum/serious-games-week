@@ -1,0 +1,296 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { CheckBox, Slider, StandardTableView, ScrollView } from "std-widgets.slint";
+import { PadSpot, PCombo, PButton } from "padspot.slint";
+import { Chart, SScene } from "charts.slint";
+
+export struct SRow { checked: bool, hidden: bool, name: string, num: string, time: string, tone: int, swatch: color }
+
+component Tick inherits PadSpot {
+    in property <bool> on;
+    callback toggled(bool);
+    kind: 3;
+    act(d) => { root.toggled(!root.on); }
+    HorizontalLayout {
+        spacing: 4px;
+        CheckBox { checked: root.on; toggled => { root.toggled(self.checked); } }
+        Text { text: root.label; color: #e8eef3; vertical-alignment: center; }
+    }
+}
+
+component LapBox inherits PadSpot {
+    in property <bool> on;
+    in property <color> swatch: #888888;
+    callback toggled(bool);
+    width: 18px;
+    height: 18px;
+    kind: 3;
+    act(d) => { root.toggled(!root.on); }
+    Rectangle {
+        border-width: 1px;
+        border-color: #8aa0b2;
+        background: root.on ? root.swatch : #1b2833;
+        Text { text: root.on ? "\u{2713}" : ""; color: #0b1218; font-weight: 700; }
+        TouchArea { clicked => { root.toggled(!root.on); } }
+    }
+}
+
+export global AnalyseState {
+    in property <string> title;
+    in property <string> heading;
+    in property <[SRow]> rows;
+    in-out property <bool> show-ai;
+    in-out property <bool> show-unf;
+    in property <string> hint;
+    in-out property <int> tab: 0;
+    in property <[string]> chan-names;
+    in property <[bool]> chan-on;
+    in property <SScene> graphs;
+    in property <SScene> map-small;
+    in property <SScene> map-full;
+    in property <SScene> traction;
+    in property <SScene> race;
+    in property <[[StandardListViewItem]]> times;
+    in property <[string]> report-names;
+    in-out property <int> report-index;
+    in property <string> report-text;
+    in property <[string]> race-modes;
+    in-out property <int> race-mode;
+    in-out property <bool> speed-mode;
+    in property <bool> anim-on;
+    in property <string> anim-label: "0:00.0";
+    in property <int> anim-pos;
+    in-out property <int> anim-speed: 1;
+    in property <string> note;
+    callback close();
+    callback shown();
+    callback tick(int, bool);
+    callback filter(bool, bool);
+    callback chan(int, bool);
+    callback graphs-resized(length, length);
+    callback graphs-pointer(int, length, length, bool);
+    callback graphs-scrolled(length, length, length);
+    callback graphs-reset();
+    callback map-small-resized(length, length);
+    callback map-small-pointer(int, length, length, bool);
+    callback map-small-scrolled(length, length, length);
+    callback map-small-reset();
+    callback map-full-resized(length, length);
+    callback map-full-pointer(int, length, length, bool);
+    callback map-full-scrolled(length, length, length);
+    callback map-full-reset();
+    callback traction-resized(length, length);
+    callback race-resized(length, length);
+    callback race-mode-changed(int);
+    callback report-changed(int);
+    callback speed-changed(bool);
+    callback anim-toggle(bool);
+    callback anim-seek(int);
+    callback anim-speed-changed(int);
+}
+
+export component AnalysePage inherits Rectangle {
+    background: #0b1218;
+    init => { AnalyseState.shown(); }
+    HorizontalLayout {
+        spacing: 8px;
+        padding: 8px;
+        VerticalLayout {
+            width: 340px;
+            spacing: 6px;
+            Text { text: AnalyseState.title; color: #e8eef3; font-weight: 700; wrap: word-wrap; }
+            Text { text: AnalyseState.heading; color: #e8eef3; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                Tick { sid: "analyse:show-ai"; label: "Show AI laps"; on: AnalyseState.show-ai; toggled(v) => { AnalyseState.filter(v, AnalyseState.show-unf); } }
+                Tick { sid: "analyse:show-unf"; label: "Show unfinished laps"; on: AnalyseState.show-unf; toggled(v) => { AnalyseState.filter(AnalyseState.show-ai, v); } }
+            }
+            Rectangle {
+                vertical-stretch: 1;
+                background: #101a23;
+                ScrollView {
+                    VerticalLayout {
+                        alignment: start;
+                        spacing: 2px;
+                        for row[i] in AnalyseState.rows: HorizontalLayout {
+                            height: row.hidden ? 0px : 22px;
+                            visible: !row.hidden;
+                            spacing: 8px;
+                            LapBox { sid: "analyse:lap:" + i; label: "Lap " + row.num + " " + row.name; on: row.checked; swatch: row.swatch; toggled(v) => { AnalyseState.tick(i, v); } }
+                            Text { text: row.name; color: row.checked ? row.swatch : #e8eef3; vertical-alignment: center; min-width: 120px; }
+                            Text { text: row.num; color: #e8eef3; vertical-alignment: center; min-width: 22px; horizontal-alignment: right; }
+                            Text { text: row.time; color: row.tone == 1 ? #8aa0b2 : row.tone == 2 ? #7fd1ae : #e8eef3; vertical-alignment: center; }
+                        }
+                    }
+                }
+            }
+            Text { text: AnalyseState.hint; color: #8aa0b2; wrap: word-wrap; }
+            Text { text: AnalyseState.note; color: #8aa0b2; wrap: word-wrap; }
+            PButton { sid: "analyse:back-to-replays"; label: "Back to Replays"; text: "Back to Replays"; clicked => { AnalyseState.close(); } }
+        }
+        VerticalLayout {
+            spacing: 6px;
+            HorizontalLayout {
+                spacing: 4px;
+                alignment: start;
+                for name[i] in ["Graphs + map", "Track map", "Traction circle", "Split times", "Reports", "Race graphs"]: PButton {
+                    sid: "analyse:tab" + i;
+                    label: name;
+                    text: name;
+                    primary: AnalyseState.tab == i;
+                    clicked => { AnalyseState.tab = i; }
+                }
+            }
+            if AnalyseState.tab == 0: VerticalLayout {
+                spacing: 4px;
+                HorizontalLayout {
+                    spacing: 2px;
+                    alignment: start;
+                    Text { text: "Show:"; color: #e8eef3; vertical-alignment: center; }
+                    for n[i] in AnalyseState.chan-names: Tick { sid: "analyse:chan" + i; label: n; on: AnalyseState.chan-on[i]; toggled(v) => { AnalyseState.chan(i, v); } }
+                }
+                Chart {
+                    vertical-stretch: 2;
+                    scene: AnalyseState.graphs;
+                    resized(w, h) => { AnalyseState.graphs-resized(w, h); }
+                    pointer(k, x, y, d) => { AnalyseState.graphs-pointer(k, x, y, d); }
+                    scrolled(x, y, d) => { AnalyseState.graphs-scrolled(x, y, d); }
+                    reset => { AnalyseState.graphs-reset(); }
+                }
+                Chart {
+                    vertical-stretch: 1;
+                    scene: AnalyseState.map-small;
+                    resized(w, h) => { AnalyseState.map-small-resized(w, h); }
+                    pointer(k, x, y, d) => { AnalyseState.map-small-pointer(k, x, y, d); }
+                    scrolled(x, y, d) => { AnalyseState.map-small-scrolled(x, y, d); }
+                    reset => { AnalyseState.map-small-reset(); }
+                }
+            }
+            if AnalyseState.tab == 1: VerticalLayout {
+                spacing: 4px;
+                Tick { sid: "analyse:speed"; label: "Colour by speed"; on: AnalyseState.speed-mode; toggled(v) => { AnalyseState.speed-changed(v); } }
+                Chart {
+                    vertical-stretch: 1;
+                    scene: AnalyseState.map-full;
+                    resized(w, h) => { AnalyseState.map-full-resized(w, h); }
+                    pointer(k, x, y, d) => { AnalyseState.map-full-pointer(k, x, y, d); }
+                    scrolled(x, y, d) => { AnalyseState.map-full-scrolled(x, y, d); }
+                    reset => { AnalyseState.map-full-reset(); }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    PButton { sid: "analyse:dyn"; label: AnalyseState.anim-on ? "\u{275A}\u{275A} Pause" : "\u{25B6} Animate"; text: AnalyseState.anim-on ? "\u{275A}\u{275A} Pause" : "\u{25B6} Animate"; clicked => { AnalyseState.anim-toggle(!AnalyseState.anim-on); } }
+                    Slider { minimum: 0; maximum: 1000; value: AnalyseState.anim-pos; changed(v) => { AnalyseState.anim-seek(v); } horizontal-stretch: 1; }
+                    PCombo { sid: "analyse:anim-speed"; label: "Animation speed"; model: ["1\u{d7}", "2\u{d7}", "4\u{d7}", "8\u{d7}"]; current-index: AnalyseState.anim-speed; picked(i) => { AnalyseState.anim-speed-changed(i); } }
+                    Text { text: AnalyseState.anim-label; color: #e8eef3; vertical-alignment: center; min-width: 60px; }
+                }
+            }
+            if AnalyseState.tab == 2: Chart {
+                vertical-stretch: 1;
+                scene: AnalyseState.traction;
+                resized(w, h) => { AnalyseState.traction-resized(w, h); }
+            }
+            if AnalyseState.tab == 3: StandardTableView {
+                vertical-stretch: 1;
+                columns: [{ title: "Driver" }, { title: "Lap" }, { title: "Time" }, { title: "S1 (0\u{2013}25 %)" }, { title: "S2 (25\u{2013}50 %)" }, { title: "S3 (50\u{2013}75 %)" }, { title: "S4 (75\u{2013}100 %)" }];
+                rows: AnalyseState.times;
+            }
+            if AnalyseState.tab == 4: VerticalLayout {
+                spacing: 4px;
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 6px;
+                    Text { text: "Report:"; color: #e8eef3; vertical-alignment: center; }
+                    PCombo { sid: "analyse:report"; label: "Report"; model: AnalyseState.report-names; current-index: AnalyseState.report-index; picked(i) => { AnalyseState.report-changed(i); } }
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                    background: #101a23;
+                    ScrollView {
+                        Text { text: AnalyseState.report-text; color: #e8eef3; font-family: "monospace"; wrap: no-wrap; }
+                    }
+                }
+            }
+            if AnalyseState.tab == 5: VerticalLayout {
+                spacing: 4px;
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 6px;
+                    Text { text: "Graph:"; color: #e8eef3; vertical-alignment: center; }
+                    PCombo { sid: "analyse:race-mode"; label: "Graph"; model: AnalyseState.race-modes; current-index: AnalyseState.race-mode; picked(i) => { AnalyseState.race-mode-changed(i); } }
+                }
+                Chart {
+                    vertical-stretch: 1;
+                    page: #1f3f8f;
+                    scene: AnalyseState.race;
+                    resized(w, h) => { AnalyseState.race-resized(w, h); }
+                }
+            }
+        }
+    }
+}
+
+export global EngineState {
+    in property <string> title;
+    in property <SScene> scene;
+    in property <string> note;
+    callback resized(length, length);
+    callback shown();
+}
+
+export component EnginePage inherits Rectangle {
+    background: #fafafc;
+    init => { EngineState.shown(); }
+    VerticalLayout {
+        padding: 8px;
+        spacing: 4px;
+        Text { text: EngineState.title; color: #222222; font-weight: 700; wrap: word-wrap; }
+        Text { text: EngineState.note; color: #555555; wrap: word-wrap; }
+        Chart {
+            vertical-stretch: 1;
+            page: #fafafc;
+            scene: EngineState.scene;
+            resized(w, h) => { EngineState.resized(w, h); }
+        }
+    }
+}
+
+export global DashState {
+    in property <string> status;
+    in property <SScene> scene;
+    callback resized(length, length);
+    callback shown();
+    callback clicked(length, length);
+    callback key(string);
+}
+
+export component DashPage inherits Rectangle {
+    background: #767a88;
+    init => { DashState.shown(); }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Tab && e.modifiers.control) { DashState.key("tech"); return accept; }
+            if (e.text == Key.Backtab || (e.text == Key.Tab && e.modifiers.shift)) { DashState.key("left"); return accept; }
+            if (e.modifiers.control && e.text == "a") { DashState.key("avg"); return accept; }
+            if (e.modifiers.control && e.text == "t") { DashState.key("mode"); return accept; }
+            if (e.modifiers.control && e.text == "p") { DashState.key("page"); return accept; }
+            if (e.modifiers.control && e.text == "r") { DashState.key("reset"); return accept; }
+            if (e.modifiers.control && e.text == "l") { DashState.key("log"); return accept; }
+            if (e.modifiers.control && e.text == "n") { DashState.key("next"); return accept; }
+            if (e.text == Key.Return && !e.modifiers.control) { DashState.key("again"); return accept; }
+            reject
+        }
+        Timer { interval: 250ms; triggered => { DashState.resized(chart.width, chart.height); } }
+        VerticalLayout {
+            chart := Chart {
+                vertical-stretch: 1;
+                page: #767a88;
+                scene: DashState.scene;
+                resized(w, h) => { DashState.resized(w, h); }
+                pointer(kind, x, y, held) => { if (kind == 1) { fs.focus(); DashState.clicked(x, y); } }
+            }
+            Text { text: DashState.status; color: #0a0a10; font-size: 0.85rem; height: 1.3rem; horizontal-alignment: center; overflow: elide; }
+        }
+    }
+}

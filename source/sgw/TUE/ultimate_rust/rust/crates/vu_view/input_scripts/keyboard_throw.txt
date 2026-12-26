@@ -1,0 +1,11 @@
+0 set keyboard 1
+0 set show_path 0
+10 key Enter tap
+795 log holding
+800 key KP_Enter tap
+810 log cycled
+820 key Right down
+830 key Right up
+835 log thrown
+900 log flight
+1000 log caught

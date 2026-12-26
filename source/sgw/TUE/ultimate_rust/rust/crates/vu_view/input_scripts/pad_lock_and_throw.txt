@@ -1,0 +1,11 @@
+0 set show_path 0
+10 pad 0 a tap
+795 log holding
+800 pad 0 axis ry 1.0
+812 log locked
+815 pad 0 axis ry 0
+830 pad 0 right tap
+834 log thrown
+900 log flight
+1000 log caught
+1100 log later

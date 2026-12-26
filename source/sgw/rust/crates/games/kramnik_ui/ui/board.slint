@@ -1,0 +1,213 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export struct Cell { piece: int, light: bool, last: bool, sel: bool, kind: int, heat: float, zone: int, book: int, bookto: int, cand: int, cand-color: color, cand-label: string, faded: bool, pad: int }
+export struct ArrowShape { line: string, head: string, color: color, fat: bool, label: string, lx: float, ly: float }
+
+export global Pieces {
+    out property <[image]> imgs: [
+        @image-url("pieces/wP.png"), @image-url("pieces/wN.png"), @image-url("pieces/wB.png"),
+        @image-url("pieces/wR.png"), @image-url("pieces/wQ.png"), @image-url("pieces/wK.png"),
+        @image-url("pieces/bP.png"), @image-url("pieces/bN.png"), @image-url("pieces/bB.png"),
+        @image-url("pieces/bR.png"), @image-url("pieces/bQ.png"), @image-url("pieces/bK.png"),
+    ];
+}
+
+export component Board inherits Rectangle {
+    in property <[Cell]> cells;
+    in property <[string]> files;
+    in property <[string]> ranks;
+    in property <int> drag-piece: 0;
+    in property <int> drag-from: -1;
+    in property <[ArrowShape]> arrows;
+    out property <length> side: min(self.width, self.height);
+    out property <length> sq: side / 9.1;
+    out property <length> frame: sq * 0.55;
+    out property <length> ox: (self.width - side) / 2 + frame;
+    out property <length> oy: (self.height - side) / 2 + frame;
+    in property <bool> three-d: false;
+    in property <image> frame3d;
+    callback ptr3d(int, int, length, length);
+    callback wheel3d(length);
+    callback pressed(int, int);
+    callback released(int, int);
+    callback nav-button(int);
+
+    if root.three-d: Image {
+        width: root.width;
+        height: root.height;
+        source: root.frame3d;
+        image-fit: fill;
+    }
+    Rectangle {
+        visible: !root.three-d;
+        x: root.ox - root.frame;
+        y: root.oy - root.frame;
+        width: root.sq * 8 + 2 * root.frame;
+        height: root.sq * 8 + 2 * root.frame;
+        border-radius: root.sq * 0.12;
+        background: #12506e;
+    }
+    for c[i] in root.cells: Rectangle {
+        visible: !root.three-d;
+        x: root.ox + mod(i, 8) * root.sq;
+        y: root.oy + floor(i / 8) * root.sq;
+        width: root.sq;
+        height: root.sq;
+        background: c.light ? #dcdfdf : #aab4b3;
+        if c.heat > 0: Rectangle { background: #28aa46.with-alpha(0.1 + 0.43 * min(1.0, c.heat)); }
+        if c.heat < 0: Rectangle { background: #dc3228.with-alpha(0.1 + 0.43 * min(1.0, -c.heat)); }
+        if c.last: Rectangle { background: #96b4f578; }
+        if c.sel: Rectangle { background: #5aa0ff96; }
+        if c.zone > 0: Rectangle {
+            background: c.zone == 9 ? #f0c83270 : c.zone == 1 ? #dc285255 : (c.zone == 2 ? #28aa464b : (c.zone == 3 ? #28aa463c : (c.zone == 4 ? #dc283c3c : #e6aa1e46)));
+        }
+        if c.book > 0 && c.piece > 0: Rectangle {
+            width: root.sq * 0.96;
+            height: root.sq * 0.96;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            background: (c.book == 1 ? #3fbf4f : (c.book == 2 ? #ef8a1c : #a64fc4)).with-alpha(0.92);
+        }
+        if c.piece > 0: Image {
+            source: Pieces.imgs[c.piece - 1];
+            width: root.sq * 0.94;
+            height: root.sq * 0.94;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            opacity: (root.drag-piece > 0 && i == root.drag-from) ? 0.35 : (c.faded ? 0.45 : 1.0);
+        }
+        if c.bookto > 0: Rectangle {
+            width: root.sq * 0.24;
+            height: root.sq * 0.24;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            background: c.bookto == 1 ? #3fbf4f : (c.bookto == 2 ? #ef8a1c : #a64fc4);
+        }
+        if c.cand > 0: Rectangle {
+            width: root.sq * 0.54;
+            height: root.sq * 0.54;
+            x: parent.width - self.width - root.sq * 0.03;
+            y: root.sq * 0.03;
+            border-radius: self.width / 2;
+            background: c.cand-color;
+            border-width: root.sq * 0.03;
+            border-color: #ffffffeb;
+            Text { text: c.cand-label; color: #ffffff; font-weight: 700; font-size: root.sq * 0.25; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+        }
+        if c.pad > 0: Rectangle {
+            width: root.sq * 0.88;
+            height: root.sq * 0.88;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-width: root.sq * 0.075;
+            border-color: c.pad == 2 ? #1e88e5 : #1e88e56e;
+        }
+        if c.kind == 1: Rectangle {
+            width: root.sq * 0.30;
+            height: root.sq * 0.30;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            background: #1414145a;
+        }
+        if c.kind >= 2: Rectangle {
+            width: root.sq * 0.91;
+            height: root.sq * 0.91;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            border-width: root.sq * 0.07;
+            border-color: c.kind == 2 ? #d04040 : #9b4dca;
+        }
+    }
+    for k in 8: Text {
+        visible: !root.three-d;
+        x: root.ox + k * root.sq;
+        y: root.oy + 8 * root.sq;
+        width: root.sq;
+        height: root.frame;
+        text: root.files[k];
+        color: #a9cbe0;
+        font-size: root.frame * 0.5;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    for k in 8: Text {
+        visible: !root.three-d;
+        x: root.ox - root.frame;
+        y: root.oy + k * root.sq;
+        width: root.frame;
+        height: root.sq;
+        text: root.ranks[k];
+        color: #a9cbe0;
+        font-size: root.frame * 0.5;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    for a in root.arrows: Path {
+        visible: !root.three-d;
+        x: root.ox;
+        y: root.oy;
+        width: root.sq * 8;
+        height: root.sq * 8;
+        viewbox-width: 8;
+        viewbox-height: 8;
+        commands: a.line;
+        stroke: a.color;
+        stroke-width: root.sq * (a.fat ? 0.13 : 0.075);
+        stroke-line-cap: round;
+    }
+    for a in root.arrows: Path {
+        visible: !root.three-d;
+        x: root.ox;
+        y: root.oy;
+        width: root.sq * 8;
+        height: root.sq * 8;
+        viewbox-width: 8;
+        viewbox-height: 8;
+        commands: a.head;
+        fill: a.color;
+    }
+    for a in root.arrows: Rectangle {
+        visible: a.label != "" && !root.three-d;
+        width: root.sq * 0.4;
+        height: root.sq * 0.4;
+        x: root.ox + a.lx * root.sq - self.width / 2;
+        y: root.oy + a.ly * root.sq - self.height / 2;
+        border-radius: self.width / 2;
+        background: a.color;
+        border-width: root.sq * 0.025;
+        border-color: #ffffffe6;
+        Text { text: a.label; color: #ffffff; font-weight: 700; font-size: root.sq * 0.22; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+    }
+    ta := TouchArea {
+        scroll-event(e) => {
+            if (root.three-d) { root.wheel3d(e.delta-y); return accept; }
+            return reject;
+        }
+        pointer-event(e) => {
+            if (root.three-d) {
+                root.ptr3d(e.kind == PointerEventKind.down ? 0 : (e.kind == PointerEventKind.up ? 1 : (e.kind == PointerEventKind.move ? 2 : 3)),
+                    e.button == PointerEventButton.left ? 0 : (e.button == PointerEventButton.right ? 1 : 2), self.mouse-x, self.mouse-y);
+            } else if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                root.pressed(floor((self.mouse-x - root.ox) / root.sq), floor((self.mouse-y - root.oy) / root.sq));
+            } else if (e.kind == PointerEventKind.up && e.button == PointerEventButton.left) {
+                root.released(floor((self.mouse-x - root.ox) / root.sq), floor((self.mouse-y - root.oy) / root.sq));
+            } else if (e.kind == PointerEventKind.down && e.button == PointerEventButton.back) {
+                root.nav-button(-1);
+            } else if (e.kind == PointerEventKind.down && e.button == PointerEventButton.forward) {
+                root.nav-button(1);
+            }
+        }
+    }
+    if ta.pressed && root.drag-piece > 0 && !root.three-d: Image {
+        source: Pieces.imgs[root.drag-piece - 1];
+        width: root.sq * 0.94;
+        height: root.sq * 0.94;
+        x: ta.mouse-x - self.width / 2;
+        y: ta.mouse-y - self.height / 2;
+    }
+}

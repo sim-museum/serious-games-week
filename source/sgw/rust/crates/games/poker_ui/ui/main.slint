@@ -1,0 +1,1870 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Slider, SpinBox, ComboBox } from "std-widgets.slint";
+import { ZoomHost, CommandPalette, PaletteRow } from "iq_ui.slint";
+import { InputHints } from "hints.slint";
+export { InputHints }
+import { PadRings, PadRing } from "pad.slint";
+import { PadHintLine } from "padhint.slint";
+import { HubDialog, HubBtn, HubSlider, HubBlock, HubCol } from "hub.slint";
+import { AboutDialog } from "about.slint";
+import { LobbyPanel, SetupData, SetupRowData, LobbyRow, LobbyData, LetterBoardData } from "lobby.slint";
+export { SetupData, SetupRowData }
+import { FileBrowser, FileBrowserData, FbRow, FbPlace } from "filebrowser.slint";
+import { RoomDialog, RoomRow } from "iq_lobby.slint";
+export { RoomRow }
+import { HelpView, HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow } from "help.slint";
+export { HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow }
+import { AidBadge, AidStripRow, AidDots, AidSeatDots, AidsLine } from "aid_badges.slint";
+export { AidBadge, AidStripRow }
+import { TomView, AltLabel, StatsPanel, SummaryBox, HistoryBox, PBtn, GridCell, TomOpp, StatRowV, MetricRow, Band, SumRow, EqSeg, SumStreet, CardV2, AdvLine, MoneyV, GapStep } from "aids.slint";
+
+export { HubBtn, HubSlider, HubBlock, HubCol, LobbyRow, LobbyData, LetterBoardData, FileBrowserData, FbRow, FbPlace }
+export { PadRing, AdvLine, PaletteRow, GridCell, TomOpp, StatRowV, MetricRow, Band, SumRow, EqSeg, SumStreet, CardV2, MoneyV, GapStep }
+
+export struct CardV { rank: string, suit: string, color: color, back: bool }
+export struct Seat {
+    visible: bool,
+    name: string,
+    stack: string,
+    frac: float,
+    hero: bool,
+    bet: string,
+    c0: CardV,
+    c1: CardV,
+    folded: bool,
+    turn: bool,
+    pos: string,
+    best: string,
+    best-dim: bool,
+    dots: string,
+    has-pc: bool,
+    pc: color,
+}
+export struct PlayerTag { text: string, has-colour: bool, colour: color }
+export struct Seg { text: string, color: color, bold: bool }
+export struct LogRow { cont: bool, segs: [Seg] }
+export struct MenuEntry { id: int, text: string, pre: string, mn: string, post: string, key: string, enabled: bool, checked: bool, separator: bool, y: length, h: length, down: int, up: int }
+export struct MenuDef { title: string, pre: string, mn: string, post: string, items: [MenuEntry], height: length, first: int, last: int }
+export struct PrefSeat { label: string, index: int }
+export struct Preset { label: string, value: int, key: string }
+
+component Btn inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <length> font-size: 16px;
+    in property <bool> bold: true;
+    in property <color> base: #555555;
+    in property <color> base-hover: #666666;
+    in property <color> border: #777777;
+    in property <length> radius: 5px;
+    in property <string> pre;
+    in property <string> mn;
+    in property <string> post;
+    in property <string> hint;
+    property <string> shown-hint: InputHints.key(root.hint);
+    callback clicked;
+    out property <bool> hover: ta.has-hover;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-description: root.hint != "" ? root.hint : root.mn != "" ? "Alt+" + root.mn.to-uppercase() : "";
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if (root.enabled) { root.clicked(); } }
+    background: !enabled ? #2a2a2a : (ta.has-hover ? base-hover : base);
+    border-color: !enabled ? #333333 : border;
+    border-width: 1px;
+    border-radius: radius;
+    Text {
+        visible: root.mn == "";
+        text: root.text;
+        color: root.enabled ? #ffffff : #666666;
+        font-size: root.font-size;
+        font-weight: root.bold ? 700 : 400;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        y: 0px;
+        width: parent.width;
+        height: root.shown-hint == "" ? parent.height : parent.height - 13px;
+    }
+    if root.shown-hint != "": Text {
+        x: 4px;
+        y: parent.height - 16px;
+        width: parent.width - 8px;
+        height: 15px;
+        text: root.shown-hint;
+        color: root.enabled ? #e8e8a0 : #5a5a5a;
+        font-size: 11px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    AltLabel {
+        visible: root.mn != "";
+        width: parent.width;
+        height: parent.height;
+        text: root.text;
+        pre: root.pre;
+        mn: root.mn;
+        post: root.post;
+        fg: root.enabled ? #ffffff : #666666;
+        font-size: root.font-size;
+        font-weight: root.bold ? 700 : 400;
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+}
+
+component TopBtn inherits Btn {
+    font-size: 15px;
+    bold: false;
+    base: #4a4a4a;
+    base-hover: #555555;
+    border: #2b2b2b;
+    radius: 3px;
+}
+
+component Corner inherits Rectangle {
+    in property <float> k: 1.0;
+    in property <CardV> c;
+    Text { x: (8px * root.k); y: (1px * root.k); text: root.c.rank; color: root.c.color; font-size: (24px * root.k); font-weight: 700; }
+    Text { x: (8px * root.k); y: (25px * root.k); text: root.c.suit; color: root.c.color; font-size: (21px * root.k); }
+}
+
+component HoleCard inherits Rectangle {
+    in property <float> k: 1.0;
+    in property <CardV> c;
+    width: (80px * root.k);
+    height: (112px * root.k);
+    if root.c.back: Rectangle {
+        x: (2px * root.k);
+        y: (2px * root.k);
+        width: (76px * root.k);
+        height: (108px * root.k);
+        border-radius: (5px * root.k);
+        border-width: (2px * root.k);
+        border-color: #141e3c;
+        background: @linear-gradient(125deg, #1e3c96 0%, #142864 50%, #1e3c96 100%);
+        for i in 10: Rectangle { x: (3px * root.k) + i * (8px * root.k); y: (8px * root.k); width: (1px * root.k); height: (92px * root.k); background: #3c64b4; }
+        for j in 12: Rectangle { x: (3px * root.k); y: (8px * root.k) + j * (8px * root.k); width: (70px * root.k); height: (1px * root.k); background: #3c64b4; }
+    }
+    if !root.c.back: Rectangle {
+        x: (2px * root.k);
+        y: (2px * root.k);
+        width: (76px * root.k);
+        height: (108px * root.k);
+        border-radius: (5px * root.k);
+        border-width: (1px * root.k);
+        border-color: #646464;
+        background: #ffffff;
+    }
+    if !root.c.back: Corner { width: (80px * root.k); height: (112px * root.k); k: root.k; c: root.c; }
+    if !root.c.back: Text {
+        x: (0px * root.k);
+        y: (30px * root.k);
+        width: (80px * root.k);
+        height: (50px * root.k);
+        text: root.c.suit;
+        color: root.c.color;
+        font-size: (43px * root.k);
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    if !root.c.back: Corner { width: (80px * root.k); height: (112px * root.k); k: root.k; c: root.c; transform-origin: { x: (40px * root.k), y: (56px * root.k) }; transform-scale-x: -1.0; transform-scale-y: -1.0; }
+}
+
+component TableCard inherits Rectangle {
+    in property <CardV> c;
+    width: 110px;
+    height: 154px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: #646464;
+    background: #ffffff;
+    Text { x: 5px; y: 2px; text: root.c.rank; color: root.c.color; font-size: 32px; font-weight: 700; }
+    Text { x: 5px; y: 36px; text: root.c.suit; color: root.c.color; font-size: 25px; }
+    Rectangle {
+        width: 110px;
+        height: 154px;
+        transform-origin: { x: 55px, y: 77px };
+        transform-rotation: 180deg;
+        Text { x: 5px; y: 2px; text: root.c.rank; color: root.c.color; font-size: 32px; font-weight: 700; }
+        Text { x: 5px; y: 36px; text: root.c.suit; color: root.c.color; font-size: 25px; }
+    }
+    Text {
+        x: 0px;
+        y: 46px;
+        width: 110px;
+        height: 77px;
+        text: root.c.suit;
+        color: root.c.color;
+        font-size: 59px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+component Panel inherits Rectangle {
+    in property <float> k: 1.0;
+    in property <Seat> s;
+    width: (240px * root.k);
+    height: (285px * root.k);
+    visible: s.visible;
+    property <length> b: s.turn && !s.folded ? (4px * root.k) : (3px * root.k);
+    property <color> edge: s.folded ? #555555 : (s.turn ? #ffd700 : #00cc66);
+    background: s.folded ? #444444 : (s.turn ? #2a4a2a : #2a3a2a);
+    border-width: b;
+    border-color: edge;
+    if root.s.has-pc: Rectangle { x: root.b; y: root.b; width: 6px * root.k; height: parent.height - 2 * root.b; background: root.s.pc; }
+    VerticalLayout {
+        padding-left: root.b + (10px * root.k);
+        padding-right: root.b + (10px * root.k);
+        padding-top: root.b + (8px * root.k);
+        padding-bottom: root.b + (8px * root.k);
+        spacing: (4px * root.k);
+        HorizontalLayout {
+            vertical-stretch: 1;
+            min-height: (32px * root.k);
+            spacing: (0px * root.k);
+            Rectangle {
+                width: (35px * root.k);
+                border-width: root.b;
+                border-color: root.edge;
+                background: root.s.pos == "BT" ? #f2f2f2 : (root.s.pos == "" ? transparent : #333333);
+                border-radius: root.s.pos == "BT" ? (14px * root.k) : (3px * root.k);
+                Text {
+                    text: root.s.pos == "BT" ? "D" : root.s.pos;
+                    width: parent.width;
+                    height: parent.height;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    font-weight: 700;
+                    font-size: root.s.pos == "UTG" ? (10px * root.k) : (16px * root.k);
+                    color: root.s.pos == "BT" ? #111111 : (root.s.pos == "SB" ? #66ccff : (root.s.pos == "BB" ? #ff6666 : (root.s.pos == "UTG" ? #ff9900 : #99ff99)));
+                }
+            }
+            Rectangle {
+                border-width: root.b;
+                border-color: root.edge;
+                Text {
+                    width: parent.width;
+                    height: parent.height;
+                    text: root.s.name;
+                    color: root.s.folded ? #888888 : #ffffff;
+                    font-weight: 700;
+                    font-size: root.s.name.character-count > 14 ? (15px * root.k) : (18.7px * root.k);
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+            }
+            Rectangle { width: (35px * root.k); }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            min-height: (34px * root.k);
+            border-width: (1px * root.k);
+            border-color: #555566;
+            border-radius: (3px * root.k);
+            background: #262b26;
+            clip: true;
+            Rectangle {
+                x: (0px * root.k);
+                y: (0px * root.k);
+                width: parent.width * root.s.frac;
+                background: @linear-gradient(180deg, root.s.hero ? #2a6cb8 : #5a6572, root.s.hero ? #1a528f : #3f4852);
+            }
+            Text {
+                width: parent.width;
+                height: parent.height;
+                text: root.s.stack;
+                color: #ffffff;
+                font-weight: 700;
+                font-size: (21.3px * root.k);
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+        Rectangle {
+            vertical-stretch: 0;
+            min-height: (112px * root.k);
+            max-height: (112px * root.k);
+            border-width: root.b;
+            border-color: root.edge;
+            HoleCard { x: (0px * root.k); y: (0px * root.k); k: root.k; c: root.s.c0; }
+            HoleCard { x: (86px * root.k); y: (0px * root.k); k: root.k; c: root.s.c1; }
+        }
+        if root.s.bet != "": Rectangle {
+            vertical-stretch: 0;
+            min-height: (30px * root.k);
+            max-height: (30px * root.k);
+            border-width: root.b;
+            border-color: root.edge;
+            Text {
+                width: parent.width;
+                height: parent.height;
+                text: root.s.bet;
+                color: #ffff00;
+                font-weight: 700;
+                font-size: (20px * root.k);
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+        if root.s.best != "": Rectangle {
+            vertical-stretch: 1;
+            min-height: (32px * root.k);
+            border-width: root.b;
+            border-color: root.edge;
+            if !root.s.best-dim: Text {
+                width: parent.width;
+                height: parent.height;
+                text: root.s.best;
+                color: #ffd966;
+                font-weight: 700;
+                font-size: (21.3px * root.k);
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                wrap: word-wrap;
+            }
+            if root.s.best-dim: HorizontalLayout {
+                alignment: center;
+                spacing: (8px * root.k);
+                Text { text: root.s.dots; color: #ffd966; font-size: (13px * root.k); vertical-alignment: center; }
+                Text { text: root.s.best; color: #ffd966; font-weight: 700; font-size: (19px * root.k); vertical-alignment: center; }
+            }
+        }
+    }
+}
+
+component Felt inherits Rectangle {
+    in property <[CardV]> board;
+    in property <string> pot-text;
+    in property <string> message;
+    Rectangle {
+        x: 20px;
+        y: 20px;
+        width: parent.width - 40px;
+        height: parent.height - 40px;
+        border-radius: 60px;
+        border-width: 4px;
+        border-color: #3c2814;
+        background: @radial-gradient(circle, #8c5a32 0%, #502819 100%);
+    }
+    Rectangle {
+        x: 40px;
+        y: 40px;
+        width: parent.width - 80px;
+        height: parent.height - 80px;
+        border-radius: 55px;
+        border-width: 2px;
+        border-color: #145014;
+        background: @radial-gradient(circle, #32a032 0%, #1e781e 100%);
+    }
+    Text {
+        y: min(60px, root.height / 2 - 77px - 50px);
+        width: parent.width;
+        height: 45px;
+        text: root.pot-text;
+        color: #ffd700;
+        font-size: 37.3px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    for c[i] in root.board: TableCard {
+        x: (root.width - (root.board.length * 110px + (root.board.length - 1) * 16px)) / 2 + i * 126px;
+        y: root.height / 2 - 77px;
+        c: c;
+    }
+    Text {
+        y: root.height - 95px;
+        width: parent.width;
+        height: 35px;
+        text: root.message;
+        color: #ffff64;
+        font-size: 26.7px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+component MenuHeader inherits Rectangle {
+    in property <MenuDef> def;
+    in property <int> idx;
+    in property <int> open-which: -1;
+    in property <int> open-seq: 0;
+    callback activated(int);
+    callback letter(string) -> bool;
+    callback heading(string) -> bool;
+    in property <int> count: 1;
+    callback go(int);
+    property <int> sel: -1;
+    changed open-seq => { if (root.open-which == root.idx) { root.sel = -1; pop.show(); } }
+    width: l1.preferred-width + l2.preferred-width + l3.preferred-width + 20px;
+    background: ta.has-hover ? #4a4a4a : transparent;
+    accessible-role: button;
+    accessible-label: root.def.title;
+    accessible-description: root.def.mn != "" ? "Alt+" + root.def.mn.to-uppercase() : "";
+    l1 := Text { x: 10px; text: root.def.pre; color: #ffffff; vertical-alignment: center; height: parent.height; font-size: 13px; }
+    l2 := Text { x: l1.x + l1.preferred-width; text: root.def.mn; color: #ffffff; vertical-alignment: center; height: parent.height; font-size: 13px; }
+    l3 := Text { x: l2.x + l2.preferred-width; text: root.def.post; color: #ffffff; vertical-alignment: center; height: parent.height; font-size: 13px; }
+    Rectangle { x: l2.x; y: parent.height / 2 + 8px; width: l2.preferred-width; height: 1px; background: #ffffff; }
+    ta := TouchArea { clicked => { pop.show(); } }
+    pop := PopupWindow {
+        x: 0px;
+        y: root.height;
+        width: 380px;
+        height: root.def.height;
+        FocusScope {
+            init => { self.focus(); }
+            key-pressed(e) => {
+                if (e.text == Key.Escape) { pop.close(); return accept; }
+                if (e.text == Key.LeftArrow) { pop.close(); root.go(-1); return accept; }
+                if (e.text == Key.RightArrow) { pop.close(); root.go(1); return accept; }
+                if (e.text == Key.DownArrow) { root.sel = root.sel < 0 ? root.def.first : root.def.items[root.sel].down; return accept; }
+                if (e.text == Key.UpArrow) { root.sel = root.sel < 0 ? root.def.last : root.def.items[root.sel].up; return accept; }
+                if (e.text == Key.Return && root.sel >= 0) { root.activated(root.def.items[root.sel].id); pop.close(); return accept; }
+                if (!e.modifiers.control && root.letter(e.text)) { pop.close(); return accept; }
+                if (e.modifiers.alt && !e.modifiers.control && root.heading(e.text)) { pop.close(); return accept; }
+                return reject;
+            }
+        }
+        Rectangle {
+            background: #2d2d2d;
+            border-color: #1a1a1a;
+            border-width: 1px;
+            for it[i] in root.def.items: Rectangle {
+                x: 4px;
+                y: 4px + it.y;
+                width: parent.width - 8px;
+                height: it.h;
+                background: it.separator ? #555555 : ((mt.has-hover || i == root.sel) && it.enabled ? #2a82da : transparent);
+                if !it.separator: HorizontalLayout {
+                    x: 24px;
+                    height: parent.height;
+                    spacing: 0px;
+                    alignment: start;
+                    Text { text: it.pre; color: !it.enabled ? #808080 : #ffffff; vertical-alignment: center; font-size: 14px; }
+                    Rectangle {
+                        width: m2.preferred-width;
+                        m2 := Text { x: 0px; text: it.mn; color: !it.enabled ? #808080 : #ffffff; vertical-alignment: center; height: parent.height; font-size: 14px; }
+                        Rectangle { x: 0px; y: parent.height / 2 + 9px; width: m2.preferred-width; height: 1px; background: !it.enabled ? #808080 : #ffffff; }
+                    }
+                    Text { text: it.post; color: !it.enabled ? #808080 : #ffffff; vertical-alignment: center; font-size: 14px; }
+                }
+                if !it.separator && it.checked: Text {
+                    x: 6px;
+                    text: "✓";
+                    color: #ffffff;
+                    vertical-alignment: center;
+                    height: parent.height;
+                }
+                if !it.separator: Text {
+                    x: parent.width - self.preferred-width - 10px;
+                    text: it.key;
+                    color: !it.enabled ? #808080 : #cccccc;
+                    vertical-alignment: center;
+                    height: parent.height;
+                    font-size: 14px;
+                }
+                mt := TouchArea {
+                    clicked => { if (it.enabled && !it.separator) { root.activated(it.id); pop.close(); } }
+                }
+            }
+        }
+    }
+}
+
+component SeatSlot inherits Rectangle {
+    in property <Seat> s;
+    in property <float> k: 1.0;
+    in property <[AidBadge]> badges;
+    width: 240px * k;
+    height: 285px * k;
+    Panel { x: 0px; y: 0px; s: root.s; k: root.k; }
+    if root.s.visible: Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: parent.height - self.height / 2;
+        width: dots.preferred-width + (dots.preferred-width > 0 ? 8px : 0px);
+        height: 16px * root.k;
+        border-radius: self.height / 2;
+        background: self.width > 0 ? #000000c0 : transparent;
+        dots := AidSeatDots { x: 4px; height: parent.height; badges: root.badges; only: root.s.name; size: 12px * root.k; }
+    }
+}
+
+component Check inherits Rectangle {
+    in property <string> text;
+    in property <string> pre;
+    in property <string> mn;
+    in property <string> post;
+    in property <bool> checked: false;
+    in property <bool> enabled: false;
+    callback toggled;
+    TouchArea { enabled: root.enabled; clicked => { root.toggled(); } }
+    Rectangle {
+        x: 0px;
+        y: (parent.height - 14px) / 2;
+        width: 14px;
+        height: 14px;
+        background: #1e1e1e;
+        border-width: 1px;
+        border-color: #101010;
+        border-radius: 2px;
+        if root.checked: Text { text: "✓"; color: #ffffff; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; }
+    }
+    accessible-role: checkbox;
+    accessible-label: root.text;
+    accessible-description: root.mn != "" ? "Alt+" + root.mn.to-uppercase() : "";
+    c1 := Text { x: 24px; height: parent.height; text: root.mn == "" ? root.text : root.pre; color: root.enabled ? #ffffff : #666666; font-size: 20px; vertical-alignment: center; }
+    c2 := Text { x: c1.x + c1.preferred-width; height: parent.height; text: root.mn; color: root.enabled ? #ffffff : #666666; font-size: 20px; vertical-alignment: center; }
+    c3 := Text { x: c2.x + c2.preferred-width; height: parent.height; text: root.post; color: root.enabled ? #ffffff : #666666; font-size: 20px; vertical-alignment: center; }
+    if root.mn != "": Rectangle { x: c2.x; y: parent.height / 2 + 13px; width: c2.preferred-width; height: 2px; background: root.enabled ? #ffffff : #666666; }
+}
+
+component Bands inherits Rectangle {
+    in property <length> m;
+    in property <length> act-y;
+    in property <length> bar-y;
+    in property <bool> stats-on;
+    in property <string> stat-title;
+    in property <[StatRowV]> stat-rows;
+    in property <float> summary-font: 1.0;
+    in property <bool> tom-view;
+    in property <[string]> act-keys;
+    in property <string> fold-text;
+    in property <string> check-text;
+    in property <string> call-text;
+    in property <string> raise-text;
+    in property <bool> fold-on;
+    in property <bool> check-on;
+    in property <bool> call-on;
+    in property <bool> raise-on;
+    in property <string> ev-fold;
+    in property <string> ev-check;
+    in property <string> ev-call;
+    in property <string> ev-raise;
+    in property <string> ev-note-fold;
+    in property <string> ev-note-check;
+    in property <string> ev-note-call;
+    in property <string> ev-note-raise;
+    in property <string> vote-note;
+    in property <bool> new-hand-on;
+    in property <[string]> new-alt;
+    callback new-hand();
+    in property <bool> spec-nav;
+    in property <bool> spec-prev-en;
+    in property <bool> spec-next-en;
+    in property <string> blinds-text;
+    in property <[LogRow]> log-rows;
+    in property <float> log-scroll;
+    in property <length> log-thumb-y;
+    in property <length> log-thumb-h;
+    in property <bool> log-following;
+    callback log-wheel(float);
+    callback fold();
+    callback check();
+    callback call();
+    callback raise();
+    callback spec-prev();
+    callback spec-next();
+    callback close-view();
+
+    if root.stats-on: StatsPanel {
+        x: m;
+        y: root.act-y + 55px + 6px;
+        width: root.width - 2 * m;
+        height: root.bar-y - 8px - (root.act-y + 55px + 6px);
+        title: root.stat-title;
+        rows: root.stat-rows;
+        k: root.summary-font;
+    }
+
+    fold-btn := Btn { visible: !root.spec-nav; hint: root.act-keys[0]; x: root.width / 2 - 269px; y: root.act-y; width: 130px; height: 55px; text: root.fold-text + (root.tom-view ? "\n" + root.ev-fold : ""); base: root.tom-view ? #6a3030 : #555555; base-hover: root.tom-view ? #7a4040 : #666666; enabled: root.fold-on; clicked => { root.fold(); } }
+    check-btn := Btn { visible: !root.spec-nav; hint: root.act-keys[1]; x: root.width / 2 - 133px; y: root.act-y; width: 130px; height: 55px; text: root.check-text + (root.tom-view ? "\n" + root.ev-check : ""); enabled: root.check-on; clicked => { root.check(); } }
+    call-btn := Btn { visible: !root.spec-nav; hint: root.act-keys[2]; x: root.width / 2 + 3px; y: root.act-y; width: 130px; height: 55px; text: root.call-text + (root.tom-view ? "\n" + root.ev-call : ""); base: root.tom-view ? #2e6a2e : #555555; base-hover: root.tom-view ? #3e7a3e : #666666; enabled: root.call-on; clicked => { root.call(); } }
+    raise-btn := Btn { visible: !root.spec-nav; hint: root.act-keys[3]; x: root.width / 2 + 139px; y: root.act-y; width: 130px; height: 55px; text: root.raise-text + (root.tom-view ? "\n" + root.ev-raise : ""); base: root.tom-view ? #30306a : #555555; base-hover: root.tom-view ? #40407a : #666666; enabled: root.raise-on; clicked => { root.raise(); } }
+
+    if root.tom-view && (fold-btn.hover || check-btn.hover || call-btn.hover || raise-btn.hover): Rectangle {
+        x: root.width / 2 - 360px;
+        y: root.act-y - 66px;
+        width: 720px;
+        height: 60px;
+        background: #101a2a;
+        border-width: 1px;
+        border-color: #4a6a9a;
+        border-radius: 4px;
+        Text {
+            x: 8px;
+            y: 4px;
+            width: parent.width - 16px;
+            height: parent.height - 8px;
+            text: fold-btn.hover ? root.ev-note-fold : check-btn.hover ? root.ev-note-check : call-btn.hover ? root.ev-note-call : root.ev-note-raise;
+            color: #ffffff;
+            font-size: 13px;
+            wrap: word-wrap;
+            vertical-alignment: center;
+        }
+    }
+
+    if root.vote-note != "": Rectangle {
+        x: (root.width - self.width) / 2;
+        y: root.act-y - 52px;
+        width: min(root.width - 2 * root.m, 900px);
+        height: 46px;
+        background: #4a3c08;
+        border-width: 2px;
+        border-color: #ffd34d;
+        border-radius: 6px;
+        Text { x: 12px; width: parent.width - 24px; height: parent.height; text: root.vote-note; color: #ffffff; font-size: 19px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
+    }
+
+    if root.spec-nav: Btn { x: root.width / 2 - 267px; y: root.act-y; width: 180px; height: 55px; text: "\u{25c0} Previous Street"; hint: "Left"; enabled: root.spec-prev-en; clicked => { root.spec-prev(); } }
+    if root.spec-nav: Btn { x: root.width / 2 - 75px; y: root.act-y; width: 180px; height: 55px; text: "Next Street \u{25b6}"; hint: "Right"; enabled: root.spec-next-en; clicked => { root.spec-next(); } }
+    if root.spec-nav: Btn { x: root.width / 2 + 117px; y: root.act-y; width: 150px; height: 55px; text: "Close View"; hint: "Esc"; base: #663333; base-hover: #884444; clicked => { root.close-view(); } }
+
+    Btn {
+        x: m;
+        y: root.bar-y;
+        width: 150px;
+        height: 70px;
+        text: "New Hand";
+        hint: "N";
+        pre: root.new-alt[0];
+        mn: root.new-alt[1];
+        post: root.new-alt[2];
+        font-size: 19px;
+        base: root.new-hand-on ? #2a6a2a : #3a3a3a;
+        base-hover: #3a8a3a;
+        enabled: root.new-hand-on;
+        clicked => { root.new-hand(); }
+    }
+    blinds := Rectangle {
+        x: m + 158px;
+        y: root.bar-y;
+        width: 420px;
+        height: 70px;
+        background: #222222;
+        border-width: 1px;
+        border-color: #444444;
+        border-radius: 4px;
+        Text {
+            x: 12px;
+            width: parent.width - 24px;
+            height: parent.height;
+            text: root.blinds-text;
+            color: #ffffff;
+            font-size: 19px;
+            font-weight: 700;
+            vertical-alignment: center;
+        }
+    }
+    handlog := Rectangle {
+        x: m + 586px;
+        y: root.bar-y;
+        width: root.width - 2 * m - 586px;
+        height: 70px;
+        background: #111111;
+        border-width: 1px;
+        border-color: #333333;
+        clip: true;
+        for row[i] in root.log-rows: HorizontalLayout {
+            x: 10px + (row.cont ? 24px : 0px);
+            y: 2px + i * 22px - root.log-scroll * 1px;
+            height: 22px;
+            spacing: 0px;
+            for seg in row.segs: Text {
+                text: seg.text;
+                color: seg.color;
+                font-family: "DejaVu Sans Mono";
+                font-size: 17px;
+                font-weight: seg.bold ? 700 : 400;
+                vertical-alignment: center;
+            }
+        }
+        if root.log-thumb-h > 0px: Rectangle {
+            x: parent.width - 7px;
+            y: root.log-thumb-y;
+            width: 5px;
+            height: root.log-thumb-h;
+            border-radius: 2px;
+            background: #606060;
+        }
+        if !root.log-following: Rectangle {
+            x: parent.width - self.width - 12px;
+            y: parent.height - self.height - 3px;
+            width: newer.preferred-width + 12px;
+            height: 20px;
+            background: #2a2a2a;
+            border-width: 1px;
+            border-color: #555555;
+            border-radius: 3px;
+            newer := Text { x: 6px; text: "\u{25bc} End: newest"; color: #cccccc; font-size: 13px; vertical-alignment: center; }
+        }
+        TouchArea {
+            scroll-event(e) => {
+                root.log-wheel(e.delta-y / 1px);
+                accept
+            }
+        }
+    }
+}
+
+component HelpKeys inherits FocusScope {
+    in property <bool> help-open;
+    callback key(string, bool, bool, bool, bool, bool, bool) -> bool;
+    focus-on-click: false;
+    capture-key-pressed(e) => {
+        if (root.help-open || e.text == Key.F1) {
+            if (root.key(e.text, e.modifiers.control, e.modifiers.alt, e.modifiers.shift, e.modifiers.meta, e.repeat, false)) {
+                return accept;
+            }
+        }
+        return reject;
+    }
+}
+
+export component MainWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    in property <[PadRing]> pad-rings;
+    in property <string> pad-hint;
+    out property <length> foot-h: hint.foot-h;
+    in property <string> window-title: "Poker";
+    in property <[PlayerTag]> player-tags;
+    title: root.window-title;
+    default-font-size: 16px;
+    background: #353535;
+    preferred-width: 1800px;
+    preferred-height: 1000px;
+    // Below 1200 x 850 the text shrinks with the window (textzoom.rs, POKER_FULL_LAYOUT).
+    min-width: 600px;
+    min-height: 425px;
+
+    in property <[Seat]> seats;
+    in property <[int]> place-seat: [0, 1, 2, 3, 4, 5];
+    in property <[AidBadge]> aid-badges;
+    in property <[AidStripRow]> aid-rows;
+    in property <[CardV]> board;
+    in property <string> pot-text;
+    in property <string> message;
+    in property <[MenuDef]> menus;
+    in property <string> blinds-text;
+    in property <[LogRow]> log-rows;
+    in property <float> log-scroll;
+    in property <length> log-thumb-y;
+    in property <length> log-thumb-h;
+    in property <bool> log-following: true;
+    out property <length> log-w: root.width - 2 * m - 586px;
+    callback log-wheel(float);
+    callback log-resized();
+    changed log-w => { root.log-resized(); }
+    in property <string> log-measure;
+    in property <bool> log-measure-bold;
+    out property <length> log-measure-w: log-measure-text.preferred-width;
+    in property <string> fold-text: "Fold";
+    in property <[string]> act-keys: ["", "", "", ""];
+    in property <string> check-text: "Check";
+    in property <string> call-text: "Call";
+    in property <string> raise-text: "Raise";
+    in property <bool> fold-on: false;
+    in property <bool> check-on: false;
+    in property <bool> call-on: false;
+    in property <bool> raise-on: false;
+    in property <bool> new-hand-on: true;
+    in property <string> vote-note;
+    in property <string> net-lost;
+    in property <bool> net-ended;
+    callback net-reconnect();
+    callback net-leave();
+    in property <bool> spec-nav: false;
+    in property <bool> spec-prev-en: false;
+    in property <bool> spec-next-en: false;
+
+    in property <[string]> top-alt: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""];
+    in property <[string]> tom-tab-alt: ["", "", "", "", "", ""];
+    in property <bool> god-on: false;
+    in property <bool> god-en: true;
+    in property <bool> tells-on: false;
+    in property <bool> tells-en: true;
+    in property <bool> tom-on: false;
+    in property <bool> tom-en: true;
+    in property <bool> tom-view: false;
+    in property <bool> stats-on: false;
+    in property <string> stat-title;
+    in property <[StatRowV]> stat-rows;
+    in property <bool> board2: false;
+    in property <[TomOpp]> tom-opps;
+    in property <string> hero-title;
+    in property <string> hero-sub;
+    in property <string> hero-made;
+    in property <string> outs-label;
+    in property <int> outs-kind;
+    in property <string> scare-label;
+    in property <string> pot-label;
+    in property <string> equity-label;
+    in property <int> equity-kind;
+    in property <string> potodds-label;
+    in property <string> implied-label;
+    in property <string> texture-label;
+    in property <string> advisor-summary;
+    in property <string> advisor-advice;
+    in property <[AdvLine]> advisor-summary-lines;
+    in property <[AdvLine]> advisor-advice-lines;
+    in property <string> advisor-book-key;
+    in property <string> hand-actions;
+    in property <bool> tom-text: true;
+    in property <bool> suit-text: true;
+    in property <bool> money-on: true;
+    in property <[MoneyV]> summary-money;
+    in property <styled-text> hero-made-st;
+    in property <styled-text> outs-st;
+    in property <styled-text> scare-st;
+    in property <styled-text> texture-st;
+    in property <styled-text> hand-actions-st;
+    in property <styled-text> commit-st;
+    in property <styled-text> analysis-st;
+    in property <styled-text> interpretation-st;
+    in property <int> range-mode: 1;
+    in property <[GridCell]> outs-cells;
+    in property <string> commit-text;
+    in property <string> dash-title;
+    in property <[MetricRow]> metrics;
+    in property <[CardV2]> hero-cards;
+    in property <[CardV2]> board-cards;
+    in property <string> ev-fold;
+    in property <string> ev-check;
+    in property <string> ev-call;
+    in property <string> ev-raise;
+    in property <string> ev-note-fold;
+    in property <string> ev-note-check;
+    in property <string> ev-note-call;
+    in property <string> ev-note-raise;
+    in property <bool> summary-en: false;
+    in property <bool> summary-open: false;
+    in-out property <bool> summary-stats: false;
+    in property <bool> history-open: false;
+    in property <string> history-name;
+    in property <string> history-totals;
+    in property <[GridCell]> history-cells;
+    in property <[SumStreet]> summary;
+    in property <string> summary-head;
+    in property <string> analysis-text;
+    in property <string> summary-reads;
+    in property <float> summary-font: 1.0;
+    in-out property <float> summary-scroll: 0.0;
+    out property <float> summary-max-scroll: summary-box.max-scroll;
+    callback summary-wheel(float);
+    out property <length> summary-view-h: summary-box.view-h;
+    out property <length> summary-line-h: summary-box.line-h;
+    in property <string> interpretation-text;
+    in property <string> assists-banner;
+    in property <bool> analysis-en: false;
+    in property <bool> prefs-open: false;
+    in property <int> prefs-sel: -1;
+    in property <bool> fb-open: false;
+    in property <FileBrowserData> fb-data;
+    callback fb-select(int);
+    callback fb-open-row(int);
+    callback fb-up();
+    callback fb-place(int);
+    callback fb-navigate(int);
+    callback fb-activate();
+    callback fb-choose();
+    callback fb-name-edited(string);
+    callback fb-cancel();
+    callback fb-confirm-yes();
+    callback fb-confirm-no();
+    in property <bool> hub-open: false;
+    in property <string> hub-title;
+    in property <string> hub-intro;
+    in property <string> hub-state;
+    in property <string> hub-score;
+    in property <string> hub-body;
+    in property <string> hub-result;
+    in property <bool> hub-mono: false;
+    in property <bool> hub-about: false;
+    in property <bool> hub-has-doc: false;
+    in property <[HubBlock]> hub-blocks;
+    in property <[HubCol]> hub-cols;
+    in property <[HubBtn]> hub-btns;
+    in property <[HubSlider]> hub-sliders;
+    in property <bool> hub-has-spin: false;
+    in property <string> hub-spin-label;
+    in-out property <int> hub-spin-value;
+    in property <int> hub-spin-min;
+    in property <int> hub-spin-max;
+    in property <string> hub-spin-btn;
+    in property <bool> hub-has-note: false;
+    in property <string> hub-note-label;
+    in-out property <string> hub-note-text;
+    in property <string> hub-note-btn;
+    in property <bool> hub-has-path: false;
+    in-out property <string> hub-path-text;
+    in property <string> hub-path-label: "File:";
+    callback hub-btn(int);
+    callback hub-slider(int, int);
+    callback hub-spin-changed(int);
+    callback hub-spin-pressed();
+    callback hub-note-pressed();
+    callback hub-close();
+    in property <bool> lobby-open: false;
+    in property <LobbyData> lobby;
+    in-out property <string> lobby-port;
+    in-out property <string> lobby-password;
+    in-out property <string> lobby-address;
+    in-out property <string> lobby-join-name;
+    in-out property <string> lobby-join-password;
+    callback lobby-mode(int);
+    callback lobby-who(int, int);
+    callback lobby-name(int, string);
+    in property <string> lobby-layout-text;
+    in property <string> lobby-mode-words;
+    in property <string> lobby-tell;
+    in property <SetupData> lobby-setup;
+    callback lobby-setup-act(string, int, int, string);
+    in property <bool> lobby-layout-focus;
+    callback lobby-layout(int);
+    in property <string> lobby-table-text;
+    in property <bool> lobby-table-focus;
+    callback lobby-table(int);
+    in property <[int]> lobby-pcolours;
+    in property <[int]> lobby-name-states;
+    in property <[int]> lobby-extra-name-states;
+    in property <[string]> lobby-name-typing;
+    in property <[string]> lobby-extra-name-typing;
+    in property <bool> lobby-join-name-need;
+    in property <string> lobby-ok-why;
+    in property <LetterBoardData> lobby-board;
+    callback lobby-board-pick(int);
+    in property <[int]> lobby-extra-pcolours;
+    in property <[int]> lobby-join-pcolours;
+    callback lobby-colour(int, int);
+    callback lobby-extra-colour(int, int);
+    callback lobby-join-colour(int);
+    callback lobby-extra-name(int, string);
+    in-out property <int> menu-open-which: -1;
+    in-out property <int> menu-open-seq: 0;
+    callback menu-letter(int, string) -> bool;
+    callback menu-heading(string) -> bool;
+    callback lobby-extra(int, int);
+    callback lobby-found(int);
+    callback lobby-fields();
+    callback lobby-ok();
+    callback lobby-cancel();
+    in property <bool> room-open: false;
+    in property <string> room-title;
+    in property <[RoomRow]> room-rows;
+    in property <string> room-settings;
+    in property <string> room-head;
+    in property <string> room-addresses;
+    in property <string> room-error;
+    in property <bool> room-host;
+    in property <string> room-status;
+    in property <string> room-start-text;
+    in property <bool> room-can-start;
+    in property <bool> room-pick;
+    in property <string> room-leave-text;
+    in property <bool> room-show-colour;
+    in property <bool> room-show-extra;
+    in property <bool> room-ask-password;
+    in property <string> room-password-why;
+    in property <string> room-task;
+    callback room-password-retry(string);
+    in property <string> room-add-text;
+    in property <bool> room-add-open;
+    in property <string> room-add-device;
+    in property <string> room-add-screen;
+    in property <string> room-add-name;
+    in property <string> room-add-note;
+    callback room-add-toggle();
+    callback room-add-step(int, int);
+    callback room-add-name-edited(string);
+    callback room-add-confirm();
+    in property <int> room-aids-rule;
+    callback room-aids-toggled(bool);
+    callback room-start();
+    callback room-leave();
+    callback room-seat(int);
+    callback lobby-key(string);
+    callback lobby-nav-key(string);
+    in property <string> net-status;
+    in property <bool> card-open: false;
+    in property <string> card-text;
+    in property <bool> who-open: false;
+    in property <string> who-text;
+    in property <int> hub-sel: -1;
+    callback tab-released();
+    in-out property <bool> prefs-visible: true;
+    in-out property <bool> prefs-legacy: false;
+    in-out property <bool> prefs-random: true;
+    in-out property <bool> prefs-auto-pdf: true;
+    in-out property <int> prefs-table: 6;
+    in property <bool> prefs-table-on: true;
+    in property <string> prefs-note;
+    in property <[PrefSeat]> prefs-seats;
+    in property <[string]> prefs-bot-options;
+    callback prefs-bot-picked(int, int);
+    callback toggle-god();
+    callback toggle-tells();
+    callback toggle-tom();
+    callback pick-board(int);
+    callback show-history(int);
+    callback close-history();
+    callback close-view();
+    callback pick-mode(int);
+    callback open-summary();
+    callback summary-text-size(int);
+    callback close-summary();
+    callback analyze-hand();
+    callback open-prefs();
+    callback prefs-save();
+    callback prefs-cancel();
+    in property <bool> raise-open: false;
+    in property <string> raise-info;
+    in property <int> raise-min: 1;
+    in property <int> raise-max: 2;
+    in-out property <int> raise-value: 1;
+    in property <string> raise-total;
+    in property <string> raise-above;
+    in property <[Preset]> bb-presets;
+    in property <[Preset]> pot-presets;
+    in property <string> raise-typed;
+    in property <bool> confirm-open: false;
+    in property <string> confirm-text;
+    in property <bool> over-open: false;
+    in property <bool> pdf-saved: false;
+    in property <bool> pass-open: false;
+    in property <string> pass-name;
+    callback reveal-cards();
+    in property <string> over-text;
+    in-out property <bool> zoomed: false;
+    in-out property <length> src-x: 0px;
+    in-out property <length> src-y: 0px;
+    in-out property <length> src-w: 0px;
+    in-out property <length> src-h: 0px;
+    in-out property <string> caption;
+    in-out property <int> tom-zoom-pane: 0;
+    property <length> tom-zoom-h: 0px;
+    property <int> tom-zoom-h-of: 0;
+    out property <length> zoom-full-h: host.full-h;
+    in-out property <bool> palette-open: false;
+    in-out property <[PaletteRow]> palette-rows;
+    in-out property <int> palette-selected: -1;
+    out property <bool> typing: palette-open || raise-open || confirm-open || over-open;
+
+    callback key(string, bool, bool, bool, bool, bool, bool) -> bool;
+    callback menu-activated(int);
+    callback fold();
+    callback spec-prev();
+    callback spec-next();
+    callback check();
+    callback call();
+    callback raise();
+    callback summary-new-hand();
+    callback new-hand();
+    callback raise-changed(int);
+    callback raise-ok();
+    callback raise-cancel();
+    callback confirm-ok();
+    callback confirm-cancel();
+    callback over-new-game();
+    callback over-close();
+    callback save-match-pdf();
+    callback open-pdf-folder();
+    callback palette-edited(string);
+    callback palette-navigate(int);
+    callback palette-activate(int);
+    callback palette-close();
+
+    init => { host.take-focus(); }
+    changed lobby-open => { if (!root.lobby-open) { host.take-focus(); } }
+    public function focus-host() { host.take-focus(); }
+    public function zoom-scroll(dx: float, dy: float) { host.scroll-pages(dx, dy); }
+    public function zoom-text(d: int) { host.change-text(d); }
+    public function hub-scroll(kind: int) { hub-box.scroll(kind); }
+    out property <length> hub-scroll-y: hub-box.doc-scroll-y;
+    out property <float> zoom-mag: host.mag;
+    out property <length> zoom-pan-y: host.pan-y;
+    out property <length> zoom-max-pan-y: host.max-pan-y;
+
+    property <length> menu-h: 23px;
+    property <length> m: 15px;
+    out property <length> hh: root.height - menu-h;
+    out property <length> game-y: 56px;
+    out property <length> bar-y: hh - 80px - root.foot-h;
+    out property <length> stats-h: root.stats-on ? 262px : 0px;
+    out property <length> act-y: bar-y - 14px - 55px - stats-h;
+    out property <length> col-h: act-y - 6px - game-y;
+    property <length> col-h0: bar-y - 14px - 55px - 6px - game-y;
+    out property <float> ps: clamp(col-h0 / 670px, 0.55, 1.0);
+    out property <length> cx: m + 246px * ps;
+    out property <length> cw: root.width - 2 * (m + 246px * ps);
+    out property <length> left-y: stats-on ? game-y : game-y + (col-h - 670px * ps) / 2;
+    out property <length> right-y: stats-on ? game-y : game-y + (col-h - 620px * ps) / 2;
+    out property <length> seat-step: (stats-on ? 280px : 335px) * ps;
+    out property <length> top-x: cx + (cw - 526px * ps) / 2;
+    out property <length> table-y: game-y + 291px * ps;
+    out property <length> table-h: stats-on ? col-h - 291px * ps + 90px : col-h - 291px * ps;
+    out property <length> right-x: root.width - m - 240px * ps;
+    out property <bool> wide-bar: root.width >= 1250px;
+    out property <length> menu-height: menu-h;
+    out property <length> btn-y: menu-h + act-y + 27px;
+    out property <length> fold-x: root.width / 2 - 204px;
+    out property <length> check-x: fold-x + 136px;
+    out property <length> call-x: fold-x + 272px;
+    out property <length> raise-x: fold-x + 408px;
+    out property <length> new-hand-x: m + 75px;
+    out property <length> new-hand-y: menu-h + bar-y + 35px;
+    out property <length> summary-btn-x: root.width - m - 70px;
+    out property <length> ok-x: root.width / 2 + 190px;
+    out property <length> ok-y: root.height / 2 + 212px;
+    out property <length> over-new-x: root.width / 2 - 100px;
+    out property <length> over-y: root.height / 2 + 54px;
+    out property <length> confirm-ok-x: root.width / 2 - 70px;
+    out property <length> confirm-y: root.height / 2 + 41px;
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.menu-h;
+        background: #353535;
+        Rectangle { y: parent.height - 1px; height: 1px; background: #232323; }
+        HorizontalLayout {
+            alignment: start;
+            padding-left: 2px;
+            for d[i] in root.menus: MenuHeader {
+                def: d;
+                idx: i;
+                count: root.menus.length;
+                go(dd) => { root.menu-open-which = mod(i + dd + root.menus.length, root.menus.length); root.menu-open-seq += 1; }
+                open-which: root.menu-open-which;
+                open-seq: root.menu-open-seq;
+                letter(t) => { return root.menu-letter(i, t); }
+                heading(t) => { return root.menu-heading(t); }
+                activated(id) => { root.menu-activated(id); }
+            }
+        }
+    }
+
+    out property <bool> tom-zoomed: root.tom-view && root.zoomed;
+    out property <length> host-h: !root.zoomed ? root.hh : root.tom-zoomed ? root.act-y - 6px : root.hh - root.foot-h;
+    out property <length> zoom-shown-x: host.shown-x;
+    out property <length> zoom-shown-y: root.menu-h + host.shown-y;
+    out property <length> zoom-shown-w: host.shown-w;
+    out property <length> zoom-shown-h: host.shown-h;
+    out property <length> zoom-caption-bottom: root.menu-h + host.band-h;
+    out property <length> zoom-view-h: host.view-h;
+    out property <float> zoom-scale: host.scale;
+
+    host := ZoomHost {
+        y: root.menu-h;
+        width: root.width;
+        height: root.host-h;
+        zoomed: root.zoomed;
+        src-x: root.src-x;
+        src-y: root.src-y;
+        src-w: root.src-w;
+        src-h: root.src-h;
+        src-full-h: root.tom-view && root.zoomed && root.tom-zoom-pane > 0 && root.tom-zoom-h-of == root.tom-zoom-pane ? root.tom-zoom-h : 0px;
+        pan-input: true;
+        scroll-hint: "arrows, wheel, drag or Page up / Page down = scroll";
+        caption: root.caption;
+        typing: root.typing;
+        backdrop: #353535;
+        key(t, c, a, s, mm, r, ty) => { return root.key(t, c, a, s, mm, r, ty); }
+        key-released(t) => { if (t == Key.Tab) { root.tab-released(); } }
+
+        Check { x: 15px; y: 10px; width: 150px; height: 40px; text: "God Mode"; pre: root.top-alt[0]; mn: root.top-alt[1]; post: root.top-alt[2]; checked: root.god-on; enabled: root.god-en; toggled => { root.toggle-god(); } }
+        Check { x: 165px; y: 10px; width: 150px; height: 40px; text: "Show Tells"; pre: root.top-alt[3]; mn: root.top-alt[4]; post: root.top-alt[5]; checked: root.tells-on; enabled: root.tells-en; toggled => { root.toggle-tells(); } }
+        Check { x: 315px; y: 10px; width: 200px; height: 40px; text: "Theory of Mind"; pre: root.top-alt[6]; mn: root.top-alt[7]; post: root.top-alt[8]; checked: root.tom-on; enabled: root.tom-en; toggled => { root.toggle-tom(); } }
+        if root.player-tags.length > 0: HorizontalLayout {
+            x: 525px;
+            y: 13px;
+            width: max(0px, (root.wide-bar ? root.width - 429px : root.width - 253px) - 525px);
+            height: 34px;
+            alignment: center;
+            spacing: 8px;
+            for t in root.player-tags: Rectangle {
+                width: min(tag-text.preferred-width + 26px, parent.width);
+                height: 34px;
+                border-radius: 6px;
+                background: #000000b0;
+                border-color: t.has-colour ? t.colour : transparent;
+                border-width: t.has-colour ? 2px : 0px;
+                if t.has-colour: Rectangle { x: 5px; y: 6px; width: 5px; height: parent.height - 12px; border-radius: 2px; background: t.colour; }
+                tag-text := Text { x: 16px; width: parent.width - 22px; height: parent.height; text: t.text; color: #ffffff; font-size: 18px; font-weight: 700; vertical-alignment: center; overflow: elide; }
+            }
+        }
+        TopBtn { x: root.width - m - 404px; y: 10px; width: 80px; height: 40px; text: "Help"; pre: root.top-alt[9]; mn: root.top-alt[10]; post: root.top-alt[11]; clicked => { root.menu-activated(130); } visible: root.wide-bar; }
+        TopBtn { x: root.width - m - 316px; y: 10px; width: 80px; height: 40px; text: "About"; pre: root.top-alt[12]; mn: root.top-alt[13]; post: root.top-alt[14]; clicked => { root.menu-activated(131); } visible: root.wide-bar; }
+        TopBtn { x: root.width - m - 228px; y: 10px; width: 80px; height: 40px; text: "Prefs"; pre: root.top-alt[15]; mn: root.top-alt[16]; post: root.top-alt[17]; clicked => { root.open-prefs(); } }
+        TopBtn { x: root.width - m - 140px; y: 10px; width: 140px; height: 40px; text: "Hand Summary"; pre: root.top-alt[18]; mn: root.top-alt[19]; post: root.top-alt[20]; enabled: root.summary-en; clicked => { root.open-summary(); } }
+
+        SeatSlot { x: m; y: root.left-y; s: root.seats[root.place-seat[4]]; k: root.ps; badges: root.aid-badges; visible: !root.tom-view && root.place-seat[4] >= 0; }
+        SeatSlot { x: m; y: root.left-y + root.seat-step; s: root.seats[root.place-seat[3]]; k: root.ps; badges: root.aid-badges; visible: !root.tom-view && root.place-seat[3] >= 0; }
+        SeatSlot { x: root.top-x; y: root.game-y; s: root.seats[root.place-seat[5]]; k: root.ps; badges: root.aid-badges; visible: !root.tom-view && root.place-seat[5] >= 0; }
+        SeatSlot { x: root.top-x + 286px * root.ps; y: root.game-y; s: root.seats[root.place-seat[0]]; k: root.ps; badges: root.aid-badges; visible: !root.tom-view && root.place-seat[0] >= 0; }
+        SeatSlot { x: root.right-x; y: root.right-y; s: root.seats[root.place-seat[1]]; k: root.ps; badges: root.aid-badges; visible: !root.tom-view && root.place-seat[1] >= 0; }
+        SeatSlot { x: root.right-x; y: root.right-y + root.seat-step; s: root.seats[root.place-seat[2]]; k: root.ps; badges: root.aid-badges; visible: !root.tom-view && root.place-seat[2] >= 0; }
+
+        Felt {
+            x: root.cx;
+            y: root.table-y;
+            width: root.cw;
+            height: root.table-h;
+            board: root.board;
+            pot-text: root.pot-text;
+            message: root.message;
+            visible: !root.tom-view;
+        }
+        if root.net-lost != "": Rectangle {
+            width: min(root.cw - 40px, 900px);
+            height: 96px;
+            x: root.cx + (root.cw - self.width) / 2;
+            y: root.table-y + 70px;
+            background: #5a1010;
+            border-width: 2px;
+            border-color: #ff8080;
+            border-radius: 8px;
+            Text { x: 14px; y: 6px; width: parent.width - 28px; height: 42px; text: root.net-lost; color: #ffffff; font-size: 19px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap; }
+            if !root.net-ended: Rectangle {
+                x: parent.width / 2 - 200px; y: 52px; width: 190px; height: 36px; border-radius: 5px; background: rc.has-hover ? #2e7d32 : #1b5e20;
+                Text { text: "Reconnect now"; color: #ffffff; font-size: 16px; font-weight: 700; }
+                rc := TouchArea { clicked => { root.net-reconnect(); } }
+            }
+            Rectangle {
+                x: root.net-ended ? (parent.width - 190px) / 2 : parent.width / 2 + 10px; y: 52px; width: 190px; height: 36px; border-radius: 5px; background: lv.has-hover ? #616161 : #424242;
+                Text { text: "Leave"; color: #ffffff; font-size: 16px; font-weight: 700; }
+                lv := TouchArea { clicked => { root.net-leave(); } }
+            }
+        }
+        if root.aid-rows.length > 0: AidsLine {
+            width: min(root.cw - 80px, 760px);
+            x: root.cx + (root.cw - self.width) / 2;
+            y: root.table-y + 24px;
+            rows: root.aid-rows;
+            font-size: max(14px, 16px * root.ps);
+        }
+
+        if root.tom-view: TomView {
+            x: 8px;
+            y: root.game-y - 6px;
+            width: root.width - 16px;
+            height: root.act-y - 6px - (root.game-y - 6px);
+            opps: root.tom-opps;
+            board2: root.board2;
+            zoom-pane: root.zoomed ? root.tom-zoom-pane : 0;
+            zoom-h <=> root.tom-zoom-h;
+            zoom-h-of <=> root.tom-zoom-h-of;
+            tab-alt: root.tom-tab-alt;
+            hero-title: root.hero-title;
+            hero-sub: root.hero-sub;
+            hero-made: root.hero-made;
+            outs-label: root.outs-label;
+            outs-kind: root.outs-kind;
+            scare-label: root.scare-label;
+            pot-label: root.pot-label;
+            equity-label: root.equity-label;
+            equity-kind: root.equity-kind;
+            potodds-label: root.potodds-label;
+            implied-label: root.implied-label;
+            texture-label: root.texture-label;
+            advisor-summary: root.advisor-summary;
+            advisor-advice: root.advisor-advice;
+            advisor-summary-lines: root.advisor-summary-lines;
+            advisor-advice-lines: root.advisor-advice-lines;
+            book-key: root.advisor-book-key;
+            hand-actions: root.hand-actions;
+            tom-text: root.tom-text;
+            suit-text: root.suit-text;
+            hero-made-st: root.hero-made-st;
+            outs-st: root.outs-st;
+            scare-st: root.scare-st;
+            texture-st: root.texture-st;
+            hand-actions-st: root.hand-actions-st;
+            commit-st: root.commit-st;
+            range-mode: root.range-mode;
+            outs-cells: root.outs-cells;
+            commit-text: root.commit-text;
+            dash-title: root.dash-title;
+            metrics: root.metrics;
+            hero-cards: root.hero-cards;
+            board-cards: root.board-cards;
+            pick-board(k) => { root.pick-board(k); }
+            show-history(k) => { root.show-history(k); }
+            pick-mode(k) => { root.pick-mode(k); }
+        }
+
+        if !root.tom-zoomed: Bands {
+            x: 0px;
+            y: 0px;
+            width: root.width;
+            height: root.hh;
+            m: root.m;
+            act-y: root.act-y;
+            bar-y: root.bar-y;
+            stats-on: root.stats-on;
+            stat-title: root.stat-title;
+            stat-rows: root.stat-rows;
+            summary-font: root.summary-font;
+            tom-view: root.tom-view;
+            act-keys: root.act-keys;
+            fold-text: root.fold-text;
+            check-text: root.check-text;
+            call-text: root.call-text;
+            raise-text: root.raise-text;
+            fold-on: root.fold-on;
+            check-on: root.check-on;
+            call-on: root.call-on;
+            raise-on: root.raise-on;
+            ev-fold: root.ev-fold;
+            ev-check: root.ev-check;
+            ev-call: root.ev-call;
+            ev-raise: root.ev-raise;
+            ev-note-fold: root.ev-note-fold;
+            ev-note-check: root.ev-note-check;
+            ev-note-call: root.ev-note-call;
+            ev-note-raise: root.ev-note-raise;
+            spec-nav: root.spec-nav;
+            vote-note: root.vote-note;
+            new-hand-on: root.new-hand-on;
+            new-alt: [root.top-alt[21], root.top-alt[22], root.top-alt[23]];
+            spec-prev-en: root.spec-prev-en;
+            spec-next-en: root.spec-next-en;
+            blinds-text: root.blinds-text;
+            log-rows: root.log-rows;
+            log-scroll: root.log-scroll;
+            log-thumb-y: root.log-thumb-y;
+            log-thumb-h: root.log-thumb-h;
+            log-following: root.log-following;
+            log-wheel(d) => { root.log-wheel(d); }
+            fold => { root.fold(); }
+            check => { root.check(); }
+            call => { root.call(); }
+            raise => { root.raise(); }
+            spec-prev => { root.spec-prev(); }
+            spec-next => { root.spec-next(); }
+            close-view => { root.close-view(); }
+            new-hand => { root.new-hand(); }
+        }
+
+        if root.zoomed: PadRings { width: parent.width; height: parent.height; rings: root.pad-rings; }
+    }
+
+    if root.tom-zoomed: Bands {
+        x: 0px;
+        y: root.menu-h;
+        width: root.width;
+        height: root.hh;
+        m: root.m;
+        act-y: root.act-y;
+        bar-y: root.bar-y;
+        stats-on: root.stats-on;
+        stat-title: root.stat-title;
+        stat-rows: root.stat-rows;
+            summary-font: root.summary-font;
+        tom-view: root.tom-view;
+        act-keys: root.act-keys;
+        fold-text: root.fold-text;
+        check-text: root.check-text;
+        call-text: root.call-text;
+        raise-text: root.raise-text;
+        fold-on: root.fold-on;
+        check-on: root.check-on;
+        call-on: root.call-on;
+        raise-on: root.raise-on;
+        ev-fold: root.ev-fold;
+        ev-check: root.ev-check;
+        ev-call: root.ev-call;
+        ev-raise: root.ev-raise;
+        ev-note-fold: root.ev-note-fold;
+        ev-note-check: root.ev-note-check;
+        ev-note-call: root.ev-note-call;
+        ev-note-raise: root.ev-note-raise;
+        spec-nav: root.spec-nav;
+            vote-note: root.vote-note;
+            new-hand-on: root.new-hand-on;
+            new-alt: [root.top-alt[21], root.top-alt[22], root.top-alt[23]];
+        spec-prev-en: root.spec-prev-en;
+        spec-next-en: root.spec-next-en;
+        blinds-text: root.blinds-text;
+        log-rows: root.log-rows;
+        log-scroll: root.log-scroll;
+        log-thumb-y: root.log-thumb-y;
+        log-thumb-h: root.log-thumb-h;
+        log-following: root.log-following;
+        log-wheel(d) => { root.log-wheel(d); }
+        fold => { root.fold(); }
+        check => { root.check(); }
+        call => { root.call(); }
+        raise => { root.raise(); }
+        spec-prev => { root.spec-prev(); }
+        spec-next => { root.spec-next(); }
+        close-view => { root.close-view(); }
+        new-hand => { root.new-hand(); }
+    }
+
+    if root.raise-open: raise-box := Rectangle {
+        width: root.width;
+        height: root.height;
+        background: #00000070;
+        TouchArea { }
+        Rectangle {
+            width: 840px;
+            height: 520px;
+            x: (root.width - self.width) / 2;
+            y: (root.height - self.height) / 2;
+            background: #353535;
+            border-width: 1px;
+            border-color: #1a1a1a;
+            Text { x: 20px; y: 16px; width: parent.width - 40px; height: 34px; text: root.raise-info; font-size: 22px; horizontal-alignment: center; color: #ffffff; }
+            Text { x: 20px; y: 60px; height: 30px; text: "Raise amount (above the call):"; font-size: 22px; color: #bbbbbb; }
+            Text { x: 400px; y: 60px; width: parent.width - 420px; height: 30px; text: root.raise-typed; font-size: 18px; font-weight: 700; color: #ffcc88; horizontal-alignment: right; vertical-alignment: center; overflow: elide; }
+            Slider {
+                x: 20px;
+                y: 100px;
+                width: parent.width - 40px;
+                height: 36px;
+                minimum: root.raise-min;
+                maximum: root.raise-max;
+                value: root.raise-value;
+                changed(v) => { if (round(v) != root.raise-value) { root.raise-changed(round(v)); } }
+            }
+            SpinBox {
+                x: 20px;
+                y: 146px;
+                width: parent.width - 40px;
+                height: 44px;
+                minimum: root.raise-min;
+                maximum: root.raise-max;
+                value: root.raise-value;
+                edited(v) => { root.raise-changed(v); }
+            }
+            Text { x: 20px; y: 204px; width: parent.width - 40px; height: 36px; text: root.raise-total; font-size: 29px; font-weight: 700; color: #ffff00; horizontal-alignment: center; }
+            Text { x: 20px; y: 244px; width: parent.width - 40px; height: 30px; text: root.raise-above; font-size: 24px; font-weight: 700; color: #ffcc88; horizontal-alignment: center; }
+            Text { x: 20px; y: 292px; height: 44px; text: "Raise = N × BB:"; font-size: 22px; color: #ffffff; vertical-alignment: center; }
+            for p[i] in root.bb-presets: Btn {
+                x: 250px + i * 76px;
+                y: 292px;
+                width: 70px;
+                height: 44px;
+                text: p.label;
+                hint: p.key;
+                clicked => { root.raise-changed(p.value); }
+            }
+            Text { x: 20px; y: 346px; height: 44px; text: "Raise = pot fraction:"; font-size: 22px; color: #ffffff; vertical-alignment: center; }
+            for p[i] in root.pot-presets: Btn {
+                x: 250px + i * 76px;
+                y: 346px;
+                width: 70px;
+                height: 44px;
+                text: p.label;
+                hint: p.key;
+                clicked => { root.raise-changed(p.value); }
+            }
+            Text { x: 20px; y: 400px; width: parent.width - 40px; height: 40px; text: "Type an amount · Up / Down one big blind · Page Up / Page Down five · Home or M the least · End or A all in"; font-size: 15px; color: #bbbbbb; wrap: word-wrap; }
+            Btn { x: parent.width - 2 * 130px - 30px; y: parent.height - 70px; width: 120px; height: 50px; text: "OK"; hint: "Enter"; clicked => { root.raise-ok(); } }
+            Btn { x: parent.width - 130px - 20px; y: parent.height - 70px; width: 120px; height: 50px; text: "Cancel"; hint: "Esc"; clicked => { root.raise-cancel(); } }
+        }
+    }
+
+    if root.confirm-open: confirm-box := Rectangle {
+        width: root.width;
+        height: root.height;
+        background: #00000070;
+        TouchArea { }
+        Rectangle {
+            width: 560px;
+            height: 170px;
+            x: (root.width - self.width) / 2;
+            y: (root.height - self.height) / 2;
+            background: #353535;
+            border-width: 1px;
+            border-color: #1a1a1a;
+            Text { x: 20px; y: 18px; width: parent.width - 40px; height: 80px; text: root.confirm-text; font-size: 22px; wrap: word-wrap; color: #ffffff; }
+            Btn { x: parent.width / 2 - 130px; y: parent.height - 66px; width: 120px; height: 44px; text: "OK"; hint: "Enter"; clicked => { root.confirm-ok(); } }
+            Btn { x: parent.width / 2 + 10px; y: parent.height - 66px; width: 120px; height: 44px; text: "Cancel"; hint: "Esc"; clicked => { root.confirm-cancel(); } }
+        }
+    }
+
+    if root.over-open: over-box := Rectangle {
+        width: root.width;
+        height: root.height;
+        background: #00000070;
+        TouchArea { }
+        Rectangle {
+            width: 640px;
+            height: 200px;
+            x: (root.width - self.width) / 2;
+            y: (root.height - self.height) / 2;
+            background: #ececec;
+            border-width: 1px;
+            border-color: #1a1a1a;
+            Text { x: 20px; y: 18px; width: parent.width - 40px; height: 100px; text: root.over-text; font-size: 24px; font-weight: 700; wrap: word-wrap; color: #000000; }
+            Btn { x: parent.width / 2 - 190px; y: parent.height - 70px; width: 180px; height: 48px; text: "New game"; hint: "Enter"; clicked => { root.over-new-game(); } }
+            Btn { x: parent.width / 2 + 10px; y: parent.height - 70px; width: 180px; height: 48px; text: "Close"; hint: "Esc"; clicked => { root.over-close(); } }
+        }
+    }
+
+    if root.history-open: history-box := HistoryBox {
+        width: root.width;
+        height: root.height;
+        name: root.history-name;
+        totals: root.history-totals;
+        cells: root.history-cells;
+        foot: root.foot-h;
+        close => { root.close-history(); }
+    }
+
+    summary-box := SummaryBox {
+        visible: root.summary-open;
+        width: root.width;
+        height: root.height;
+        streets: root.summary;
+        head: root.summary-head;
+        analysis: root.analysis-text;
+        fscale: root.summary-font;
+        reads: root.summary-reads;
+        scroll-to <=> root.summary-scroll;
+        interpretation: root.interpretation-text;
+        suit-text: root.suit-text;
+        analysis-st: root.analysis-st;
+        interpretation-st: root.interpretation-st;
+        money: root.summary-money;
+        money-on: root.money-on;
+        banner: root.assists-banner;
+        analysis-en: root.analysis-en;
+        vote-note: root.vote-note;
+        new-hand-on: root.new-hand-on;
+        new-alt: [root.top-alt[21], root.top-alt[22], root.top-alt[23]];
+        new-hand => { root.summary-new-hand(); }
+        stats-view <=> root.summary-stats;
+        foot: root.foot-h;
+        analyze => { root.analyze-hand(); }
+        pdf-saved: root.pdf-saved;
+        save-pdf => { root.save-match-pdf(); }
+        open-folder => { root.open-pdf-folder(); }
+        text-size(d) => { root.summary-text-size(d); }
+        wheel(d) => { root.summary-wheel(d); }
+        close => { root.close-summary(); }
+    }
+
+    if root.prefs-open: Rectangle {
+        width: root.width;
+        height: root.height;
+        background: #00000070;
+        TouchArea { }
+        prefs-box := Rectangle {
+            width: 600px;
+            height: min(640px, root.height - root.foot-h - 16px);
+            x: (root.width - self.width) / 2;
+            y: (root.height - root.foot-h - self.height) / 2;
+            background: #353535;
+            border-width: 1px;
+            border-color: #1a1a1a;
+            property <length> sel-y: root.prefs-sel == 0 ? 84px : root.prefs-sel == 1 ? 214px : root.prefs-sel == 2 ? 556px : root.prefs-sel == 3 + root.prefs-seats.length ? 596px : root.prefs-sel == 4 + root.prefs-seats.length ? 282px : 348px + (root.prefs-sel - 3) * 40px;
+            Flickable {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.height - 66px;
+                content-height: 660px;
+                content-y: -min(max(0px, parent.sel-y + 60px - self.height), max(0px, 660px - self.height));
+                Text { x: 20px; y: 16px; height: 30px; text: "Poker preferences"; font-size: 22px; font-weight: 700; color: #00aaff; }
+                Text { x: 20px; y: 60px; height: 22px; text: "Equity"; font-size: 14px; color: #aaaaaa; }
+                Rectangle {
+                    x: 20px; y: 84px; width: parent.width - 40px; height: 30px;
+                    border-width: root.prefs-sel == 0 ? 2px : 0px; border-color: #ffd966;
+                    Rectangle { x: 0px; y: 8px; width: 14px; height: 14px; background: #1e1e1e; border-width: 1px; border-color: #101010; if root.prefs-visible: Text { text: "✓"; color: #ffffff; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; } }
+                    Text { x: 26px; text: "Use only publicly revealed cards for your equity"; font-size: 16px; color: #dddddd; vertical-alignment: center; }
+                    TouchArea { clicked => { root.prefs-visible = !root.prefs-visible; } }
+                }
+                Text { x: 46px; y: 118px; width: parent.width - 70px; height: 70px; text: "When enabled, Theory of Mind equity calculations for Hero only use publicly revealed information (more realistic). When disabled, calculations use all hole card information available in the game (useful for learning)."; font-size: 12px; color: #888888; wrap: word-wrap; }
+                Text { x: 20px; y: 190px; height: 22px; text: "Display"; font-size: 14px; color: #aaaaaa; }
+                Rectangle {
+                    x: 20px; y: 214px; width: parent.width - 40px; height: 30px;
+                    border-width: root.prefs-sel == 1 ? 2px : 0px; border-color: #ffd966;
+                    Rectangle { x: 0px; y: 8px; width: 14px; height: 14px; background: #1e1e1e; border-width: 1px; border-color: #101010; if root.prefs-legacy: Text { text: "✓"; color: #ffffff; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; } }
+                    Text { x: 26px; text: "Legacy colors (red diamonds, black clubs)"; font-size: 16px; color: #dddddd; vertical-alignment: center; }
+                    TouchArea { clicked => { root.prefs-legacy = !root.prefs-legacy; } }
+                }
+                Text { x: 20px; y: 258px; height: 22px; text: "AI Opponents"; font-size: 14px; color: #aaaaaa; }
+                Rectangle {
+                    x: 20px; y: 282px; width: parent.width - 40px; height: 34px;
+                    border-width: root.prefs-sel == 4 + root.prefs-seats.length ? 2px : 0px; border-color: #ffd966;
+                    Text { x: 0px; width: 160px; text: "Seats at the table:"; font-size: 14px; color: root.prefs-table-on ? #dddddd : #777777; vertical-alignment: center; }
+                    Rectangle { x: 160px; y: 2px; width: 40px; height: 30px; border-radius: 4px; background: #555555;
+                        Text { text: "\u{25c0}"; color: root.prefs-table-on && root.prefs-table > 2 ? #ffffff : #777777; font-size: 14px; horizontal-alignment: center; vertical-alignment: center; }
+                        TouchArea { enabled: root.prefs-table-on; clicked => { root.prefs-table = max(2, root.prefs-table - 1); } } }
+                    Text { x: 204px; width: 30px; text: root.prefs-table; font-size: 18px; font-weight: 700; color: root.prefs-table-on ? #ffffff : #777777; horizontal-alignment: center; vertical-alignment: center; }
+                    Rectangle { x: 238px; y: 2px; width: 40px; height: 30px; border-radius: 4px; background: #555555;
+                        Text { text: "\u{25b6}"; color: root.prefs-table-on && root.prefs-table < 6 ? #ffffff : #777777; font-size: 14px; horizontal-alignment: center; vertical-alignment: center; }
+                        TouchArea { enabled: root.prefs-table-on; clicked => { root.prefs-table = min(6, root.prefs-table + 1); } } }
+                    Text { x: 290px; width: parent.width - 290px; text: !root.prefs-table-on ? "set by the host's lobby at a network table" : root.prefs-table == 2 ? "you and 1 computer player (heads-up)" : "you and " + (root.prefs-table - 1) + " computer players"; font-size: 13px; color: #aaaaaa; vertical-alignment: center; overflow: elide; }
+                }
+                Text { x: 20px; y: 322px; height: 22px; text: "Select AI bot type for each opponent seat:"; font-size: 14px; color: #dddddd; }
+                for seat[i] in root.prefs-seats: Rectangle {
+                    x: 20px; y: 348px + i * 40px; width: parent.width - 40px; height: 36px;
+                    border-width: root.prefs-sel == 3 + i ? 2px : 0px; border-color: #ffd966;
+                    Text { x: 0px; width: 220px; text: i + 2 > root.prefs-table ? seat.label + " (not at the table)" : seat.label; font-size: 13px; color: i + 2 > root.prefs-table ? #777777 : #bbbbbb; vertical-alignment: center; overflow: elide; }
+                    ComboBox {
+                        x: 230px; width: 300px; height: 32px;
+                        model: root.prefs-bot-options;
+                        current-index: seat.index;
+                        selected(v) => { root.prefs-bot-picked(i, self.current-index); }
+                    }
+                }
+                Rectangle {
+                    x: 20px; y: 556px; width: parent.width - 40px; height: 30px;
+                    border-width: root.prefs-sel == 2 ? 2px : 0px; border-color: #ffd966;
+                    Rectangle { x: 0px; y: 8px; width: 14px; height: 14px; background: #1e1e1e; border-width: 1px; border-color: #101010; if root.prefs-random: Text { text: "✓"; color: #ffffff; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; } }
+                    Text { x: 26px; text: "Randomize bots from combined pool after winning a game"; font-size: 16px; color: #dddddd; vertical-alignment: center; }
+                    TouchArea { clicked => { root.prefs-random = !root.prefs-random; } }
+                }
+                Rectangle {
+                    x: 20px; y: 596px; width: parent.width - 40px; height: 30px;
+                    border-width: root.prefs-sel == 3 + root.prefs-seats.length ? 2px : 0px; border-color: #ffd966;
+                    Rectangle { x: 0px; y: 8px; width: 14px; height: 14px; background: #1e1e1e; border-width: 1px; border-color: #101010; if root.prefs-auto-pdf: Text { text: "✓"; color: #ffffff; font-size: 12px; horizontal-alignment: center; vertical-alignment: center; } }
+                    Text { x: 26px; text: "Save the match PDF automatically"; font-size: 16px; color: #dddddd; vertical-alignment: center; }
+                    TouchArea { clicked => { root.prefs-auto-pdf = !root.prefs-auto-pdf; } }
+                }
+                Text { x: 46px; y: 628px; width: parent.width - 70px; height: 24px; text: root.prefs-note; font-size: 12px; color: #a86; }
+            }
+            PBtn { x: parent.width - 2 * 120px - 30px; y: parent.height - 58px; width: 110px; height: 46px; text: "Cancel"; hint: "Esc"; clicked => { root.prefs-cancel(); } }
+            PBtn { x: parent.width - 120px - 20px; y: parent.height - 58px; width: 110px; height: 46px; text: "Save"; hint: "Enter"; base: #336633; clicked => { root.prefs-save(); } }
+        }
+    }
+
+    HelpKeys {
+      width: root.width;
+      height: root.height;
+      help-open: root.card-open;
+      key(t, c, a, sh, mm, r, ty) => { return root.key(t, c, a, sh, mm, r, ty); }
+      hub-box := HubDialog {
+          width: root.width;
+          height: root.height;
+          open: root.hub-open && !root.hub-about;
+          foot: root.foot-h;
+          title: root.hub-title;
+          intro: root.hub-intro;
+          state: root.hub-state;
+          score: root.hub-score;
+          body: root.hub-body;
+          result: root.hub-result;
+          mono: root.hub-mono;
+          has-doc: root.hub-has-doc;
+          blocks: root.hub-blocks;
+          cols: root.hub-cols;
+          btns: root.hub-btns;
+          sel: root.hub-sel;
+          sliders: root.hub-sliders;
+          has-spin: root.hub-has-spin;
+          spin-label: root.hub-spin-label;
+          spin-value <=> root.hub-spin-value;
+          spin-min: root.hub-spin-min;
+          spin-max: root.hub-spin-max;
+          spin-btn: root.hub-spin-btn;
+          has-note: root.hub-has-note;
+          note-label: root.hub-note-label;
+          note-text <=> root.hub-note-text;
+          note-btn: root.hub-note-btn;
+          has-path: root.hub-has-path;
+          path-text <=> root.hub-path-text;
+          path-label: root.hub-path-label;
+          btn(i) => { root.hub-btn(i); }
+          slider(i, v) => { root.hub-slider(i, v); }
+          spin-changed(v) => { root.hub-spin-changed(v); }
+          spin-pressed() => { root.hub-spin-pressed(); }
+          note-pressed() => { root.hub-note-pressed(); }
+          close() => { root.hub-close(); }
+      }
+    }
+
+    if root.hub-open && root.hub-about: HelpKeys {
+      width: root.width;
+      height: root.height;
+      help-open: root.card-open;
+      key(t, c, a, sh, mm, r, ty) => { return root.key(t, c, a, sh, mm, r, ty); }
+      AboutDialog {
+          width: root.width;
+          height: root.height;
+          title: "Poker";
+          text: root.hub-body;
+          foot: root.foot-h;
+          close => { root.hub-close(); }
+      }
+    }
+
+    if root.fb-open: HelpKeys {
+      width: root.width;
+      height: root.height;
+      help-open: root.card-open;
+      key(t, c, a, sh, mm, r, ty) => { return root.key(t, c, a, sh, mm, r, ty); }
+      FileBrowser {
+          width: root.width;
+          height: root.height;
+          foot: root.foot-h;
+          d: root.fb-data;
+          select(i) => { root.fb-select(i); }
+          open(i) => { root.fb-open-row(i); }
+          up => { root.fb-up(); }
+          place(i) => { root.fb-place(i); }
+          navigate(n) => { root.fb-navigate(n); }
+          activate => { root.fb-activate(); }
+          choose => { root.fb-choose(); }
+          name-edited(t) => { root.fb-name-edited(t); }
+          cancel => { root.fb-cancel(); }
+          confirm-yes => { root.fb-confirm-yes(); }
+          confirm-no => { root.fb-confirm-no(); }
+      }
+    }
+
+    if root.room-open: Rectangle {
+        height: root.height - hint.height;
+        y: 0px;
+        background: #3a4250;
+        TouchArea { }
+        RoomDialog {
+            x: (parent.width - self.width) / 2;
+            y: max(8px, (parent.height - self.height) / 2);
+            max-h: parent.height - 16px;
+            title: root.room-title; head: root.room-head; addresses: root.room-addresses; rows: root.room-rows;
+            settings: root.room-settings; status: root.room-status; error: root.room-error; host: root.room-host; pick: root.room-pick;
+            start-text: root.room-start-text; leave-text: root.room-leave-text; can-start: root.room-can-start;
+            show-colour: root.room-show-colour; extra-width: root.room-show-extra ? 120px : 0px;
+            ask-password: root.room-ask-password; password-why: root.room-password-why;
+            task: root.room-task;
+            aids-rule: root.room-aids-rule;
+            aids-toggled(off) => { root.room-aids-toggled(off); }
+            password-retry(t) => { root.room-password-retry(t); }
+            add-text: root.room-add-text; add-open: root.room-add-open; add-device: root.room-add-device;
+            add-screen: root.room-add-screen; add-name: root.room-add-name; add-note: root.room-add-note;
+            add-toggle => { root.room-add-toggle(); }
+            add-step(w, d) => { root.room-add-step(w, d); }
+            add-name-edited(t) => { root.room-add-name-edited(t); }
+            add-confirm => { root.room-add-confirm(); }
+            seat-clicked(i) => { root.room-seat(i); }
+            start => { root.room-start(); }
+            cancel => { root.room-leave(); }
+        }
+    }
+    if root.lobby-open: Rectangle {
+        background: #00000070;
+        TouchArea { }
+        HelpKeys {
+          width: parent.width;
+          height: parent.height;
+          help-open: root.card-open;
+          key(t, c, a, sh, mm, r, ty) => { return root.key(t, c, a, sh, mm, r, ty); }
+          LobbyPanel {
+              width: min(820px, root.width - 40px);
+              height: min(640px, root.height - root.foot-h - 40px);
+              x: (parent.width - self.width) / 2;
+              y: (parent.height - root.foot-h - self.height) / 2;
+              d: root.lobby;
+              keys: true;
+              key-nav(n) => { root.lobby-key(n); }
+              port <=> root.lobby-port;
+              password <=> root.lobby-password;
+              address <=> root.lobby-address;
+              join-name <=> root.lobby-join-name;
+              join-password <=> root.lobby-join-password;
+              mode-picked(i) => { root.lobby-mode(i); }
+              who-step(r, d) => { root.lobby-who(r, d); }
+              layout-text: root.lobby-layout-text;
+              mode-words: root.lobby-mode-words;
+              tell: root.lobby-tell;
+              setup: root.lobby-setup;
+              setup-act(a, r, v, t) => { root.lobby-setup-act(a, r, v, t); }
+              layout-focus: root.lobby-layout-focus;
+              layout-step(d) => { root.lobby-layout(d); }
+              table-text: root.lobby-table-text;
+              table-focus: root.lobby-table-focus;
+              table-step(d) => { root.lobby-table(d); }
+              name-edited(r, t) => { root.lobby-name(r, t); }
+              pcolour-states: root.lobby-pcolours;
+              extra-pcolour-states: root.lobby-extra-pcolours;
+              join-pcolour-states: root.lobby-join-pcolours;
+              colour-picked(r, k) => { root.lobby-colour(r, k); }
+              extra-colour-picked(r, k) => { root.lobby-extra-colour(r, k); }
+              join-colour-picked(k) => { root.lobby-join-colour(k); }
+              extra-name-edited(r, t) => { root.lobby-extra-name(r, t); }
+              name-states: root.lobby-name-states;
+              extra-name-states: root.lobby-extra-name-states;
+              name-typing: root.lobby-name-typing;
+              extra-name-typing: root.lobby-extra-name-typing;
+              join-name-need: root.lobby-join-name-need;
+              ok-why: root.lobby-ok-why;
+              board: root.lobby-board;
+              board-pick(i) => { root.lobby-board-pick(i); }
+              extra-step(r, d) => { root.lobby-extra(r, d); }
+              found-picked(i) => { root.lobby-found(i); }
+              fields-changed() => { root.lobby-fields(); }
+              ok() => { root.lobby-ok(); }
+              cancel() => { root.lobby-cancel(); }
+          }
+        }
+    }
+
+    if root.pass-open: Rectangle {
+        width: root.width;
+        height: root.height;
+        background: #0e141c;
+        TouchArea { clicked => { root.reveal-cards(); } }
+        Text { x: 0px; y: root.height * 0.30; width: root.width; text: "Pass to " + root.pass-name; font-size: 56px; font-weight: 700; color: #f2f2f2; horizontal-alignment: center; }
+        Text { x: 0px; y: root.height * 0.30 + 90px; width: root.width; text: "Press A, press Enter or click to show your cards"; font-size: 24px; color: #9db4d0; horizontal-alignment: center; }
+        Text { x: 0px; y: root.height * 0.30 + 130px; width: root.width; text: "Your cards hide again after you act"; font-size: 18px; color: #6f8296; horizontal-alignment: center; }
+    }
+    if root.who-open: Rectangle {
+        x: (root.width - self.width) / 2;
+        y: root.height * 0.3;
+        width: min(620px, root.width - 60px);
+        height: who-t.preferred-height + 40px;
+        background: #0c1218e8;
+        border-color: #7aa0d0;
+        border-width: 2px;
+        border-radius: 8px;
+        who-t := Text { x: 20px; y: 20px; width: parent.width - 40px; text: root.who-text; color: #f2f2f2; font-size: 22px; wrap: word-wrap; }
+    }
+
+    hint := PadHintLine { x: 0px; y: root.height - self.height; width: root.width; text: root.pad-hint; font-size: 15px; }
+
+    HelpKeys {
+      width: root.width;
+      height: root.height;
+      help-open: root.card-open;
+      key(t, c, a, sh, mm, r, ty) => { return root.key(t, c, a, sh, mm, r, ty); }
+      CommandPalette {
+        width: root.width;
+        height: root.height;
+        open: root.palette-open;
+        rows: root.palette-rows;
+        selected: root.palette-selected;
+        placeholder: "Type a command (new hand, fold, call, raise…)";
+        query-edited(q) => { root.palette-edited(q); }
+        navigate(s) => { root.palette-navigate(s); }
+        activate(i) => { root.palette-activate(i); }
+        close => { root.palette-close(); }
+      }
+    }
+
+    if root.card-open: HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+
+    log-measure-text := Text {
+        x: 0px;
+        y: 0px;
+        visible: false;
+        text: root.log-measure;
+        font-family: "DejaVu Sans Mono";
+        font-size: 17px;
+        font-weight: root.log-measure-bold ? 700 : 400;
+    }
+
+    if !root.zoomed: PadRings { x: 0px; y: 0px; width: root.width; height: root.height; rings: root.pad-rings; }
+}

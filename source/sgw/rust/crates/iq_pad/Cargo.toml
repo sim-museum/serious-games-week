@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_pad"
+edition.workspace = true
+version.workspace = true
+description = "The suite's shared pad layer: devices, seats, the pick board, the point grid, focus, Alt letters (no UI toolkit)"
+
+[dependencies]
+iq_common = { path = "../iq_common" }
+gilrs = "0.11"
+libc = "0.2"

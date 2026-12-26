@@ -1,0 +1,82 @@
+=============================================================
+HAND #4
+abc
+============================================================
+HAND #x
+
+============================================================
+HAND #740 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: 6s 9d
+  Sharkey Steve: 2s Tc
+Exploit Eli posts $2
+Sharkey Steve posts $4
+*** BLINDS INCREASE: $3/$6 (next hand) ***
+Exploit Eli: Calls $2
+Sharkey Steve: Checks
+--- Flop ---
+Board: Qd 9c 4c
+Exploit Eli: Raises to $6
+Sharkey Steve: Folds
+Exploit Eli wins $4!
+Winner: Exploit Eli - $4 (others folded)
+Final Stacks:
+  Exploit Eli: $931
+  Sharkey Steve: $269
+  Fluid Fiona: $0
+  Tight Tim: $0
+  Aggro Angela: $0
+  Loose Bruce: $0
+Hand Results (Gain/Loss):
+  Exploit Eli: +$4
+  Sharkey Steve: -$4
+  Fluid Fiona: $0 (broke even)
+  Tight Tim: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+
+============================================================
+HAND #741 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Jc 9d
+  Sharkey Steve: 4h 7d
+Sharkey Steve posts $3
+Exploit Eli posts $6
+Sharkey Steve: Calls $3
+Exploit Eli: Checks
+--- Flop ---
+Board: 4s Th Tc
+Sharkey Steve: Checks
+Exploit Eli: Checks
+--- Turn ---
+Board: 4s Th Tc Ts
+Sharkey Steve: Raises to $12
+Exploit Eli: Calls $12
+--- River ---
+Board: 4s Th Tc Ts 6h
+Sharkey Steve: Raises to $27
+Exploit Eli: Folds
+Sharkey Steve wins $18!
+Winner: Sharkey Steve - $18 (others folded)
+Final Stacks:
+  Exploit Eli: $913
+  Sharkey Steve: $287
+  Fluid Fiona: $0
+  Tight Tim: $0
+  Aggro Angela: $0
+  Loose Bruce: $0
+Hand Results (Gain/Loss):
+  Exploit Eli: -$18
+  Sharkey Steve: +$18
+  Fluid Fiona: $0 (broke even)
+  Tight Tim: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)

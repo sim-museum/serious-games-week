@@ -1,0 +1,7 @@
+# the host's pad 0 (seat 0): A closes the huddle for its team, then it stands still
+10 pad 0 a tap
+300 log host_300
+900 log host_900
+950 key Enter tap
+955 type from the host
+960 key Enter tap

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "prompt_version": "ra-2",
+  "written_by": "local model (test stub)",
+  "model": "local:stub",
+  "hash": "0123456789abcdef",
+  "recording": {"file": "flight-20261202-113716.acmi", "game": "bob", "date": "1940-07-10", "duration_s": 190.0, "player_id": "16ff"},
+  "culture_used": [],
+  "prompt_cut": [],
+  "attempts": 1,
+  "analysis": {
+    "what_happened": "A single Spitfire (16ff, the player) met a single Bf 109 (1300) twice in three minutes. The first pass (P1) was head-on at the start of the recording; the two then separated and came back for a second merge (P4) at 81 s. In both energy fights (P2 and P3) the Spitfire stayed below the Bf 109 in specific energy, so the German pilot kept the choice of when to fight.",
+    "decisive_moment": {
+      "moment": "The second merge (P4): the Spitfire entered it 170 m of specific energy below the Bf 109 and could not follow the 109's climb afterwards.",
+      "phase_id": "P4",
+      "first_error": "After the first pass the Spitfire turned back at once instead of first regaining height and speed (P2).",
+      "cause_chain": [
+        "The first pass (P1) left the Spitfire 496 m of specific energy below the Bf 109.",
+        "The Spitfire turned straight back into the fight without climbing (P2).",
+        "It met the Bf 109 again at P4 still below it, so the 109 could choose to break off or attack."
+      ],
+      "root_cause": "Energy was spent on turning back instead of on regaining an advantage before the second merge."
+    },
+    "did_well": [
+      {"side": "RAF", "points": ["The Spitfire kept the Bf 109 in sight through both passes.", "It did not give the 109 an easy shot from astern."]},
+      {"side": "Luftwaffe", "points": ["The Bf 109 kept its energy advantage through both energy fights (P2, P3).", "It used the vertical rather than a level turn."]}
+    ],
+    "practise": [
+      "After a head-on pass, extend and climb before turning back; check the energy picture first.",
+      "At the second merge, aim to arrive level or above the opponent, not below.",
+      "When below an opponent in energy, refuse the fight until the picture changes."
+    ],
+    "closing": {"remark": "Height is money in the bank: spend it only when it buys a shot.", "references": ["air-combat framework, energy section"]},
+    "cannot_tell": "The recording does not show fuel, ammunition left, damage, or what either pilot could see, so it cannot tell whether the Spitfire broke off by choice."
+  },
+  "check": {"status": "stripped", "numbers_checked": 9, "unsupported": [{"field": "analysis.what_happened", "what": "number 4,000 m", "sentence": "They met at 4,000 m.", "removed": true}]}
+}

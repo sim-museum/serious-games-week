@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_data"
+description = "The Rust racer's data readers: Classic .dat archives, .trk track files, setup text (read and write), identical to the Julia racer's"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+racer_phys = { path = "../racer_phys" }
+toml = "=1.2.3"

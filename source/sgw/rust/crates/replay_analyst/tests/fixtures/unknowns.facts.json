@@ -1,0 +1,19 @@
+{
+"schema":1,
+"recording":{"file":"short_0001.acmi","game":"UNKNOWN","date":"UNKNOWN","duration_s":300.0,"player_id":"a1"},
+"window":{"from_s":"UNKNOWN","to_s":"UNKNOWN"},
+"combatants":[
+{"id":"a1","call":"Green 3","side":"RAF","aircraft":"UNKNOWN","type_role":"UNKNOWN","flight":"UNKNOWN","role":"UNKNOWN","player":true,"fuel_pct_end":"UNKNOWN","first_s":0.0,"last_s":300.0,"removed_at_s":"UNKNOWN"},
+{"id":"f9","call":"UNKNOWN","side":"UNKNOWN","aircraft":"Bf 110","type_role":"UNKNOWN","flight":"UNKNOWN","role":"UNKNOWN","player":false,"fuel_pct_end":"UNKNOWN","first_s":"UNKNOWN","last_s":"UNKNOWN","removed_at_s":"UNKNOWN"}],
+"formations":[],
+"engagements":[],
+"phases":[
+{"id":"P1","t0":120.0,"t1":150.0,"kind":"merge","between":["a1","f9"],"confidence":"low","range_m_start":"UNKNOWN","closure_ms":"UNKNOWN","range_min_m":"UNKNOWN","t_closest_s":"UNKNOWN","geometry":"UNKNOWN","heading_diff_deg":"UNKNOWN","alt_m":"UNKNOWN","alt_diff_m_first_minus_second":"UNKNOWN","tas_ms":{"a1":"UNKNOWN","f9":"UNKNOWN"}}],
+"shots":[
+{"t":140.0,"t_end":140.0,"shooter":"f9","target":"UNKNOWN","target_source":"UNKNOWN","rounds_fired":"UNKNOWN","hits":0,"hits_by_target":{},"range_m":"UNKNOWN","ata_deg":"UNKNOWN","angle_off_deg":"UNKNOWN","deflection_deg":"UNKNOWN","result":"no_hit_recorded"}],
+"outcomes":[],
+"telemetry_summary":{
+"a1":{"max_g":"UNKNOWN","min_ias_ms":"UNKNOWN","alt_m":["UNKNOWN","UNKNOWN"],"energy_loss_m":"UNKNOWN"}},
+"flags":["no kill or damage event in the recording"],
+"unknown":["fuel and ammunition remaining","damage state of any aircraft (only hit events are recorded)","kill confirmation (the recording has no kill event)","pilot intent and radio calls","gun-line aim error of each shot"]
+}

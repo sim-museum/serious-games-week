@@ -1,0 +1,741 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+from pathlib import Path
+from typing import List, Dict, Optional, Tuple, Any
+import re
+from dataclasses import dataclass, field
+from datetime import datetime
+
+from .models import (
+    BoardState, Hand, Card, Suit, Rank, Seat,
+    Vulnerability, Bid, Contract, Trick
+)
+
+
+@dataclass
+class BDLDeal:
+    board_number: int = 0
+    pavlicek_id: str = ""
+    date: Optional[str] = None
+    scoring_type: str = "IMP"
+
+    dealer: Seat = Seat.NORTH
+    vulnerability: Vulnerability = Vulnerability.NONE
+    hands: Dict[Seat, Hand] = field(default_factory=dict)
+
+    auction: List[Bid] = field(default_factory=list)
+    alerts: Dict[str, str] = field(default_factory=dict)
+
+    contract: Optional[Contract] = None
+    declarer: Optional[Seat] = None
+
+    tricks: List[Dict[str, Any]] = field(default_factory=list)
+    opening_lead: Optional[str] = None
+
+    tricks_made: int = 0
+    ns_score: int = 0
+    ew_score: int = 0
+
+    commentary: str = ""
+
+    ns_bidding_system: str = ""
+    ew_bidding_system: str = ""
+
+    def to_board_state(self) -> BoardState:
+        board = BoardState(
+            board_number=self.board_number,
+            dealer=self.dealer,
+            vulnerability=self.vulnerability,
+            hands=self.hands.copy(),
+            auction=self.auction.copy(),
+            contract=self.contract,
+        )
+        return board
+
+
+class BDLReader:
+
+    def __init__(self):
+        self.current_section = None
+        self.current_deal = None
+
+    def read_file(self, filepath: Path) -> List[BDLDeal]:
+        with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
+            lines = f.readlines()
+        return self.read_lines(lines)
+
+    def read_lines(self, lines: List[str]) -> List[BDLDeal]:
+        deals = []
+        self.current_deal = None
+        self.current_section = None
+
+        i = 0
+        while i < len(lines):
+            line = lines[i].rstrip('\n\r')
+            stripped = line.strip()
+
+            if not stripped:
+                i += 1
+                continue
+
+            if stripped.startswith('===') or stripped.startswith('---') or stripped.startswith('****'):
+                if self.current_deal and self._is_deal_valid(self.current_deal):
+                    deals.append(self.current_deal)
+                self.current_deal = BDLDeal()
+                self.current_section = None
+                i += 1
+                continue
+
+            if stripped.startswith('[') and stripped.endswith(']'):
+                self.current_section = stripped[1:-1].lower()
+                i += 1
+                continue
+
+            if stripped.startswith('DOCTYPE'):
+                if self.current_deal is None:
+                    self.current_deal = BDLDeal()
+                i += 1
+                continue
+
+            if ':' in line and self.current_deal:
+                before_colon = line.split(':', 1)[0]
+                after_colon = line.split(':', 1)[1]
+                if before_colon.strip() == '' or before_colon.strip() == '.':
+                    if hasattr(self, '_card_lines') and self._card_lines is not None:
+                        self._card_lines.append(after_colon)
+                        if len(self._card_lines) >= 12:
+                            self._parse_card_block(self.current_deal, self._card_lines)
+                            self._card_lines = None
+                            self.current_section = None
+                        i += 1
+                        continue
+                    if self.current_section == 'tricks':
+                        self._parse_play_line(after_colon, self.current_deal)
+                        i += 1
+                        continue
+                    if self.current_section == 'bidding':
+                        clean = after_colon.strip()
+                        is_rule = (
+                            clean
+                            and set(clean) <= set('-= ')
+                            and any(len(tok) > 1 for tok in clean.split())
+                        )
+                        if clean and not is_rule:
+                            self._parse_bidding_line(after_colon, self.current_deal)
+                        i += 1
+                        continue
+                    if self.current_section == 'bidding cnv':
+                        self._absorb_cnv_line(after_colon, self.current_deal)
+                        i += 1
+                        continue
+                    if (self.current_deal.commentary
+                            and not stripped.startswith('.Bidding')
+                            and not stripped.startswith('.Lead')
+                            and not stripped.startswith('.Signal')
+                            and not stripped.startswith('.Strength')
+                            and not stripped.startswith('.Cheating')
+                            and not stripped.startswith('.Source')
+                            and not stripped.startswith('.description')):
+                        self.current_deal.commentary += "\n" + after_colon.strip()
+                        i += 1
+                        continue
+
+            if self.current_deal:
+                self._parse_line(stripped, line)
+
+            i += 1
+
+        if self.current_deal and self._is_deal_valid(self.current_deal):
+            deals.append(self.current_deal)
+
+        return deals
+
+    def _is_deal_valid(self, deal: BDLDeal) -> bool:
+        return len(deal.hands) >= 1 or deal.pavlicek_id
+
+    def _parse_line(self, stripped: str, original: str):
+        deal = self.current_deal
+
+        if ':' in stripped:
+            before = stripped.split(':', 1)[0].strip()
+            if before and before.upper() not in ('N', 'E', 'S', 'W'):
+                self._auto_detect_and_parse(stripped, original)
+                return
+
+        if self.current_section is None:
+            self._auto_detect_and_parse(stripped, original)
+            return
+
+        section = self.current_section
+
+        if section in ['deal header', 'header']:
+            self._parse_header_line(stripped, deal)
+        elif section in ['hands', 'cards', 'deal']:
+            self._parse_hand_line(stripped, deal)
+        elif section in ['bidding', 'auction']:
+            self._parse_bidding_line(stripped, deal)
+        elif section in ['alerts', 'explanations']:
+            self._parse_alert_line(stripped, deal)
+        elif section in ['play', 'tricks']:
+            self._parse_play_line(stripped, deal)
+        elif section in ['result', 'score']:
+            self._parse_result_line(stripped, deal)
+        elif section == 'bidding cnv':
+            self._absorb_cnv_line(stripped, deal)
+
+    def _absorb_cnv_line(self, value: str, deal: 'BDLDeal') -> None:
+        text = (value or "").strip()
+        if not text:
+            return
+        upper = text.upper()
+        if upper.startswith(("N/S:", "NS:")):
+            deal.ns_bidding_system = text.split(":", 1)[1].strip()
+        elif upper.startswith(("E/W:", "EW:")):
+            deal.ew_bidding_system = text.split(":", 1)[1].strip()
+        else:
+            self.current_section = None
+            return
+        if deal.ns_bidding_system and deal.ew_bidding_system:
+            self.current_section = None
+
+    def _auto_detect_and_parse(self, stripped: str, original: str):
+        deal = self.current_deal
+
+        if ':' in stripped and not stripped.startswith(('N:', 'E:', 'S:', 'W:')):
+            key, value = stripped.split(':', 1)
+            key = key.strip().lower()
+            value = value.strip()
+
+            if key in ['board', 'board number', 'board#']:
+                try:
+                    deal.board_number = int(value)
+                except ValueError:
+                    pass
+            elif key in ['pavlicek', 'deal id', 'deal_id', 'deal']:
+                deal.pavlicek_id = value
+            elif key in ['deal-text', 'deal_text', 'description']:
+                try:
+                    import re
+                    m = re.search(r'#(\d+)', value)
+                    if m:
+                        deal.board_number = int(m.group(1))
+                except (ValueError, AttributeError):
+                    pass
+            elif key in ['date', 'datetime']:
+                deal.date = value
+            elif key in ['scoring', 'scoring type']:
+                deal.scoring_type = value
+            elif key in ['dealer']:
+                try:
+                    deal.dealer = Seat.from_char(value[0].upper())
+                except (ValueError, IndexError):
+                    pass
+            elif key in ['vulnerability', 'vul', 'vuln']:
+                deal.vulnerability = self._parse_vulnerability(value)
+            elif key in ['contract']:
+                deal.contract = self._parse_contract(value)
+                for tok in value.split():
+                    upper = tok.upper()
+                    if upper in ('NORTH', 'EAST', 'SOUTH', 'WEST'):
+                        try:
+                            deal.declarer = Seat.from_char(upper[0])
+                            if deal.contract is not None:
+                                deal.contract.declarer = deal.declarer
+                        except Exception:
+                            pass
+                        break
+            elif key in ['declarer']:
+                try:
+                    deal.declarer = Seat.from_char(value[0].upper())
+                except (ValueError, IndexError):
+                    pass
+            elif key in ['tricks', 'tricks made']:
+                try:
+                    deal.tricks_made = int(value)
+                except ValueError:
+                    self.current_section = 'tricks'
+                    if value:
+                        self._parse_play_line(value, deal)
+            elif key in ['ns score', 'n/s score', 'ns']:
+                try:
+                    deal.ns_score = int(value)
+                except ValueError:
+                    pass
+            elif key in ['ew score', 'e/w score', 'ew']:
+                try:
+                    deal.ew_score = int(value)
+                except ValueError:
+                    pass
+            elif key in ['commentary', 'comment', 'analysis']:
+                deal.commentary = value
+            elif key in ['.bidding cnv', 'bidding cnv', '.bidding']:
+                self._absorb_cnv_line(value, deal)
+                self.current_section = 'bidding cnv'
+            elif key in ['bids', 'bidding', 'auction']:
+                self.current_section = 'bidding'
+                if value:
+                    self._parse_bidding_line(value, deal)
+            elif key in ['cards']:
+                self.current_section = 'cards'
+                self._card_lines = [value]
+            elif key in ['trick-prep']:
+                self.current_section = 'tricks'
+            elif key in ['result']:
+                parts = value.split()
+                if len(parts) >= 4:
+                    try:
+                        score = int(parts[3])
+                        deal.ns_score = score
+                    except (ValueError, IndexError):
+                        pass
+                self.current_section = None
+            return
+
+        if stripped.startswith(('N:', 'E:', 'S:', 'W:')):
+            self._parse_hand_line(stripped, deal)
+            return
+
+        if self._looks_like_bidding(stripped):
+            self._parse_bidding_line(stripped, deal)
+            return
+
+        if stripped.lower().startswith('trick'):
+            self._parse_play_line(stripped, deal)
+            return
+
+    def _looks_like_bidding(self, line: str) -> bool:
+        bid_patterns = ['pass', 'p', 'x', 'xx', 'dbl', 'rdbl',
+                        '1c', '1d', '1h', '1s', '1n', '2c', '2d', '2h', '2s', '2n',
+                        '3c', '3d', '3h', '3s', '3n', '4c', '4d', '4h', '4s', '4n',
+                        '5c', '5d', '5h', '5s', '5n', '6c', '6d', '6h', '6s', '6n',
+                        '7c', '7d', '7h', '7s', '7n']
+        words = line.lower().split()
+        bid_count = sum(1 for w in words if w in bid_patterns or w.rstrip('.') in bid_patterns)
+        return bid_count >= 2 or (bid_count == 1 and len(words) <= 4)
+
+    def _parse_header_line(self, line: str, deal: BDLDeal):
+        if ':' not in line:
+            return
+
+        key, value = line.split(':', 1)
+        key = key.strip().lower()
+        value = value.strip()
+
+        if key in ['board', 'board number']:
+            try:
+                deal.board_number = int(value)
+            except ValueError:
+                pass
+        elif key in ['pavlicek', 'deal id']:
+            deal.pavlicek_id = value
+        elif key == 'date':
+            deal.date = value
+        elif key == 'scoring':
+            deal.scoring_type = value
+        elif key == 'dealer':
+            try:
+                deal.dealer = Seat.from_char(value[0].upper())
+            except (ValueError, IndexError):
+                pass
+        elif key in ['vulnerability', 'vul']:
+            deal.vulnerability = self._parse_vulnerability(value)
+
+    def _parse_card_block(self, deal: BDLDeal, card_lines: list):
+        RANK_MAP = {'A': Rank.ACE, 'K': Rank.KING, 'Q': Rank.QUEEN, 'J': Rank.JACK,
+                    'T': Rank.TEN, '10': Rank.TEN, '9': Rank.NINE, '8': Rank.EIGHT,
+                    '7': Rank.SEVEN, '6': Rank.SIX, '5': Rank.FIVE, '4': Rank.FOUR,
+                    '3': Rank.THREE, '2': Rank.TWO}
+        SUIT_ORDER = [Suit.SPADES, Suit.HEARTS, Suit.DIAMONDS, Suit.CLUBS]
+
+        def parse_ranks(text):
+            cards = []
+            for token in text.split():
+                if token in RANK_MAP:
+                    cards.append(token)
+                elif token == '-':
+                    pass
+            return cards
+
+        def make_hand(suit_lines):
+            cards = []
+            for j, suit in enumerate(SUIT_ORDER):
+                if j < len(suit_lines):
+                    for rank_str in parse_ranks(suit_lines[j]):
+                        if rank_str in RANK_MAP:
+                            cards.append(Card(suit, RANK_MAP[rank_str]))
+            return Hand(cards) if cards else None
+
+        n_hand = make_hand([card_lines[j] if j < len(card_lines) else '' for j in range(4)])
+        if n_hand:
+            deal.hands[Seat.NORTH] = n_hand
+
+        w_suits, e_suits = [], []
+        for j in range(4, 8):
+            cl = card_lines[j] if j < len(card_lines) else ''
+            best_start, best_len = -1, 0
+            in_gap, gap_start = False, 0
+            for k, ch in enumerate(cl):
+                if ch == ' ':
+                    if not in_gap:
+                        in_gap = True
+                        gap_start = k
+                else:
+                    if in_gap:
+                        gl = k - gap_start
+                        if gl > best_len:
+                            best_len = gl
+                            best_start = gap_start
+                        in_gap = False
+            if in_gap:
+                gl = len(cl) - gap_start
+                if gl > best_len:
+                    best_len = gl
+                    best_start = gap_start
+
+            if best_len >= 4 and best_start > 0:
+                w_suits.append(cl[:best_start])
+                e_suits.append(cl[best_start + best_len:])
+            else:
+                w_suits.append(cl)
+                e_suits.append('')
+
+        w_hand = make_hand(w_suits)
+        e_hand = make_hand(e_suits)
+        if w_hand:
+            deal.hands[Seat.WEST] = w_hand
+        if e_hand:
+            deal.hands[Seat.EAST] = e_hand
+
+        s_hand = make_hand([card_lines[j] if j < len(card_lines) else '' for j in range(8, 12)])
+        if s_hand:
+            deal.hands[Seat.SOUTH] = s_hand
+
+    def _parse_vulnerability(self, value: str) -> Vulnerability:
+        value = value.upper().strip()
+        if value in ['NONE', '-', 'O', 'LOVE']:
+            return Vulnerability.NONE
+        elif value in ['NS', 'N-S', 'N/S', 'NORTH-SOUTH']:
+            return Vulnerability.NS
+        elif value in ['EW', 'E-W', 'E/W', 'EAST-WEST']:
+            return Vulnerability.EW
+        elif value in ['BOTH', 'ALL', 'B']:
+            return Vulnerability.BOTH
+        return Vulnerability.NONE
+
+    def _parse_hand_line(self, line: str, deal: BDLDeal):
+        if ':' not in line:
+            return
+
+        seat_str = line[0].upper()
+        try:
+            seat = Seat.from_char(seat_str)
+        except (ValueError, KeyError):
+            return
+
+        cards_str = line[2:].strip()
+
+        hand = self._parse_hand_string(cards_str)
+        if hand:
+            deal.hands[seat] = hand
+
+    def _parse_hand_string(self, cards_str: str) -> Optional[Hand]:
+        cards = []
+
+        if '.' in cards_str and ' ' not in cards_str:
+            try:
+                return Hand.from_pbn(cards_str)
+            except Exception:
+                pass
+
+        parts = cards_str.split()
+        current_suit = None
+
+        suit_chars = {'S': Suit.SPADES, 'H': Suit.HEARTS,
+                      'D': Suit.DIAMONDS, 'C': Suit.CLUBS}
+
+        for part in parts:
+            part = part.upper()
+
+            if part in suit_chars:
+                current_suit = suit_chars[part]
+                continue
+
+            if current_suit is not None and part != '-':
+                for char in part:
+                    try:
+                        rank = Rank.from_char(char)
+                        cards.append(Card(current_suit, rank))
+                    except (ValueError, KeyError):
+                        pass
+
+        return Hand(cards) if cards else None
+
+    def _parse_bidding_line(self, line: str, deal: BDLDeal):
+        if line.upper() in ['N  E  S  W', 'BIDDING:', 'AUCTION:']:
+            return
+
+        parts = line.replace(',', ' ').split()
+
+        for part in parts:
+            part = part.strip().upper()
+            if not part:
+                continue
+
+            if part in ['N', 'E', 'S', 'W', 'BIDDING:', 'AUCTION:']:
+                continue
+
+            try:
+                bid = Bid.from_str(part)
+                deal.auction.append(bid)
+            except (ValueError, IndexError, KeyError):
+                pass
+
+    def _parse_alert_line(self, line: str, deal: BDLDeal):
+        match = re.match(r'(.+?)\s*=\s*["\'](.+?)["\']', line)
+        if match:
+            bid_str, explanation = match.groups()
+            deal.alerts[bid_str.strip()] = explanation.strip()
+        elif '=' in line:
+            parts = line.split('=', 1)
+            if len(parts) == 2:
+                deal.alerts[parts[0].strip()] = parts[1].strip()
+
+    def _parse_play_line(self, line: str, deal: BDLDeal):
+        body = line
+        if ':' in body:
+            body = body.split(':', 1)[1]
+        body = body.strip()
+        if not body:
+            return
+
+        tokens = body.split()
+        leader = None
+
+        if tokens and tokens[0].isdigit():
+            tokens = tokens[1:]
+        if tokens and tokens[0].upper() in ('N', 'E', 'S', 'W'):
+            try:
+                leader = Seat.from_char(tokens[0].upper())
+            except Exception:
+                leader = None
+            tokens = tokens[1:]
+
+        cards: List[str] = []
+        for raw in tokens:
+            t = raw.strip().rstrip('+-').upper()
+            if len(t) < 2:
+                continue
+            if t[0] in 'SHDC' and len(t) >= 2:
+                rank = t[1:]
+                if rank in ('A', 'K', 'Q', 'J', 'T', '10',
+                            '2', '3', '4', '5', '6', '7', '8', '9'):
+                    cards.append(t)
+
+        if cards:
+            deal.tricks.append({"cards": cards, "leader": leader})
+
+    def _parse_result_line(self, line: str, deal: BDLDeal):
+        if ':' not in line:
+            return
+
+        key, value = line.split(':', 1)
+        key = key.strip().lower()
+        value = value.strip()
+
+        if key in ['contract']:
+            deal.contract = self._parse_contract(value)
+        elif key in ['tricks', 'tricks made']:
+            try:
+                deal.tricks_made = int(value)
+            except ValueError:
+                pass
+        elif key in ['score', 'ns score', 'n/s']:
+            try:
+                deal.ns_score = int(value)
+                deal.ew_score = -deal.ns_score
+            except ValueError:
+                pass
+        elif key in ['ew score', 'e/w']:
+            try:
+                deal.ew_score = int(value)
+            except ValueError:
+                pass
+
+    def _parse_contract(self, value: str) -> Optional[Contract]:
+        if not value or value.upper() in ['PASSED', 'PASSED OUT', 'ALL PASS']:
+            return None
+
+        value = value.upper().strip()
+
+        match = re.match(r'(\d)([SHDCN]T?)(X{0,2})?', value)
+        if not match:
+            return None
+
+        level = int(match.group(1))
+        suit_str = match.group(2)
+        dbl_str = match.group(3) or ''
+
+        if suit_str in ['N', 'NT']:
+            suit = Suit.NOTRUMP
+        else:
+            suit = Suit.from_char(suit_str[0])
+
+        doubled = 'X' in dbl_str and 'XX' not in dbl_str
+        redoubled = 'XX' in dbl_str
+
+        return Contract(
+            level=level,
+            suit=suit,
+            doubled=doubled,
+            redoubled=redoubled
+        )
+
+    def load_session_log(self, log_dir: Path, session_num: int) -> List[BDLDeal]:
+        filename = log_dir / f"log-{session_num:03d}.bdl"
+        if not filename.exists():
+            raise FileNotFoundError(f"Log file not found: {filename}")
+
+        return self.read_file(filename)
+
+    def find_log_files(self, log_dir: Path) -> List[Path]:
+        if not log_dir.exists():
+            return []
+
+        return sorted(log_dir.glob("*.bdl"))
+
+    def read_all_logs(self, log_dir: Path) -> List[BDLDeal]:
+        all_deals = []
+        for log_file in self.find_log_files(log_dir):
+            try:
+                deals = self.read_file(log_file)
+                all_deals.extend(deals)
+            except Exception as e:
+                print(f"Error reading {log_file}: {e}")
+        return all_deals
+
+
+def load_bdl_file(filepath: str) -> List[BDLDeal]:
+    reader = BDLReader()
+    return reader.read_file(Path(filepath))
+
+
+def load_qss_file(filepath: str) -> List[BDLDeal]:
+    out_lines: List[str] = []
+    with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
+        for raw in f:
+            line = raw.rstrip('\n\r')
+            if line.startswith('D1 '):
+                out_lines.append(line[3:])
+            elif line == 'D1':
+                out_lines.append('')
+    if not out_lines:
+        return []
+    payload = ['****\n'] + [ln + '\n' for ln in out_lines]
+    return BDLReader().read_lines(payload)
+
+
+def bdl_deal_to_board_run(deal: BDLDeal, table=None) -> Optional['BenBoardRun']:
+    from .models import BenBoardRun, BenTable
+    if table is None:
+        table = BenTable.CLOSED
+
+    if not deal.hands or not deal.contract:
+        return None
+
+    declarer = deal.declarer or deal.contract.declarer
+    contract = deal.contract
+    if declarer is None:
+        return None
+    contract.declarer = declarer
+
+    rebuilt_tricks: List[Trick] = []
+    declarer_tricks = 0
+    next_leader = Seat((declarer.value + 1) % 4)
+    trump = contract.suit if contract.suit != Suit.NOTRUMP else None
+
+    for entry in deal.tricks:
+        if isinstance(entry, dict):
+            trick_cards = entry.get("cards") or []
+            recorded_leader = entry.get("leader")
+        else:
+            trick_cards = entry
+            recorded_leader = None
+
+        cards: List[Card] = []
+        for s in trick_cards:
+            try:
+                cards.append(Card.from_str(s))
+            except Exception:
+                pass
+        if not cards:
+            continue
+
+        leader = recorded_leader if recorded_leader is not None else next_leader
+        trick = Trick(cards=cards, leader=leader)
+        if len(cards) == 4:
+            lead_suit = cards[0].suit
+            winning_idx = 0
+            for i in range(1, 4):
+                c = cards[i]
+                w = cards[winning_idx]
+                if trump is not None and c.suit == trump and w.suit != trump:
+                    winning_idx = i
+                elif c.suit == w.suit and c.rank < w.rank:
+                    winning_idx = i
+            trick.winner = Seat((leader.value + winning_idx) % 4)
+            if trick.winner.is_ns() == declarer.is_ns():
+                declarer_tricks += 1
+            next_leader = trick.winner
+        rebuilt_tricks.append(trick)
+
+    if declarer_tricks == 0 and deal.tricks_made:
+        declarer_tricks = deal.tricks_made
+
+    return BenBoardRun(
+        table=table,
+        board_number=deal.board_number,
+        pavlicek_id=deal.pavlicek_id,
+        original_hands=dict(deal.hands),
+        auction=list(deal.auction),
+        tricks=rebuilt_tricks,
+        contract=contract,
+        declarer_tricks=declarer_tricks,
+        ns_score=deal.ns_score,
+        ew_score=deal.ew_score,
+        played=True,
+        ns_bidding_system=deal.ns_bidding_system,
+        ew_bidding_system=deal.ew_bidding_system,
+    )
+
+
+def load_deal_by_pavlicek(log_dir: str, pavlicek_id: str) -> Optional[BDLDeal]:
+    reader = BDLReader()
+    for deal in reader.read_all_logs(Path(log_dir)):
+        if deal.pavlicek_id == pavlicek_id:
+            return deal
+    return None
+
+
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) > 1:
+        filepath = Path(sys.argv[1])
+        if filepath.exists():
+            reader = BDLReader()
+            deals = reader.read_file(filepath)
+            print(f"Read {len(deals)} deals from {filepath}")
+            for i, deal in enumerate(deals[:5]):
+                print(f"\nDeal {i + 1}:")
+                print(f"  Board: {deal.board_number}")
+                print(f"  Pavlicek: {deal.pavlicek_id}")
+                print(f"  Dealer: {deal.dealer.to_char()}")
+                print(f"  Vul: {deal.vulnerability.value}")
+                print(f"  Hands: {len(deal.hands)}")
+                print(f"  Auction: {len(deal.auction)} bids")
+                print(f"  Score: NS={deal.ns_score}")
+        else:
+            print(f"File not found: {filepath}")
+    else:
+        print("Usage: python bdl_reader.py <path_to_bdl_file>")

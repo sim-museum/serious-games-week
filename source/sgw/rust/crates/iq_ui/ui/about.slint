@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { AboutSlint, Button, ScrollView } from "std-widgets.slint";
+
+export component AboutDialog inherits Rectangle {
+    forward-focus: fs;
+    in property <string> title;
+    in property <string> text;
+    in property <length> foot: 0px;
+    callback close();
+    background: #efefef;
+    accessible-role: groupbox;
+    accessible-label: "About " + root.title;
+    TouchArea { }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape || e.text == Key.Return) {
+                root.close();
+                return accept;
+            }
+            reject
+        }
+        VerticalLayout {
+            padding: 12px;
+            padding-bottom: 12px + root.foot;
+            spacing: 8px;
+            Text {
+                text: "About " + root.title;
+                font-size: 20px;
+                font-weight: 700;
+                color: #202020;
+                horizontal-alignment: center;
+            }
+            ScrollView {
+                vertical-stretch: 1;
+                min-height: 40px;
+                Text {
+                    text: root.text;
+                    wrap: word-wrap;
+                    x: 0px;
+                    y: 0px;
+                    width: parent.visible-width;
+                    font-size: 13px;
+                    color: #202020;
+                }
+            }
+            AboutSlint {
+                vertical-stretch: 0;
+                min-height: 110px;
+                preferred-height: 140px;
+                max-height: 140px;
+            }
+            HorizontalLayout {
+                alignment: center;
+                spacing: 10px;
+                Button {
+                    text: "Close";
+                    primary: true;
+                    accessible-description: "Esc or Enter";
+                    clicked => { root.close(); }
+                }
+                Text { text: "Esc or Enter"; color: #606060; font-size: 12px; vertical-alignment: center; }
+            }
+        }
+    }
+    init => { fs.focus(); }
+}

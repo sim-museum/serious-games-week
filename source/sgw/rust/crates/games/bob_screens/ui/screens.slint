@@ -1,0 +1,378 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { PadRings, PadRing } from "pad.slint";
+import { HelpView, HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow } from "help.slint";
+export { HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow }
+export { PadRing }
+import { AidsLine, AidStripRow } from "aid_badges.slint";
+export { AidStripRow }
+
+export struct RowView {
+    a: string,
+    b: string,
+    c: string,
+    d: string,
+    e: string,
+    selected: bool,
+    header: bool,
+}
+
+export struct TRowView {
+    cells: [string],
+    selected: bool,
+    header: bool,
+    focus-col: int,
+    y: length,
+}
+
+export struct ChipView {
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+    label: string,
+    value: string,
+    selected: bool,
+    active: bool,
+}
+
+export struct BtnView {
+    pre: string,
+    mn: string,
+    post: string,
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+}
+
+export component ScreenWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Combat Flight Sim 1940";
+    preferred-width: 1200px;
+    preferred-height: 800px;
+    min-width: 760px;
+    min-height: 520px;
+    background: #1c1e22;
+    default-font-size: 22px;
+
+    in property <string> heading: "Combat Flight Sim 1940";
+    in property <string> sub;
+    in property <[RowView]> rows;
+    in property <[length]> col-x;
+    in property <bool> stacked;
+    in property <length> margin: 40px;
+    in property <length> list-y: 108px;
+    in property <length> list-w: 400px;
+    in property <length> row-h: 52px;
+    in property <bool> show-body;
+    in property <length> body-x: 460px;
+    in property <length> body-y: 108px;
+    in property <length> body-w: 700px;
+    in property <length> body-h: 400px;
+    in property <string> body-title;
+    in property <string> body;
+    in property <length> body-scroll;
+    out property <length> body-text-h: bodytext.preferred-height;
+    in property <[BtnView]> buttons;
+    in property <bool> table;
+    in property <[TRowView]> trows;
+    in property <[length]> tcol-x;
+    in property <[length]> tcol-w;
+    in property <[ChipView]> chips;
+    in property <length> trow-h: 42px;
+    in property <[PadRing]> pad-rings;
+    in property <string> info;
+    in property <[AidStripRow]> aid-rows;
+    in property <string> aid-title: "Aids used";
+    in property <string> keys-hint;
+    in property <bool> card-open;
+    in property <string> card-text;
+    in property <int> first-row;
+    in property <int> row-count;
+    in property <int> rows-shown;
+    in property <length> bar-x;
+    in property <length> bar-y;
+    in property <length> bar-h;
+    in property <bool> thumb;
+    in property <image> thumb-image;
+    in property <length> thumb-x;
+    in property <length> thumb-y;
+    in property <length> thumb-w;
+    in property <length> thumb-h;
+    in property <bool> box-on;
+    in property <length> box-x;
+    in property <length> box-y;
+    in property <length> box-w;
+    in property <length> box-h;
+
+    callback key(string, bool, bool, bool) -> bool;
+    callback wheel(float);
+    callback body-wheel(float);
+    callback row-clicked(int);
+    callback chip-clicked(int);
+    callback trow-clicked(int, length);
+    callback button-clicked(int);
+    callback card-close();
+    callback thumb-clicked(length, length);
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if (root.key(e.text, e.modifiers.control, e.modifiers.alt, e.modifiers.shift)) { return accept; }
+            return reject;
+        }
+
+        TouchArea {
+            scroll-event(e) => {
+                root.wheel(e.delta-y / 1px);
+                accept
+            }
+        }
+
+        Text {
+            x: root.margin;
+            y: 14px;
+            height: 48px;
+            width: root.width - 2 * root.margin;
+            text: root.heading;
+            color: #f4f1e8;
+            font-size: 32px;
+            font-weight: 700;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        aids-line := AidsLine {
+            rows: root.aid-rows;
+            title: root.aid-title;
+            font-size: 15px;
+            width: min(self.preferred-width, root.width * 0.75);
+            x: root.width - root.margin - self.width;
+            y: 66px;
+        }
+        Text {
+            x: root.margin;
+            y: 62px;
+            height: 36px;
+            width: root.width - 2 * root.margin - (root.aid-rows.length > 0 ? aids-line.width + 16px : 0px);
+            text: root.sub;
+            color: #b9c6d8;
+            font-size: 22px;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+
+        for r[i] in root.rows: Rectangle {
+            x: root.margin;
+            y: root.list-y + i * root.row-h;
+            width: root.list-w;
+            height: root.row-h - 6px;
+            background: r.header ? #1c1e22 : (r.selected ? #3a4f6b : (ra.has-hover && root.stacked ? #30343c : #262a30));
+            border-radius: 4px;
+            if root.stacked: Text {
+                x: 16px; y: 6px; width: parent.width - 32px; height: 20px;
+                text: r.a; color: #aab2bd; font-size: 17px; overflow: elide;
+            }
+            if root.stacked: Text {
+                x: 16px; y: 28px; width: parent.width - 32px; height: 28px;
+                text: r.b; color: #ffffff; font-weight: 700; overflow: elide; vertical-alignment: center;
+            }
+            if !root.stacked: Text {
+                x: root.col-x[0]; width: (root.col-x[1] > root.col-x[0] ? root.col-x[1] : root.list-w) - root.col-x[0] - 12px; height: parent.height;
+                text: r.a; color: r.header ? #8fb4e8 : (root.col-x[1] > 100px ? #f4f1e8 : #b9c6d8); font-weight: r.header ? 700 : 400; overflow: elide; vertical-alignment: center;
+            }
+            if !root.stacked: Text {
+                x: root.col-x[1]; width: (root.col-x[2] > root.col-x[1] ? root.col-x[2] : root.list-w) - root.col-x[1] - 12px; height: parent.height;
+                text: r.b; color: r.header ? #8fb4e8 : #ffffff; font-weight: r.header || root.col-x[2] <= root.col-x[1] ? 700 : 400; overflow: elide; vertical-alignment: center;
+            }
+            if !root.stacked && root.col-x[2] > root.col-x[1] && root.col-x[2] < root.list-w: Text {
+                x: root.col-x[2]; width: root.col-x[3] - root.col-x[2] - 12px; height: parent.height;
+                text: r.c; color: r.header ? #8fb4e8 : #ffffff; font-weight: r.header ? 700 : 400; overflow: elide; vertical-alignment: center;
+            }
+            if !root.stacked && root.col-x[3] > root.col-x[2] && root.col-x[3] < root.list-w: Text {
+                x: root.col-x[3]; width: root.col-x[4] - root.col-x[3] - 12px; height: parent.height;
+                text: r.d; color: r.header ? #8fb4e8 : #ffffff; font-weight: r.header ? 700 : 400; overflow: elide; vertical-alignment: center;
+            }
+            if !root.stacked && root.col-x[4] > root.col-x[3] && root.col-x[4] < root.list-w: Text {
+                x: root.col-x[4]; width: parent.width - root.col-x[4] - 12px; height: parent.height;
+                text: r.e; color: r.header ? #8fb4e8 : #ffe28a; font-weight: r.header ? 700 : 400; overflow: elide; vertical-alignment: center;
+            }
+            ra := TouchArea {
+                clicked => { if (!r.header) { root.row-clicked(i); } }
+                scroll-event(e) => {
+                    root.wheel(e.delta-y / 1px);
+                    accept
+                }
+            }
+        }
+
+        for c[i] in root.chips: Rectangle {
+            x: c.x; y: c.y; width: c.w; height: c.h;
+            background: c.active ? #3a4f6b : #262a30;
+            border-radius: 4px;
+            border-width: c.selected ? 3px : 1px;
+            border-color: c.selected ? #ffe28a : #4b5260;
+            Text { x: 12px; y: 3px; width: parent.width - 24px; height: 18px; text: c.label; color: #aab2bd; font-size: 15px; overflow: elide; vertical-alignment: center; }
+            Text { x: 12px; y: c.label == "" ? 0px : 20px; width: parent.width - 24px; height: c.label == "" ? parent.height : parent.height - 22px; text: c.value; color: #ffffff; font-size: 20px; font-weight: 700; overflow: elide; vertical-alignment: center; }
+            TouchArea { clicked => { root.chip-clicked(i); } }
+        }
+
+        for r[i] in root.trows: Rectangle {
+            x: root.margin;
+            y: r.y;
+            width: root.width - 2 * root.margin;
+            height: root.trow-h;
+            background: r.header ? #1c1e22 : (r.selected ? #3a4f6b : #262a30);
+            border-radius: 4px;
+            border-width: r.selected && !r.header ? 3px : 0px;
+            border-color: #ffe28a;
+            for cell[j] in r.cells: Rectangle {
+                x: root.tcol-x[j];
+                width: root.tcol-w[j];
+                height: parent.height;
+                background: (r.header && r.focus-col == j) ? #3a4f6b : transparent;
+                border-radius: 3px;
+                Text {
+                    x: 6px; width: parent.width - 10px; height: parent.height;
+                    text: cell;
+                    color: r.header ? #8fb4e8 : #ffffff;
+                    font-weight: r.header ? 700 : 400;
+                    overflow: elide; vertical-alignment: center;
+                }
+            }
+            tra := TouchArea {
+                clicked => { root.trow-clicked(i, tra.mouse-x); }
+                scroll-event(e) => {
+                    root.wheel(e.delta-y / 1px);
+                    accept
+                }
+            }
+        }
+
+        Rectangle {
+            visible: root.show-body;
+            x: root.body-x;
+            y: root.body-y;
+            width: root.body-w;
+            height: root.body-h;
+            background: #22252b;
+            border-radius: 4px;
+            clip: true;
+            Text {
+                x: 20px; y: 10px; width: parent.width - 40px; height: 50px;
+                text: root.body-title; color: #f4f1e8; font-size: 26px; font-weight: 700;
+                overflow: elide; vertical-alignment: center;
+            }
+            Rectangle {
+                x: 0px; y: 70px; width: parent.width; height: parent.height - 80px;
+                clip: true;
+                bodytext := Text {
+                    x: 20px; y: -root.body-scroll; width: parent.width - 40px;
+                    text: root.body; color: #e8e6df; font-size: 22px; wrap: word-wrap;
+                }
+            }
+            TouchArea {
+                scroll-event(e) => {
+                    root.body-wheel(e.delta-y / 1px);
+                    accept
+                }
+            }
+        }
+
+        if root.thumb: Rectangle {
+            x: root.thumb-x;
+            y: root.thumb-y;
+            width: root.thumb-w;
+            height: root.thumb-h;
+            border-width: 1px;
+            border-color: #4b5260;
+            clip: true;
+            Image {
+                x: 0px; y: 0px; width: parent.width; height: parent.height;
+                source: root.thumb-image;
+                image-fit: fill;
+            }
+            if root.box-on: Rectangle {
+                x: root.box-x; y: root.box-y; width: root.box-w; height: root.box-h;
+                border-width: 2px;
+                border-color: #ff2020;
+                background: transparent;
+            }
+            ta := TouchArea {
+                mouse-cursor: crosshair;
+                clicked => { root.thumb-clicked(ta.pressed-x, ta.pressed-y); }
+            }
+        }
+
+        if root.row-count > root.rows-shown && root.rows-shown > 0 && root.bar-h > 0px: Rectangle {
+            x: root.bar-x;
+            y: root.bar-y;
+            width: 10px;
+            height: root.bar-h;
+            background: #2c3038;
+            border-radius: 5px;
+            Rectangle {
+                x: 0px;
+                width: parent.width;
+                y: parent.height * root.first-row / root.row-count;
+                height: max(24px, parent.height * root.rows-shown / root.row-count);
+                background: #8fb4e8;
+                border-radius: 5px;
+            }
+        }
+
+        for b[i] in root.buttons: Rectangle {
+            x: b.x; y: b.y; width: b.w; height: b.h;
+            background: ba.has-hover ? #4a6488 : #3a4f6b;
+            border-radius: 6px;
+            border-width: 1px;
+            border-color: #6d86ab;
+            HorizontalLayout {
+                alignment: center;
+                spacing: 0px;
+                Text { text: b.pre; color: #ffffff; font-size: 26px; font-weight: 700; vertical-alignment: center; }
+                Rectangle {
+                    width: bm.preferred-width;
+                    bm := Text { text: b.mn; color: #ffffff; font-size: 26px; font-weight: 700; vertical-alignment: center; height: parent.height; }
+                    Rectangle { y: parent.height / 2 + 16px; width: bm.preferred-width; height: 2px; background: #ffffff; }
+                }
+                Text { text: b.post; color: #ffffff; font-size: 26px; font-weight: 700; vertical-alignment: center; }
+            }
+            ba := TouchArea { clicked => { root.button-clicked(i); } }
+        }
+
+        Text {
+            x: root.margin;
+            y: root.height - 74px;
+            width: root.width - 2 * root.margin;
+            height: 32px;
+            text: root.info;
+            color: #ffe28a;
+            font-size: 20px;
+            overflow: elide;
+            vertical-alignment: center;
+        }
+        Text {
+            x: root.margin;
+            y: root.height - 40px;
+            width: root.width - 2 * root.margin;
+            height: 30px;
+            text: root.keys-hint;
+            color: #98a0ac;
+            font-size: 17px;
+            overflow: elide;
+            vertical-alignment: center;
+        }
+
+        PadRings {
+            x: 0px;
+            y: 0px;
+            width: root.width;
+            height: root.height;
+            rings: root.pad-rings;
+        }
+
+        if root.card-open: HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+    }
+}

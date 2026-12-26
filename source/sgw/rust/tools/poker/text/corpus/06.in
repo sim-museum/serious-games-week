@@ -1,0 +1,244 @@
+
+c
+r
+c
+c
+r 7
+r 7
+
+c
+c
+f
+r 20
+r 7
+r
+f
+f
+
+c
+r 50
+c
+h
+c
+f
+r abc
+c
+c
+r
+c
+c
+x
+x
+r 50
+
+f
+c
+r abc
+c
+c
+c
+f
+c
+r 50
+a
+r 7
+r 7
+c
+c
+f
+r 7
+$30
+r abc
+
+x
+f
+r $40
+r 50
+r 20
+r abc
+r 20
+c
+y
+c
+c
+c
+f
+c
+
+r 7
+c
+r 50
+c
+c
+c
+x
+x
+x
+c
+r 20
+n
+y
+c
+
+c
+c
+r $40
+c
+c
+c
+f
+r $40
+f
+f
+
+a
+n
+c
+r
+f
+x
+a
+r 50
+a
+c
+
+r 20
+f
+c
+c
+r 20
+c
+
+c
+c
+r
+f
+r 20
+c
+
+c
+f
+c
+r 50
+x
+
+f
+
+f
+r 50
+c
+f
+r $40
+
+
+r
+r 7
+c
+h
+a
+r abc
+c
+c
+r 1000
+c
+r 20
+c
+c
+n
+r $40
+r 7
+c
+f
+f
+
+r 1000
+f
+c
+c
+y
+c
+c
+y
+f
+c
+r 20
+c
+c
+n
+a
+c
+c
+r 7
+c
+n
+n
+c
+f
+c
+c
+r $40
+c
+
+c
+f
+c
+n
+r 7
+r
+c
+
+r abc
+c
+
+c
+r 20
+r abc
+r 20
+c
+f
+r
+r 20
+r abc
+f
+$30
+r 20
+c
+c
+c
+r 20
+$30
+n
+f
+a
+c
+f
+n
+c
+c
+r 50
+f
+r 7
+r abc
+c
+c
+c
+c
+
+r
+a
+r abc
+f
+a
+f
+n
+r 20
+r 50
+f
+f
+x
+h
+c
+
+
+c
+quit

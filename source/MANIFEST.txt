@@ -1,0 +1,11 @@
+Serious Games Week 261224-1421: the source of the mac package
+strip_comments.py 1.0.0, source_ship.py, packaging/source_ship.toml
+
+sha256                                                            file  commit
+c089614973aa09246579c3aa217c67fc3bc4b81b1b96c803c5a49f3b137b1574  src/packaging-src.tar.zst  5603af843e157ce505f6c2eed0a053f36977227b
+7c59126130151e0289f1c90bb27032de1682132e24488b2d02d39af170a73da5  src/rust-src.tar.zst  fa115be9159db716c2174eb7cef35f166549ba37
+f1cb67256c1c4ba11b89cd3f249b20d4cf65b89334759dbeef404a493a727072  src/TUE_ultimate_rust-src.tar.zst  ad3ff459bf95595370bad3949dedd7ed166684c7
+26ceb07ee6bb98bc4472798af80062d0680ab9fdc6c52a54f49088315eddee9f  src/FRI_bridgeIQ-src.tar.zst  cbebb7019dcd60d0b2d8424fe1bbf00752376adf
+b7e25f268b8807e23b4fc4f8d0bfb9fabb23d7ac81b0d36e2442c9b16dae72a6  src/WED_kramnikChess-src.tar.zst  fe167bb4f1e8389d5518efc4d0718f0f9df7226c
+bb05b6ffa9c239af976695ad67a2342c6cf37fa28aa6918e5a3c485b4baaf565  src/THU_katrain-fork-src.tar.zst  c93d8a27cee49f79d058469a4178abdd12b5cf45
+a9dc899219632e35b47487e6450d0b81f45bd62e76b8d974e9996a1d20fa665d  src/bob-src.tar.zst  d7b0317aca0f2f4741dd4b865a7df773d5ff7224

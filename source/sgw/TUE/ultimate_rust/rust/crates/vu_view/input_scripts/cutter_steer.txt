@@ -1,0 +1,9 @@
+10 pad 0 a tap
+450 log before_stick
+450 pad 0 axis lx 1.0
+600 log s1
+800 log s2
+800 pad 0 axis lx 0
+900 log s3
+1100 log s4
+1400 log s5

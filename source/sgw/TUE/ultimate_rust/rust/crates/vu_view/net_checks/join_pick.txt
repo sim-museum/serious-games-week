@@ -1,0 +1,23 @@
+# seat pick, joiner side: its left stick moves its ring (a flick a step: the first one sets it, the next ones walk it
+# to a player of the host's team), A takes; once the host has begun the match the joiner's A readies the huddle and its
+# stick steers the player it took (right, then up); a chat line at the end.
+100 pad 0 axis lx 1.0
+110 pad 0 axis lx 0
+150 pad 0 axis ly 1.0
+160 pad 0 axis ly 0
+170 pad 0 axis ly 1.0
+180 pad 0 axis ly 0
+190 pad 0 axis lx 1.0
+200 pad 0 axis lx 0
+210 pad 0 a tap
+220 log join_took
+450 pad 0 a tap
+480 pad 0 a tap
+600 pad 0 axis lx 1.0
+800 pad 0 axis lx 0
+900 pad 0 axis ly -1.0
+1100 pad 0 axis ly 0
+1120 log join_1120
+1200 key Enter tap
+1205 type hello there
+1210 key Enter tap

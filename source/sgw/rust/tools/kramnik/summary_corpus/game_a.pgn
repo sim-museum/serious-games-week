@@ -1,0 +1,252 @@
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.1"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "4"]
+
+{ Engine summary (Kramnik Chess analysis engine, 50000 nodes per position).
+White: 11 blunders, 6 mistakes, 1 inaccuracy, 0 best of 20 moves. Black: 11
+blunders, 5 mistakes, 1 inaccuracy, 1 best of 20 moves. Turning points: 3. Nxd2
+(self-capture-played); 4... Ng4 (blunder); 5. Nh3 (blunder); 5... Nxe3
+(blunder); 6. Bxg2 (blunder); 6. Bxg2 (self-capture-played); 6... Qxc8
+(self-capture-played); 7. Be4 (blunder); 7... Rxa7 (blunder); 7... Rxa7
+(self-capture-played); 8. Qxd2 (blunder); 8. Qxd2 (self-capture-played); 8...
+Bxg7 (blunder); 8... Bxg7 (self-capture-played); 9. Bd3 (blunder); 9... Nd1
+(blunder); 10. Kxd2 (blunder); 10. Kxd2 (self-capture-played); 12. Rxa2
+(self-capture-played); 14... Bxh6 (self-capture-played); 15... Rxb7
+(self-capture-played); 16. Bc6+ (blunder); 17. Rg5 (blunder); 17... Rg7
+(blunder); 18. Rga5 (blunder); 18... Rb5 (blunder); 19. Ra8 (blunder); 19...
+Kf8 (blunder). Because of self-captures the game is split into 11 parts; each
+later part starts from the position after the self-capture. } 1. e3
+{ [%eval +0.45] } 1... h6?! { [%eval +1.27] } (1... d5 2. Nf3 c6 3. d4 e6 4. c4
+{ [%eval +0.45] }) 2. b3? { [%eval +0.14] } (2. d4 h5 { [%eval +1.27] }) 2...
+Rh7? { [%eval +1.29] } (2... e5 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 { [%eval +0.14]
+}) { Next: 3. Nb1xd2 (own pawn), a self-capture (legal only in Kramnik Chess),
+which standard PGN cannot write as a move; the game continues in part 2 of 11
+(Round 1.2). Engine score after it: -0.52. 3.Nxd2: The knight takes its own
+pawn to reach that square. It cost 1.7 pawns. The engine's line instead of it
+(score +1.29): 3. h4 Nf6 4. d4 g6 5. c4 e6. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.2"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "5"]
+[SetUp "1"]
+[FEN "rnbqkbn1/pppppppr/7p/8/8/1P2P3/P1PN1PPP/R1BQKBNR b - - 0 3"]
+
+{ Self-capture: 3. Nb1xd2 (own pawn) was played here; this part (2 of 11)
+starts after it. } 3... Nf6 { [%eval -0.44] } 4. c3?! { [%eval -1.37] } (4. h4
+e5 5. c4 d6 6. Qc2 Nc6 { [%eval -0.44] }) 4... Ng4?? { [%eval +3.80] } (4...
+Nc6 5. b4 { [%eval -1.37] }) 5. Nh3?? { [%eval -1.92] } (5. Qxg4 d5 6. Qd1 g6
+7. Ndf3 c6 { [%eval +3.80] }) 5... Nxe3?? { [%eval +2.18] } (5... Nf6 6. Qc2 d5
+7. c4 Nc6 8. Bb2 { [%eval -1.92] }) { Next: 6. Bf1xg2 (own pawn), a
+self-capture (legal only in Kramnik Chess), which standard PGN cannot write as
+a move; the game continues in part 3 of 11 (Round 1.3). Engine score after it:
+-12.53. 6.Bxg2: The bishop takes its own pawn to reach that square. It cost
+12.4 pawns. The engine's line instead of it (score +2.18): 6. fxe3 Nc6 7. Nf2
+g6 8. Bb5 a6. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.3"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "0"]
+[SetUp "1"]
+[FEN "rnbqkb2/pppppppr/7p/8/8/1PP1n2N/P2N1PBP/R1BQK2R b - - 0 6"]
+
+{ Self-capture: 6. Bf1xg2 (own pawn) was played here; this part (3 of 11)
+starts after it. } { Next: 6... Qd8xc8 (own bishop), a self-capture (legal only
+in Kramnik Chess), which standard PGN cannot write as a move; the game
+continues in part 4 of 11 (Round 1.4). Engine score after it: +7.30. 6...Qxc8:
+The queen takes its own bishop and gets into play. It cost 17.1 pawns. The
+engine's line instead of it (score -12.53): 6... Nxd1 7. Kxd1 d5 8. Ba3 d4 9.
+Bb2. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.4"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "1"]
+[SetUp "1"]
+[FEN "rnq1kb2/pppppppr/7p/8/8/1PP1n2N/P2N1PBP/R1BQK2R w - - 0 7"]
+
+{ Self-capture: 6... Qd8xc8 (own bishop) was played here; this part (4 of 11)
+starts after it. } 7. Be4?? { [%eval -6.60] } (7. fxe3 d5 8. Rf1 g6 9. Qf3 Nd7
+{ [%eval +7.30] }) { Next: 7... Ra8xa7 (own pawn), a self-capture (legal only
+in Kramnik Chess), which standard PGN cannot write as a move; the game
+continues in part 5 of 11 (Round 1.5). Engine score after it: +7.38. 7...Rxa7:
+The rook takes its own pawn and gets into play. It cost 13.5 pawns. The
+engine's line instead of it (score -6.60): 7... Nxd1 8. Bxh7. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.5"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "0"]
+[SetUp "1"]
+[FEN "1nq1kb2/rppppppr/7p/8/4B3/1PP1n2N/P2N1P1P/R1BQK2R w - - 0 8"]
+
+{ Self-capture: 7... Ra8xa7 (own pawn) was played here; this part (5 of 11)
+starts after it. } { Next: 8. Qd1xd2 (own knight), a self-capture (legal only
+in Kramnik Chess), which standard PGN cannot write as a move; the game
+continues in part 6 of 11 (Round 1.6). Engine score after it: +2.61. 8.Qxd2:
+The queen takes its own knight and opens a line at the enemy king. It cost 5.4
+pawns. The engine's line instead of it (score +7.38): 8. Qe2 g6 9. Qxe3 b6 10.
+Nf4 Kd8. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.6"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "0"]
+[SetUp "1"]
+[FEN "1nq1kb2/rppppppr/7p/8/4B3/1PP1n2N/P2Q1P1P/R1B1K2R b - - 0 8"]
+
+{ Self-capture: 8. Qd1xd2 (own knight) was played here; this part (6 of 11)
+starts after it. } { Next: 8... Bf8xg7 (own pawn), a self-capture (legal only
+in Kramnik Chess), which standard PGN cannot write as a move; the game
+continues in part 7 of 11 (Round 1.7). Engine score after it: +5.78. 8...Bxg7:
+The bishop takes its own pawn and gets into play. It cost 3.0 pawns. The
+engine's line instead of it (score +2.61): 8... Nf5 9. Bxf5 g6 10. Bc2 d6 11.
+Nf4. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.7"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "2"]
+[SetUp "1"]
+[FEN "1nq1k3/rpppppbr/7p/8/4B3/1PP1n2N/P2Q1P1P/R1B1K2R w - - 0 9"]
+
+{ Self-capture: 8... Bf8xg7 (own pawn) was played here; this part (7 of 11)
+starts after it. } 9. Bd3?? { [%eval +0.98] } (9. Qxe3 Rh8 10. Rg1 Bf6 11. Nf4
+Kd8 { [%eval +5.78] }) 9... Nd1?? { [%eval +5.07] } { Engine line, as text
+because it holds a self-capture (legal only in Kramnik Chess), score +0.98:
+9... Ng2+ 10. Kf1 Rxh6 11. Rg1 Rxh3 12. Rxg2. } { Next: 10. Ke1xd2 (own queen),
+a self-capture (legal only in Kramnik Chess), which standard PGN cannot write
+as a move; the game continues in part 8 of 11 (Round 1.8). Engine score after
+it: -14.54. 10.Kxd2: The king makes room by taking its own queen. It cost 15.1
+pawns. The engine's line instead of it (score +5.07): 10. Kxd1. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.8"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "3"]
+[SetUp "1"]
+[FEN "1nq1k3/rpppppbr/7p/8/8/1PPB3N/P2K1P1P/R1Bn3R b - - 0 10"]
+
+{ Self-capture: 10. Ke1xd2 (own queen) was played here; this part (8 of 11)
+starts after it. } 10... Ra5 { [%eval -9.57] } 11. Kc2 { [%eval -14.30] } 11...
+Rb5? { [%eval -7.38] } { Engine line, as text because it holds a self-capture
+(legal only in Kramnik Chess), score -14.30: 11... Nxc3 12. Bxh7 Qxc7 13. Bb2
+Ne4+ 14. Kd3. } { Next: 12. Ra1xa2 (own pawn), a self-capture (legal only in
+Kramnik Chess), which standard PGN cannot write as a move; the game continues
+in part 9 of 11 (Round 1.9). Engine score after it: -15.81. 12.Rxa2: The rook
+takes its own pawn and gets into play. It cost 2.4 pawns. The engine's line
+instead of it (score -7.38): 12. Rxd1 Rc5 13. Bxh7 Rxc3+ 14. Kb1 Rxh3. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.9"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "4"]
+[SetUp "1"]
+[FEN "1nq1k3/1pppppbr/7p/1r6/8/1PPB3N/R1K2P1P/2Bn3R b - - 0 12"]
+
+{ Self-capture: 12. Ra1xa2 (own pawn) was played here; this part (9 of 11)
+starts after it. } 12... d6? { [%eval -7.30] } (12... Nxc3 13. Bxb5 Nxa2 14.
+Re1 Nb4+ 15. Kd2 { [%eval -15.81] }) 13. Be4? { [%eval -20.31] } (13. Bxb5+ c6
+14. Bd3 Nxc3 15. Ra8 f5 { [%eval -7.30] }) 13... Nb2? { [%eval -8.77] } (13...
+Nxc3 14. Bd3 { [%eval -20.31] }) 14. Rg1? { [%eval -17.07] } (14. Bxh7 Qxh3 15.
+Bxb2 Qf3 16. Bd3 Qxf2+ { [%eval -8.77] }) { Next: 14... Bg7xh6 (own pawn), a
+self-capture (legal only in Kramnik Chess), which standard PGN cannot write as
+a move; the game continues in part 10 of 11 (Round 1.10). Engine score after
+it: -7.42. 14...Bxh6: The bishop takes its own pawn and opens a line at the
+enemy king. It cost 2.5 pawns. The engine's line instead of it (score -17.07):
+14... Qe6 15. Bxh7. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.10"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "1"]
+[SetUp "1"]
+[FEN "1nq1k3/1pp1pp1r/3p3b/1r6/4B3/1PP4N/RnK2P1P/2B3R1 w - - 0 15"]
+
+{ Self-capture: 14... Bg7xh6 (own pawn) was played here; this part (10 of 11)
+starts after it. } 15. Rg3? { [%eval -14.40] } (15. Bxh7 Qxh3 { [%eval -7.42]
+}) { Next: 15... Rb5xb7 (own pawn), a self-capture (legal only in Kramnik
+Chess), which standard PGN cannot write as a move; the game continues in part
+11 of 11 (Round 1.11). Engine score after it: -3.26. 15...Rxb7: The rook takes
+its own pawn and opens a line at the enemy king. It cost 6.3 pawns. The
+engine's line instead of it (score -14.40): 15... Qe6 16. c4. } *
+
+[Event "Kramnik Chess Variant"]
+[Site "game_a"]
+[Date "????.??.??"]
+[Round "1.11"]
+[White "Corpus White"]
+[Black "Corpus Black"]
+[Result "*"]
+[Annotator "Kramnik Chess analysis engine"]
+[PlyCount "10"]
+[SetUp "1"]
+[FEN "1nq1k3/1rp1pp1r/3p3b/8/4B3/1PP3RN/RnK2P1P/2B5 w - - 0 16"]
+
+{ Self-capture: 15... Rb5xb7 (own pawn) was played here; this part (11 of 11)
+starts after it. } 16. Bc6+?? { [%eval -14.48] } (16. Bxh6 Rh8 { [%eval -3.26]
+}) 16... Nd7?? { [%eval -2.80] } (16... Nxc6 { [%eval -14.48] }) 17. Rg5??
+{ [%eval -9.61] } { Engine line, as text because it holds a self-capture (legal
+only in Kramnik Chess), score -2.80: 17. Bxh6 Qxc7. } 17... Rg7??
+{ [%eval -6.27] } (17... Bxg5 18. Nxg5 Rxh2 19. Be3 Rb8 20. Kxb2
+{ [%eval -9.61] }) 18. Rga5?? { [%eval -9.92] } { Engine line, as text because
+it holds a self-capture (legal only in Kramnik Chess), score -6.27: 18. Rh5
+Qxc7. } 18... Rb5?? { [%eval -0.54] } (18... Bxc1 19. Kxc1 Rxb3 20. Rxb2 Rxc3+
+21. Rc2 { [%eval -9.92] }) 19. Ra8?? { [%eval -3.94] } { Engine line, as text
+because it holds a self-capture (legal only in Kramnik Chess), score -0.54: 19.
+Bxb5 Kxe7. } 19... Kf8?? { [%eval +11.86] } (19... Rb8 20. Bxh6 { [%eval -3.94]
+}) 20. Be4?? { [%eval -8.43] } { Engine line, as text because it holds a
+self-capture (legal only in Kramnik Chess), score +11.86: 20. Rxc8+ Kxe7. }
+20... Nb8 { [%eval -8.11] } *

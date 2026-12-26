@@ -1,0 +1,199 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { ComboBox, SpinBox, CheckBox, LineEdit, Button } from "std-widgets.slint";
+import { PadRings, PadRing } from "pad.slint";
+export { PadRing }
+
+export global PadState {
+    in property <[PadRing]> rings;
+    in property <int> epoch;
+    in property <string> cmd-id;
+    in property <int> cmd-dir;
+    in property <int> cmd-serial;
+    in-out property <length> scroll-y: 0px;
+    in property <string> hint;
+    in property <bool> pad-in-use;
+    in property <[string]> tabs;
+    in property <bool> card-open;
+    in property <string> card-text;
+    in property <bool> menu-open;
+    in property <string> menu-title;
+    in property <[string]> menu-items;
+    in property <int> menu-index;
+    callback spot(string, string, int, length, length, length, length);
+    callback menu-clicked(int);
+    callback card-close();
+}
+
+export component PadSpot inherits Rectangle {
+    in property <string> sid;
+    in property <string> label;
+    in property <int> kind;
+    in property <bool> enabled: true;
+    in property <bool> shown: true;
+    callback act(int);
+    min-width: l.min-width;
+    min-height: l.min-height;
+    preferred-width: l.preferred-width;
+    preferred-height: l.preferred-height;
+    max-width: l.max-width;
+    max-height: l.max-height;
+    horizontal-stretch: l.horizontal-stretch;
+    vertical-stretch: l.vertical-stretch;
+    private property <int> ep: PadState.epoch;
+    private property <int> serial: PadState.cmd-serial;
+    private property <length> ax: self.absolute-position.x;
+    private property <length> ay: self.absolute-position.y;
+    private property <length> w: self.width;
+    private property <length> h: self.height;
+    function report() {
+        PadState.spot(root.sid, root.label, root.kind, root.ax, root.ay, root.enabled && root.shown ? root.w : 0px, root.enabled && root.shown ? root.h : 0px);
+    }
+    init => { root.report(); }
+    changed ep => { root.report(); }
+    changed ax => { root.report(); }
+    changed ay => { root.report(); }
+    changed w => { root.report(); }
+    changed h => { root.report(); }
+    changed enabled => { root.report(); }
+    changed shown => { root.report(); }
+    changed serial => {
+        if (PadState.cmd-id == root.sid && root.enabled) { root.act(PadState.cmd-dir); }
+    }
+    l := VerticalLayout { @children }
+}
+
+export component PCombo inherits PadSpot {
+    in property <[string]> model;
+    in-out property <int> current-index;
+    callback picked(int);
+    kind: 1;
+    act(d) => {
+        if (root.model.length > 0) {
+            root.current-index = Math.mod(root.current-index + d + root.model.length, root.model.length);
+            root.picked(root.current-index);
+        }
+    }
+    ComboBox { model: root.model; current-index <=> root.current-index; enabled: root.enabled; selected => { root.picked(self.current-index); } }
+}
+
+export component PSpin inherits PadSpot {
+    in property <int> minimum: 0;
+    in property <int> maximum: 100;
+    in property <int> step: 1;
+    in-out property <int> value;
+    callback edited(int);
+    kind: 2;
+    act(d) => {
+        root.value = Math.min(root.maximum, Math.max(root.minimum, root.value + d * root.step));
+        root.edited(root.value);
+    }
+    SpinBox { minimum: root.minimum; maximum: root.maximum; value <=> root.value; enabled: root.enabled; edited(v) => { root.edited(v); } }
+}
+
+export component PCheck inherits PadSpot {
+    in property <string> text;
+    in-out property <bool> checked;
+    callback toggled(bool);
+    kind: 3;
+    act(d) => {
+        root.checked = !root.checked;
+        root.toggled(root.checked);
+    }
+    CheckBox { text: root.text; checked <=> root.checked; enabled: root.enabled; toggled => { root.toggled(self.checked); } }
+}
+
+export component PButton inherits PadSpot {
+    in property <string> text;
+    in property <bool> primary;
+    callback clicked();
+    kind: 0;
+    act(d) => { root.clicked(); }
+    Button { text: root.text; primary: root.primary; enabled: root.enabled; clicked => { root.clicked(); } }
+}
+
+export component PEdit inherits PadSpot {
+    in-out property <string> text;
+    in property <string> placeholder-text;
+    in property <InputType> input-type: InputType.text;
+    callback edited(string);
+    callback accepted(string);
+    kind: 4;
+    act(d) => { le.focus(); }
+    le := LineEdit { text <=> root.text; placeholder-text: root.placeholder-text; input-type: root.input-type; enabled: root.enabled; edited(t) => { root.edited(t); } accepted(t) => { root.accepted(t); } }
+}
+
+export component PSwatch inherits PadSpot {
+    in property <color> c;
+    in property <int> st;
+    callback clicked();
+    kind: 3;
+    enabled: root.st != 2;
+    act(d) => { root.clicked(); }
+    Rectangle {
+        width: 26px;
+        height: 26px;
+        border-radius: 13px;
+        background: root.st == 2 ? #c8c8c8 : root.c;
+        opacity: root.st == 2 ? 0.45 : 1.0;
+        border-color: root.st == 1 ? #000000 : #707070;
+        border-width: root.st == 1 ? 3px : 1px;
+        if root.st == 2: Text { text: "×"; color: #404040; horizontal-alignment: center; vertical-alignment: center; width: parent.width; height: parent.height; }
+        TouchArea { enabled: root.st != 2; clicked => { root.clicked(); } }
+    }
+}
+
+export component PKey inherits PadSpot {
+    in property <string> text;
+    callback clicked();
+    kind: 3;
+    act(d) => { root.clicked(); }
+    Button { text: root.text; min-width: 30px; clicked => { root.clicked(); } }
+}
+
+component StartMenuPanel inherits Rectangle { }
+
+export component PadOverlay inherits Rectangle {
+    in property <float> k: 1.0;
+    in property <bool> own-card: true;
+    PadRings { x: 0px; y: 0px; width: root.width; height: root.height; rings: PadState.rings; k: root.k; }
+    if PadState.menu-open: Rectangle {
+        background: #101216.with-alpha(0.55);
+        TouchArea { clicked => { PadState.menu-clicked(-1); } }
+        StartMenuPanel {
+            width: min(root.width - 40px, 440px * root.k);
+            height: min(root.height - 20px, 52px * root.k + PadState.menu-items.length * 30px * root.k);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            background: #1c1e22;
+            border-width: 2px;
+            border-color: #6f89b3;
+            border-radius: 6px;
+            VerticalLayout {
+                padding: 10px;
+                spacing: 2px;
+                Text { text: PadState.menu-title; color: #f4f1e8; font-size: 18px * root.k; font-weight: 700; height: 36px * root.k; vertical-alignment: center; }
+                for it[i] in PadState.menu-items: Rectangle {
+                    height: 28px * root.k;
+                    background: i == PadState.menu-index ? #3a4f6b : transparent;
+                    Text { x: 10px; text: it; color: #ffffff; font-size: 16px * root.k; vertical-alignment: center; }
+                    TouchArea { clicked => { PadState.menu-clicked(i); } }
+                }
+            }
+        }
+    }
+    if PadState.card-open && root.own-card: Rectangle {
+        background: #101216.with-alpha(0.96);
+        Text {
+            x: 30px; y: 20px;
+            width: parent.width - 60px;
+            height: parent.height - 40px;
+            text: PadState.card-text;
+            color: #f4f1e8;
+            font-size: 15px * root.k;
+            wrap: word-wrap;
+        }
+        TouchArea { clicked => { PadState.card-close(); } }
+    }
+}

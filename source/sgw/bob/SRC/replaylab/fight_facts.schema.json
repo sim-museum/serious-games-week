@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "replaylab-fight-facts-1",
+  "title": "Replay Lab fight facts, schema 1 (replaylab-facts FILE.acmi)",
+  "description": "Deterministic facts about an air fight. Times: seconds on the recording clock. Lengths m, speeds m/s, angles degrees, energy = metres of specific energy height (alt + tas^2/2g). Anything the recording cannot show is the string \"UNKNOWN\". Conventions and detector thresholds: fight_facts.h.",
+  "definitions": {
+    "num": { "oneOf": [ { "type": "number" }, { "const": "UNKNOWN" } ] },
+    "id": { "type": "string" },
+    "idnum": { "type": "object", "additionalProperties": { "$ref": "#/definitions/num" } },
+    "idstr": { "type": "object", "additionalProperties": { "type": "string" } },
+    "ids": { "type": "array", "items": { "$ref": "#/definitions/id" } },
+    "confidence": { "enum": [ "high", "low" ] }
+  },
+  "type": "object",
+  "required": [ "schema", "recording", "window", "combatants", "formations", "engagements", "phases", "shots", "outcomes", "telemetry_summary", "flags", "unknown" ],
+  "properties": {
+    "schema": { "const": 1 },
+    "recording": {
+      "type": "object",
+      "required": [ "file", "game", "date", "duration_s", "player_id" ],
+      "properties": {
+        "file": { "type": "string" },
+        "game": { "enum": [ "bob", "ma", "UNKNOWN" ] },
+        "date": { "type": "string" },
+        "duration_s": { "type": "number" },
+        "player_id": { "type": "string" }
+      }
+    },
+    "window": { "type": "object", "required": [ "from_s", "to_s" ], "properties": { "from_s": { "$ref": "#/definitions/num" }, "to_s": { "$ref": "#/definitions/num" } } },
+    "combatants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "id", "call", "side", "aircraft", "type_role", "flight", "role", "player", "fuel_pct_end", "first_s", "last_s", "removed_at_s" ],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "call": { "type": "string" },
+          "side": { "type": "string", "description": "RAF, Luftwaffe, Blue, Red or UNKNOWN" },
+          "aircraft": { "type": "string" },
+          "type_role": { "enum": [ "fighter", "bomber", "UNKNOWN" ] },
+          "flight": { "type": "string", "description": "formation id F1.. or UNKNOWN" },
+          "role": { "enum": [ "leader", "wingman", "UNKNOWN" ] },
+          "player": { "type": "boolean" },
+          "fuel_pct_end": { "const": "UNKNOWN" },
+          "first_s": { "$ref": "#/definitions/num" },
+          "last_s": { "$ref": "#/definitions/num" },
+          "removed_at_s": { "$ref": "#/definitions/num" }
+        }
+      }
+    },
+    "formations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "id", "kind", "side", "aircraft", "type_role", "members", "lead", "size", "spacing_m_median", "heading_deg", "t0", "t1" ],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": [ "pair", "vic", "echelon_or_line", "four", "formation", "large_formation" ] },
+          "side": { "type": "string" }, "aircraft": { "type": "string" }, "type_role": { "type": "string" },
+          "members": { "$ref": "#/definitions/ids" }, "lead": { "$ref": "#/definitions/id" }, "size": { "type": "integer" },
+          "spacing_m_median": { "$ref": "#/definitions/num" }, "heading_deg": { "$ref": "#/definitions/num" },
+          "t0": { "type": "number" }, "t1": { "type": "number" }
+        }
+      }
+    },
+    "engagements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "id", "t0", "t1", "combatants", "start_state", "advantage_at_start", "events" ],
+        "properties": {
+          "id": { "type": "string" }, "t0": { "type": "number" }, "t1": { "type": "number" },
+          "combatants": { "$ref": "#/definitions/ids" },
+          "start_state": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": { "alt_m": { "$ref": "#/definitions/num" }, "tas_ms": { "$ref": "#/definitions/num" }, "energy_m": { "$ref": "#/definitions/num" }, "ata_to_nearest_opponent_deg": { "$ref": "#/definitions/num" } }
+            }
+          },
+          "advantage_at_start": {
+            "type": "object",
+            "description": "each value is a side name, \"even\" or \"UNKNOWN\"",
+            "properties": { "altitude": { "type": "string" }, "speed": { "type": "string" }, "energy": { "type": "string" }, "position": { "type": "string" } }
+          },
+          "events": { "type": "array", "description": "in time order: phases (ref), shots, outcomes", "items": { "type": "object", "required": [ "t" ] } }
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "description": "kinds: merge, turn_fight, energy_fight, intercept, escort. Kind-specific members are documented in fight_facts.h; ids P1.. in (t0, kind, ids) order.",
+      "items": {
+        "type": "object",
+        "required": [ "id", "t0", "t1", "kind", "between", "confidence" ],
+        "properties": {
+          "id": { "type": "string" }, "t0": { "type": "number" }, "t1": { "type": "number" },
+          "kind": { "enum": [ "merge", "turn_fight", "energy_fight", "intercept", "escort" ] },
+          "between": { "$ref": "#/definitions/ids" },
+          "confidence": { "$ref": "#/definitions/confidence" },
+          "range_m_start": { "$ref": "#/definitions/num" }, "closure_ms": { "$ref": "#/definitions/num" }, "range_min_m": { "$ref": "#/definitions/num" },
+          "t_closest_s": { "$ref": "#/definitions/num" }, "geometry": { "enum": [ "head_on", "crossing", "same_direction", "UNKNOWN" ] },
+          "heading_diff_deg": { "$ref": "#/definitions/num" }, "alt_m": { "$ref": "#/definitions/num" }, "alt_diff_m_first_minus_second": { "$ref": "#/definitions/num" },
+          "tas_ms": { "$ref": "#/definitions/idnum" }, "note": { "type": "string" },
+          "turn_rate_degs": { "$ref": "#/definitions/idnum" }, "turn_direction": { "$ref": "#/definitions/idstr" },
+          "rotation": { "enum": [ "same_direction", "opposite_directions" ] },
+          "ata_deg_start": { "$ref": "#/definitions/idnum" }, "ata_deg_end": { "$ref": "#/definitions/idnum" },
+          "who_has_angles": { "type": "string" }, "angles_gained_by": { "type": "string" },
+          "e_m_start": { "$ref": "#/definitions/idnum" }, "e_m_merge": { "$ref": "#/definitions/idnum" }, "e_m_end": { "$ref": "#/definitions/idnum" },
+          "range_m_end": { "$ref": "#/definitions/num" }, "aspect_deg_median": { "$ref": "#/definitions/num" }, "alt_diff_m_median_first_minus_second": { "$ref": "#/definitions/num" },
+          "advantage_at_merge": { "type": "string" }, "delta_m_merge_first_minus_second": { "$ref": "#/definitions/num" }, "delta_m_end_first_minus_second": { "$ref": "#/definitions/num" },
+          "evolution": { "type": "string" }, "t_merge_s": { "$ref": "#/definitions/num" },
+          "attacker": { "type": "string" }, "attacker_side": { "type": "string" }, "target_unit": { "type": "string" }, "target_size": { "type": "integer" },
+          "closest_member": { "type": "string" }, "approach_sector": { "enum": [ "ahead", "astern", "beam_left", "beam_right" ] },
+          "bearing_from_unit_nose_deg": { "$ref": "#/definitions/num" }, "altitude_vs_unit": { "enum": [ "above", "below", "level" ] }, "altitude_diff_m": { "$ref": "#/definitions/num" },
+          "closest_m": { "$ref": "#/definitions/num" }, "hits_on_unit": { "type": "integer" }, "unit_members_hit": { "type": "integer" },
+          "escorts_at_start": { "$ref": "#/definitions/ids" }, "escort_within_60s_before": { "type": "boolean" },
+          "escort": { "type": "string" }, "unit": { "type": "string" }, "mean_distance_m": { "$ref": "#/definitions/num" }, "fraction_within_3km": { "$ref": "#/definitions/num" }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "t", "t_end", "shooter", "target", "target_source", "rounds_fired", "hits", "hits_by_target", "range_m", "ata_deg", "angle_off_deg", "deflection_deg", "result" ],
+        "properties": {
+          "t": { "type": "number" }, "t_end": { "type": "number" }, "shooter": { "type": "string" }, "target": { "type": "string" },
+          "target_source": { "enum": [ "hit_event", "inferred_geometry", "inferred_nearest_to_gunner", "UNKNOWN" ] },
+          "rounds_fired": { "oneOf": [ { "type": "integer" }, { "const": "UNKNOWN" } ] },
+          "hits": { "type": "integer" }, "hits_by_target": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "range_m": { "$ref": "#/definitions/num" }, "ata_deg": { "$ref": "#/definitions/num" }, "angle_off_deg": { "$ref": "#/definitions/num" }, "deflection_deg": { "$ref": "#/definitions/num" },
+          "result": { "enum": [ "hit", "no_hit_recorded" ] }
+        }
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "t", "event" ],
+        "properties": {
+          "t": { "type": "number" }, "event": { "enum": [ "damage", "removed_after_hits", "removed", "self_hit", "sim_message" ] },
+          "object": { "type": "string" }, "by": { "type": "string" }, "detail": { "type": "string" }, "confidence": { "const": "low" }, "cause": { "const": "UNKNOWN" }, "text": { "type": "string" }
+        }
+      }
+    },
+    "telemetry_summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [ "max_g", "min_ias_ms", "alt_m", "energy_loss_m" ],
+        "properties": { "max_g": { "$ref": "#/definitions/num" }, "min_ias_ms": { "$ref": "#/definitions/num" }, "alt_m": { "type": "array", "items": { "$ref": "#/definitions/num" }, "minItems": 2, "maxItems": 2 }, "energy_loss_m": { "$ref": "#/definitions/num" } }
+      }
+    },
+    "flags": { "type": "array", "items": { "type": "string" } },
+    "unknown": { "type": "array", "items": { "type": "string" } }
+  }
+}

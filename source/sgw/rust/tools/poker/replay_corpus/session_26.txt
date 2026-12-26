@@ -1,0 +1,161 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #209 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  ICM Ian: 7h 7s
+  Fluid Fiona: Kc 6s
+  Loose Bruce: 8d Ks
+  Optimal Olivia: Qs 9h
+  Station Stan: 4c 6c
+Loose Bruce posts $1
+Optimal Olivia posts $2
+*** BLINDS INCREASE: $2/$4 (next hand) ***
+Station Stan: Calls $2
+ICM Ian: Raises to $6
+Fluid Fiona: Folds
+Loose Bruce: Calls $5
+Optimal Olivia: Calls $4
+Station Stan: Calls $4
+--- Flop ---
+Board: 9d 2s Ac
+Loose Bruce: Checks
+Optimal Olivia: Raises to $12
+Station Stan: Calls $12
+ICM Ian: Raises to $24
+Loose Bruce: Folds
+Optimal Olivia: Raises to $48
+Station Stan: Calls $36
+ICM Ian: Raises to $210 (ALL-IN)
+Optimal Olivia: Folds
+Station Stan: Folds
+ICM Ian wins $114!
+Winner: ICM Ian - $114 (others folded)
+Final Stacks:
+  ICM Ian: $330
+  Aggro Angela: $0
+  Fluid Fiona: $299
+  Loose Bruce: $275
+  Optimal Olivia: $179
+  Station Stan: $117
+Hand Results (Gain/Loss):
+  ICM Ian: +$114
+  Aggro Angela: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Loose Bruce: -$6
+  Optimal Olivia: -$54
+  Station Stan: -$54
+
+============================================================
+HAND #210 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Loose Bruce
+Hole Cards Dealt:
+  ICM Ian: 7c 3h
+  Fluid Fiona: 2d Ad
+  Loose Bruce: Kc 7s
+  Optimal Olivia: Ah 8s
+  Station Stan: Kh Tc
+Optimal Olivia posts $2
+Station Stan posts $4
+ICM Ian: Folds
+Fluid Fiona: Raises to $8
+Loose Bruce: Folds
+Optimal Olivia: Raises to $12
+Station Stan: Calls $8
+Fluid Fiona: Calls $4
+--- Flop ---
+Board: 3c 9s 7h
+Optimal Olivia: Checks
+Station Stan: Checks
+Fluid Fiona: Checks
+--- Turn ---
+Board: 3c 9s 7h 2h
+Optimal Olivia: Checks
+Station Stan: Checks
+Fluid Fiona: Checks
+--- River ---
+Board: 3c 9s 7h 2h 5d
+Optimal Olivia: Checks
+Station Stan: Checks
+Fluid Fiona: Checks
+Fluid Fiona: Pair
+Optimal Olivia: High Card
+Station Stan: High Card
+  Main pot: $36 -> Fluid Fiona
+WINNER: Fluid Fiona ($24)!
+Final Stacks:
+  ICM Ian: $330
+  Aggro Angela: $0
+  Fluid Fiona: $323
+  Loose Bruce: $275
+  Optimal Olivia: $167
+  Station Stan: $105
+Hand Results (Gain/Loss):
+  ICM Ian: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Fluid Fiona: +$24
+  Loose Bruce: $0 (broke even)
+  Optimal Olivia: -$12
+  Station Stan: -$12
+
+============================================================
+HAND #211 - 10:02:14
+============================================================
+
+============================================================
+Dealer: Optimal Olivia
+Hole Cards Dealt:
+  ICM Ian: Ac Kd
+  Fluid Fiona: 4d 4s
+  Loose Bruce: 5d 5s
+  Optimal Olivia: 5c Qh
+  Station Stan: Jh 3s
+Station Stan posts $2
+ICM Ian posts $4
+Fluid Fiona: Folds
+Loose Bruce: Folds
+Optimal Olivia: Folds
+Station Stan: Calls $2
+ICM Ian: Raises to $8
+Station Stan: Calls $4
+--- Flop ---
+Board: Ad 8h 7d
+Station Stan: Checks
+ICM Ian: Raises to $12
+Station Stan: Calls $12
+--- Turn ---
+Board: Ad 8h 7d Js
+Station Stan: Checks
+ICM Ian: Raises to $32
+Station Stan: Calls $32
+--- River ---
+Board: Ad 8h 7d Js 9d
+Station Stan: Checks
+ICM Ian: Raises to $52
+Station Stan: Folds
+ICM Ian wins $52!
+Winner: ICM Ian - $52 (others folded)
+Final Stacks:
+  ICM Ian: $382
+  Aggro Angela: $0
+  Fluid Fiona: $323
+  Loose Bruce: $275
+  Optimal Olivia: $167
+  Station Stan: $53
+Hand Results (Gain/Loss):
+  ICM Ian: +$52
+  Aggro Angela: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Optimal Olivia: $0 (broke even)
+  Station Stan: -$52

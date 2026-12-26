@@ -1,0 +1,17 @@
+# seat pick, host side (VU_PICK_TEST=match opens the pick at frame 1; the joiner is listed once it is seated).
+# The host's left stick points (a flick a step: first its ring, then down the sideline to the next player), A takes
+# after the joiner has had its turn, Start begins, then A readies the huddle.
+300 pad 0 axis ly 1.0
+310 pad 0 axis ly 0
+320 pad 0 axis ly 1.0
+330 pad 0 axis ly 0
+350 pad 0 a tap
+360 log host took
+400 pad 0 start tap
+410 log host started
+420 pad 0 a tap
+430 pad 0 a tap
+900 log host_900
+1100 key Enter tap
+1105 type from the host
+1110 key Enter tap

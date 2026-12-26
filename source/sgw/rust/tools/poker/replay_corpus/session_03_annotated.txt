@@ -1,0 +1,35 @@
+Annotated session
+
+============================================================
+HAND #255 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: Js 7c
+  Sharkey Steve: 3s 2d
+  Fluid Fiona: Kc 5h
+  Tight Tim: 3c 4d
+  Aggro Angela: Tc 4h
+HAND INTERPRETATION
+Claude analysis of the pot:
+  the raise was a squeeze.
+STRATEGIC mini review follows
+Note: the call was thin.
+
+============================================================
+HAND #256 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Fluid Fiona
+Hole Cards Dealt:
+  Exploit Eli: 3h 5h
+  Sharkey Steve: Kd Ac
+  Fluid Fiona: Kc 5c
+  Tight Tim: Ah 4d
+  Aggro Angela: 9h Jc
+commentary: fold earlier
+Second line
+

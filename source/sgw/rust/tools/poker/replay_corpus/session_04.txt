@@ -1,0 +1,46 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #779 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: Ks Jh
+  Aggro Angela: 6s 3h
+  Fluid Fiona: 5s As
+  Exploit Eli: 7c 7s
+Aggro Angela posts $5
+Fluid Fiona posts $6
+Exploit Eli: Calls $10
+Tight Tim: Folds
+Aggro Angela: Folds
+--- Flop ---
+Board: 8c 8d Td
+--- Turn ---
+Board: 8c 8d Td Ac
+--- River ---
+Board: 8c 8d Td Ac Qs
+Fluid Fiona: Two Pair
+Exploit Eli: Two Pair
+  Main pot: $17 -> Fluid Fiona
+  Side pot 1: $4 returned to Exploit Eli (uncalled)
+WINNER: Fluid Fiona ($11)!
+Final Stacks:
+  Tight Tim: $492
+  Loose Bruce: $0
+  Aggro Angela: $9
+  Sharkey Steve: $0
+  Fluid Fiona: $17
+  Exploit Eli: $682
+Hand Results (Gain/Loss):
+  Tight Tim: $0 (broke even)
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: -$5
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: +$11
+  Exploit Eli: -$6

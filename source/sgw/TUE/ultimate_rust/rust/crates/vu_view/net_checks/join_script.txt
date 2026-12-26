@@ -1,0 +1,20 @@
+# the joiner pad 0 (seat 1, the other team): A closes its huddle (tapped again while a lossy connect is still pending), then the left stick goes right, stops, goes up
+10 pad 0 a tap
+60 pad 0 a tap
+120 pad 0 a tap
+200 pad 0 a tap
+450 pad 0 axis lx 1.0
+700 log join_700
+800 pad 0 axis lx 0
+900 pad 0 axis ly -1.0
+1100 pad 0 axis ly 0
+1200 log join_1200
+1210 pad 0 guide tap
+1230 log join_guide
+1300 pad 0 back tap
+1330 log join_back
+1400 key Enter tap
+1405 type hello there
+1410 key w down
+1420 key w up
+1430 key Enter tap

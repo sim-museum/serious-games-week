@@ -1,0 +1,99 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #610 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Exploit Eli: Ah 2d
+  Sharkey Steve: 6s 9d
+  Fluid Fiona: Kd Jd
+  Tight Tim: 8s Ts
+  Aggro Angela: Js 5d
+  Loose Bruce: 7s Th
+Sharkey Steve posts $1
+Fluid Fiona posts $2
+Tight Tim: Folds
+Aggro Angela: Raises to $6
+Loose Bruce: Folds
+Exploit Eli: Folds
+Sharkey Steve: Folds
+Fluid Fiona: Calls $4
+--- Flop ---
+Board: 5h Ac 5s
+Fluid Fiona: Checks
+Aggro Angela: Raises to $13
+Fluid Fiona: Calls $13
+--- Turn ---
+Board: 5h Ac 5s 7c
+Fluid Fiona: Checks
+Aggro Angela: Raises to $36
+Fluid Fiona: Folds
+Aggro Angela wins $20!
+Winner: Aggro Angela - $20 (others folded)
+Final Stacks:
+  Exploit Eli: $288
+  Sharkey Steve: $184
+  Fluid Fiona: $40
+  Tight Tim: $147
+  Aggro Angela: $336
+  Loose Bruce: $205
+Hand Results (Gain/Loss):
+  Exploit Eli: $0 (broke even)
+  Sharkey Steve: -$1
+  Fluid Fiona: -$19
+  Tight Tim: $0 (broke even)
+  Aggro Angela: +$20
+  Loose Bruce: $0 (broke even)
+
+============================================================
+HAND #611 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Sharkey Steve
+Hole Cards Dealt:
+  Exploit Eli: 9d Kh
+  Sharkey Steve: 8s 6s
+  Fluid Fiona: Qc 9s
+  Tight Tim: 5c Tc
+  Aggro Angela: Qh 5s
+  Loose Bruce: Ac 5d
+Fluid Fiona posts $1
+Tight Tim posts $2
+*** BLINDS INCREASE: $2/$4 (next hand) ***
+Aggro Angela: Folds
+Loose Bruce: Folds
+Exploit Eli: Folds
+Sharkey Steve: Folds
+Fluid Fiona: Calls $1
+Tight Tim: Checks
+--- Flop ---
+Board: Kd Td Jd
+Fluid Fiona: Checks
+Tight Tim: Checks
+--- Turn ---
+Board: Kd Td Jd 8h
+Fluid Fiona: Raises to $4
+Tight Tim: Folds
+Fluid Fiona wins $2!
+Winner: Fluid Fiona - $2 (others folded)
+Final Stacks:
+  Exploit Eli: $288
+  Sharkey Steve: $184
+  Fluid Fiona: $42
+  Tight Tim: $145
+  Aggro Angela: $336
+  Loose Bruce: $205
+Hand Results (Gain/Loss):
+  Exploit Eli: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: +$2
+  Tight Tim: -$2
+  Aggro Angela: $0 (broke even)
+  Loose Bruce: $0 (broke even)

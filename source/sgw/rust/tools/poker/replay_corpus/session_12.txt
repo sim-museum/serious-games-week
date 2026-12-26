@@ -1,0 +1,77 @@
+============================================================
+POKER LEARNING GAME - SESSION LOG
+Started: 2026-11-30 10:30:15
+============================================================
+
+============================================================
+HAND #603 - 10:00:00
+============================================================
+
+============================================================
+Dealer: Exploit Eli
+Hole Cards Dealt:
+  Tight Tim: 2h 8d
+  Exploit Eli: 6d Jc
+Tight Tim posts $10
+Exploit Eli posts $20
+Tight Tim: Folds
+Exploit Eli wins $10!
+Winner: Exploit Eli - $10 (others folded)
+Final Stacks:
+  Tight Tim: $426
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $0
+  Fluid Fiona: $0
+  Exploit Eli: $774
+Hand Results (Gain/Loss):
+  Tight Tim: -$10
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: +$10
+
+============================================================
+HAND #604 - 10:01:07
+============================================================
+
+============================================================
+Dealer: Tight Tim
+Hole Cards Dealt:
+  Tight Tim: 3c 6d
+  Exploit Eli: 2h Kd
+Exploit Eli posts $10
+Tight Tim posts $20
+Exploit Eli: Calls $10
+Tight Tim: Checks
+--- Flop ---
+Board: 2d 8c Js
+Exploit Eli: Checks
+Tight Tim: Checks
+--- Turn ---
+Board: 2d 8c Js 3h
+Exploit Eli: Checks
+Tight Tim: Checks
+--- River ---
+Board: 2d 8c Js 3h 2c
+Exploit Eli: Raises to $40
+Tight Tim: Calls $40
+Tight Tim: Two Pair
+Exploit Eli: Trips
+  Main pot: $120 -> Exploit Eli
+WINNER: Exploit Eli ($60)!
+Final Stacks:
+  Tight Tim: $366
+  Loose Bruce: $0
+  Aggro Angela: $0
+  Sharkey Steve: $0
+  Fluid Fiona: $0
+  Exploit Eli: $834
+Hand Results (Gain/Loss):
+  Tight Tim: -$60
+  Loose Bruce: $0 (broke even)
+  Aggro Angela: $0 (broke even)
+  Sharkey Steve: $0 (broke even)
+  Fluid Fiona: $0 (broke even)
+  Exploit Eli: +$60

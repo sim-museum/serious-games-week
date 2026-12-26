@@ -1,0 +1,93 @@
+DOCTYPE: BDL 17.1
+.description.eng = "log file from Nov/24/2026"
+
+Scoring      :  Team (IMP)
+.Bidding cnv :  N/S: biq
+.            :  E/W: biq
+.Lead cnv.   :  N/S.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  N/S.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Suit   : -hiA-lo2-ln4-lwN-3cH-
+.            :  E/W.Notrump: -hiA-lo2-ln4-lwN-3cH-
+.Signal cnv. :  N/S: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.            :  E/W: -ldA-lwN-paA-pwN-dcC-maH-mcH-pcY-dsN-dnN-
+.Strength    :  72,c18,q7,r0,t1  Bs auto  E QPR  Mm 5
+.Cheating    :  Never
+
+Deal         :   52BlR!pU1cdrT!lK
+Deal-text    :   Board #807 (Open Room)
+Dealer       :   South
+Vuln         :   Both  
+Cards        :                  J 5 
+             :                  9 7 5 2 
+             :                  8 3 2 
+             :                  K T 5 3 
+             :   A Q T 2                       K 9 7 6 
+             :   A K J 8                       T 6 4 
+             :   9 6                           A 4 
+             :   9 8 7                         Q 6 4 2 
+             :                  8 4 3 
+             :                  Q 3 
+             :                  K Q J T 7 5 
+             :                  A J 
+
+Trick-prep   : S 
+Contract     :  4s   East     +0
+
+Tricks       :  1  S    dK   d6   d2   dA+      D 
+             :  2  E    h4   h3   hK+  h2       H 
+             :  3  W    sA+  s5   s6   s3       S 
+             :  4  W    sT   sJ   sK+  s4       S 
+             :  5  E    hT   hQ   hA+  h5       H 
+             :  6  W    s2   d3   s9+  s8       S 
+             :  7  E    h6   d5   hJ+  h7       H 
+             :  8  W    h8   h9   s7+  d7       S 
+             :  9  E    d4   dT-  d9   d8           D 
+             : 10  S    dJ-  c7   c3   c2           D 
+             : 11  S    dQ-  c8   c5   c4           D 
+             : 12  S    cA-  c9   cT   c6           C 
+             : 13  S    cJ   sQ+  cK   cQ       S 
+
+Result       :  4s   East    -1      -100      52BlR!pU1cdrT!lK
+
+********************************************************Commentary   :  Coach — 13 HCP, no 5-card major — open your better minor and hunt for a major fit on the way up.
+
+****
+
+Deal         :   52BlR!pU1cdrT!lK
+Deal-text    :   Board #807
+Dealer       :   South
+Vuln         :   Both  
+Cards        :                  J 5 
+             :                  9 7 5 2 
+             :                  8 3 2 
+             :                  K T 5 3 
+             :   A Q T 2                       K 9 7 6 
+             :   A K J 8                       T 6 4 
+             :   9 6                           A 4 
+             :   9 8 7                         Q 6 4 2 
+             :                  8 4 3 
+             :                  Q 3 
+             :                  K Q J T 7 5 
+             :                  A J 
+
+Trick-prep   : S 
+Contract     :  4s   East     +0
+
+Tricks       :  1  S    cA-  c7   c5   c2           C 
+             :  2  S    cJ   c8   cK-  c4           C 
+             :  3  N    c3   c6   s3-  c9           S 
+             :  4  S    dT   d6   d2   dA+      D 
+             :  5  E    h4   h3   hK+  h2       H 
+             :  6  W    sA+  s5   s6   s4       S 
+             :  7  W    sQ+  sJ   s7   s8       S 
+             :  8  W    sT+  d3   s9   d5       S 
+             :  9  W    s2   d8   sK+  d7       S 
+             : 10  E    cQ+  dJ   d9   cT       C 
+             : 11  E    h6   hQ   hA+  h5       H 
+             : 12  W    hJ+  h7   hT   dQ       H 
+             : 13  W    h8   h9-  d4   dK           H 
+
+Result       :  4s   East    -1      -100      52BlR!pU1cdrT!lK
+
+************************************************************
+

@@ -1,0 +1,177 @@
+GAME: Texas hold'em, no limit, six-handed cash table
+RULES VARIANT: blinds $1/$2, everybody started the session with $200, no ante
+PLAYERS:
+- Seat 1: Hero (You) (THE ANALYSED PLAYER): BTN, stack $200 (100 BB), hole cards 7d Qd
+- Seat 2: Aggro Angela: SB, stack $200 (100 BB), hole cards 9s 5c
+- Seat 3: Tight Tim: BB, stack $200 (100 BB), hole cards 7c 8h
+- Seat 4: Loose Bruce: UTG, stack $200 (100 BB), hole cards Kh Ah
+- Seat 5: Fluid Fiona: MP, stack $200 (100 BB), hole cards 4c 5d
+- Seat 6: Sharkey Steve: CO, stack $200 (100 BB), hole cards Ks 6d
+Hand number 1. The analysed player is Hero (You) (BTN).
+Review mode: every dealt hand is shown (hindsight); judge each decision by what the player could know then.
+Equity figures: 'equity now' is the analysed player's chance to win against the opponents' ranges as the game's Theory of Mind read them at that moment from their actions (named in the fact; random hands only when no range was recorded), so it judges the decision by what the player could know then; 'result' is the equity against the actual cards (hindsight, not for the rating); 'street snapshot' is the engine's number at the end of that street's betting against the opponents' real hands (review mode only).
+COMPUTED facts under each hero decision are exact: equity vs the equity needed (pot odds) with the margin and 'over/under the price' (within 5 points is close); the line's character (passive = checked or called with 60% or more equity; bluff = raised with under 40%; over-fold = folded with enough equity); SPR = the hero's stack divided by the pot.
+EVENTS (numbered, with the engine's facts):
+1. Blind: Aggro Angela posts $1
+   - street: Preflop
+2. Blind: Tight Tim posts $2
+   - street: Preflop
+3. Preflop: Loose Bruce (UTG) folds
+   - street: Preflop
+   - pot before the action: $3 (1.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $3 needs 40% equity to break even
+4. Preflop: Fluid Fiona (MP) folds
+   - street: Preflop
+   - pot before the action: $3 (1.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $3 needs 40% equity to break even
+5. Preflop: Sharkey Steve (CO) folds
+   - street: Preflop
+   - pot before the action: $3 (1.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $3 needs 40% equity to break even
+6. Preflop: Hero (You) (THE ANALYSED PLAYER, BTN) calls $2
+   - street: Preflop
+   - pot before the action: $3 (1.5 BB)
+   - amount to call: $2 (1 BB)
+   - stack before the action: $200 (100 BB)
+   - pot odds: call $2 into $3 needs 40% equity to break even
+   - HERO DECISION: yes; 2 opponent(s) still in the hand
+   - hero hand now: 7d Qd Queen-Seven suited
+   - equity now: 22% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop)
+   - opponents' ranges (Theory of Mind, at this moment): Aggro Angela: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-22, AKs-A2s, suited connectors, AKo-ATo; each hand class counted by its weight); Tight Tim: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-77, AKs-ATs, KQs, AKo-AJo; each hand class counted by its weight)
+   - result (hindsight, not for the rating): 49% against the actual cards
+   - the spot in plain words: Position: BTN (the button: you act last on every street after the flop). Before you: Loose Bruce (UTG) folds, Fluid Fiona (MP) folds, Sharkey Steve (CO) folds; nobody has raised (the pot is unopened or limped). Effective stack: $200 (100 BB) (the smaller of your stack and the biggest stack against you). Your hand: 7d Qd Queen-Seven suited (suited cards): a fold from most seats. The price: calling $2 into $3 needs 40% equity to break even.
+   - COMPUTED d1 equity vs price: equity 22% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop) vs 40% needed: margin -18 points, UNDER THE PRICE (a fold is right unless a raise wins the pot at once)
+   - COMPUTED d1 line character: calling under the price
+   - COMPUTED d1 SPR: 66.7 (hero stack $200 / pot $3): high: deep stacks, room to manoeuvre
+   - street snapshot (end of this street's betting): 52% against the opponents' real hands; the player's own estimate 34%
+7. Preflop: Aggro Angela (SB) calls $1
+   - street: Preflop
+   - pot before the action: $5 (2.5 BB)
+   - amount to call: $1 (0.5 BB)
+   - stack before the action: $199 (99.5 BB)
+   - pot odds: call $1 into $5 needs 17% equity to break even
+8. Preflop: Tight Tim (BB) checks
+   - street: Preflop
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+9. Flop dealt: Ad 7h Jd
+   - board: Ad 7h Jd (two suits (a flush draw is possible), unpaired, disconnected (few straight draws), Ace high)
+   - pot: $6 (3 BB)
+   - players still in: Hero (You), Aggro Angela, Tight Tim
+   - hero hand: 7d Qd bottom pair (7s)
+10. Flop: Aggro Angela (SB) checks
+   - street: Flop
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+11. Flop: Tight Tim (BB) checks
+   - street: Flop
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+12. Flop: Hero (You) (THE ANALYSED PLAYER, BTN) checks
+   - street: Flop
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+   - HERO DECISION: yes; 2 opponent(s) still in the hand
+   - board now: Ad 7h Jd (two suits (a flush draw is possible), unpaired, disconnected (few straight draws), Ace high)
+   - hero hand now: 7d Qd bottom pair (7s)
+   - equity now: 44% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop)
+   - opponents' ranges (Theory of Mind, at this moment): Aggro Angela: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-22, AKs-A2s, suited connectors, AKo-ATo; each hand class counted by its weight); Tight Tim: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-77, AKs-ATs, KQs, AKo-AJo; each hand class counted by its weight)
+   - result (hindsight, not for the rating): 76% against the actual cards
+   - the spot in plain words: Board: Ad 7h Jd (two suits (a flush draw is possible), unpaired, disconnected (few straight draws), Ace high). Your hand: 7d Qd bottom pair (7s); 2 opponents still in. Nothing to call: checking is free, or you may bet.
+   - COMPUTED d2 equity vs price: equity 44% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop); nothing to call, so there is no price (checking or betting is free; folding is wrong)
+   - COMPUTED d2 line character: check (nothing to call)
+   - COMPUTED d2 SPR: 33.0 (hero stack $198 / pot $6): high: deep stacks, room to manoeuvre
+   - street snapshot (end of this street's betting): 80% against the opponents' real hands; the player's own estimate 65%
+13. Turn dealt: 5s
+   - board: Ad 7h Jd 5s (no flush draw, unpaired, disconnected (few straight draws), Ace high)
+   - pot: $6 (3 BB)
+   - players still in: Hero (You), Aggro Angela, Tight Tim
+   - hero hand: 7d Qd bottom pair (7s)
+14. Turn: Aggro Angela (SB) checks
+   - street: Turn
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+15. Turn: Tight Tim (BB) checks
+   - street: Turn
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+16. Turn: Hero (You) (THE ANALYSED PLAYER, BTN) checks
+   - street: Turn
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+   - HERO DECISION: yes; 2 opponent(s) still in the hand
+   - board now: Ad 7h Jd 5s (no flush draw, unpaired, disconnected (few straight draws), Ace high)
+   - hero hand now: 7d Qd bottom pair (7s)
+   - equity now: 27% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop)
+   - opponents' ranges (Theory of Mind, at this moment): Aggro Angela: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-22, AKs-A2s, suited connectors, AKo-ATo; each hand class counted by its weight); Tight Tim: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-77, AKs-ATs, KQs, AKo-AJo; each hand class counted by its weight)
+   - result (hindsight, not for the rating): 80% against the actual cards
+   - the spot in plain words: Board: Ad 7h Jd 5s (no flush draw, unpaired, disconnected (few straight draws), Ace high). Your hand: 7d Qd bottom pair (7s); 2 opponents still in. Nothing to call: checking is free, or you may bet.
+   - COMPUTED d3 equity vs price: equity 27% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop); nothing to call, so there is no price (checking or betting is free; folding is wrong)
+   - COMPUTED d3 line character: check (nothing to call)
+   - COMPUTED d3 SPR: 33.0 (hero stack $198 / pot $6): high: deep stacks, room to manoeuvre
+   - street snapshot (end of this street's betting): 84% against the opponents' real hands; the player's own estimate 56%
+17. River dealt: Qh
+   - board: Ad 7h Jd 5s Qh (no flush draw, unpaired, connected (straight draws are possible), Ace high)
+   - pot: $6 (3 BB)
+   - players still in: Hero (You), Aggro Angela, Tight Tim
+   - hero hand: 7d Qd two pair
+18. River: Aggro Angela (SB) checks
+   - street: River
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+19. River: Tight Tim (BB) checks
+   - street: River
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+20. River: Hero (You) (THE ANALYSED PLAYER, BTN) checks
+   - street: River
+   - pot before the action: $6 (3 BB)
+   - amount to call: $0 (nothing to call)
+   - stack before the action: $198 (99 BB)
+   - HERO DECISION: yes; 2 opponent(s) still in the hand
+   - board now: Ad 7h Jd 5s Qh (no flush draw, unpaired, connected (straight draws are possible), Ace high)
+   - hero hand now: 7d Qd two pair
+   - equity now: 48% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop)
+   - opponents' ranges (Theory of Mind, at this moment): Aggro Angela: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-22, AKs-A2s, suited connectors, AKo-ATo; each hand class counted by its weight); Tight Tim: most likely AA, KK, QQ, JJ, TT, 99, 88, 77, ... (from the range AA-77, AKs-ATs, KQs, AKo-AJo; each hand class counted by its weight)
+   - result (hindsight, not for the rating): 100% against the actual cards
+   - the spot in plain words: Board: Ad 7h Jd 5s Qh (no flush draw, unpaired, connected (straight draws are possible), Ace high). Your hand: 7d Qd two pair; 2 opponents still in. Nothing to call: checking is free, or you may bet.
+   - COMPUTED d4 equity vs price: equity 48% against Aggro Angela's Theory of Mind map (called preflop) and Tight Tim's Theory of Mind map (called preflop); nothing to call, so there is no price (checking or betting is free; folding is wrong)
+   - COMPUTED d4 line character: check (nothing to call)
+   - COMPUTED d4 SPR: 33.0 (hero stack $198 / pot $6): high: deep stacks, room to manoeuvre
+   - street snapshot (end of this street's betting): 100% against the opponents' real hands; the player's own estimate 89%
+21. Showdown
+   - final board: Ad 7h Jd 5s Qh (no flush draw, unpaired, connected (straight draws are possible), Ace high)
+   - Hero (You): 7d Qd - two pair
+   - Aggro Angela: 9s 5c - bottom pair (5s)
+   - Tight Tim: 7c 8h - bottom pair (7s)
+22. Result: Hero (You) (net +$4) won at the showdown
+   - Main pot: $6 to Hero (You)
+   - Hero (You) result: won $4
+
+QUESTIONS (answer only these, nothing else):
+1. [id: d1] Decision 1 on the Preflop: Hero (You) calls $2 (event 6). Judge it WITH the COMPUTED facts d1 listed in that event (equity vs price, line character, SPR); they are exact, so do not contradict them. Which action was best: "fold", "call" (also for checking) or "raise"? Rate the action actually taken as "good", "dubious" or "mistake" (a fold OVER the price, a call UNDER the price, a passive line with strong equity are not "good" unless you can say why). Give the reason in ONE short sentence (at most 25 words): the deciding factor, with the numbers (equity vs pot odds). This is a PRE-FLOP decision: no board card is dealt yet. Judge it only by the position, the effective stack, the action before the player, the hand's class (and the range it belongs to) and the price; do not mention draws, outs, made hands or board texture. (see event(s) 6)
+2. [id: d2] Decision 2 on the Flop: Hero (You) checks (event 12). Judge it WITH the COMPUTED facts d2 listed in that event (equity vs price, line character, SPR); they are exact, so do not contradict them. Which action was best: "fold", "call" (also for checking) or "raise"? Rate the action actually taken as "good", "dubious" or "mistake" (a fold OVER the price, a call UNDER the price, a passive line with strong equity are not "good" unless you can say why). Give the reason in ONE short sentence (at most 25 words): the deciding factor, with the numbers (equity vs pot odds). (see event(s) 12)
+3. [id: d3] Decision 3 on the Turn: Hero (You) checks (event 16). Judge it WITH the COMPUTED facts d3 listed in that event (equity vs price, line character, SPR); they are exact, so do not contradict them. Which action was best: "fold", "call" (also for checking) or "raise"? Rate the action actually taken as "good", "dubious" or "mistake" (a fold OVER the price, a call UNDER the price, a passive line with strong equity are not "good" unless you can say why). Give the reason in ONE short sentence (at most 25 words): the deciding factor, with the numbers (equity vs pot odds). (see event(s) 16)
+4. [id: d4] Decision 4 on the River: Hero (You) checks (event 20). Judge it WITH the COMPUTED facts d4 listed in that event (equity vs price, line character, SPR); they are exact, so do not contradict them. Which action was best: "fold", "call" (also for checking) or "raise"? Rate the action actually taken as "good", "dubious" or "mistake" (a fold OVER the price, a call UNDER the price, a passive line with strong equity are not "good" unless you can say why). Give the reason in ONE short sentence (at most 25 words): the deciding factor, with the numbers (equity vs pot odds). (see event(s) 20)
+5. [id: biggest_mistake] Which of Hero (You)'s decisions was the biggest mistake of the hand? Give the event number of that decision (one of 6, 12, 16, 20), or 0 if there was no real mistake, and why in ONE short sentence (at most 20 words). (see event(s) 6, 12, 16, 20)
+6. [id: practice_point] Give Hero (You) the ONE main lesson of this hand for similar spots, in ONE short sentence (at most 25 words): what to do and why, with a number from the hand.
+
+Give ONE JSON object with exactly these keys: "d1", "d2", "d3", "d4", "biggest_mistake", "practice_point". Base every answer only on the transcript and the engine facts above; do not add other remarks.
+
+--- system ---
+You are a careful no-limit hold'em coach reviewing one finished hand. Use ONLY the numbered transcript and the engine facts under each event; never invent cards, bets or numbers. Chips are given in dollars and in big blinds (BB). Pot odds: calling C into a pot of P needs equity of at least C / (P + C) to break even, so if the equity listed is clearly above the equity needed a call or raise is correct and a fold is a mistake; if it is clearly below, a fold is correct unless a raise would win the pot at once. Checking when there is nothing to call is the 'call' answer. The equity numbers are Monte Carlo estimates against random opponent hands, so treat a gap of less than 5 points as close. Facts marked COMPUTED are calculated by the program, not estimated: take them as true and never contradict them. Before the flop there are no board cards: for a Preflop decision talk only about the position, the stacks, the action before the player, the hand's class and range, and the price, never about draws, outs, made hands or board texture. Answer each question with the exact JSON shape requested. Be brief and to the point, in the words club players use at the table (pot odds, equity, range, value bet, bluff, SPR, position): one short sentence per answer, no lists, no repeating the facts back.

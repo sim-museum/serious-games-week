@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer"
+description = "The Rust racer (R3 W3b): the Rust session (physics, AI field, race) joined to racer_view's 3D view, driven by keys, controllers and wheels through the launcher's calibration"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "racer_game"
+path = "src/lib.rs"
+
+[[bin]]
+name = "racer"
+path = "src/main.rs"
+
+[dependencies]
+racer_session = { path = "../racer_session" }
+racer_build = { path = "../racer_build" }
+racer_net = { path = "../racer_net" }
+racer_phys = { path = "../racer_phys" }
+racer_view = { path = "../racer_view" }
+racer_sim = { path = "../racer_sim" }
+racer_launcher = { path = "../racer_launcher" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_common = { path = "../../iq_common" }
+racer_data = { path = "../racer_data" }
+racer_fx = { path = "../racer_fx" }
+iq_pad = { path = "../../iq_pad" }
+iq_audio = { path = "../../iq_audio" }
+racer_telem = { path = "../racer_telem" }
+libc = "0.2"
+serde_json = { workspace = true }
+racer_race = { path = "../racer_race" }
+
+[dev-dependencies]
+png = "0.18"
