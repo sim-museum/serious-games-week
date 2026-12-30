@@ -1,0 +1,81 @@
+Item 23 (Battle of Britain terrain): the licence record of every dataset the terrain textures are made from.
+No map data is kept in this repository; the tools fetch it into a scratch folder and the packer ships only the
+generated textures. Each entry: source, what is used, licence, who confirmed it and when, the credit to ship.
+
+1. IGN Geoplateforme, SCAN 50 Historique "Carte 1950"
+   Layer GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN50.1950 (WMTS https://data.geopf.fr/wmts, tile matrix set PM, zoom 15).
+   Used for: the land-use classes of the French side (Seine-Maritime, Somme, Pas-de-Calais, Nord). About 1950, not 1940.
+   Licence: Licence Ouverte / Open Licence 2.0 (compatible ODC-BY, CC-BY 2.0), per IGN's CSW record IGNF_SCAN-50-HISTO.
+   Confirmed: the product owner, 2026-12-08 (the 1950 data with a 1940 crop palette accepted).
+   Credit to ship: "IGN".
+
+2. IGN Geoplateforme, BD ORTHO Historique 1950-1965
+   Layer ORTHOIMAGERY.ORTHOPHOTOS.1950-1965 (same WMTS, PM, zoom 17), only in 3 km boxes around the French airfields.
+   Greyscale aerial photographs; colour comes from the 1940 crop palette.
+   NOT SHIPPED: the product owner dropped the French orthophoto airfield patches (2026-12-08, TERRAIN-SRC-3);
+   the land-use class raster uses only the maps (1 and 4). Entry kept as the record of what was fetched.
+   Licence: Licence Ouverte / Open Licence 2.0, per IGN's CSW record IGNF_BD-ORTHO-HISTO.
+   Confirmed: the product owner, 2026-12-08.
+   Credit to ship: "IGN".
+
+3. National Library of Scotland, georeferenced Ordnance Survey maps of England (1920s-1930s)
+   Preferred series: OS One-inch Popular Edition, England and Wales, 1919-1926 (zoom 14-15). The map content is out of
+   Crown copyright; the scans and their georeferencing are the library's.
+   Licence: the library's terms at https://maps.nls.uk/projects/api/index.html#licence, read by the product owner, who
+   confirmed on 2026-12-08 that the maps may be used and their tiles fetched directly, because Serious Games Week is
+   non-commercial. Condition: NON-COMMERCIAL USE ONLY.
+   Not done: no person read a per-layer "Re-use" label in the library's viewer (its pages refuse automated reads).
+   A series found to carry a third party's own restriction is skipped and reported.
+   Credit to ship: "Courtesy of the National Library of Scotland".
+
+4. OS One-inch New Popular Edition (England and Wales, published 1945-47), scans by the npemap.org.uk volunteers
+   Tiles https://ooc.openstreetmap.org/npe/{z}/{x}/{y}.png (zoom 6-15), used at zoom 14 over south-east England.
+   Used for: the land-use classes of the English side. The south-east sheets rest on full revisions of 1930-1936
+   (East Kent, Eastbourne, Hastings 1936; Brighton 1933; London 1931-32; Chatham, Southend 1930) with later ARP and
+   road corrections, per the NLS index of the series; post-war National Grid lines are filtered out.
+   The map content is out of Crown copyright. The scans are the volunteers' own, from their own copies.
+   Licence: https://www.npemap.org.uk/tileLicence.html - "You can do what you like with the tiles as long as you're
+   not making any money from them. You can trace as much as you like from these maps and then do whatever you like
+   with the tracings - commercial or otherwise." Condition: Serious Games Week is non-commercial.
+   Confirmed: the product owner, 2026-12-08 (this source chosen because the NLS layers have no documented tile address).
+   Credit to ship: "New Popular Edition scans: npemap.org.uk contributors".
+
+5. Agricultural statistics, England (county arable / permanent grass / rough grazing / orchards / hops / main crops)
+   Source: the Vision of Britain through Time site (www.VisionofBritain.org.uk), county tables from the June
+   agricultural returns of 1931 and 1941 (tables AGCEN_FARM, AGCEN_LAND, and AGCEN_CROP_GEN for 1931), re-keyed for 11
+   south-eastern counties (198 figures, each with its page address: tools/terrain/agri_vob.csv, notes in
+   agri_vob_notes.md; read from the site's test host, the main host failing its certificate check) and interpolated
+   to mid-1939 in fields_params.json. No bulk copying beyond those figures.
+   Terms (site wording): the Crown-copyright material "may be re-used free of charge in any format or medium"; bulk
+   copying is not covered (none done).
+   Confirmed: the product owner, 2026-12-08 (re-keying those figures, with the credit below; no outside contact).
+   Credit to ship: "based on data provided through www.VisionofBritain.org.uk".
+
+6. Agricultural shares, France, Belgium and the Netherlands: ASSUMED
+   No 1930s regional table was confirmed usable (the French and Dutch library searches were skipped by the product
+   owner, 2026-12-08; the Belgian statistics office's 1929 census scans are not confirmed to be under its CC BY 4.0
+   licence). These regions use coarse regional shares of arable, pasture, woods and orchards, marked "assumed" here, in
+   the generator's parameter file and in the preview pictures. Field sizes and patterns per region are likewise
+   marked sourced (with the citation) or assumed in the parameter file.
+
+Not used (see PORT.md TERRAIN-SRC-1): the Land Utilisation Survey of Britain (in copyright to about 2036); post-war
+RAF verticals and the inter-war commercial aerial archive; the commercial tile host that resells the library's tiles
+(needs a key; never signed up for).
+
+7. OpenStreetMap, street centre lines of England and northern France (GROUND-1214, 2026-12-14)
+   Regional extracts of the OpenStreetMap database from a public extract mirror (England; the French regions
+   Haute-Normandie, Basse-Normandie, Nord-Pas-de-Calais, Picardie; the files of 2026-12-14), read by tools/terrain/streets.py: ways with highway = trunk, primary, secondary, tertiary,
+   unclassified, residential, living_street, road, pedestrian (+ _link), cut to the 1940 built-up ground of the period
+   maps (entries 1 and 4) and turned into game coordinates. Used for: where the 3-D houses of the towns and villages
+   stand (bobstr1.bin, FORMAT.md "BOBSTR1"), and (PAVING-1214) the paved streets, roads and lanes routed to those houses
+   (bobpav1.bin, FORMAT.md "BOBPAV1": the town streets of bobstr1.bin that houses front, and those joining them). Today's streets, not 1940's: inside the period town edges most streets are
+   older than 1940; post-war rebuilding is not undone.
+   Licence: Open Data Commons Open Database Licence 1.0 (ODbL), https://www.openstreetmap.org/copyright -- use and
+   redistribution, commercial or not, with attribution and share-alike. The full licence text ships beside this file as
+   ODbL-1.0.txt (from https://opendatacommons.org/licenses/odbl/1-0/).
+   Derived databases: bobstr1.bin and bobpav1.bin are derived databases of OpenStreetMap and are offered under the ODbL
+   1.0 too. They ship in the product, in this folder (in the AppImage: usr/share/bob/terrain/), as plain files whose
+   layout FORMAT.md documents byte for byte; tools/terrain/streets.py, placedump.cpp and paving.py in the game's source
+   make them from the OpenStreetMap extracts. Anyone may copy, use and share them under the ODbL.
+   Confirmed: YES by the product owner, 2026-12-14 (ship under the ODbL with credit and share-alike).
+   Credit (shipped; shown in the week menu's About box): "Street data (c) OpenStreetMap contributors, ODbL 1.0".

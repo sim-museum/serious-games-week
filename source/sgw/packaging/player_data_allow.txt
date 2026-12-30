@@ -1,0 +1,13 @@
+# Stock files the player-data audit (audit_appdir.sh, section 3) may find in the image: extended regexes on the path
+# inside the AppDir. Each entry says why it is stock, not data of a player on the build PC.
+# Go: the fork's own lessons and problem sets (upstream SGF files)
+^usr/share/sgw/THU/katrain-fork/katrain/learn/(problems|lessons)/
+# BoB: the save folders' own index files and the install's disabled settings template (dated with the install, 04-18)
+/SAVEGAME/(DIR\.DIR|settings\.cfg\.disabled)$
+/VIDEOS/DIR\.DIR$
+# Sim Racing: the cars' and tracks' own camera definitions (stock game data, not recordings)
+^usr/share/sgw/SAT/jrpkg/data/gamedata/(cars|tracks)/.*\.[cC][aA][mM]$
+# Sim Racing: the coach's base setup. racer_build::session::official_ring reads the official Nordschleife session's
+# .session.txt and .setup.txt (note-b3 12-02: needed at run time); the player agreed they ship (note-37). The lap
+# recording (.ld) does not ship.
+^usr/share/sgw/SAT/racer/reference/reference logs/261010/[^/]*\.(session|setup)\.txt$

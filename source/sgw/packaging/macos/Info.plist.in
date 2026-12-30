@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>                 <string>Serious Games Week</string>
+    <key>CFBundleDisplayName</key>          <string>Serious Games Week</string>
+    <key>CFBundleIdentifier</key>           <string>local.sgw.SeriousGamesWeek</string>
+    <key>CFBundleExecutable</key>           <string>SeriousGamesWeek</string>
+    <key>CFBundleIconFile</key>             <string>sgw</string>
+    <key>CFBundlePackageType</key>          <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleShortVersionString</key>   <string>@RELEASE@</string>
+    <key>CFBundleVersion</key>              <string>@RELEASE@</string>
+    <key>LSMinimumSystemVersion</key>       <string>@MIN_MACOS@</string>
+    <key>LSArchitecturePriority</key>       <array><string>arm64</string></array>
+    <key>LSApplicationCategoryType</key>    <string>public.app-category.board-games</string>
+    <key>NSHighResolutionCapable</key>      <true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+    <key>NSLocalNetworkUsageDescription</key><string>Serious Games Week finds and joins the games other computers host on your local network.</string>
+    <key>NSHumanReadableCopyright</key>     <string>Free of charge. Our code: Mozilla Public License 2.0; see the doc folder.</string>
+</dict>
+</plist>

@@ -1,0 +1,23 @@
+KataGo for Windows in Serious Games Week
+=========================================
+
+THU\katago-cpu\katago.exe, THU\katago-cpu\katago-noavx2.exe and THU\katago\katago.exe are KataGo v1.16.4
+(https://github.com/lightvector/KataGo, git revision @REV@) by David J Wu ("lightvector") and the
+other authors in CONTRIBUTORS.txt, under the licence in LICENSE-KataGo.txt. They were built unchanged from that source
+for Windows x86_64 with MinGW-w64 (GCC 13, C++ runtime linked in statically):
+  katago.exe (in katago-cpu)  the Eigen (CPU) backend, AVX2 and FMA
+  katago-noavx2.exe           the Eigen (CPU) backend for processors without AVX2
+  katago.exe (in katago)      the OpenCL backend; it uses the OpenCL.dll of the graphics driver
+
+The neural networks main_model.bin.gz and b18c384nbt-humanv0.bin.gz are KataGo networks under the licence in
+LICENSE-KataGo-networks.txt.
+
+Parts of other software are compiled into the programs, each under its own licence in this folder:
+  zlib @ZLIB@ (Jean-loup Gailly and Mark Adler; zlib licence)             LICENSE-zlib.txt
+  Eigen 3.4.0 headers (Mozilla Public License 2.0; CPU builds only)       LICENSE-Eigen.txt
+    The source code of Eigen is available at https://gitlab.com/libeigen/eigen (tag 3.4.0).
+  Khronos OpenCL-Headers @CLH@ (Apache License 2.0; OpenCL build only)    LICENSE-OpenCL-Headers.txt
+  KataGo's bundled externals: CLBlast kernels (Apache-2.0), filesystem, half, tclap (MIT), mozilla-cacerts (MPL-2.0)
+                                                                          LICENSE-<name>.txt
+  sha2 (in KataGo's core/sha2.cpp, its licence embedded in that source file), nlohmann_json (MIT; see KataGo's source)
+  The MinGW-w64 runtime and GCC's libstdc++/libgcc (GCC Runtime Library Exception: no notice required).

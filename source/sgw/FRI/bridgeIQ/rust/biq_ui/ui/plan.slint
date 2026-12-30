@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+import { MnLine } from "mn.slint";
+
+export struct PNode { x: length, y: length, w: length, h: length, title: string, body: string, kind: int }
+export struct PEdge { path: string, head: string, label: string, lx: length, ly: length, lw: length }
+
+export component PlBtn inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    height: 32px;
+    width: max(84px, lbl.preferred-width + 28px);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: primary ? #2f6fb0 : #9a9a9a;
+    background: primary ? (ta.has-hover ? #3f84cc : #3a78bd) : (ta.has-hover ? #e2e8ee : #f4f4f4);
+    lbl := Text { text: root.text; font-size: 14px; color: root.primary ? #ffffff : #202020; horizontal-alignment: center; vertical-alignment: center; }
+    MnLine { width: parent.width; height: parent.height; text: root.text; font-size: 14px; font-weight: 400; line-color: root.primary ? #ffffff : #202020; full: lbl.preferred-width; }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+export component PlanDiagram inherits Rectangle {
+    in property <[PNode]> nodes;
+    in property <[PEdge]> edges;
+    in property <length> cw;
+    in property <length> ch;
+    in property <float> zoom: 1.0;
+    in property <color> label-bg: #f2f2f2;
+    width: root.cw * root.zoom;
+    height: root.ch * root.zoom;
+    for e in root.edges: Path {
+        x: 0px; y: 0px; width: root.width; height: root.height;
+        viewbox-x: 0; viewbox-y: 0; viewbox-width: root.cw / 1px; viewbox-height: root.ch / 1px;
+        commands: e.path;
+        stroke: #4a5a6a;
+        stroke-width: 1.6px * root.zoom;
+    }
+    for e in root.edges: Path {
+        x: 0px; y: 0px; width: root.width; height: root.height;
+        viewbox-x: 0; viewbox-y: 0; viewbox-width: root.cw / 1px; viewbox-height: root.ch / 1px;
+        commands: e.head;
+        fill: #4a5a6a;
+    }
+    for n in root.nodes: Rectangle {
+        x: n.x * root.zoom; y: n.y * root.zoom; width: n.w * root.zoom; height: n.h * root.zoom;
+        border-radius: n.kind == 2 ? self.height / 2 : 6px * root.zoom;
+        border-width: n.kind == 1 ? 2px : 1px;
+        border-color: n.kind == 1 ? #2e7d32 : (n.kind == 2 ? #7a7a7a : #3a78bd);
+        background: n.kind == 1 ? #d6f0d6 : (n.kind == 2 ? #e6e6e6 : #dce8f7);
+        VerticalLayout {
+            padding: 8px * root.zoom; padding-top: 7px * root.zoom; spacing: 4px * root.zoom;
+            SuitText { plain: n.title; default-font-size: 13px * root.zoom; bold: true; default-color: #1a1a1a; horizontal-alignment: n.kind == 2 ? center : left; vertical-alignment: n.kind == 2 ? center : top; }
+            if n.body != "": SuitText { plain: n.body; default-font-size: 11px * root.zoom; default-color: #34404c; }
+        }
+    }
+    for e in root.edges: Rectangle {
+        x: e.lx * root.zoom; y: e.ly * root.zoom; width: e.lw * root.zoom; height: 15px * root.zoom; background: root.label-bg; border-radius: 3px;
+        SuitText { x: 0px; y: 0px; width: parent.width; plain: e.label; default-font-size: 11px * root.zoom; default-color: #10161c; max-lines: 1; horizontal-alignment: center; }
+    }
+}

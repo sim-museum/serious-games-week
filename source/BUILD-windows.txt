@@ -1,0 +1,117 @@
+Serious Games Week 261224-1421: how to build the Windows release from this repository
+====================================================================================
+
+The Windows release is cross-built on Linux (Ubuntu 26.04) with MinGW-w64 and checked under Wine. B is the source
+folder (section 0) on that Linux PC. The commands are those of the packaging scripts
+(packaging/build_sgw_windows.sh, packaging/windows/build_katago_win.sh, packaging/windows/build_chess_engines.sh,
+bob/packaging/windows/build_sun_win.sh). Third-party code is not in this folder: section 2 says where to get each
+piece, at the exact version this release was built with (a network is needed for it).
+
+Licence: our code is under the Mozilla Public License 2.0 (LICENSE at the top of this repository; every one of our source files says
+so in its first lines). The flight sim engine's original files keep Empire Interactive's licence (bob/LICENSE.md); the
+other parts keep their own licences: README.txt beside this file, section Licence.
+
+0. The source tree
+   B is a copy of the folder source/ of this repository (or that folder itself): B=$PWD/source
+   It holds sgw/ (packaging, bin), sgw/rust, sgw/TUE/ultimate_rust, sgw/FRI/bridgeIQ, sgw/WED/kramnikChess and sgw/bob (the
+   flight sim engine; Empire Interactive's licence in sgw/bob/LICENSE.md). Tests, notes and tools the build does not need
+   are left out.
+
+1. Tools of the build that made this release (on Ubuntu 26.04)
+  rustc                          rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo                          cargo 1.100.1 (3acc79c0c 2026-11-05)
+  cmake                          cmake version 4.2.3
+  ninja                          1.13.2
+  meson                          1.10.1
+  gcc                            gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+  g++                            g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+  x86_64-w64-mingw32-g++-posix   x86_64-w64-mingw32-g++-posix (GCC) 13-posix
+  x86_64-w64-mingw32-gcc-posix   x86_64-w64-mingw32-gcc-posix (GCC) 13-posix
+  python3                        Python 3.14.4
+  zstd                           *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+  git                            git version 2.53.0
+  autoconf                       autoconf (GNU Autoconf) 2.72
+   Ubuntu packages and versions on that PC:
+  g++-mingw-w64-x86-64-posix 13.2.0-6ubuntu1+26.1
+  libasound2-dev 1.2.15.3-1ubuntu1.3
+  libdds0 2.9.0-10build3
+  libeigen3-dev 3.4.0-5
+  libfluidsynth-dev 2.4.8+dfsg-1
+  libfontconfig1 2.17.1-3ubuntu1
+  libfreetype6 2.14.2+dfsg-1ubuntu0.2
+  libmxml-dev 3.3.1-1build2
+  libopenal-dev 1:1.25.1-2
+  libopenblas-dev 0.3.32+ds-5
+  libopenblas0 0.3.32+ds-5
+  libprotobuf-dev 3.21.12-15ubuntu1.1
+  libsdl2-dev 2.32.10+dfsg-6
+  libudev1 259.9-0ubuntu0.1
+  libusb-1.0-0-dev 2:1.0.29-2build1
+  libxkbcommon0 1.13.1-1
+  libxss1 1:1.2.3-1build4
+  mingw-w64 13.0.0-2ubuntu1
+  ocl-icd-libopencl1 2.3.4-1
+  protobuf-compiler 3.21.12-15ubuntu1.1
+  qtbase5-dev 5.15.18+dfsg-1ubuntu1
+  zlib1g-dev 1:1.3.dfsg+really1.3.1-1ubuntu3.2
+   Rust: rustup, toolchain 1.100.1 (named by each workspace's rust-toolchain.toml), and
+   `rustup target add x86_64-pc-windows-gnu`.
+   Python: the standard library only (tools/third_party_notices.py).
+
+2. Third-party dependencies: what, which version, where, how to get it
+   Ubuntu packages:
+     sudo apt-get install mingw-w64 g++-mingw-w64-x86-64-posix gcc-mingw-w64-x86-64-posix cmake ninja-build meson git curl \
+       zip libeigen3-dev wine zstd
+   Rust crates (the exact versions are in each Cargo.lock; they come from crates.io):
+     cd $B/sgw/rust && cargo fetch --locked
+     cd $B/sgw/TUE/ultimate_rust/rust && cargo fetch --locked
+     cd $B/sgw/FRI/bridgeIQ/rust && cargo fetch --locked
+   DDS (dds.dll): the C++ source in the crate dds-bridge-sys 3.4.0 (Apache-2.0); the stage dds fetches it with cargo
+     from crates.io (https://crates.io/crates/dds-bridge-sys/3.4.0).
+   KataGo v1.16.4 (MIT; commit 4b8de63bea2bd8790db96cd6f8daf86dc87be6f7), zlib 1.3.1, Khronos OpenCL-Headers v2024.10.24:
+     packaging/windows/build_katago_win.sh's step fetch gets them (KATAGO_GIT, default https://github.com/lightvector/KataGo;
+     https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz sha256
+     9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23;
+     https://github.com/KhronosGroup/OpenCL-Headers/archive/refs/tags/v2024.10.24.tar.gz sha256
+     159f2a550592bae49859fee83d372acd152328fdf95c0dcd8b9409f8fad5db93). Eigen 3.4.0 headers: libeigen3-dev.
+   Fairy-Stockfish commit 9f778da667f6e07dae1e85d3e2ea204fc6dee94d, Leela Chess Zero v0.32.1 with libs/lczero-common,
+     OpenBLAS 0.3.32 (https://github.com/OpenMathLib/OpenBLAS/releases/download/v0.3.32/OpenBLAS-0.3.32.tar.gz), the
+     Khronos OpenCL headers v2025.07.22, lc0's meson subprojects (abseil-cpp 20240722.0, Eigen 3.4.0, zlib 1.4 from the
+     meson WrapDB): packaging/windows/build_chess_engines.sh fetches them all (GitHub clones of
+     https://github.com/fairy-stockfish/Fairy-Stockfish.git and https://github.com/LeelaChessZero/lc0.git when no local
+     clone is set: KRAMNIK_ENGINE_DIR).
+   The flight sim's Windows libraries, the official binary builds (unpacked into DEPS/sdl2, DEPS/openal, DEPS/fluidsynth):
+     https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-devel-2.32.10-mingw.tar.gz
+     https://github.com/kcat/openal-soft/releases/download/1.24.3/openal-soft-1.24.3-bin.zip
+     https://github.com/FluidSynth/fluidsynth/releases/download/v2.6.4/fluidsynth-v2.6.4-win10-x64-cpp11.zip
+   Networks and game data are not source and are not here: take them from this release's folder (THU, WED, FRI, SAT, SUN)
+   into $B/sgw/ (SGW_DATA), the flight sim's drive_c (BOB_DATA_DRIVE_C) and terrain (BOB_TERRAIN_DIR) from SUN.
+
+3. The Windows programs
+   cd $B/sgw && SGW_RELEASE=YYMMDD-HHMM packaging/build_sgw_windows.sh build dds stage
+   (CARGO_PROFILE_RELEASE_DEBUG=0; the stage build runs:
+     cd $B/sgw/rust && cargo build --release --target x86_64-pc-windows-gnu -p sgw -p racer_launcher -p racer
+     cd $B/sgw/FRI/bridgeIQ/rust && cargo build --release --target x86_64-pc-windows-gnu -p biq_ui --bin biq
+     cd $B/sgw/TUE/ultimate_rust/rust && cargo build --release --target x86_64-pc-windows-gnu -p vu_view
+   and the stage dds: x86_64-w64-mingw32-g++-posix -std=c++20 -O3 -DNDEBUG -DDDS_THREADS_STL -DDDS_NO_DUMP_ON_ERROR on
+   every library/src/*.cpp of the crate's vendor/ folder, linked -shared -static -static-libgcc -static-libstdc++)
+
+4. The engines
+   WORK=$B/katago-win packaging/windows/build_katago_win.sh      (fetch zlib opencl eigen-avx2 eigen-sse opencl-exe tree check)
+   packaging/windows/build_chess_engines.sh $B/chess-engines      (Fairy-Stockfish + kramnik-selfcapture.patch,
+     ARCH=x86-64-modern COMP=mingw; OpenBLAS static DYNAMIC_ARCH; lc0 + lc0-kramnik.patch, CPU and OpenCL)
+
+5. The flight sim
+   OUT=$B/sun-win DEPS=<the three libraries above> SGW_RELEASE=YYMMDD-HHMM SGW_RUST=$B/sgw/rust \
+     $B/sgw/bob/packaging/windows/build_sun_win.sh engine rust stage
+   (cmake -S sgw/bob -G Ninja -DCMAKE_TOOLCHAIN_FILE=sgw/bob/packaging/windows/mingw-w64-x86_64.cmake -DBOB_WIN_DEPS=...;
+   ninja bob replaylab_live replaylab_facts)
+
+6. The release folder and the zip
+   cd $B/sgw && SGW_RELEASE=YYMMDD-HHMM KATAGO_WIN=$B/katago-win/katago-win SGW_CHESS_ENGINES=$B/chess-engines \
+     SGW_SUN_ADDON=$B/sun-win/addon/SeriousGamesWeek-win-YYMMDD-HHMM packaging/build_sgw_windows.sh katago chess sun notices readme zip
+   (the stage source is skipped by itself: the source is this repository)
+   The published release (each file under 2 GB): the stages above without zip, then
+     cd $B/sgw && SGW_RELEASE=YYMMDD-HHMM packaging/build_sgw_release.sh split data linux windows verify sums
+   (packaging/build_sgw_release.sh): SGW-windows-YYMMDD-HHMM.zip holds the programs, SGW-data-YYMMDD-HHMM.zip the game data (in parts -<i>of<n> only past 2,000,000,000 bytes)
+   (packaging/tools/release_pack.py lists what goes where); all unzip into one folder SGW-YYMMDD-HHMM.

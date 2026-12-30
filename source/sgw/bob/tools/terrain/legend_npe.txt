@@ -1,0 +1,28 @@
+# Ink legend of OS One-inch New Popular Edition (zoom 14, ~6 m/px) (England), used by classify.py ink_npe().
+# Colours are 8-bit RGB as delivered by the tile server; "mean" = (r+g+b)/3, "chroma" = max-min.
+# ink | rule | what it is on the map
+sea tint | 5x5 mean: g-r > -2.5, -20 < b-r < -6, 150 < mean < 235 | sea and estuary tint (207,208,194) vs paper (212,204,187)
+grey tint | 5x5 mean: g-r > -2.5, b-r >= -6, 150 < mean < 235 | grey stipple of heaths, commons and parks (188,193,186): heath / rough
+water blue | b > r+15 and b > g | rivers, lakes, marsh drains
+wood green | g > r-8 and g > b+45 and mean > 120 | woods (211,214,141)
+road fill | r > b+90 and r > 150 | A/B road fill, red and orange: ignored
+brown | r > b+35 and r > g+20 and mean >= 100 | contours: ignored
+black | mean < 100 (not road fill) | buildings (109,78,59), lettering, casings, rail, National Grid lines
+paper | anything else | open land; fold shading is paper
+# Area classes written (terrlib.CLASSES): id name check-colour meaning
+#  0 none     (0, 0, 0) no source data: the game keeps its own ground
+#  1 keep     (255, 0, 255) the game's own airfield (AT_airField) or a coast mismatch: never overdrawn
+#  2 sea      (40, 70, 160) the game's own sea (AT_sea): never overdrawn
+#  3 water    (70, 130, 230) inland water from the map (lakes, wide rivers, docks)
+#  4 arable   (214, 190, 110) arable field
+#  5 pasture  (140, 190, 90) pasture / meadow
+#  6 woods    (30, 100, 40) woods
+#  7 heath    (150, 120, 90) heath / rough grazing
+#  8 orchard  (110, 160, 60) orchard / garden
+#  9 village  (200, 120, 100) village / scattered buildings
+# 10 town     (170, 60, 60) town
+# 11 city     (110, 20, 30) city
+# 12 marsh    (90, 140, 130) marsh / wet meadow with drains
+# 13 sand     (236, 226, 160) sand / dunes / beach
+# 14 chalk    (245, 245, 240) chalk (cliffs and chalk scars; from the game data)
+# 15 open     (235, 235, 205) open land, arable or pasture not shown by the map (classify output only)

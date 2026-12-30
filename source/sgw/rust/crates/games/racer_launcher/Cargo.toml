@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_launcher"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+racer_data = { path = "../racer_data" }
+racer_net = { path = "../racer_net" }
+racer_telem = { path = "../racer_telem" }
+iq_common = { path = "../../iq_common" }
+iq_pad = { path = "../../iq_pad" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_ui = { path = "../../iq_ui" }
+iq_help = { path = "../../iq_help" }
+iq_lobby = { path = "../../iq_lobby" }
+slint = { workspace = true, features = ["renderer-software", "software-renderer-systemfonts"] }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+toml = "1"
+libc = "0.2"
+regex = "1"
+
+[build-dependencies]
+slint-build = { workspace = true }
+
+[dev-dependencies]
+sha2 = { workspace = true }
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+i-slint-backend-testing = "1.19"
+png = "0.18"

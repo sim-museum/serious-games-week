@@ -1,0 +1,417 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { WindowKeys } from "iq_ui.slint";
+import { Button, ScrollView, ComboBox } from "std-widgets.slint";
+import { FileBrowser, FileBrowserData } from "filebrowser.slint";
+import { Cell, ArrowShape, Board } from "board.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { HelpLayer } from "help_layer.slint";
+
+export struct VCell { text: string, mark: string, ply: int, color: color, sel: bool, has-var: bool }
+export struct VRow { kind: int, num: string, white: VCell, black: VCell, text: string, ply: int, sel: bool, y: length, h: length }
+export struct VChip { text: string, k: int, active: bool }
+export struct VChipRow { chips: [VChip] }
+
+export component GameViewerWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Game viewer";
+    default-font-size: 16.7px;
+    background: #efefef;
+    preferred-width: 1280px;
+    preferred-height: 720px;
+    min-width: 960px;
+    min-height: 600px;
+
+    in property <[Cell]> cells;
+    in property <[string]> files;
+    in property <[string]> ranks;
+    in property <[ArrowShape]> arrows;
+    in property <[VRow]> rows;
+    in property <string> head;
+    in property <string> comment;
+    in property <string> var-head;
+    in property <[VChipRow]> var-rows;
+    in property <bool> at-start: true;
+    in property <bool> at-end: false;
+    in property <bool> can-enter: false;
+    in property <bool> in-var: false;
+    in property <length> list-h: 0px;
+    in property <length> sel-y: -1px;
+    in property <length> sel-h: 0px;
+    changed sel-y => {
+        if (root.sel-y >= 0px) {
+            if (root.sel-y < -lv.viewport-y) {
+                lv.viewport-y = -root.sel-y;
+            } else if (root.sel-y + root.sel-h > -lv.viewport-y + lv.height) {
+                lv.viewport-y = lv.height - root.sel-y - root.sel-h;
+            }
+        }
+    }
+    in property <string> graph-path;
+    in property <float> graph-cur: 0;
+    in property <string> hint;
+    in property <bool> cursor-on: false;
+    in property <bool> auto-on: false;
+    in property <bool> engine-busy: false;
+    callback engine-move();
+    callback auto-toggle();
+    callback save-lines();
+    in property <int> strength: 1;
+    callback strength-picked(int);
+    in property <bool> fb-open: false;
+    in property <FileBrowserData> fb-data;
+    in property <bool> fb-lines: true;
+    callback fb-select(int);
+    callback fb-open-row(int);
+    callback fb-place(int);
+    callback fb-up();
+    callback fb-navigate(int);
+    callback fb-activate();
+    callback fb-choose();
+    callback fb-name-edited(string);
+    callback fb-cancel();
+    callback fb-confirm-yes();
+    callback fb-confirm-no();
+    callback fb-lines-toggled();
+    callback explain();
+    callback pick(int);
+    callback pick-var(int);
+    callback first();
+    callback back();
+    callback next();
+    callback last();
+    callback enter();
+    callback leave();
+    callback flip();
+    callback close();
+    callback prev-marked();
+    callback next-marked();
+    callback graph-clicked(length, length);
+    callback pick-line(int);
+    callback pick-own();
+    callback square(int);
+    callback cursor-toggle();
+    callback cursor-step(int, int);
+    callback cursor-pick();
+    property <int> press-cell: -1;
+
+    property <length> m: 9px;
+    property <length> list-w: root.width >= 1500px ? 320px : 270px;
+    property <length> nav-h: 36px;
+    property <length> head-h: 28px;
+    property <length> board-side: min(root.height - 2 * m - nav-h - 6px - head-h, root.width - 2 * m - 12px - list-w - 300px);
+    property <length> right-x: m + list-w + 6px + board-side + 6px;
+    property <length> right-w: root.width - right-x - m;
+    property <length> graph-h: 104px;
+    property <length> right-h: root.height - 2 * m - graph-h - 12px;
+    property <length> mark-h: 72px;
+
+
+    in property <[PadRing]> pad-rings;
+    callback size-key(string, bool, bool) -> bool;
+    in property <bool> help-open;
+    callback help-key(string, bool, bool) -> bool;
+    changed help-open => { if (!self.help-open) { vk.focus(); } }
+    wk := WindowKeys {
+        size-key(t, c, a) => { return root.size-key(t, c, a); }
+        TouchArea {
+            scroll-event(e) => {
+                if (e.delta-y > 0) { root.back(); } else if (e.delta-y < 0) { root.next(); }
+                return accept;
+            }
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down && e.button == PointerEventButton.back) { root.back(); }
+                if (e.kind == PointerEventKind.down && e.button == PointerEventButton.forward) { root.next(); }
+            }
+        }
+        vk := FocusScope {
+            x: 0px;
+            y: 0px;
+            width: 0px;
+            height: 0px;
+            init => { self.focus(); }
+            key-pressed(e) => {
+                if (root.cursor-on) {
+                    if (e.text == Key.Escape || e.text == "m" || e.text == "M") { root.cursor-toggle(); return accept; }
+                    if (e.text == Key.LeftArrow) { root.cursor-step(-1, 0); return accept; }
+                    if (e.text == Key.RightArrow) { root.cursor-step(1, 0); return accept; }
+                    if (e.text == Key.UpArrow) { root.cursor-step(0, -1); return accept; }
+                    if (e.text == Key.DownArrow) { root.cursor-step(0, 1); return accept; }
+                    if (e.text == Key.Return || e.text == " ") { root.cursor-pick(); return accept; }
+                    if (e.text == Key.Backspace) { root.leave(); return accept; }
+                    return reject;
+                }
+                if (e.text == "m" || e.text == "M") { root.cursor-toggle(); return accept; }
+                if (e.text == "e" || e.text == "E") { root.engine-move(); return accept; }
+                if (e.text == "a" || e.text == "A") { root.auto-toggle(); return accept; }
+                if (e.text == "l" || e.text == "L") { root.explain(); return accept; }
+                if (e.text == Key.Escape && root.auto-on) { root.auto-toggle(); return accept; }
+                if (e.text == Key.PageUp) { root.prev-marked(); return accept; }
+                if (e.text == Key.PageDown) { root.next-marked(); return accept; }
+                if (e.text == Key.Escape) { root.close(); return accept; }
+                if (e.text == Key.LeftArrow) { root.back(); return accept; }
+                if (e.text == Key.RightArrow) { root.next(); return accept; }
+                if (e.text == Key.DownArrow) { root.enter(); return accept; }
+                if (e.text == Key.UpArrow) { root.leave(); return accept; }
+                if (e.text == Key.Home) { root.first(); return accept; }
+                if (e.text == Key.End) { root.last(); return accept; }
+                return reject;
+            }
+        }
+        Rectangle {
+            x: m;
+            y: m;
+            width: root.list-w;
+            height: root.height - 2 * m;
+            background: #ffffff;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            Text { x: 8px; y: 0px; height: 26px; text: "Moves  (?! ? ?? weak, ! strong)"; vertical-alignment: center; font-weight: 700; font-size: 14px; }
+            lv := ScrollView {
+                x: 1px;
+                y: 28px;
+                width: parent.width - 2px;
+                height: parent.height - 30px - root.mark-h;
+                viewport-height: root.list-h + 4px;
+                for r[i] in root.rows: Rectangle {
+                    y: r.y;
+                    height: r.h;
+                    width: parent.width;
+                    if r.kind == 0: Text { x: 6px; width: 40px; height: parent.height; text: r.num; vertical-alignment: center; color: #666666; }
+                    if r.kind == 0: Rectangle {
+                        for c[j] in [r.white, r.black]: Rectangle {
+                            x: 46px + j * (parent.width - 60px) / 2;
+                            width: (parent.width - 60px) / 2;
+                            height: parent.height;
+                            background: c.sel ? #3f8cff : (ta.has-hover && c.ply > 0 ? #dfeaff : transparent);
+                            accessible-role: list-item;
+                            accessible-enabled: c.ply > 0;
+                            accessible-label: r.num + " " + c.text + c.mark;
+                            accessible-action-default => { if (c.ply > 0) { root.pick(c.ply); } }
+                            Text { x: 6px; width: parent.width - 12px; text: c.text + c.mark + (c.has-var ? " \u{2022}" : ""); vertical-alignment: center; color: c.sel ? #ffffff : c.color; font-weight: c.mark != "" ? 700 : 400; overflow: elide; }
+                            ta := TouchArea { mouse-cursor: c.ply > 0 ? pointer : default; clicked => { if (c.ply > 0) { root.pick(c.ply); } } }
+                        }
+                    }
+                    if r.kind == 1: Text {
+                        x: 22px;
+                        width: parent.width - 30px;
+                        text: r.text;
+                        y: 2px;
+                        height: parent.height - 4px;
+                        wrap: word-wrap;
+                        overflow: elide;
+                        vertical-alignment: top;
+                        font-size: 13px;
+                        font-italic: true;
+                        color: #5a5a5a;
+                    }
+                    if r.kind >= 2: Rectangle {
+                        x: 18px;
+                        width: parent.width - 24px;
+                        height: parent.height - 2px;
+                        y: 1px;
+                        border-radius: 3px;
+                        background: r.sel ? #3f8cff : (lta.has-hover ? #dfeaff : transparent);
+                        accessible-role: list-item;
+                        accessible-label: r.text;
+                        accessible-action-default => { if (r.kind == 2) { root.pick-line(r.ply); } else { root.pick-own(); } }
+                        Text {
+                            x: 4px;
+                            width: parent.width - 8px;
+                            text: r.text;
+                            vertical-alignment: center;
+                            overflow: elide;
+                            font-size: 13px;
+                            color: r.sel ? #ffffff : (r.kind == 2 ? #1e7a3c : #2050b0);
+                        }
+                        lta := TouchArea { mouse-cursor: pointer; clicked => { if (r.kind == 2) { root.pick-line(r.ply); } else { root.pick-own(); } } }
+                    }
+                }
+            }
+            HorizontalLayout {
+                x: 4px;
+                y: parent.height - root.mark-h;
+                width: parent.width - 8px;
+                height: 32px;
+                spacing: 4px;
+                Button { text: "\u{25C0} Marked"; clicked => { root.prev-marked(); } }
+                Button { text: "Marked \u{25B6}"; clicked => { root.next-marked(); } }
+            }
+            Button {
+                x: 4px;
+                y: parent.height - 36px;
+                width: parent.width - 8px;
+                height: 32px;
+                text: "Save game with lines (PGN)";
+                clicked => { root.save-lines(); }
+            }
+        }
+        Text { x: m + root.list-w + 6px; y: m; width: root.board-side * 0.6; height: head-h; text: root.head; vertical-alignment: center; font-weight: 700; overflow: elide; }
+        Text { x: m + root.list-w + 6px + root.board-side * 0.6; y: m; width: root.board-side * 0.4; height: head-h; text: root.hint; vertical-alignment: center; horizontal-alignment: right; font-size: 13px; color: root.cursor-on ? #2050b0 : #666666; overflow: elide; }
+        Board {
+            x: m + root.list-w + 6px;
+            y: m + head-h;
+            width: root.board-side;
+            height: root.board-side;
+            cells: root.cells;
+            files: root.files;
+            ranks: root.ranks;
+            arrows: root.arrows;
+            pressed(c, r) => {
+                if (c >= 0 && c < 8 && r >= 0 && r < 8) { root.press-cell = r * 8 + c; root.square(r * 8 + c); } else { root.press-cell = -1; }
+            }
+            released(c, r) => {
+                if (c >= 0 && c < 8 && r >= 0 && r < 8 && root.press-cell >= 0 && r * 8 + c != root.press-cell) { root.square(r * 8 + c); }
+                root.press-cell = -1;
+            }
+            nav-button(d) => { if (d < 0) { root.back(); } else { root.next(); } }
+        }
+        HorizontalLayout {
+            x: m + root.list-w + 6px;
+            y: m + head-h + root.board-side + 6px;
+            width: root.board-side;
+            height: nav-h;
+            spacing: 6px;
+            Button { text: "\u{23EE} First"; enabled: !root.at-start; clicked => { root.first(); } }
+            Button { text: "\u{25C0} Back"; enabled: !root.at-start; clicked => { root.back(); } }
+            Button { text: "Next \u{25B6}"; enabled: !root.at-end; clicked => { root.next(); } }
+            Button { text: "Last \u{23ED}"; enabled: !root.at-end; clicked => { root.last(); } }
+            Button { text: "Flip"; clicked => { root.flip(); } }
+            Button { text: "Close"; clicked => { root.close(); } }
+        }
+        Rectangle {
+            x: root.right-x;
+            y: m;
+            width: root.right-w;
+            height: root.graph-h;
+            background: #1c2230;
+            border-radius: 2px;
+            Text { x: 6px; y: 2px; height: 16px; text: "Evaluation"; color: #c8d0dc; font-size: 12px; }
+            Rectangle { x: 4px; y: parent.height / 2; width: parent.width - 8px; height: 1px; background: #556070; }
+            Path {
+                x: 4px;
+                y: 0px;
+                width: parent.width - 8px;
+                height: parent.height;
+                viewbox-width: 1000;
+                viewbox-height: 120;
+                commands: root.graph-path;
+                stroke: #7fb2ff;
+                stroke-width: 2px;
+            }
+            Rectangle { x: 4px + (parent.width - 8px) * root.graph-cur; y: 2px; width: 2px; height: parent.height - 4px; background: #ffcc66; }
+            TouchArea {
+                x: 4px;
+                width: parent.width - 8px;
+                mouse-cursor: pointer;
+                clicked => { root.graph-clicked(self.mouse-x, self.width); }
+            }
+        }
+        Rectangle {
+            x: root.right-x;
+            y: m + root.graph-h + 6px;
+            width: root.right-w;
+            height: root.right-h * 0.5;
+            background: #ffffff;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            Text { x: 8px; y: 0px; height: 26px; text: "Comment"; vertical-alignment: center; font-weight: 700; font-size: 14px; }
+            ScrollView {
+                x: 1px;
+                y: 28px;
+                width: parent.width - 2px;
+                height: parent.height - 30px;
+                viewport-height: ct.preferred-height + 12px;
+                ct := Text { x: 8px; y: 4px; width: parent.width - 28px; text: root.comment; wrap: word-wrap; color: #1a1a1a; }
+            }
+        }
+        Rectangle {
+            x: root.right-x;
+            y: m + root.graph-h + 6px + root.right-h * 0.5 + 6px;
+            width: root.right-w;
+            height: root.right-h * 0.5;
+            background: #f8f8f2;
+            border-color: #b8b8a8;
+            border-width: 1px;
+            Text { x: 8px; y: 0px; width: parent.width - 16px; height: 26px; text: root.var-head; vertical-alignment: center; font-weight: 700; font-size: 14px; overflow: elide; }
+            ScrollView {
+                x: 1px;
+                y: 28px;
+                width: parent.width - 2px;
+                height: parent.height - 30px - 116px;
+                viewport-height: root.var-rows.length * 32px + 4px;
+                for vr[i] in root.var-rows: Rectangle {
+                    y: i * 32px;
+                    height: 32px;
+                    width: parent.width;
+                    for ch[j] in vr.chips: Rectangle {
+                        x: 6px + j * ((parent.width - 24px) / 3);
+                        width: (parent.width - 24px) / 3 - 4px;
+                        height: 28px;
+                        y: 2px;
+                        border-radius: 4px;
+                        background: ch.active ? #3f8cff : (cta.has-hover && ch.k > 0 ? #dfeaff : #ffffff);
+                        border-color: #b8b8a8;
+                        border-width: 1px;
+                        accessible-role: list-item;
+                        accessible-label: "Better line: " + ch.text;
+                        accessible-action-default => { if (ch.k > 0) { root.pick-var(ch.k); } }
+                        Text { text: ch.text; color: ch.active ? #ffffff : (ch.k > 0 ? #1a1a1a : #555555); horizontal-alignment: center; vertical-alignment: center; }
+                        cta := TouchArea { mouse-cursor: ch.k > 0 ? pointer : default; clicked => { if (ch.k > 0) { root.pick-var(ch.k); } } }
+                    }
+                }
+            }
+            HorizontalLayout {
+                x: 6px;
+                y: parent.height - 114px;
+                width: parent.width - 12px;
+                height: 32px;
+                spacing: 6px;
+                Text { text: "Engine strength"; vertical-alignment: center; }
+                ComboBox {
+                    model: ["Quick", "Normal", "Deep", "Maximum"];
+                    current-index: root.strength;
+                    selected => { root.strength-picked(self.current-index); }
+                }
+            }
+            HorizontalLayout {
+                x: 6px;
+                y: parent.height - 76px;
+                width: parent.width - 12px;
+                height: 32px;
+                spacing: 6px;
+                Button { text: "Engine move (E)"; enabled: !root.engine-busy || root.auto-on; clicked => { root.engine-move(); } }
+                Button { text: root.auto-on ? "Stop (A)" : "Auto-play (A)"; clicked => { root.auto-toggle(); } }
+                Button { text: "Explain lines (L)"; enabled: !root.engine-busy; clicked => { root.explain(); } }
+            }
+            HorizontalLayout {
+                x: 6px;
+                y: parent.height - 38px;
+                width: parent.width - 12px;
+                height: 32px;
+                spacing: 6px;
+                Button { text: "Better line \u{25BC}"; enabled: root.can-enter; clicked => { root.enter(); } }
+                Button { text: "Main line \u{25B2}"; enabled: root.in-var; clicked => { root.leave(); } }
+            }
+        }
+        PadRings { x: 0; y: 0; width: root.width; height: root.height; rings: root.pad-rings; }
+        if root.fb-open: FileBrowser {
+            width: root.width;
+            height: root.height;
+            d: root.fb-data;
+            select(i) => { root.fb-select(i); }
+            open(i) => { root.fb-open-row(i); }
+            up => { root.fb-up(); }
+            place(i) => { root.fb-place(i); }
+            navigate(n) => { root.fb-navigate(n); }
+            activate => { root.fb-activate(); }
+            choose => { root.fb-choose(); }
+            name-edited(t) => { root.fb-name-edited(t); }
+            cancel => { root.fb-cancel(); }
+            confirm-yes => { root.fb-confirm-yes(); }
+            confirm-no => { root.fb-confirm-no(); }
+        }
+        if root.help-open: HelpLayer { width: root.width; height: root.height; key(t, c, s) => { return root.help-key(t, c, s); } }
+    }
+}

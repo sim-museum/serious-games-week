@@ -1,0 +1,8 @@
+build-essential gcc-12 g++-12 cmake ninja-build meson nasm pkg-config git curl ca-certificates python3 python3-pip zstd xz-utils file rsync binutils patchelf
+libfontconfig-dev libfreetype-dev libpng-dev libudev-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-dev libx11-xcb-dev libxcb1-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev libxss-dev libxinerama-dev libxtst-dev libdrm-dev libgbm-dev libgl-dev libgl1-mesa-dev libegl-dev libgles-dev libdecor-0-dev libdbus-1-dev libpipewire-0.3-dev libsamplerate0-dev libssl-dev libv4l-dev libclang-dev clang
+libopenal-dev libfluidsynth-dev libsdl2-dev libopenblas-dev protobuf-compiler libprotobuf-dev zlib1g-dev libeigen3-dev ocl-icd-libopencl1 gfortran
+libdds-dev libdds0
+autoconf automake libtool bison flex libusb-1.0-0-dev libmxml-dev
+qtbase5-dev qttools5-dev qttools5-dev-tools qtwayland5 libqt5svg5-dev libqt5svg5 qtwayland5-dev-tools libqt5waylandclient5-dev libprocps-dev libevdev-dev
+xvfb x11-utils xauth fontconfig fonts-dejavu-core libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 libegl1 libgles2 imagemagick x11-apps xdotool
+libargon2-dev libtool-bin python3.11 gcc-multilib gcc-12-multilib g++-12-multilib

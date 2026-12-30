@@ -1,0 +1,98 @@
+#!/bin/bash
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+SGW_ROOT="${SGW_ROOT:-$(dirname "$HERE")}"
+export SGW_ROOT
+
+WEEK=(
+  "MON poker    pokerIQ"
+  "TUE ultimate Vancouver Ultimate"
+  "WED chess    Kramnik chess"
+  "THU go       KaTrain (Go)"
+  "FRI bridge   bridgeIQ"
+  "SAT racer    julia racer"
+  "SUN bob      Battle of Britain"
+)
+
+day_of() {
+  local t="${1^^}"
+  [ "$t" = TODAY ] && { LC_ALL=C date +%a | tr a-z A-Z; return; }
+  for row in "${WEEK[@]}"; do
+    read -r d g _ <<<"$row"
+    [ "$t" = "$d" ] || [ "${1,,}" = "$g" ] && { echo "$d"; return; }
+  done
+  return 1
+}
+
+if [ $# -eq 0 ] || [ "$1" = --list ] || [ "$1" = -h ] || [ "$1" = --help ]; then
+  for row in "${WEEK[@]}"; do read -r d g name <<<"$row"; printf '%s  %-9s %s\n' "$d" "$g" "$name"; done
+  exit 0
+fi
+DAY="$(day_of "$1")" || { echo "sgw-day: unknown day or game '$1' (sgw-day --list)" >&2; exit 2; }
+shift
+R="$SGW_ROOT"
+PY="${SGW_PYTHON:-}"
+
+if [ -n "${SGW_APPIMAGE:-}" ] && [ -x "${APPDIR:-}/usr/share/sgw/bin/sgw-rs" ]; then
+  case "$DAY" in
+    MON) exec "$APPDIR/usr/share/sgw/bin/sgw-rs" poker "$@" ;;
+    WED) exec "$APPDIR/usr/share/sgw/bin/sgw-rs" chess "$@" ;;
+    THU) exec "$APPDIR/usr/share/sgw/bin/sgw-rs" go "$@" ;;
+    FRI) exec "$APPDIR/usr/share/sgw/bin/sgw-rs" bridge "$@" ;;
+  esac
+fi
+case "$DAY" in
+  MON) cd "$R/MON/pokerIQ"
+       rm -f poker_log_*.txt 2>/dev/null || true
+       exec "${PY:-venv/bin/python}" pokerIQ.py "$@" ;;
+  TUE) if [ -x "$R/TUE/vancouver-ultimate" ]; then VU_ASSETS="$R/TUE/assets" exec "$R/TUE/vancouver-ultimate" "$@"; fi
+       if [ "${SGW_VU:-}" = rust ] && [ -x "$R/TUE/ultimate_rust/rust/target/release/vancouver-ultimate" ]; then
+         VU_ASSETS="$R/TUE/ultimate_rust/assets" exec "$R/TUE/ultimate_rust/rust/target/release/vancouver-ultimate" "$@"
+       fi
+       if [ -x "$R/TUE/ultimate.x86_64" ]; then exec "$R/TUE/ultimate.x86_64" "$@"; fi
+       exec "${SGW_GODOT:-godot}" --path "$R/TUE/ultimate_seats" "$@" ;;
+  WED) cd "$R/WED/kramnikChess"
+       exec "${PY:-python3}" -m kramnikchess "$@" ;;
+  THU) cd "$R/THU/katrain-fork"
+       grep -qi '0x1002' /sys/class/drm/card*/device/vendor 2>/dev/null && export RUSTICL_ENABLE="${RUSTICL_ENABLE:-radeonsi}"
+       "${PY:-$R/THU/katrain_venv/bin/python}" "$R/bin/katrain_engine_paths.py" "$R/THU/katago" || true
+       exec "${PY:-$R/THU/katrain_venv/bin/python}" -m katrain.qt "$@" ;;
+  FRI)
+       [ -n "${SGW_APPIMAGE:-}" ] && [ -x "${SGW_BIQ:-}" ] && exec "$SGW_BIQ" "$@"
+       cd "$R/FRI/bridgeIQ/bridgeIQ"
+       LI="$R/FRI/bridge_data/learned_infer"
+       export BIQ_LEARNED_INFER_DIR="${BIQ_LEARNED_INFER_DIR:-$LI}"
+       export BIQ_DECL_INFER_FILE="${BIQ_DECL_INFER_FILE:-$LI/s15/decl_infer.npz}"
+       export BIQ_DISC_MODEL_FILE="${BIQ_DISC_MODEL_FILE:-$LI/s25/disc_model.npz}"
+       exec "${PY:-../venv/bin/python}" main.py "$@" ;;
+  SAT)
+       if [ -n "${SGW_APPIMAGE:-}" ] && [ ! -x "$R/SAT/racer.AppDir/AppRun" ] && [ -x "${APPDIR:-}/usr/share/sgw/bin/sgw-rs" ]; then
+         exec "$APPDIR/usr/share/sgw/bin/sgw-rs" racing "$@"
+       fi
+       stamp="$(mktemp -t sgw-racer-start.XXXXXX)"
+       if [ -x "$R/SAT/racer.AppDir/AppRun" ]; then
+         export JR_HOME="${JR_HOME:-${SGW_HOME:-$HOME/.local/share/sgw}/racer}"
+         rc=0; "$R/SAT/racer.AppDir/AppRun" "$@" || rc=$?; logs="$JR_HOME"
+       else
+         rc=0; ( cd "$R/SAT/jrpkg/juliaRacer/demo/native" && exec "${PY:-python3}" juliaRacer.py "$@" ) || rc=$?
+         logs="$R/SAT/jrpkg/juliaRacer/data"
+       fi
+       coach="${RACER_COACH:-}"
+       for c in "$R/bin/racer_coach" "$R/rust/target/release/racer_coach"; do
+         if [ -z "$coach" ] && [ -x "$c" ]; then coach="$c"; fi
+       done
+       if [ "${SGW_COACH:-1}" != 0 ] && [ -n "$coach" ]; then
+         ld="$(find -L "$logs" -name '*.ld' -newer "$stamp" -type f -printf '%T@ %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)"
+         if [ -n "$ld" ]; then
+           ( nice -n 10 "$coach" analyze "$ld" > "${ld%.ld}.coach.log" 2>&1 \
+             && command -v notify-send >/dev/null && notify-send "Serious Games Week" "Your driving report is ready: ${ld%.ld}.coach.txt" ) \
+             </dev/null >/dev/null 2>&1 & disown
+         fi
+       fi
+       rm -f "$stamp"; exit $rc ;;
+  SUN) if [ -x "$R/SUN/bob.AppDir/AppRun" ]; then exec "$R/SUN/bob.AppDir/AppRun" "$@"; fi
+       exec "$R/SUN/bob-run.sh" "$@" ;;
+esac

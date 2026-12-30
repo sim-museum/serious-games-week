@@ -1,0 +1,1443 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Button, CheckBox, ComboBox, ScrollView, SpinBox, LineEdit } from "std-widgets.slint";
+import { ZoomHost, CommandPalette, PaletteRow } from "iq_ui.slint";
+import { InputHints } from "hints.slint";
+import { VScrollBar } from "scrollbar.slint";
+export { InputHints }
+import { PadRings, PadRing } from "pad.slint";
+import { PadHintLine } from "padhint.slint";
+import { AboutDialog } from "about.slint";
+import { LobbyPanel, SetupData, SetupRowData, LobbyRow, LobbyData, LetterBoardData } from "lobby.slint";
+export { SetupData, SetupRowData }
+import { FileBrowser, FileBrowserData, FbRow, FbPlace } from "filebrowser.slint";
+import { RoomDialog, RoomRow } from "iq_lobby.slint";
+import { LeftPrompt } from "left_prompt.slint";
+import { HelpView, HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow } from "help.slint";
+export { HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow }
+export { RoomRow }
+import { AidBadge, AidStripRow, AidDots, AidsLine } from "aid_badges.slint";
+export { AidBadge, AidStripRow }
+export { LobbyRow, LobbyData, LetterBoardData, PadRing }
+export { FileBrowserData, FbRow, FbPlace }
+
+import { TourneyWindow } from "tourney.slint";
+import { GameViewerWindow, VRow, VCell, VChip, VChipRow } from "viewer.slint";
+export { PaletteRow, TourneyWindow, GameViewerWindow, VRow, VCell, VChip, VChipRow }
+
+import { Cell, ArrowShape, Board, Pieces } from "board.slint";
+import { AcademyWindow, PostGameWindow, RatingWindow, MomentItem, TextRow, RatingRow, ChartDot } from "dialogs.slint";
+import { AnalysisPanel, AnaState, PadBox, BookRow, CandRow, ImbRow, IdeaRow, DotPt } from "analysis.slint";
+export { AcademyWindow, PostGameWindow, RatingWindow, MomentItem, RatingRow, ChartDot, TextRow }
+export { Cell, ArrowShape, AnaState, PadBox, BookRow, CandRow, ImbRow, IdeaRow, DotPt }
+export struct MoveRow { num: string, white: string, black: string, wself: bool, bself: bool, wcur: bool, bcur: bool, wply: int, bply: int }
+export struct FlowItem { text: string, x: length, y: length, w: length, num: bool, selfcap: bool, cur: bool, ply: int }
+export struct OppRow { name: string, rating: string, style: string, sel: bool }
+export struct MenuEntry { id: int, text: string, pre: string, mn: string, post: string, key: string, enabled: bool, checked: bool, separator: bool, y: length, h: length }
+export struct MenuDef { title: string, pre: string, mn: string, post: string, items: [MenuEntry], height: length }
+component MenuHeader inherits Rectangle {
+    in property <MenuDef> def;
+    in property <int> idx;
+    in property <int> open-which: -1;
+    in property <int> open-seq: 0;
+    callback activated(int);
+    callback letter(string) -> bool;
+    callback heading(string) -> bool;
+    changed open-seq => { if (root.open-which == root.idx) { pop.show(); } }
+    accessible-role: button;
+    accessible-label: root.def.title;
+    width: l1.preferred-width + l2.preferred-width + l3.preferred-width + 20px;
+    background: ta.has-hover ? #cfd8e3 : transparent;
+    l1 := Text { x: 10px; text: root.def.pre; color: #000000; vertical-alignment: center; height: parent.height; }
+    l2 := Text { x: l1.x + l1.preferred-width; text: root.def.mn; color: #000000; vertical-alignment: center; height: parent.height; }
+    l3 := Text { x: l2.x + l2.preferred-width; text: root.def.post; color: #000000; vertical-alignment: center; height: parent.height; }
+    Rectangle { x: l2.x; y: parent.height / 2 + 9px; width: l2.preferred-width; height: 1px; background: #000000; }
+    ta := TouchArea { clicked => { pop.show(); } }
+    pop := PopupWindow {
+        x: 0px;
+        y: root.height;
+        width: 360px;
+        height: root.def.height;
+        FocusScope {
+            init => { self.focus(); }
+            key-pressed(e) => {
+                if (e.text == Key.Escape) { pop.close(); return accept; }
+                if (!e.modifiers.control && root.letter(e.text)) { pop.close(); return accept; }
+                if (e.modifiers.alt && !e.modifiers.control && root.heading(e.text)) { pop.close(); return accept; }
+                return reject;
+            }
+        }
+        Rectangle {
+            background: #f6f6f6;
+            border-color: #9a9a9a;
+            border-width: 1px;
+            for it[i] in root.def.items: Rectangle {
+                x: 4px;
+                y: 4px + it.y;
+                width: parent.width - 8px;
+                height: it.h;
+                background: it.separator ? #c0c0c0 : (mt.has-hover && it.enabled ? #3f8cff : transparent);
+                if !it.separator: HorizontalLayout {
+                    x: 24px;
+                    height: parent.height;
+                    spacing: 0px;
+                    alignment: start;
+                    Text { text: it.pre; color: !it.enabled ? #9a9a9a : (mt.has-hover ? #ffffff : #000000); vertical-alignment: center; }
+                    Rectangle {
+                        width: m2.preferred-width;
+                        m2 := Text { x: 0px; text: it.mn; color: !it.enabled ? #9a9a9a : (mt.has-hover ? #ffffff : #000000); vertical-alignment: center; height: parent.height; }
+                        Rectangle { x: 0px; y: parent.height / 2 + 9px; width: m2.preferred-width; height: 1px; background: !it.enabled ? #9a9a9a : (mt.has-hover ? #ffffff : #000000); }
+                    }
+                    Text { text: it.post; color: !it.enabled ? #9a9a9a : (mt.has-hover ? #ffffff : #000000); vertical-alignment: center; }
+                }
+                if !it.separator && it.checked: Text {
+                    x: 6px;
+                    text: "✓";
+                    color: mt.has-hover ? #ffffff : #000000;
+                    vertical-alignment: center;
+                    height: parent.height;
+                }
+                if !it.separator: Text {
+                    x: parent.width - self.preferred-width - 10px;
+                    text: it.key;
+                    color: !it.enabled ? #9a9a9a : (mt.has-hover ? #ffffff : #555555);
+                    vertical-alignment: center;
+                    height: parent.height;
+                }
+                mt := TouchArea {
+                    clicked => { if (it.enabled && !it.separator) { root.activated(it.id); pop.close(); } }
+                }
+            }
+        }
+    }
+}
+
+component Gray inherits Text {
+    color: #808080;
+}
+
+export component MainWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    in property <[PadRing]> pad-rings;
+    in property <string> window-title: "Kramnik Chess";
+    in property <string> seat-label;
+    in property <bool> seat-has-colour: false;
+    in property <color> seat-colour: #000000;
+    in property <string> aids-line;
+    in property <[AidBadge]> aid-badges;
+    in property <[AidStripRow]> aid-rows;
+    callback aids-line-clicked();
+    title: root.window-title;
+    default-font-size: 16.7px;
+    background: #efefef;
+    preferred-width: 1600px;
+    preferred-height: 960px;
+    min-width: 840px;
+    min-height: 420px;
+
+    in property <[Cell]> cells;
+    in property <[string]> files;
+    in property <[string]> ranks;
+    in property <[ArrowShape]> arrows;
+    in property <AnaState> ana;
+    in property <bool> ana-visible: true;
+    in-out property <bool> coach: false;
+    in property <string> coach-text;
+    in property <styled-text> mentor;
+    in property <bool> mentor-on: false;
+    in property <color> coach-color: #1a7f37;
+    in property <[MoveRow]> moves;
+    in property <[FlowItem]> flow;
+    in property <length> flow-h: 0px;
+    in property <float> pane-font: 1.0;
+    callback pane-text(int);
+    in property <[MenuDef]> menus;
+    in property <string> status-head;
+    in property <color> status-head-color: #2f7de1;
+    in property <string> status-bold;
+    in property <bool> status-check;
+    in property <string> status-small;
+    in property <string> status-note;
+    in property <bool> timed: false;
+    in property <string> clock-w;
+    in property <string> clock-b;
+    in property <bool> clock-hc;
+    in property <string> clock-note-w;
+    in property <string> clock-note-b;
+    in-out property <int> hc-w-min: 10;
+    in-out property <int> hc-w-inc: 3;
+    in-out property <int> hc-b-min: 5;
+    in-out property <int> hc-b-inc: 3;
+    callback handicap-edit();
+    in property <int> running: -1;
+    in property <int> clock-low-w;
+    in property <int> clock-low-b;
+    in property <[string]> presets;
+    in-out property <int> preset: 0;
+    in property <[string]> modes: ["Vs Computer", "Two Players (hotseat)", "Computer vs Computer (watch)"];
+    in property <bool> can-undo: true;
+    in property <bool> can-end: true;
+    in property <bool> offer-open: false;
+    in property <string> offer-text;
+    in property <int> drag-piece: 0;
+    in property <int> drag-from: -1;
+    in property <bool> promo-open: false;
+    in property <[int]> promo-pieces;
+    in property <[string]> who-list: [""];
+    in property <bool> can-choose: false;
+    in property <string> blurb;
+    in property <bool> setup-locked: false;
+    in property <bool> time-locked;
+    in-out property <int> mode-index: 0;
+    in-out property <int> side-index: 0;
+    in-out property <int> who-index: 0;
+    in-out property <bool> rated: false;
+    in property <bool> chat-open: false;
+    in property <bool> watcher: false;
+    callback stop-watching();
+    in-out property <float> col-scroll: 0.0;
+    callback col-wheel(float);
+    callback col-drag(float);
+    callback col-page(int);
+    in property <string> chat-text;
+    in-out property <string> chat-input;
+    in property <bool> chat-can-write: true;
+    in property <string> chat-placeholder: "Write to your opponent";
+    in property <string> chat-send-label: "Send (Enter)";
+    in-out property <bool> chat-focused: false;
+    in property <string> status-who;
+    in property <[OppRow]> chooser-rows;
+    in-out property <int> chooser-kind: 0;
+    in property <bool> opponent-kinds: true;
+    property <length> chooser-kx: root.opponent-kinds ? 0px : -310px;
+    in-out property <int> chooser-lo: 0;
+    in-out property <int> chooser-hi: 3000;
+    in-out property <string> chooser-query;
+    in property <string> bio-name;
+    in property <string> bio-rating;
+    in property <string> bio-style;
+    in property <string> bio-text;
+    in property <string> confirm-title;
+    in property <string> confirm-text;
+    in property <[string]> confirm-buttons;
+    in property <[string]> confirm-items;
+    in property <int> confirm-sel: 0;
+    in-out property <string> form-name;
+    in-out property <string> form-address;
+    in-out property <string> form-port;
+    in-out property <string> form-password;
+    in-out property <int> form-colour: 0;
+    in property <[string]> nt-events: [""];
+    in-out property <int> nt-event: 0;
+    in-out property <int> nt-kind: 0;
+    in-out property <int> nt-size: 5;
+    in-out property <int> nt-rounds: 5;
+    in-out property <int> nt-lo: 1200;
+    in-out property <int> nt-hi: 1600;
+    in-out property <int> nt-tc: 1;
+    in-out property <bool> nt-rated: false;
+    in-out property <bool> nt-kansas: false;
+    in property <bool> nt-locked: false;
+    in-out property <bool> about-open: false;
+    in property <string> about-text;
+    in-out property <bool> aids-used-open: false;
+    in property <string> aids-used-text;
+    in property <int> dialog: 0;
+    in property <string> dialog-error;
+    in-out property <string> dialog-path;
+    in property <bool> fb-open: false;
+    in property <FileBrowserData> fb-data;
+    callback fb-select(int);
+    callback fb-open-row(int);
+    callback fb-up();
+    callback fb-place(int);
+    callback fb-navigate(int);
+    callback fb-activate();
+    callback fb-choose();
+    callback fb-name-edited(string);
+    callback fb-cancel();
+    callback fb-confirm-yes();
+    callback fb-confirm-no();
+    in-out property <bool> zoomed: false;
+    in-out property <length> src-x: 0px;
+    in-out property <length> src-y: 0px;
+    in-out property <length> src-w: 0px;
+    in-out property <length> src-h: 0px;
+    in-out property <string> caption;
+    in-out property <bool> palette-open: false;
+    in-out property <[PaletteRow]> palette-rows;
+    in-out property <int> palette-selected: -1;
+    out property <bool> typing: dialog > 0 || palette-open || about-open || aids-used-open || (chat-open && chat-focused);
+
+    callback key(string, bool, bool, bool, bool, bool, bool) -> bool;
+    callback ana-toggled(int, bool);
+    callback ana-pick-idea(int);
+    callback ana-pick-row(int);
+    callback ana-cand-hover(int);
+    callback ana-cand-play(int);
+    callback ana-book-hover(int);
+    callback ana-book-play(int);
+    callback ana-graph-clicked(length, length);
+    callback coach-toggled(bool);
+    in property <bool> three-d: false;
+    in property <image> frame3d;
+    callback ptr3d(int, int, length, length);
+    callback wheel3d(length);
+    in property <bool> lobby-open: false;
+    in property <LobbyData> lobby;
+    in-out property <string> lobby-port;
+    in-out property <string> lobby-password;
+    in-out property <string> lobby-address;
+    in-out property <string> lobby-join-name;
+    in-out property <string> lobby-join-password;
+    in property <string> pad-key;
+    in property <bool> card-open: false;
+    in property <string> card-text;
+    in property <bool> who-open: false;
+    in property <bool> room-open: false;
+    in property <string> room-title;
+    in property <[RoomRow]> room-rows;
+    in property <string> room-settings;
+    in property <string> room-head;
+    in property <string> room-addresses;
+    in property <string> room-error;
+    in property <bool> room-host;
+    in property <string> room-status;
+    in property <string> room-start-text;
+    in property <bool> room-can-start;
+    in property <bool> room-pick;
+    in property <string> room-leave-text;
+    in property <bool> room-show-colour;
+    in property <bool> room-show-extra;
+    in property <bool> room-ask-password;
+    in property <int> room-aids-rule;
+    callback room-aids-toggled(bool);
+    in property <bool> aids-ruled-off;
+    in property <string> room-password-why;
+    in property <string> room-task;
+    callback room-password-retry(string);
+    in property <string> room-add-text;
+    in property <bool> room-add-open;
+    in property <string> room-add-device;
+    in property <string> room-add-screen;
+    in property <string> room-add-name;
+    in property <string> room-add-note;
+    callback room-add-toggle();
+    callback room-add-step(int, int);
+    callback room-add-name-edited(string);
+    callback room-add-confirm();
+    callback room-kick(int);
+    callback room-start();
+    in property <bool> lp-open: false;
+    in property <string> lp-title;
+    in property <string> lp-text;
+    in property <string> lp-keys;
+    in property <int> lp-sel: 0;
+    callback lp-choose(int);
+    callback room-leave();
+    in property <string> who-text;
+    in property <int> confirm-focus: 0;
+    callback key-released(string);
+    callback lobby-mode(int);
+    callback lobby-who(int, int);
+    in property <string> lobby-layout-text;
+    in property <string> lobby-mode-words;
+    in property <string> lobby-tell;
+    in property <SetupData> lobby-setup;
+    callback lobby-setup-act(string, int, int, string);
+    in property <bool> lobby-layout-focus;
+    callback lobby-layout(int);
+    callback lobby-name(int, string);
+    in property <[int]> lobby-pcolours;
+    in property <[int]> lobby-name-states;
+    in property <[int]> lobby-extra-name-states;
+    in property <[string]> lobby-name-typing;
+    in property <[string]> lobby-extra-name-typing;
+    in property <bool> lobby-join-name-need;
+    in property <string> lobby-ok-why;
+    in property <LetterBoardData> lobby-board;
+    callback lobby-board-pick(int);
+    in property <[int]> lobby-extra-pcolours;
+    in property <[int]> lobby-join-pcolours;
+    callback lobby-colour(int, int);
+    callback lobby-extra-colour(int, int);
+    callback lobby-join-colour(int);
+    callback lobby-extra-name(int, string);
+    callback lobby-extra(int, int);
+    callback lobby-found(int);
+    callback lobby-fields();
+    callback lobby-ok();
+    callback lobby-cancel();
+    callback board-pressed(int, int);
+    callback board-released(int, int);
+    callback move-clicked(int);
+    in-out property <int> menu-open-which: -1;
+    in-out property <int> menu-open-seq: 0;
+    callback menu-letter(int, string) -> bool;
+    callback menu-heading(string) -> bool;
+    callback menu-activated(int);
+    callback new-game();
+    callback undo();
+    callback flip();
+    callback offer-draw();
+    callback resign();
+    callback save-pgn();
+    callback load-pgn();
+    callback nav(int);
+    callback accept-draw();
+    callback decline-draw();
+    callback promo-chosen(int);
+    callback mode-picked(int);
+    callback side-picked(int);
+    callback who-picked(int);
+    callback rated-toggled(bool);
+    callback choose-opponent();
+    callback chooser-changed();
+    callback chooser-pick(int);
+    callback confirm-picked(int);
+    callback confirm-select(int);
+    in property <bool> fb-lines-offer: false;
+    in property <bool> fb-lines: false;
+    callback fb-lines-toggled();
+    callback chat-send(string);
+    callback nt-event-picked(int);
+    callback dialog-ok();
+    callback dialog-cancel();
+    callback preset-picked(int);
+    callback palette-edited(string);
+    callback palette-navigate(int);
+    callback palette-activate(int);
+    callback palette-close();
+
+    init => { host.take-focus(); }
+    changed lobby-open => { if (!root.lobby-open) { host.take-focus(); } }
+    public function focus-host() { host.take-focus(); }
+    in-out property <int> chat-focus-req: 0;
+    in-out property <length> chooser-vy: 0px;
+    in-out property <length> chooser-view-h: 300px;
+    public function focus-chat() { chat-focus-req += 1; }
+    public function scroll-chooser(row: int) {
+        if (row * 24px + chooser-vy < 0px) {
+            chooser-vy = -row * 24px;
+        } else if ((row + 1) * 24px + chooser-vy > chooser-view-h) {
+            chooser-vy = chooser-view-h - (row + 1) * 24px;
+        }
+    }
+
+    property <length> menu-h: 28px;
+    property <length> m: 9px;
+    out property <length> foot-h: hint.foot-h;
+    out property <length> hh: root.height - menu-h - foot-h;
+    property <length> avail-w: root.width - 2 * m - 6px;
+    property <length> sw-w: max(340px + 14px + 220px, min(max(714px, min(1000px, avail-w * 4 / 9)), avail-w - 240px));
+    out property <length> board-w: root.width - 2 * m - 6px - sw-w;
+    out property <length> board-x: m;
+    out property <length> board-y: m;
+    out property <length> board-h: hh - 2 * m;
+    out property <length> sw-x: m + board-w + 6px;
+    out property <length> wa-w: max(340px, (sw-w - 14px) * 9 / 19);
+    out property <length> wb-w: sw-w - 14px - wa-w;
+    out property <length> wb-x: sw-x + wa-w + 14px;
+    out property <length> col-top: m;
+    out property <length> col-h: hh - 2 * m;
+    in property <length> note-shift: 0px;
+    out property <length> mentor-extra: root.mentor-on ? max(0px, mentor-t.preferred-height - 50px) : 0px;
+    out property <length> coach-extra: root.mentor-extra + (root.coach-text == "" ? 0px : max(0px, coach-t.preferred-height - 56px));
+    out property <length> blurb-shift: root.coach-extra + blurb-t.preferred-height - 46px;
+    property <length> shift: timed ? (root.clock-hc ? 66px : 50px) : 0px;
+    property <length> lower: shift + blurb-shift;
+    property <length> offer-shift: offer-open ? 44px : 0px;
+    out property <length> chat-h: chat-open ? clamp(col-h * 0.4, 150px, 190px) : 0px;
+    out property <length> col-view-h: col-h - chat-h;
+    property <length> cut-a: watcher ? 223px : 0px;
+    property <length> cut-b: watcher ? 223px + 102px + 50px : 0px;
+    property <length> cut-c: watcher ? 223px + 102px + 50px + 38px : 0px;
+    property <length> list-y: 733px - cut-c;
+    out property <string> status-line: root.status-head + root.status-bold + (root.status-check ? " (in check)" : "") + root.status-who;
+    out property <bool> status-fits: status-probe.preferred-width <= root.wa-w;
+    out property <length> status-text-h: root.status-fits ? status-probe.preferred-height : status-wrap.preferred-height;
+    out property <length> status-need: root.status-text-h + note-probe.preferred-height + small-probe.preferred-height + 6px;
+    out property <length> status-extra: max(0px, root.status-need - 84px - root.note-shift);
+    property <length> top-shift: note-shift + status-extra;
+    out property <length> side-h: list-y - 6px + lower + offer-shift + top-shift;
+    out property <length> moves-y: col-top + list-y + lower + offer-shift + top-shift - col-scroll * 1px;
+    property <length> moves-min: chat-open ? 70px : 150px;
+    out property <length> col-content-h: max(col-view-h, list-y + lower + offer-shift + top-shift + moves-min);
+    out property <length> moves-h: col-content-h - list-y - lower - offer-shift - top-shift;
+    out property <float> col-max: max(0.0, (col-content-h - col-view-h) / 1px);
+    out property <length> menu-height: menu-h;
+    property <PadBox> no-box;
+    out property <PadBox> r-undo: root.watcher ? root.no-box : { x: btn-undo.absolute-position.x, y: btn-undo.absolute-position.y - menu-h, w: btn-undo.width, h: btn-undo.height };
+    out property <PadBox> r-flip: root.watcher ? { x: watch-flip.absolute-position.x, y: watch-flip.absolute-position.y - menu-h, w: watch-flip.width, h: watch-flip.height } : { x: btn-flip.absolute-position.x, y: btn-flip.absolute-position.y - menu-h, w: btn-flip.width, h: btn-flip.height };
+    out property <PadBox> r-draw: root.watcher ? root.no-box : { x: btn-draw.absolute-position.x, y: btn-draw.absolute-position.y - menu-h, w: btn-draw.width, h: btn-draw.height };
+    out property <PadBox> r-resign: root.watcher ? root.no-box : { x: btn-resign.absolute-position.x, y: btn-resign.absolute-position.y - menu-h, w: btn-resign.width, h: btn-resign.height };
+    out property <PadBox> r-new: root.watcher ? root.no-box : { x: btn-new.absolute-position.x, y: btn-new.absolute-position.y - menu-h, w: btn-new.width, h: btn-new.height };
+    out property <PadBox> r-save: root.watcher ? { x: watch-save.absolute-position.x, y: watch-save.absolute-position.y - menu-h, w: watch-save.width, h: watch-save.height } : { x: btn-save.absolute-position.x, y: btn-save.absolute-position.y - menu-h, w: btn-save.width, h: btn-save.height };
+    out property <PadBox> r-stop: root.watcher ? { x: watch-stop.absolute-position.x, y: watch-stop.absolute-position.y - menu-h, w: watch-stop.width, h: watch-stop.height } : root.no-box;
+    out property <PadBox> r-load: root.watcher ? root.no-box : { x: btn-load.absolute-position.x, y: btn-load.absolute-position.y - menu-h, w: btn-load.width, h: btn-load.height };
+    out property <PadBox> r-accept: { x: sw-x + wa-w - 4px - 2 * 76px - 6px, y: col-top + list-y + lower + top-shift - col-scroll * 1px + 4px, w: 76px, h: 30px };
+    out property <PadBox> r-decline: { x: sw-x + wa-w - 4px - 76px, y: col-top + list-y + lower + top-shift - col-scroll * 1px + 4px, w: 76px, h: 30px };
+    in-out property <PadBox> ana-ticks-box;
+    in-out property <length> ana-book-y;
+    in-out property <length> ana-cand-y;
+    out property <length> sq: board.sq;
+    out property <length> board-ox: board-x + board.ox;
+    out property <length> board-oy: menu-h + board-y + board.oy;
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.menu-h;
+        background: #efefef;
+        Rectangle { y: parent.height - 1px; height: 1px; background: #c8c8c8; }
+        HorizontalLayout {
+            alignment: start;
+            padding-left: 2px;
+            for d[i] in root.menus: MenuHeader {
+                def: d;
+                idx: i;
+                open-which: root.menu-open-which;
+                open-seq: root.menu-open-seq;
+                letter(t) => { return root.menu-letter(i, t); }
+                heading(t) => { return root.menu-heading(t); }
+                activated(id) => { root.menu-activated(id); }
+            }
+        }
+    }
+
+    host := ZoomHost {
+        y: root.menu-h;
+        width: root.width;
+        height: root.hh;
+        zoomed: root.zoomed;
+        src-x: root.src-x;
+        src-y: root.src-y;
+        src-w: root.src-w;
+        src-h: root.src-h;
+        caption: root.caption;
+        typing: root.typing;
+        backdrop: #efefef;
+        key(t, c, a, s, mm, r, ty) => { return root.key(t, c, a, s, mm, r, ty); }
+        key-released(t) => { root.key-released(t); }
+
+        board := Board {
+            x: root.board-x;
+            y: root.board-y;
+            width: root.board-w;
+            height: root.board-h;
+            cells: root.cells;
+            files: root.files;
+            ranks: root.ranks;
+            arrows: root.arrows;
+            drag-piece: root.drag-piece;
+            drag-from: root.drag-from;
+            three-d: root.three-d;
+            frame3d: root.frame3d;
+            ptr3d(k, b, x, y) => { root.ptr3d(k, b, x, y); }
+            wheel3d(d) => { root.wheel3d(d); }
+            pressed(c, r) => { root.board-pressed(c, r); }
+            released(c, r) => { root.board-released(c, r); }
+        }
+
+        if root.seat-label != "": Rectangle {
+            x: root.board-x + board.ox + 6px;
+            y: root.board-y + board.oy + 6px;
+            width: seat-text.preferred-width + 24px;
+            height: 30px;
+            border-radius: 6px;
+            background: #000000b0;
+            border-color: root.seat-has-colour ? root.seat-colour : transparent;
+            border-width: root.seat-has-colour ? 2px : 0px;
+            if root.seat-has-colour: Rectangle { x: 4px; y: 5px; width: 5px; height: parent.height - 10px; border-radius: 2px; background: root.seat-colour; }
+            seat-text := Text { x: 14px; height: parent.height; text: root.seat-label; color: #ffffff; font-size: 17px; font-weight: 700; vertical-alignment: center; }
+        }
+
+        if root.aid-rows.length > 0: AidsLine {
+            property <length> strip: max(board.frame, 24px);
+            rows: root.aid-rows;
+            font-size: 14px;
+            width: max(board.sq * 8, 200px);
+            height: max(self.needed, min(strip - 4px, 30px));
+            x: root.board-x + board.ox + (board.sq * 8 - self.width) / 2;
+            y: max(0px, root.board-y + board.oy - strip + (strip - self.height) / 2);
+            clicked => { root.aids-line-clicked(); }
+        }
+        if root.aids-line != "" && root.aid-rows.length == 0: Rectangle {
+            property <length> strip: max(board.frame, 24px);
+            width: min(aids-text.preferred-width + 24px, max(board.sq * 8, 200px));
+            height: min(strip - 6px, 28px);
+            x: root.board-x + board.ox + (board.sq * 8 - self.width) / 2;
+            y: max(0px, root.board-y + board.oy - strip + (strip - self.height) / 2);
+            border-radius: 6px;
+            background: aids-touch.has-hover ? #000000c8 : #00000090;
+            aids-text := Text { x: 12px; width: parent.width - 24px; height: parent.height; text: root.aids-line; color: #ffffff; font-size: 14px; vertical-alignment: center; horizontal-alignment: center; overflow: elide; }
+            aids-touch := TouchArea { clicked => { root.aids-line-clicked(); } }
+        }
+
+        col := Rectangle {
+            x: root.sw-x;
+            y: root.col-top;
+            width: root.wa-w;
+            height: root.col-view-h;
+            clip: true;
+            TouchArea {
+                scroll-event(e) => {
+                    root.col-wheel(e.delta-y / 1px);
+                    accept
+                }
+            }
+            col-body := Rectangle {
+            y: -root.col-scroll * 1px;
+            width: parent.width;
+            height: root.col-content-h;
+
+            VerticalLayout {
+                y: root.top-shift > 0px ? 0px : 6px;
+                height: 84px + root.top-shift;
+                alignment: center;
+                if root.status-fits: HorizontalLayout {
+                    alignment: start;
+                    spacing: 0px;
+                    Text { text: root.status-head; color: root.status-head-color; font-size: 20px; }
+                    Text { text: root.status-bold; font-size: 20px; font-weight: 700; }
+                    if root.status-check: Text { text: " (in check)"; color: #e06666; font-size: 20px; }
+                    Text { text: root.status-who; font-size: 20px; }
+                }
+                if !root.status-fits: Text { text: root.status-line; font-size: 20px; font-weight: 700; wrap: word-wrap; }
+                Text { text: root.status-note; font-size: 16px; color: #2f7de1; wrap: word-wrap; visible: root.status-note != ""; }
+                Text { text: root.status-small; font-size: 16px; wrap: word-wrap; visible: root.status-small != ""; }
+            }
+            Rectangle {
+            y: root.top-shift;
+            height: parent.height - root.top-shift;
+            Rectangle {
+            visible: !root.watcher;
+            Text { x: 0px; y: 92px; height: 32px; text: "Opponent"; vertical-alignment: center; }
+            ComboBox {
+                x: 88px;
+                y: 92px;
+                width: parent.width - 88px;
+                height: 32px;
+                model: root.modes;
+                current-index <=> root.mode-index;
+                enabled: !root.setup-locked;
+                selected(s) => { root.mode-picked(self.current-index); }
+            }
+            Text { x: 0px; y: 130px; height: 32px; text: "Play as"; vertical-alignment: center; }
+            ComboBox {
+                x: 88px;
+                y: 130px;
+                width: parent.width - 88px;
+                height: 32px;
+                model: ["White", "Black"];
+                current-index <=> root.side-index;
+                enabled: !root.setup-locked;
+                selected(s) => { root.side-picked(self.current-index); }
+            }
+            Text { x: 0px; y: 168px; height: 32px; text: "Computer"; vertical-alignment: center; }
+            ComboBox {
+                x: 88px;
+                y: 168px;
+                width: parent.width - 88px - 100px;
+                height: 32px;
+                model: root.who-list;
+                current-index <=> root.who-index;
+                enabled: root.can-choose;
+                selected(s) => { root.who-picked(self.current-index); }
+            }
+            Button { x: parent.width - 94px; y: 168px; width: 94px; height: 32px; text: "Choose…"; enabled: root.can-choose; clicked => { root.choose-opponent(); } }
+            CheckBox {
+                x: 0px;
+                y: 204px;
+                height: 32px;
+                text: "Rated game";
+                checked <=> root.rated;
+                toggled => { root.rated-toggled(self.checked); }
+            }
+            Text { x: 0px; y: 241px; height: 32px; text: "Time"; vertical-alignment: center; }
+            ComboBox {
+                x: 88px;
+                y: 241px;
+                width: parent.width - 88px - (root.preset == root.presets.length - 1 && !root.time-locked ? 100px : 0px);
+                height: 32px;
+                model: root.presets;
+                current-index <=> root.preset;
+                enabled: !root.time-locked;
+                selected(s) => { root.preset-picked(self.current-index); }
+            }
+            if root.preset == root.presets.length - 1 && !root.time-locked: Button {
+                x: parent.width - 94px; y: 241px; width: 94px; height: 32px; text: "Change…"; clicked => { root.handicap-edit(); }
+            }
+            coach-box := CheckBox { x: 0px; y: 277px; height: 32px; text: root.aids-ruled-off ? "Coach: the host has turned aids off" : "Coach: self-capture chances and traps"; enabled: !root.aids-ruled-off; checked <=> root.coach; toggled => { root.coach-toggled(self.checked); } }
+            HorizontalLayout {
+                x: min(coach-box.preferred-width + 4px, parent.width - 6 * 14px);
+                y: 277px;
+                height: 32px;
+                for id in ["coach", "zones", "cues", "pawn_hints", "mentor", "targets"]: AidDots { badges: root.aid-badges; aid: id; size: 11px; }
+            }
+            }
+            if root.timed: HorizontalLayout {
+                y: 315px - root.cut-a;
+                height: root.clock-hc ? 60px : 44px;
+                spacing: 8px;
+                for t[i] in [root.clock-w, root.clock-b]: Rectangle {
+                    border-radius: 6px;
+                    property <int> low: i == 0 ? root.clock-low-w : root.clock-low-b;
+                    property <string> note: i == 0 ? root.clock-note-w : root.clock-note-b;
+                    background: low == 2 ? #d32f2f : low == 1 ? #f08c00 : root.running == i ? #2f7de1 : #e8ebef;
+                    Text {
+                        y: 0px;
+                        height: root.clock-hc ? 40px : parent.height;
+                        text: t;
+                        color: (root.running == i || low > 0) ? #ffffff : #333333;
+                        font-size: 22.7px;
+                        font-weight: 700;
+                        font-family: "monospace";
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                    if root.clock-hc: Text {
+                        y: 38px;
+                        height: 18px;
+                        width: parent.width;
+                        text: note;
+                        color: (root.running == i || low > 0) ? #ffffff : #333333;
+                        font-size: 13px;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+            Gray {
+                x: 0px;
+                y: 315px + root.shift - root.cut-a;
+                width: parent.width;
+                text: "The opening book, best moves and ideas: tick them under Analysis, on the right.";
+                wrap: word-wrap;
+                visible: !root.mentor-on;
+            }
+            mentor-t := StyledText {
+                visible: root.mentor-on;
+                x: 0px;
+                y: 315px + root.shift - root.cut-a;
+                width: parent.width;
+                max-lines: 3;
+                text: root.mentor;
+                default-color: #404040;
+            }
+            coach-t := Text {
+                x: 0px;
+                y: 367px + root.shift + root.mentor-extra - root.cut-a;
+                width: parent.width;
+                height: max(50px, self.preferred-height);
+                text: root.coach-text;
+                color: root.coach-color;
+                wrap: word-wrap;
+                visible: root.coach-text != "";
+            }
+            blurb-t := Gray {
+                x: 0px;
+                y: 427px + root.shift + root.coach-extra - root.cut-a;
+                width: parent.width;
+                text: root.blurb;
+                wrap: word-wrap;
+            }
+            Rectangle {
+            visible: !root.watcher;
+            Text { x: 0px; y: 479px + root.lower; text: "●"; color: #555555; }
+            Text { x: 24px; y: 479px + root.lower; text: "legal move"; }
+            Text { x: 140px; y: 479px + root.lower; text: "◯"; color: #d04040; }
+            Text { x: 164px; y: 479px + root.lower; text: "capture enemy"; }
+            Text { x: 0px; y: 503px + root.lower; text: "◯"; color: #9b4dca; }
+            Text { x: 24px; y: 503px + root.lower; text: "capture your own piece (legal here!)"; }
+            Text { x: 0px; y: 527px + root.lower; text: "■"; color: #dc2828; }
+            Text { x: 18px; y: 527px + root.lower; text: "/"; color: #555555; }
+            Text { x: 28px; y: 527px + root.lower; text: "■"; color: #28aa46; }
+            Text { x: 50px; y: 527px + root.lower; width: parent.width - 50px; text: "Coach danger / safe zones: a move there loses / keeps material"; wrap: word-wrap; }
+            }
+            btn-new := Button { x: 0px; y: 581px + root.lower; width: parent.width; height: 32px; text: "New Game"; visible: !root.watcher; clicked => { root.new-game(); } }
+            HorizontalLayout {
+                visible: !root.watcher;
+                y: 619px + root.lower;
+                height: 32px;
+                spacing: 6px;
+                btn-undo := Button { text: "Undo"; enabled: root.can-undo; clicked => { root.undo(); } }
+                btn-flip := Button { text: "Flip"; clicked => { root.flip(); } }
+                btn-draw := Button { text: "Offer draw"; enabled: root.can-end; clicked => { root.offer-draw(); } }
+                btn-resign := Button { text: "Resign"; enabled: root.can-end; clicked => { root.resign(); } }
+            }
+            HorizontalLayout {
+                visible: !root.watcher;
+                y: 658px + root.lower;
+                height: 32px;
+                spacing: 6px;
+                btn-save := Button { text: "Save PGN"; clicked => { root.save-pgn(); } }
+                btn-load := Button { text: "Load PGN"; clicked => { root.load-pgn(); } }
+            }
+            watch-flip := Button { x: 0px; y: 581px + root.lower - root.cut-b; width: (parent.width - 6px) / 2; height: 32px; text: "Flip"; visible: root.watcher; clicked => { root.flip(); } }
+            watch-save := Button { x: (parent.width + 6px) / 2; y: 581px + root.lower - root.cut-b; width: (parent.width - 6px) / 2; height: 32px; text: "Save PGN"; visible: root.watcher; clicked => { root.save-pgn(); } }
+            watch-stop := Button { x: 0px; y: 619px + root.lower - root.cut-b; width: parent.width; height: 32px; text: "Stop watching"; visible: root.watcher; clicked => { root.stop-watching(); } }
+            HorizontalLayout {
+                y: 696px + root.lower - root.cut-c;
+                height: 32px;
+                spacing: 6px;
+                Button { text: "⏮"; clicked => { root.nav(-2); } }
+                Button { text: "◀"; clicked => { root.nav(-1); } }
+                Button { text: "▶"; clicked => { root.nav(1); } }
+                Button { text: "⏭"; clicked => { root.nav(2); } }
+            }
+            if root.offer-open: Rectangle {
+                y: root.list-y + root.lower;
+                height: 38px;
+                border-radius: 4px;
+                background: #fff3c4;
+                HorizontalLayout {
+                    padding: 4px;
+                    spacing: 6px;
+                    Text { text: root.offer-text; vertical-alignment: center; horizontal-stretch: 1; }
+                    Button { width: 76px; text: "Accept"; clicked => { root.accept-draw(); } }
+                    Button { width: 76px; text: "Decline"; clicked => { root.decline-draw(); } }
+                }
+            }
+            Rectangle {
+                y: root.list-y + root.lower + root.offer-shift;
+                height: root.moves-h;
+                background: #ffffff;
+                border-color: #a0a0a0;
+                border-width: 1px;
+                if root.moves.length == 0: Gray { x: 6px; y: 4px; text: "No moves yet."; font-size: 16.7px * root.pane-font; }
+                ScrollView {
+                    x: 1px;
+                    y: 1px;
+                    width: parent.width - 2px;
+                    height: parent.height - 2px;
+                    content-height: root.flow-h + 8px;
+                    for it in root.flow: Rectangle {
+                        x: it.x;
+                        y: it.y;
+                        width: it.w;
+                        height: 24px * root.pane-font;
+                        background: it.cur ? #ffe58a : transparent;
+                        HorizontalLayout {
+                            alignment: start;
+                            Text {
+                                text: it.text;
+                                color: it.num ? #808080 : (it.selfcap ? #9b4dca : #000000);
+                                vertical-alignment: center;
+                                font-size: 16.7px * root.pane-font;
+                            }
+                            if it.selfcap: Text { text: "(self)"; font-size: 12px * root.pane-font; color: #9b4dca; vertical-alignment: center; }
+                        }
+                        if !it.num: TouchArea { clicked => { root.move-clicked(it.ply); } }
+                    }
+                }
+            }
+            }
+            }
+        }
+        VScrollBar {
+            x: root.sw-x + root.wa-w + 1px;
+            y: root.col-top;
+            height: root.col-view-h;
+            content-h: root.col-content-h;
+            view-h: root.col-view-h;
+            offset: root.col-scroll * 1px;
+            drag-to(o) => { root.col-drag(o / 1px); }
+            page(n) => { root.col-page(n); }
+            wheel(d) => { root.col-wheel(d / 1px); }
+        }
+        if root.chat-open: Rectangle {
+            property <int> focus-req: root.chat-focus-req;
+            changed focus-req => { chat-edit.focus(); }
+            x: root.sw-x;
+            y: root.col-top + root.col-view-h + 6px;
+            width: root.wa-w;
+            height: root.chat-h - 6px;
+            border-color: #a0a0a0;
+            border-width: 1px;
+            border-radius: 4px;
+            Text { x: 8px; y: 2px; text: "Chat"; font-weight: 700; }
+            Rectangle {
+                x: 8px;
+                y: 26px;
+                width: parent.width - 16px;
+                height: parent.height - 26px - 44px;
+                background: #ffffff;
+                border-color: #c0c0c0;
+                border-width: 1px;
+                chat-log := Flickable {
+                    x: 1px;
+                    y: 1px;
+                    width: parent.width - 2px;
+                    height: parent.height - 2px;
+                    content-width: self.width;
+                    content-height: max(self.height, chat-log-t.preferred-height + 4px);
+                    property <string> shown: root.chat-text;
+                    changed shown => { self.content-y = min(0px, self.height - self.content-height); }
+                    changed content-height => { self.content-y = min(0px, self.height - self.content-height); }
+                    chat-log-t := Text {
+                        x: 4px;
+                        y: max(2px, chat-log.height - self.preferred-height - 2px);
+                        width: chat-log.width - 8px;
+                        text: root.chat-text;
+                        wrap: word-wrap;
+                        font-size: 14px;
+                    }
+                }
+            }
+            chat-edit := LineEdit {
+                x: 8px;
+                y: parent.height - 38px;
+                width: parent.width - 16px - chat-send.width - 6px;
+                height: 32px;
+                enabled: root.chat-can-write;
+                placeholder-text: root.chat-placeholder;
+                text <=> root.chat-input;
+                accepted(t) => { root.chat-send(t); }
+                changed has-focus => { root.chat-focused = self.has-focus; }
+            }
+            chat-send := Button {
+                x: parent.width - 8px - self.width;
+                y: parent.height - 38px;
+                height: 32px;
+                text: root.chat-send-label;
+                enabled: root.chat-can-write && root.chat-input != "";
+                clicked => { root.chat-send(root.chat-input); }
+            }
+        }
+
+        if root.ana-visible: AnalysisPanel {
+            x: root.wb-x;
+            y: root.col-top;
+            width: root.wb-w;
+            height: root.col-h;
+            state: root.ana;
+            aid-badges: root.aid-badges;
+            toggled(i, on) => { root.ana-toggled(i, on); }
+            pick-idea(i) => { root.ana-pick-idea(i); }
+            pick-row(i) => { root.ana-pick-row(i); }
+            cand-hover(i) => { root.ana-cand-hover(i); }
+            cand-play(i) => { root.ana-cand-play(i); }
+            book-hover(i) => { root.ana-book-hover(i); }
+            book-play(i) => { root.ana-book-play(i); }
+            graph-clicked(x, w) => { root.ana-graph-clicked(x, w); }
+            fscale: root.pane-font;
+            text-size(d) => { root.pane-text(d); }
+            ticks-box <=> root.ana-ticks-box;
+            book-y <=> root.ana-book-y;
+            cand-y <=> root.ana-cand-y;
+        }
+
+        if root.zoomed: PadRings { width: parent.width; height: parent.height; rings: root.pad-rings; }
+    }
+
+    over-keys := FocusScope {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        focus-on-click: false;
+        focus-on-tab-navigation: false;
+        capture-key-pressed(e) => {
+            if (e.text == Key.F1 && !e.modifiers.control) {
+                if (root.key(e.text, false, e.modifiers.alt, e.modifiers.shift, e.modifiers.meta, e.repeat, true)) { return accept; }
+            }
+            return reject;
+        }
+        if root.promo-open: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: 4 * 96px + 40px;
+                height: 150px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 14px; y: 8px; text: "Promote to"; font-weight: 700; }
+                for p[i] in root.promo-pieces: Rectangle {
+                    x: 20px + i * 96px;
+                    y: 40px;
+                    width: 92px;
+                    height: 92px;
+                    background: pt.has-hover ? #cfe0f7 : #dcdfdf;
+                    border-radius: 4px;
+                    Image { source: Pieces.imgs[p - 1]; width: 84px; height: 84px; x: 4px; y: 4px; }
+                    pt := TouchArea { clicked => { root.promo-chosen(i); } }
+                }
+            }
+        }
+        if root.about-open: AboutDialog {
+            width: root.width;
+            height: root.height;
+            title: "Kramnik Chess";
+            text: root.about-text;
+            close => { root.about-open = false; root.focus-host(); }
+        }
+        if root.aids-used-open: Rectangle {
+            width: root.width;
+            height: root.height;
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(760px, root.width - 40px);
+                height: min(520px, root.height - 40px);
+                background: #efefef;
+                border-radius: 4px;
+                aufs := FocusScope {
+                    init => { self.focus(); }
+                    key-pressed(e) => {
+                        if (e.text == Key.Escape || e.text == Key.Return) {
+                            root.aids-used-open = false;
+                            root.focus-host();
+                            return accept;
+                        }
+                        reject
+                    }
+                    VerticalLayout {
+                        padding: 14px;
+                        spacing: 10px;
+                        Text { text: "Aids used"; font-size: 20px; font-weight: 700; color: #202020; }
+                        ScrollView {
+                            vertical-stretch: 1;
+                            Text {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.visible-width;
+                                text: root.aids-used-text;
+                                wrap: word-wrap;
+                                font-size: 15px;
+                                color: #202020;
+                            }
+                        }
+                        HorizontalLayout {
+                            alignment: center;
+                            Button {
+                                text: "Close";
+                                clicked => { root.aids-used-open = false; root.focus-host(); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if root.dialog == 9: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(520px, root.width - 40px);
+                height: 250px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 14px; y: 8px; text: "Time handicap"; font-weight: 700; }
+                Text { x: 14px; y: 32px; width: parent.width - 28px; text: "Each side plays on its own time: give the stronger player less."; wrap: word-wrap; }
+                Text { x: 150px; y: 64px; text: "Minutes"; }
+                Text { x: 290px; y: 64px; text: "Seconds a move"; }
+                Text { x: 14px; y: 92px; height: 32px; text: "White"; vertical-alignment: center; }
+                SpinBox { x: 150px; y: 92px; width: 120px; height: 32px; minimum: 1; maximum: 180; value <=> root.hc-w-min; }
+                SpinBox { x: 290px; y: 92px; width: 120px; height: 32px; minimum: 0; maximum: 60; value <=> root.hc-w-inc; }
+                Text { x: 14px; y: 134px; height: 32px; text: "Black"; vertical-alignment: center; }
+                SpinBox { x: 150px; y: 134px; width: 120px; height: 32px; minimum: 1; maximum: 180; value <=> root.hc-b-min; }
+                SpinBox { x: 290px; y: 134px; width: 120px; height: 32px; minimum: 0; maximum: 60; value <=> root.hc-b-inc; }
+                Text { x: 14px; y: 172px; width: parent.width - 28px; text: root.dialog-error; color: #c03030; wrap: word-wrap; }
+                Button { x: parent.width - 2 * 100px - 20px; y: parent.height - 46px; width: 94px; text: "OK"; clicked => { root.dialog-ok(); } }
+                Button { x: parent.width - 100px - 14px; y: parent.height - 46px; width: 94px; text: "Cancel"; clicked => { root.dialog-cancel(); } }
+            }
+        }
+        if root.dialog == 8: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(760px, root.width - 40px);
+                height: 168px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 14px; y: 8px; text: "Blunder alert threshold: warn when a move loses more than (pawns)"; font-weight: 700; }
+                Rectangle {
+                    x: 14px;
+                    y: 40px;
+                    width: parent.width - 28px;
+                    height: 34px;
+                    background: #ffffff;
+                    border-color: #808080;
+                    border-width: 1px;
+                    path-input := TextInput {
+                        x: 6px;
+                        width: parent.width - 12px;
+                        height: parent.height;
+                        text <=> root.dialog-path;
+                        vertical-alignment: center;
+                        accepted => { root.dialog-ok(); }
+                    }
+                }
+                Text { x: 14px; y: 80px; width: parent.width - 28px; text: root.dialog-error; color: #c03030; wrap: word-wrap; }
+                Button { x: parent.width - 2 * 100px - 20px; y: parent.height - 46px; width: 94px; text: "OK"; clicked => { root.dialog-ok(); } }
+                Button { x: parent.width - 100px - 14px; y: parent.height - 46px; width: 94px; text: "Cancel"; clicked => { root.dialog-cancel(); } }
+            }
+        }
+
+        if root.dialog == 3: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(760px, root.width - 40px);
+                height: min(520px, root.height - root.foot-h - 40px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                if root.opponent-kinds: Text { x: 10px; y: 10px; height: 32px; text: "Show"; vertical-alignment: center; }
+                if root.opponent-kinds: ComboBox {
+                    x: 62px;
+                    y: 10px;
+                    width: 250px;
+                    height: 32px;
+                    model: ["All opponents", "Self-capture specialists", "Neural networks (Leela, Maia)"];
+                    current-index <=> root.chooser-kind;
+                    selected(s) => { root.chooser-changed(); }
+                }
+                Text { x: 320px + root.chooser-kx; y: 10px; height: 32px; text: "rated"; vertical-alignment: center; }
+                SpinBox {
+                    x: 366px + root.chooser-kx;
+                    y: 10px;
+                    width: 104px;
+                    height: 32px;
+                    minimum: 0;
+                    maximum: 3000;
+                    step-size: 100;
+                    value <=> root.chooser-lo;
+                    edited(v) => { root.chooser-changed(); }
+                }
+                Text { x: 478px + root.chooser-kx; y: 10px; height: 32px; text: "to"; vertical-alignment: center; }
+                SpinBox {
+                    x: 498px + root.chooser-kx;
+                    y: 10px;
+                    width: 104px;
+                    height: 32px;
+                    minimum: 0;
+                    maximum: 3000;
+                    step-size: 100;
+                    value <=> root.chooser-hi;
+                    edited(v) => { root.chooser-changed(); }
+                }
+                LineEdit {
+                    x: 610px + root.chooser-kx;
+                    y: 10px;
+                    width: parent.width - 610px - root.chooser-kx - 10px;
+                    height: 32px;
+                    placeholder-text: "name";
+                    text <=> root.chooser-query;
+                    edited(t) => { root.chooser-changed(); }
+                }
+                Rectangle {
+                    x: 10px;
+                    y: 50px;
+                    width: (parent.width - 20px - 6px) * 3 / 7;
+                    height: parent.height - 50px - 50px;
+                    background: #ffffff;
+                    border-color: #a0a0a0;
+                    border-width: 1px;
+                    ScrollView {
+                        viewport-y <=> root.chooser-vy;
+                        init => { root.chooser-view-h = self.height; }
+                        x: 1px;
+                        y: 1px;
+                        width: parent.width - 2px;
+                        height: parent.height - 2px;
+                        content-height: root.chooser-rows.length * 24px;
+                        for r[i] in root.chooser-rows: Rectangle {
+                            y: i * 24px;
+                            height: 24px;
+                            width: parent.width;
+                            background: r.sel ? #3f8cff : transparent;
+                            Text { x: 5px; width: 140px; text: r.name; color: r.sel ? #ffffff : #000000; vertical-alignment: center; overflow: elide; }
+                            Text { x: 145px; width: 45px; text: r.rating; color: r.sel ? #ffffff : #000000; vertical-alignment: center; horizontal-alignment: right; }
+                            Text { x: 203px; width: parent.width - 207px; text: r.style; color: r.sel ? #ffffff : #000000; vertical-alignment: center; overflow: elide; }
+                            TouchArea {
+                                clicked => { root.chooser-pick(i); }
+                                double-clicked => { root.chooser-pick(i); root.dialog-ok(); }
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    x: 10px + (parent.width - 20px - 6px) * 3 / 7 + 6px;
+                    y: 50px;
+                    width: (parent.width - 20px - 6px) * 4 / 7;
+                    height: parent.height - 50px - 50px;
+                    background: #ffffff;
+                    border-color: #a0a0a0;
+                    border-width: 1px;
+                    VerticalLayout {
+                        padding: 8px;
+                        padding-left: 5px;
+                        spacing: 9px;
+                        alignment: start;
+                        Text { text: root.bio-name; font-size: 19px; font-weight: 700; }
+                        Text { text: root.bio-rating; font-size: 16.7px; font-weight: 700; }
+                        Text { text: root.bio-style; font-italic: true; wrap: word-wrap; }
+                        Text { text: root.bio-text; wrap: word-wrap; }
+                    }
+                }
+                Button { x: parent.width - 2 * 80px - 16px; y: parent.height - 42px; width: 80px; height: 32px; text: "OK"; clicked => { root.dialog-ok(); } }
+                Button { x: parent.width - 80px - 10px; y: parent.height - 42px; width: 80px; height: 32px; text: "Cancel"; clicked => { root.dialog-cancel(); } }
+            }
+        }
+        if root.dialog == 4: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(560px, root.width - 40px);
+                height: 150px + root.confirm-items.length * 28px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 14px; y: 8px; text: root.confirm-title; font-weight: 700; }
+                Text { x: 14px; y: 38px; width: parent.width - 28px; text: root.confirm-text; wrap: word-wrap; }
+                for it[i] in root.confirm-items: Rectangle {
+                    x: 14px;
+                    y: 82px + i * 28px;
+                    width: parent.width - 28px;
+                    height: 26px;
+                    background: i == root.confirm-sel ? #3f8cff : #ffffff;
+                    Text { x: 8px; text: it; color: i == root.confirm-sel ? #ffffff : #000000; vertical-alignment: center; }
+                    TouchArea { clicked => { root.confirm-select(i); } }
+                }
+                HorizontalLayout {
+                    x: 14px;
+                    y: parent.height - 46px;
+                    width: parent.width - 28px;
+                    height: 34px;
+                    spacing: 8px;
+                    alignment: end;
+                    for b[i] in root.confirm-buttons: Rectangle {
+                        border-color: i == root.confirm-focus ? #ffcc33 : transparent;
+                        border-width: 3px;
+                        border-radius: 6px;
+                        HorizontalLayout {
+                            padding: 3px;
+                            Button { text: b; clicked => { root.confirm-picked(i); } }
+                        }
+                    }
+                }
+            }
+        }
+        if root.dialog == 5 || root.dialog == 6: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(520px, root.width - 40px);
+                height: 290px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 14px; y: 8px; text: root.dialog == 5 ? "Host a game (local network or Tailscale)" : "Join a game"; font-weight: 700; }
+                Text { x: 14px; y: 52px; text: "Your name"; }
+                LineEdit { x: 150px; y: 46px; width: parent.width - 164px; height: 32px; text <=> root.form-name; }
+                if root.dialog == 6: Text { x: 14px; y: 92px; text: "Host address"; }
+                if root.dialog == 6: LineEdit { x: 150px; y: 86px; width: parent.width - 164px; height: 32px; text <=> root.form-address; placeholder-text: "192.168.1.20 or a Tailscale name"; }
+                Text { x: 14px; y: 132px; text: "TCP port"; }
+                LineEdit { x: 150px; y: 126px; width: 120px; height: 32px; text <=> root.form-port; }
+                if root.dialog == 5: Text { x: 290px; y: 132px; text: "You play"; }
+                if root.dialog == 5: ComboBox { x: 370px; y: 126px; width: parent.width - 384px; height: 32px; model: ["White", "Black"]; current-index <=> root.form-colour; }
+                Text { x: 14px; y: 172px; text: "Password"; }
+                LineEdit { x: 150px; y: 166px; width: parent.width - 164px; height: 32px; text <=> root.form-password; input-type: password; placeholder-text: "(none)"; }
+                Text { x: 14px; y: 206px; width: parent.width - 28px; text: root.dialog-error; color: #c03030; wrap: word-wrap; }
+                Button { x: parent.width - 2 * 100px - 20px; y: parent.height - 46px; width: 94px; text: root.dialog == 5 ? "Host" : "Join"; clicked => { root.dialog-ok(); } }
+                Button { x: parent.width - 100px - 14px; y: parent.height - 46px; width: 94px; text: "Cancel"; clicked => { root.dialog-cancel(); } }
+            }
+        }
+        if root.dialog == 7: Rectangle {
+            background: #00000060;
+            TouchArea { }
+            Rectangle {
+                width: min(620px, root.width - 40px);
+                height: 470px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - root.foot-h - self.height) / 2;
+                background: #efefef;
+                border-color: #808080;
+                border-width: 1px;
+                border-radius: 6px;
+                Text { x: 14px; y: 8px; text: "New tournament"; font-weight: 700; }
+                Text { x: 14px; y: 48px; text: "Event"; }
+                ComboBox { x: 190px; y: 42px; width: parent.width - 204px; height: 32px; model: root.nt-events; current-index <=> root.nt-event; selected(s) => { root.nt-event-picked(self.current-index); } }
+                Text { x: 14px; y: 88px; text: "Type"; }
+                ComboBox { x: 190px; y: 82px; width: parent.width - 204px; height: 32px; model: ["Round robin", "Double round robin", "Swiss"]; current-index <=> root.nt-kind; enabled: !root.nt-locked; }
+                Text { x: 14px; y: 128px; text: "Opponents"; }
+                SpinBox { x: 190px; y: 122px; width: 120px; height: 32px; minimum: 3; maximum: 11; value <=> root.nt-size; enabled: !root.nt-locked; }
+                Text { x: 14px; y: 168px; text: "Swiss rounds"; }
+                SpinBox { x: 190px; y: 162px; width: 120px; height: 32px; minimum: 3; maximum: 9; value <=> root.nt-rounds; enabled: !root.nt-locked; }
+                Text { x: 14px; y: 208px; text: "Lowest rating"; }
+                SpinBox { x: 190px; y: 202px; width: 120px; height: 32px; minimum: 0; maximum: 3000; step-size: 50; value <=> root.nt-lo; enabled: !root.nt-locked; }
+                Text { x: 14px; y: 248px; text: "Highest rating"; }
+                SpinBox { x: 190px; y: 242px; width: 120px; height: 32px; minimum: 0; maximum: 3300; step-size: 50; value <=> root.nt-hi; enabled: !root.nt-locked; }
+                Text { x: 14px; y: 288px; text: "Your games"; }
+                ComboBox { x: 190px; y: 282px; width: parent.width - 204px; height: 32px; model: root.presets; current-index <=> root.nt-tc; enabled: !root.nt-locked; }
+                CheckBox { x: 190px; y: 326px; text: "Rated (your games change your rating)"; checked <=> root.nt-rated; enabled: !root.nt-locked; }
+                if root.opponent-kinds: CheckBox { x: 190px; y: 362px; text: "Self-capture specialists only"; checked <=> root.nt-kansas; enabled: !root.nt-locked; }
+                Button { x: parent.width - 2 * 100px - 20px; y: parent.height - 46px; width: 94px; text: "OK"; clicked => { root.dialog-ok(); } }
+                Button { x: parent.width - 100px - 14px; y: parent.height - 46px; width: 94px; text: "Cancel"; clicked => { root.dialog-cancel(); } }
+            }
+        }
+
+        status-probe := Text { visible: false; text: root.status-line; font-size: 20px; font-weight: 700; }
+        status-wrap := Text { visible: false; width: root.wa-w; text: root.status-line; font-size: 20px; font-weight: 700; wrap: word-wrap; }
+        note-probe := Text { visible: false; width: root.wa-w; text: root.status-note; font-size: 16px; wrap: word-wrap; }
+        small-probe := Text { visible: false; width: root.wa-w; text: root.status-small; font-size: 16px; wrap: word-wrap; }
+        hint := PadHintLine { x: 0px; y: root.height - self.height; width: root.width; text: root.pad-key; }
+        if root.who-open: Rectangle {
+            width: min(560px, root.width - 40px);
+            height: who-t.preferred-height + 28px;
+            x: (root.width - self.width) / 2;
+            y: 60px;
+            background: #1e232be8;
+            border-color: #2f7de1;
+            border-width: 2px;
+            border-radius: 8px;
+            who-t := Text { x: 16px; y: 14px; width: parent.width - 32px; text: root.who-text; color: #ffffff; wrap: word-wrap; }
+        }
+        if root.room-open: Rectangle {
+            y: root.menu-h;
+            height: root.height - root.menu-h;
+            background: #3a4250;
+            TouchArea { }
+            RoomDialog {
+                x: (parent.width - self.width) / 2;
+                y: max(8px, (parent.height - self.height) / 2);
+                max-h: parent.height - 16px;
+                title: root.room-title; head: root.room-head; addresses: root.room-addresses; rows: root.room-rows;
+                settings: root.room-settings; status: root.room-status; error: root.room-error; host: root.room-host; pick: root.room-pick;
+                start-text: root.room-start-text; leave-text: root.room-leave-text; can-start: root.room-can-start;
+                show-colour: root.room-show-colour; extra-width: root.room-show-extra ? 120px : 0px;
+                ask-password: root.room-ask-password; password-why: root.room-password-why;
+                task: root.room-task;
+                aids-rule: root.room-aids-rule;
+                aids-toggled(off) => { root.room-aids-toggled(off); }
+                password-retry(t) => { root.room-password-retry(t); }
+                add-text: root.room-add-text; add-open: root.room-add-open; add-device: root.room-add-device;
+                add-screen: root.room-add-screen; add-name: root.room-add-name; add-note: root.room-add-note;
+                add-toggle => { root.room-add-toggle(); }
+                add-step(w, d) => { root.room-add-step(w, d); }
+                add-name-edited(t) => { root.room-add-name-edited(t); }
+                add-confirm => { root.room-add-confirm(); }
+                kick-clicked(i) => { root.room-kick(i); }
+                start => { root.room-start(); }
+                cancel => { root.room-leave(); }
+            }
+        }
+        if root.fb-open: FileBrowser {
+            width: parent.width;
+            height: parent.height;
+            d: root.fb-data;
+            extras-h: root.fb-lines-offer ? 34px : 0px;
+            if root.fb-lines-offer: CheckBox {
+                x: 16px;
+                y: min(560px, parent.height - 40px) - 168px;
+                height: 30px;
+                text: "With the game viewer's lines (marks, scores, better lines, your own line)";
+                checked: root.fb-lines;
+                toggled => { root.fb-lines-toggled(); }
+            }
+            select(i) => { root.fb-select(i); }
+            open(i) => { root.fb-open-row(i); }
+            up => { root.fb-up(); }
+            place(i) => { root.fb-place(i); }
+            navigate(n) => { root.fb-navigate(n); }
+            activate => { root.fb-activate(); }
+            choose => { root.fb-choose(); }
+            name-edited(t) => { root.fb-name-edited(t); }
+            cancel => { root.fb-cancel(); }
+            confirm-yes => { root.fb-confirm-yes(); }
+            confirm-no => { root.fb-confirm-no(); }
+        }
+        if root.lobby-open: Rectangle {
+            background: #00000070;
+            TouchArea { }
+            LobbyPanel {
+                width: min(820px, root.width - 40px);
+                height: min(640px, root.height - 40px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                d: root.lobby;
+                port <=> root.lobby-port;
+                password <=> root.lobby-password;
+                address <=> root.lobby-address;
+                join-name <=> root.lobby-join-name;
+                join-password <=> root.lobby-join-password;
+                mode-picked(i) => { root.lobby-mode(i); }
+                who-step(r, d) => { root.lobby-who(r, d); }
+                layout-text: root.lobby-layout-text;
+                mode-words: root.lobby-mode-words;
+                tell: root.lobby-tell;
+                setup: root.lobby-setup;
+                setup-act(a, r, v, t) => { root.lobby-setup-act(a, r, v, t); }
+                layout-focus: root.lobby-layout-focus;
+                layout-step(d) => { root.lobby-layout(d); }
+                name-edited(r, t) => { root.lobby-name(r, t); }
+                pcolour-states: root.lobby-pcolours;
+                extra-pcolour-states: root.lobby-extra-pcolours;
+                join-pcolour-states: root.lobby-join-pcolours;
+                colour-picked(r, k) => { root.lobby-colour(r, k); }
+                extra-colour-picked(r, k) => { root.lobby-extra-colour(r, k); }
+                join-colour-picked(k) => { root.lobby-join-colour(k); }
+                extra-name-edited(r, t) => { root.lobby-extra-name(r, t); }
+                name-states: root.lobby-name-states;
+                extra-name-states: root.lobby-extra-name-states;
+                name-typing: root.lobby-name-typing;
+                extra-name-typing: root.lobby-extra-name-typing;
+                join-name-need: root.lobby-join-name-need;
+                ok-why: root.lobby-ok-why;
+                board: root.lobby-board;
+                board-pick(i) => { root.lobby-board-pick(i); }
+                extra-step(r, d) => { root.lobby-extra(r, d); }
+                found-picked(i) => { root.lobby-found(i); }
+                fields-changed() => { root.lobby-fields(); }
+                ok() => { root.lobby-ok(); }
+                cancel() => { root.lobby-cancel(); }
+            }
+        }
+
+        CommandPalette {
+            width: root.width;
+            height: root.height;
+            open: root.palette-open;
+            rows: root.palette-rows;
+            selected: root.palette-selected;
+            placeholder: "Type a command (new game, undo, flip, save…)";
+            query-edited(q) => { root.palette-edited(q); }
+            navigate(s) => { root.palette-navigate(s); }
+            activate(i) => { root.palette-activate(i); }
+            close => { root.palette-close(); }
+        }
+
+        if root.lp-open: LeftPrompt {
+            x: 0px; y: 0px; width: root.width; height: root.height;
+            title: root.lp-title; text: root.lp-text; keys: root.lp-keys; sel: root.lp-sel;
+            choose(i) => { root.lp-choose(i); }
+        }
+    }
+
+    if root.card-open: HelpView { x: 0px; y: 0px; width: root.width; height: root.height; }
+
+    if !root.zoomed: PadRings { x: 0px; y: 0px; width: root.width; height: root.height; rings: root.pad-rings; }
+}

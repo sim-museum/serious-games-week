@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_race"
+description = "The julia racer's race bookkeeping in Rust (R3 W2b): lap clocks, track progress, standings, the session phases, incident points, the black flag and the race result file, frame by frame identical to Julia and checked against the tick trace"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+racer_ai = { path = "../racer_ai" }
+racer_sim = { path = "../racer_sim" }

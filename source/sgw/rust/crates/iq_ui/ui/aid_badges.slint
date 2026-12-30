@@ -1,0 +1,224 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export struct AidBadge {
+    aid: string,
+    label: string,
+    name: string,
+    colour: color,
+}
+
+export struct AidStripRow {
+    name: string,
+    colour: color,
+    text: string,
+    any: bool,
+}
+
+export component AidDot inherits Rectangle {
+    in property <color> colour;
+    in property <length> size: 10px;
+    in property <string> tip;
+    width: self.size;
+    height: self.size;
+    border-radius: self.size / 2;
+    background: self.colour;
+    border-width: max(1px, self.size / 7);
+    border-color: #000000c0;
+    accessible-role: text;
+    accessible-label: self.tip;
+    ta := TouchArea { }
+    if ta.has-hover && root.tip != "": Rectangle {
+        x: 0px;
+        y: root.size + 3px;
+        z: 100;
+        width: tip-text.preferred-width + 10px;
+        height: tip-text.preferred-height + 6px;
+        background: #202020f0;
+        border-radius: 3px;
+        border-width: 1px;
+        border-color: root.colour;
+        tip-text := Text {
+            x: 5px;
+            y: 3px;
+            text: root.tip;
+            color: #ffffff;
+            font-size: max(11px, root.size * 1.2);
+        }
+    }
+}
+
+export component AidDots inherits HorizontalLayout {
+    in property <[AidBadge]> badges;
+    in property <string> aid;
+    in property <length> size: 10px;
+    spacing: 0px;
+    alignment: start;
+    for b in root.badges: Rectangle {
+        width: b.aid == root.aid ? root.size * 1.35 : 0px;
+        min-height: b.aid == root.aid ? root.size : 0px;
+        if b.aid == root.aid: AidDot {
+            x: root.size * 0.25;
+            y: (parent.height - root.size) / 2;
+            size: root.size;
+            colour: b.colour;
+            tip: b.name + " has " + b.label + " on";
+        }
+    }
+}
+
+export component AidSeatDots inherits HorizontalLayout {
+    in property <[AidBadge]> badges;
+    in property <string> only;
+    in property <length> size: 10px;
+    spacing: 0px;
+    alignment: start;
+    for b in root.badges: Rectangle {
+        width: root.only == "" || b.name == root.only ? root.size * 1.35 : 0px;
+        min-height: root.only == "" || b.name == root.only ? root.size : 0px;
+        if root.only == "" || b.name == root.only: AidDot {
+            x: root.size * 0.25;
+            y: (parent.height - root.size) / 2;
+            size: root.size;
+            colour: b.colour;
+            tip: b.name + ": " + b.label;
+        }
+    }
+}
+
+export component AidsStrip inherits Rectangle {
+    in property <[AidStripRow]> rows;
+    in property <length> font-size: 13px;
+    in property <string> title: "Aids in use";
+    callback clicked();
+    visible: root.rows.length > 0;
+    background: #000000b0;
+    border-radius: 4px;
+    out property <length> needed: root.rows.length > 0 ? col.preferred-height : 0px;
+    height: self.needed;
+    ta := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+    col := VerticalLayout {
+        padding: 5px;
+        spacing: 2px;
+        Text {
+            text: root.title;
+            font-size: root.font-size;
+            font-weight: 700;
+            color: #ffffffd0;
+        }
+        for r in root.rows: HorizontalLayout {
+            spacing: root.font-size * 0.4;
+            VerticalLayout {
+                alignment: center;
+                AidDot {
+                    size: root.font-size * 0.8;
+                    colour: r.colour;
+                    tip: r.name;
+                }
+            }
+            Text {
+                text: r.name + ": " + r.text;
+                font-size: root.font-size;
+                color: r.any ? #ffffff : #ffffff99;
+                wrap: word-wrap;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+export component AidsLine inherits Rectangle {
+    in property <[AidStripRow]> rows;
+    in property <length> font-size: 13px;
+    in property <string> title: "Aids in use";
+    callback clicked();
+    visible: root.rows.length > 0;
+    background: #000000b0;
+    border-radius: 4px;
+    out property <length> needed: root.rows.length > 0 ? line.preferred-height : 0px;
+    height: self.needed;
+    ta := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+    line := HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        spacing: root.font-size * 0.9;
+        alignment: center;
+        Text {
+            text: root.title + ":";
+            font-size: root.font-size;
+            font-weight: 700;
+            color: #ffffffd0;
+            vertical-alignment: center;
+        }
+        for r in root.rows: HorizontalLayout {
+            horizontal-stretch: 1;
+            spacing: root.font-size * 0.4;
+            VerticalLayout {
+                alignment: center;
+                AidDot {
+                    size: root.font-size * 0.8;
+                    colour: r.colour;
+                    tip: r.name;
+                }
+            }
+            Text {
+                text: r.name + ": " + r.text;
+                font-size: root.font-size;
+                color: r.any ? #ffffff : #ffffff99;
+                overflow: elide;
+                min-width: min(self.preferred-width, root.font-size * 7);
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+export component AidsDemo inherits Window {
+    in property <[AidBadge]> badges;
+    in property <[AidStripRow]> rows;
+    in property <length> font-size: 13px;
+    background: #2b3a2b;
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+        AidsStrip {
+            rows: root.rows;
+            font-size: root.font-size;
+        }
+        AidsLine {
+            rows: root.rows;
+            font-size: root.font-size;
+        }
+        for t in [{ id: "moves", text: "Suggested moves" }, { id: "eval", text: "Evaluation" }, { id: "coach", text: "Coach" }]: HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            Rectangle {
+                width: root.font-size;
+                height: root.font-size;
+                border-width: 1px;
+                border-color: #ffffff;
+            }
+            Text {
+                text: t.text;
+                color: #ffffff;
+                font-size: root.font-size;
+            }
+            AidDots {
+                badges: root.badges;
+                aid: t.id;
+                size: root.font-size * 0.8;
+            }
+        }
+        Rectangle { }
+    }
+}

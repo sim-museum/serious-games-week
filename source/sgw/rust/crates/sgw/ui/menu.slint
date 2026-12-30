@@ -1,0 +1,904 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { HelpView, HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow } from "help.slint";
+export { HelpData, HelpPart, HelpCallout, HelpLegendRow, HelpTreeRow }
+import { WindowKeys } from "iq_ui.slint";
+import { LobbyPanel, SetupData, SetupRowData, LobbyRow, LobbyData, LetterBoardData } from "lobby.slint";
+export { SetupData, SetupRowData }
+import { Button, CheckBox } from "std-widgets.slint";
+import { AboutDialog } from "about.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { FileBrowser, FileBrowserData, FbRow, FbPlace } from "filebrowser.slint";
+export { LobbyRow, LobbyData, LetterBoardData, PadRing, FileBrowserData, FbRow, FbPlace }
+
+component GlobalSettingsBox inherits Rectangle {
+    forward-focus: fs;
+    in property <[string]> tabs;
+    in-out property <int> tab;
+    in property <int> choice;
+    in property <string> key-status;
+    in property <string> summary;
+    in property <string> plugged;
+    in property <string> access;
+    in property <string> firmware;
+    in property <string> help;
+    in property <string> note;
+    in property <bool> pad;
+    callback tab-changed(int);
+    callback analysis-set(int);
+    callback allow();
+    callback get-fw();
+    callback close();
+    in property <bool> full-on;
+    callback text-size(int);
+    callback toggle-full-screen();
+    in property <bool> launcher-shown;
+    in property <bool> launcher-on;
+    in property <string> launcher-status;
+    callback launcher-set(bool);
+    in property <string> old-data;
+    property <bool> old-data-asking: false;
+    callback old-data-delete();
+    background: #efefef;
+    accessible-role: groupbox;
+    accessible-label: "Global settings";
+    TouchArea { }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { root.close(); return accept; }
+            if (e.text == Key.RightArrow || (e.modifiers.control && e.text == Key.Tab)) {
+                root.tab = mod(root.tab + 1, root.tabs.length); root.tab-changed(root.tab); return accept;
+            }
+            if (e.text == Key.LeftArrow || (e.modifiers.control && e.text == Key.Backtab)) {
+                root.tab = mod(root.tab + root.tabs.length - 1, root.tabs.length); root.tab-changed(root.tab); return accept;
+            }
+            reject
+        }
+        VerticalLayout {
+            padding: 12px;
+            spacing: 8px;
+            Text { text: "Global settings"; font-size: 20px; font-weight: 700; color: #202020; horizontal-alignment: center; }
+            HorizontalLayout {
+                alignment: start;
+                spacing: 6px;
+                Text { text: "This window:"; font-size: 14px; color: #202020; vertical-alignment: center; }
+                Button { text: "Smaller text"; accessible-label: "Smaller text"; clicked => { root.text-size(-1); } }
+                Button { text: "Larger text"; accessible-label: "Larger text"; clicked => { root.text-size(1); } }
+                Button { text: root.full-on ? "Window" : "Full screen"; accessible-label: self.text; clicked => { root.toggle-full-screen(); } }
+                Text { text: "(also Ctrl + / Ctrl - / Ctrl 0 and F11)"; font-size: 13px; color: #606060; vertical-alignment: center; }
+            }
+            if root.launcher-shown: HorizontalLayout {
+                alignment: start;
+                spacing: 10px;
+                CheckBox {
+                    text: "Add Serious Games Week to the applications menu";
+                    checked: root.launcher-on;
+                    toggled => { root.launcher-set(self.checked); }
+                }
+                Text { text: root.launcher-status; font-size: 13px; color: #505050; vertical-alignment: center; accessible-label: root.launcher-status; }
+                if root.launcher-on: VerticalLayout { alignment: center; Button { text: "Remove"; accessible-label: "Remove from the applications menu"; clicked => { root.launcher-set(false); } } }
+            }
+            if root.old-data != "": HorizontalLayout {
+                alignment: start;
+                spacing: 10px;
+                Text { text: "Old game data: " + root.old-data; font-size: 14px; color: #202020; vertical-alignment: center; wrap: word-wrap; accessible-label: self.text; }
+                if !root.old-data-asking: VerticalLayout { alignment: center; Button { text: "Delete old data"; accessible-label: "Delete old data"; clicked => { root.old-data-asking = true; } } }
+                if root.old-data-asking: Text { text: "Delete it? Those releases would need their data files again."; font-size: 14px; color: #902020; vertical-alignment: center; }
+                if root.old-data-asking: VerticalLayout { alignment: center; Button { text: "Delete"; accessible-label: "Delete the old game data"; clicked => { root.old-data-asking = false; root.old-data-delete(); } } }
+                if root.old-data-asking: VerticalLayout { alignment: center; Button { text: "Keep"; accessible-label: "Keep the old game data"; clicked => { root.old-data-asking = false; } } }
+            }
+            HorizontalLayout {
+                alignment: start;
+                spacing: 4px;
+                for t[i] in root.tabs: Button {
+                    text: t;
+                    primary: i == root.tab;
+                    accessible-label: t;
+                    clicked => { root.tab = i; root.tab-changed(i); }
+                }
+            }
+            Rectangle {
+                vertical-stretch: 1;
+                border-width: 1px;
+                border-color: #b8b8b8;
+                border-radius: 4px;
+                background: #f7f7f7;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 8px;
+                    if root.tab == 0: VerticalLayout {
+                        spacing: 8px;
+                        Text { text: "Which model writes the analyses and commentary in every game:"; font-size: 14px; color: #202020; }
+                        HorizontalLayout {
+                            alignment: start;
+                            spacing: 6px;
+                            Button {
+                                text: "Online";
+                                primary: root.choice == 0;
+                                accessible-label: "Analysis: Online model";
+                                clicked => { root.analysis-set(0); }
+                            }
+                            Button {
+                                text: "Local";
+                                primary: root.choice == 1;
+                                accessible-label: "Analysis: Local model (this PC)";
+                                clicked => { root.analysis-set(1); }
+                            }
+                            Button {
+                                text: "None";
+                                primary: root.choice == 2;
+                                accessible-label: "Analysis: None (no language model)";
+                                clicked => { root.analysis-set(2); }
+                            }
+                        }
+                        Text { text: "Online: a model on the internet (needs a key).  Local: a model running on this PC.  None: no model is asked; the games show their own built-in text."; wrap: word-wrap; font-size: 13px; color: #505050; }
+                        Text { text: root.key-status; wrap: word-wrap; font-size: 14px; color: #202020; accessible-label: root.key-status; }
+                        Text { text: "This choice is for every game; no game has its own. Games use it from their next question."; wrap: word-wrap; font-size: 13px; color: #505050; }
+                    }
+                    if root.tab == 1: VerticalLayout {
+                        spacing: 8px;
+                        Text { text: root.summary; wrap: word-wrap; font-size: 15px; font-weight: 700; color: #202020; accessible-label: root.summary; }
+                        Text { text: root.plugged; font-size: 14px; color: #202020; accessible-label: root.plugged; }
+                        Text { text: root.access; font-size: 14px; color: #202020; accessible-label: root.access; }
+                        Text { text: root.firmware; font-size: 14px; color: #202020; accessible-label: root.firmware; }
+                        HorizontalLayout {
+                            alignment: start;
+                            spacing: 10px;
+                            Button { text: "Allow USB access"; clicked => { root.allow(); } }
+                            Button { text: "Get the firmware"; clicked => { root.get-fw(); } }
+                        }
+                        Text { text: root.note; wrap: word-wrap; font-size: 13px; font-weight: 700; color: #1d6fb8; min-height: 36px; }
+                        Text { text: root.help; wrap: word-wrap; font-size: 13px; color: #202020; }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                }
+            }
+            Text {
+                text: root.pad ? "Pad: the d-pad moves, A presses, B closes." : "Left and Right: change the tab.  Tab: next control.  Esc: close.";
+                font-size: 12px;
+                color: #505050;
+                horizontal-alignment: center;
+            }
+            HorizontalLayout {
+                alignment: center;
+                Button { text: "Close"; primary: true; clicked => { root.close(); } }
+            }
+        }
+    }
+    init => { fs.focus(); }
+}
+
+component ChoiceButton inherits Rectangle {
+    in property <string> text;
+    in property <string> sub;
+    in property <bool> focused;
+    callback clicked();
+    min-width: 260px;
+    height: 84px;
+    border-radius: 6px;
+    border-width: root.focused ? 3px : 1px;
+    border-color: root.focused ? #1d6fb8 : #b8b8b8;
+    background: ta.pressed ? #d0d0d0 : root.focused ? #dbe9f6 : ta.has-hover ? #ffffff : #fafafa;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    VerticalLayout {
+        alignment: center;
+        spacing: 4px;
+        Text { text: root.text; font-size: 20px; font-weight: 700; color: #202020; horizontal-alignment: center; }
+        Text { text: root.sub; font-size: 12px; color: #505050; horizontal-alignment: center; }
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+export struct DayButton {
+    label: string,
+    game: string,
+    today: bool,
+    running: bool,
+    note: string,
+    code: string,
+    date: string,
+    art: string,
+}
+
+global Cal {
+    out property <color> wall: #d6cfbf;
+    out property <color> paper: #fbf8f0;
+    out property <color> strip: #eee5d1;
+    out property <color> ink: #2a2622;
+    out property <color> faint: #6b645a;
+    out property <color> rule: #cdc3ae;
+    out property <color> red: #c62828;
+    out property <color> pick: #1d6fb8;
+    out property <[color]> day: [#2f6690, #3a7d44, #6b4c9a, #b0651d, #1f7a7a, #8c5a2b, #b3261e];
+}
+
+component PaperButton inherits Rectangle {
+    in property <string> text;
+    callback clicked();
+    width: label.preferred-width + 32px;
+    height: 42px;
+    border-radius: 6px;
+    border-width: fs.has-focus ? 2px : 1px;
+    border-color: fs.has-focus ? Cal.pick : #a89f8c;
+    forward-focus: fs;
+    background: ta.pressed ? #e2d7bf : ta.has-hover ? #fffaf0 : #f2ead8;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    label := Text { text: root.text; font-size: 18px; color: Cal.ink; horizontal-alignment: center; vertical-alignment: center; }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if ((e.text == " " || e.text == Key.Return) && !e.repeat) { root.clicked(); return accept; }
+            reject
+        }
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+component DayArt inherits Rectangle {
+    in property <string> art;
+    in property <color> accent;
+    if root.art == "poker": Rectangle {
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: #fdfaf2; stroke: Cal.ink; stroke-width: 1.5px;
+            commands: "M 22.6 82.8 L 61.4 73.2 L 47.9 18.8 L 9 28.5 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: Cal.ink;
+            commands: "M 31.2 38.4 C 17.5 47.7 21.9 58.2 31.2 52.1 C 40.6 58.2 45 47.7 31.2 38.4 Z M 31.2 49.9 L 35.1 59.8 L 27.4 59.8 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: #fdfaf2; stroke: Cal.ink; stroke-width: 1.5px;
+            commands: "M 38.3 76.5 L 77.7 83.5 L 87.4 28.3 L 48 21.4 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: Cal.red;
+            commands: "M 62.9 62.3 C 49.1 53 53.5 41.4 62.9 48.6 C 72.2 41.4 76.6 53 62.9 62.3 Z"; }
+    }
+    if root.art == "ultimate": Image {
+        width: 96%; height: 96%; x: (root.width - self.width) / 2; y: (root.height - self.height) / 2;
+        source: @image-url("art/ultimate.png");
+        image-fit: contain;
+    }
+    if root.art == "chess": Rectangle {
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #15120f; stroke-width: 1px;
+            fill: @linear-gradient(90deg, #5a5249 0%, #2a2622 40%, #1a1714 100%);
+            commands: "M 40 25 A 10 10 0 1 1 60 25 A 10 10 0 1 1 40 25 Z M 36 38 Q 50 32 64 38 Q 64 42 58 43 L 42 43 Q 36 42 36 38 Z M 43 43 L 57 43 C 57 55 60 63 67 70 L 33 70 C 40 63 43 55 43 43 Z M 29 70 L 71 70 L 72 75.5 L 28 75.5 Z M 25 75.5 L 75 75.5 L 76 84 L 24 84 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #ffffff60; stroke-width: 1.5px;
+            commands: "M 44.5 21 A 6 6 0 0 1 49 17.5 M 45.5 46 C 45.5 56 43.5 63 38 68"; }
+    }
+    if root.art == "go": Rectangle {
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #6b5430; stroke-width: 1.5px;
+            commands: "M 14 14 L 86 14 L 86 86 L 14 86 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #6b5430; stroke-width: 1px;
+            commands: "M 23 14 L 23 86 M 41 14 L 41 86 M 59 14 L 59 86 M 77 14 L 77 86 M 14 23 L 86 23 M 14 41 L 86 41 M 14 59 L 86 59 M 14 77 L 86 77"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: #1e1e1e;
+            commands: "M 32 41 A 9 9 0 1 0 50 41 A 9 9 0 1 0 32 41 Z M 50 59 A 9 9 0 1 0 68 59 A 9 9 0 1 0 50 59 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: #f7f7f2; stroke: #3a3a3a; stroke-width: 1px;
+            commands: "M 50 41 A 9 9 0 1 0 68 41 A 9 9 0 1 0 50 41 Z M 32 77 A 9 9 0 1 0 50 77 A 9 9 0 1 0 32 77 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #ffffff60; stroke-width: 1.5px;
+            commands: "M 36 38 A 5 5 0 0 1 41 35 M 54 56 A 5 5 0 0 1 59 53"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #00000030; stroke-width: 1.5px;
+            commands: "M 65 44 A 6 6 0 0 1 59 48 M 47 80 A 6 6 0 0 1 41 84"; }
+    }
+    if root.art == "bridge": Rectangle {
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: #fdfaf2; stroke: Cal.ink; stroke-width: 1.5px;
+            commands: "M 33.9 92.1 L 58.1 78.1 L 36.1 40 L 11.9 54 Z M 34.8 86.6 L 62.4 81.7 L 54.8 38.4 L 27.2 43.2 Z M 37.6 81.7 L 65.2 86.6 L 72.8 43.2 L 45.2 38.4 Z M 41.9 78.1 L 66.1 92.1 L 88.1 54 L 63.9 40 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: Cal.ink;
+            commands: "M 23.8 53.4 C 16.9 58.1 19.1 63.3 23.8 60.3 C 28.5 63.3 30.7 58.1 23.8 53.4 Z M 23.8 59.2 L 25.7 64.1 L 21.9 64.1 Z M 63.7 50.3 A 2.1 2.1 0 1 0 67.9 50.3 A 2.1 2.1 0 1 0 63.7 50.3 Z M 61.4 53.3 A 2.1 2.1 0 1 0 65.6 53.3 A 2.1 2.1 0 1 0 61.4 53.3 Z M 66 53.3 A 2.1 2.1 0 1 0 70.2 53.3 A 2.1 2.1 0 1 0 66 53.3 Z M 65.8 52.6 L 67.5 58.1 L 64.2 58.1 Z"; }
+        Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; fill: Cal.red;
+            commands: "M 36.8 56.6 C 29.9 52 32.1 46.2 36.8 49.8 C 41.5 46.2 43.7 52 36.8 56.6 Z M 51.4 44.1 L 55.2 49.6 L 51.4 55.1 L 47.5 49.6 Z"; }
+    }
+    if root.art == "racing": Image {
+        width: 96%; height: 96%; x: (root.width - self.width) / 2; y: (root.height - self.height) / 2;
+        source: @image-url("art/cars/55-gordini.png");
+        image-fit: contain;
+    }
+    if root.art == "flight": Image {
+        width: 90%; height: 90%; x: (root.width - self.width) / 2; y: (root.height - self.height) / 2;
+        source: @image-url("art/flight.png");
+        image-fit: contain;
+    }
+}
+
+component DayCell inherits Rectangle {
+    in property <DayButton> d;
+    in property <color> accent;
+    in property <bool> sunday;
+    in property <[DayButton]> week;
+    in property <bool> compact;
+    property <length> name-size: root.compact ? 17px : 20px;
+    property <length> note-size: root.compact ? 13px : 14px;
+    in property <bool> selected;
+    callback clicked();
+    property <float> art-k: root.d.art == "poker" ? 0.983 : root.d.art == "ultimate" ? 0.947 : root.d.art == "chess" ? 1.169 : root.d.art == "go" ? 0.972 : root.d.art == "bridge" ? 1.094 : root.d.art == "racing" ? 1.024 : root.d.art == "flight" ? 1.119 : 1.0;
+    property <float> art-cx: root.d.art == "poker" ? 0.482 : root.d.art == "ultimate" ? 0.481 : root.d.art == "chess" ? 0.500 : root.d.art == "go" ? 0.500 : root.d.art == "bridge" ? 0.500 : root.d.art == "racing" ? 0.500 : root.d.art == "flight" ? 0.495 : 0.5;
+    property <float> art-cy: root.d.art == "poker" ? 0.511 : root.d.art == "ultimate" ? 0.418 : root.d.art == "chess" ? 0.495 : root.d.art == "go" ? 0.500 : root.d.art == "bridge" ? 0.652 : root.d.art == "racing" ? 0.524 : root.d.art == "flight" ? 0.521 : 0.5;
+    min-width: 112px;
+    preferred-width: 112px;
+    background: ta.pressed ? #ece3cf : ta.has-hover ? #fffdf8 : Cal.paper;
+    border-width: 1px;
+    border-color: Cal.rule;
+    accessible-role: button;
+    accessible-label: root.d.label + " " + root.d.game;
+    accessible-action-default => { root.clicked(); }
+    VerticalLayout {
+        Rectangle {
+            height: 38px;
+            background: root.accent;
+            Text {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.height;
+                text: root.width >= 136px ? root.d.label : root.d.code;
+                color: white;
+                font-size: 20px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+        Rectangle {
+            height: root.compact ? 56px : 74px;
+            ring := Rectangle {
+                x: 4px;
+                y: root.compact ? 5px : 7px;
+                width: root.compact ? 46px : 60px;
+                height: self.width;
+                border-radius: self.width / 2;
+                border-width: root.d.today ? 3px : 0px;
+                border-color: Cal.red;
+            }
+            Text {
+                x: ring.x;
+                y: ring.y;
+                width: ring.width;
+                height: ring.height;
+                text: root.d.date;
+                font-size: root.compact ? 28px : 36px;
+                font-weight: 700;
+                color: root.sunday ? Cal.red : Cal.ink;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+            if root.d.today: Rectangle {
+                x: parent.width - self.width - 4px;
+                y: 8px;
+                width: tab.preferred-width + 12px;
+                height: 26px;
+                border-radius: 4px;
+                background: Cal.red;
+                tab := Text { text: "Today"; color: white; font-size: 14px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+            }
+        }
+        pic := Rectangle {
+            min-height: 60px;
+            vertical-stretch: 1;
+            art := DayArt {
+                width: min(pic.width - 20px, pic.height - 6px, 280px) * root.art-k;
+                height: self.width;
+                x: pic.width / 2 - self.width * root.art-cx;
+                y: pic.height / 2 - self.height * root.art-cy;
+                art: root.d.art;
+                accent: root.accent;
+            }
+        }
+        VerticalLayout {
+            padding-left: 6px;
+            padding-right: 6px;
+            padding-bottom: 6px;
+            title := Text {
+                height: max(root.compact ? 44px : 54px, t0.preferred-height, t1.preferred-height, t2.preferred-height, t3.preferred-height, t4.preferred-height, t5.preferred-height, t6.preferred-height);
+                text: root.d.game;
+                font-size: root.name-size;
+                font-weight: 700;
+                wrap: word-wrap;
+                color: Cal.ink;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+            note := Text {
+                height: max(root.compact ? 34px : 40px, n0.preferred-height, n1.preferred-height, n2.preferred-height, n3.preferred-height, n4.preferred-height, n5.preferred-height, n6.preferred-height);
+                text: root.d.running ? "Running now" : root.d.note;
+                font-size: root.note-size;
+                font-weight: root.d.running ? 700 : 400;
+                wrap: word-wrap;
+                color: root.d.running ? #2e7d32 : Cal.faint;
+                horizontal-alignment: center;
+                vertical-alignment: top;
+            }
+        }
+    }
+    t0 := Text { visible: false; width: title.width; text: root.week[0].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    t1 := Text { visible: false; width: title.width; text: root.week[1].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    t2 := Text { visible: false; width: title.width; text: root.week[2].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    t3 := Text { visible: false; width: title.width; text: root.week[3].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    t4 := Text { visible: false; width: title.width; text: root.week[4].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    t5 := Text { visible: false; width: title.width; text: root.week[5].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    t6 := Text { visible: false; width: title.width; text: root.week[6].game; font-size: root.name-size; font-weight: 700; wrap: word-wrap; }
+    n0 := Text { visible: false; width: note.width; text: root.week[0].note; font-size: root.note-size; wrap: word-wrap; }
+    n1 := Text { visible: false; width: note.width; text: root.week[1].note; font-size: root.note-size; wrap: word-wrap; }
+    n2 := Text { visible: false; width: note.width; text: root.week[2].note; font-size: root.note-size; wrap: word-wrap; }
+    n3 := Text { visible: false; width: note.width; text: root.week[3].note; font-size: root.note-size; wrap: word-wrap; }
+    n4 := Text { visible: false; width: note.width; text: root.week[4].note; font-size: root.note-size; wrap: word-wrap; }
+    n5 := Text { visible: false; width: note.width; text: root.week[5].note; font-size: root.note-size; wrap: word-wrap; }
+    n6 := Text { visible: false; width: note.width; text: root.week[6].note; font-size: root.note-size; wrap: word-wrap; }
+    if root.selected: Rectangle {
+        border-width: 4px;
+        border-color: Cal.pick;
+    }
+    ta := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+export component Menu inherits Window {
+    in property <[DayButton]> days;
+    in property <string> week-range;
+    in-out property <string> status;
+    in-out property <int> selected: -1;
+    in property <string> release;
+    in-out property <bool> flight-open: false;
+    in property <[string]> flight-names;
+    in property <int> flight-ok: 1;
+    in-out property <int> flight-selected: 0;
+    callback flight-choose(int);
+    callback flight-cancel();
+    callback start(int);
+    callback exit-all();
+    in-out property <bool> choice-open: false;
+    in property <string> choice-title;
+    in-out property <int> choice-focus: 0;
+    callback choice-pick(int);
+    callback choice-cancel();
+    in property <bool> lobby-open: false;
+    in property <LobbyData> lobby;
+    in-out property <string> lobby-port;
+    in-out property <string> lobby-password;
+    in-out property <string> lobby-address;
+    in-out property <string> lobby-join-name;
+    in-out property <string> lobby-join-password;
+    callback lobby-mode(int);
+    callback lobby-who(int, int);
+    in property <[string]> lobby-sounds;
+    in property <string> lobby-layout-text;
+    in property <string> lobby-mode-words;
+    in property <string> lobby-tell;
+    in property <SetupData> lobby-setup;
+    callback lobby-setup-act(string, int, int, string);
+    in property <bool> lobby-layout-focus;
+    in property <string> lobby-table-text;
+    in property <bool> lobby-table-focus;
+    callback lobby-table(int);
+    callback lobby-layout(int);
+    callback lobby-sound(int, int);
+    callback lobby-name(int, string);
+    in property <[int]> lobby-pcolours;
+    in property <[int]> lobby-extra-pcolours;
+    in property <[int]> lobby-join-pcolours;
+    callback lobby-colour(int, int);
+    callback lobby-extra-colour(int, int);
+    callback lobby-join-colour(int);
+    callback lobby-extra-name(int, string);
+    in property <[int]> lobby-name-states;
+    in property <[int]> lobby-extra-name-states;
+    in property <[string]> lobby-name-typing;
+    in property <[string]> lobby-extra-name-typing;
+    in property <bool> lobby-join-name-need;
+    in property <string> lobby-ok-why;
+    in property <bool> lobby-solo;
+    in property <LetterBoardData> lobby-board;
+    callback lobby-board-pick(int);
+    callback lobby-extra(int, int);
+    callback lobby-found(int);
+    callback lobby-fields();
+    callback lobby-ok();
+    callback lobby-cancel();
+    callback lobby-just-play();
+    in-out property <bool> about-open: false;
+    in property <string> about-text;
+    callback about-shown(bool);
+    in-out property <bool> gs-open: false;
+    in-out property <int> gs-tab: 0;
+    in property <[string]> gs-tabs: ["AI analysis", "Head tracking"];
+    in property <string> gs-key-status;
+    callback gs-opened();
+    in property <string> ht-summary;
+    in property <string> ht-plugged;
+    in property <string> ht-access;
+    in property <string> ht-firmware;
+    in property <string> ht-help;
+    in property <string> ht-note;
+    callback ht-opened();
+    callback ht-allow();
+    callback ht-import();
+    in property <bool> fb-open: false;
+    in property <FileBrowserData> fb-data;
+    callback fb-select(int);
+    callback fb-open-row(int);
+    callback fb-up();
+    callback fb-place(int);
+    callback fb-navigate(int);
+    callback fb-activate();
+    callback fb-choose();
+    callback fb-name-edited(string);
+    callback fb-cancel();
+    callback fb-confirm-yes();
+    callback fb-confirm-no();
+    callback text-size(int);
+    callback toggle-full-screen();
+    in property <bool> full-on: false;
+    in property <[PadRing]> pad-rings;
+    in property <string> pad-hint;
+    in-out property <bool> keys-last: false;
+    in property <bool> launcher-shown: false;
+    in property <bool> launcher-on: false;
+    in property <string> launcher-status;
+    callback launcher-set(bool);
+    in property <string> old-data;
+    callback old-data-delete();
+    property <string> shown-pad-hint: root.keys-last ? "" : root.pad-hint;
+    in property <int> analysis-choice: 0;
+    callback analysis-set(int);
+    title: "Serious Games Week";
+    icon: @image-url("art/icon/sgw-128.png");
+    background: Cal.wall;
+    forward-focus: keys;
+    in-out property <bool> help-open: false;
+    callback help-toggle();
+    callback help-key(string, bool, bool) -> bool;
+    public function help-closed() {
+        if (!root.lobby-open && !root.about-open && !root.gs-open && !root.fb-open) { keys.focus(); }
+    }
+    changed lobby-open => { if (!root.lobby-open) { keys.focus(); } }
+    changed about-open => { if (!root.about-open) { keys.focus(); } }
+    changed gs-open => { if (!root.gs-open) { keys.focus(); } }
+    changed choice-open => { if (!root.lobby-open) { keys.focus(); } }
+    keys := FocusScope {
+        key-pressed(e) => {
+            root.keys-last = true;
+            if (e.text == Key.F11 && !e.modifiers.control && !e.modifiers.alt) { root.toggle-full-screen(); return accept; }
+            if (e.modifiers.control && (e.text == "+" || e.text == "=")) { root.text-size(1); return accept; }
+            if (e.modifiers.control && (e.text == "-" || e.text == "_")) { root.text-size(-1); return accept; }
+            if (e.modifiers.control && e.text == "0") { root.text-size(0); return accept; }
+            if (e.text == Key.F1 && !e.modifiers.control && !e.modifiers.alt) { root.help-toggle(); return accept; }
+            if (root.lobby-open || root.about-open || root.gs-open) { return reject; }
+            if (root.choice-open) {
+                if (e.text == Key.Escape) { root.choice-cancel(); return accept; }
+                if (e.text == Key.LeftArrow || e.text == Key.UpArrow) { root.choice-focus = 0; return accept; }
+                if (e.text == Key.RightArrow || e.text == Key.DownArrow) { root.choice-focus = 1; return accept; }
+                if (e.text == Key.Tab || e.text == Key.Backtab) { root.choice-focus = 1 - root.choice-focus; return accept; }
+                if ((e.text == Key.Return || e.text == " ") && !e.repeat) { root.choice-pick(root.choice-focus); return accept; }
+                if (!e.modifiers.control && (e.text == "s" || e.text == "S")) { root.choice-pick(0); return accept; }
+                if (!e.modifiers.control && (e.text == "m" || e.text == "M")) { root.choice-pick(1); return accept; }
+                return accept;
+            }
+            if (root.flight-open) {
+                if (e.text == Key.DownArrow) { root.flight-selected = min(root.flight-ok - 1, root.flight-selected + 1); return accept; }
+                if (e.text == Key.UpArrow) { root.flight-selected = max(0, root.flight-selected - 1); return accept; }
+                if (e.text == Key.Return || e.text == " ") { if (root.flight-selected < root.flight-ok) { root.flight-choose(root.flight-selected); } return accept; }
+                if (e.text == Key.Escape) { root.flight-cancel(); return accept; }
+                return accept;
+            }
+            let n = root.days.length;
+            if (e.text == Key.RightArrow) { root.selected = root.selected < 0 ? 0 : mod(root.selected + 1, n); return accept; }
+            if (e.text == Key.LeftArrow) { root.selected = root.selected < 0 ? n - 1 : mod(root.selected + n - 1, n); return accept; }
+            if (e.text == Key.DownArrow || e.text == Key.UpArrow) { if (root.selected < 0) { root.selected = 0; } return accept; }
+            if ((e.text == Key.Return || e.text == " ") && root.selected >= 0) { root.start(root.selected); return accept; }
+            return reject;
+        }
+    }
+    preferred-width: 1120px;
+    preferred-height: 620px;
+    min-width: 960px;
+    min-height: 560px;
+    property <int> rings: max(2, floor((page.width - 48px) / 34px) + 1);
+    sk := WindowKeys {
+        size-key(t, c, a) => {
+            if (!c && !a && t == Key.F1) { root.help-toggle(); return true; }
+            if (!c && !a && t == Key.F11) { root.toggle-full-screen(); return true; }
+            if (c && !a && (t == "+" || t == "=")) { root.text-size(1); return true; }
+            if (c && !a && (t == "-" || t == "_")) { root.text-size(-1); return true; }
+            if (c && !a && t == "0") { root.text-size(0); return true; }
+            return false;
+        }
+        page := Rectangle {
+            width: min(parent.width - 24px, 1700px);
+            height: min(parent.height - 24px, 1000px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2 + 4px;
+            background: Cal.paper;
+            border-radius: 4px;
+            drop-shadow-blur: 10px;
+            drop-shadow-offset-y: 3px;
+            drop-shadow-color: #00000045;
+            VerticalLayout {
+                Rectangle {
+                    height: 30px;
+                    background: Cal.strip;
+                    border-radius: 4px;
+                }
+                VerticalLayout {
+                    padding: 16px;
+                    padding-top: 10px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        spacing: 12px;
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            Text { text: "Serious Games Week"; font-size: 30px; font-weight: 700; color: Cal.ink; }
+                            Text { text: root.week-range; font-size: 21px; font-weight: 700; color: Cal.red; accessible-label: root.week-range; }
+                            Text { text: root.release; font-size: 14px; color: Cal.faint; accessible-label: root.release; }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        VerticalLayout {
+                            alignment: center;
+                            PaperButton {
+                                text: "Exit all games";
+                                clicked => { root.exit-all(); }
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            PaperButton {
+                                text: "Global settings";
+                                clicked => { root.gs-open = true; root.gs-opened(); root.about-shown(true); }
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            PaperButton {
+                                text: "About";
+                                clicked => { root.about-open = true; root.about-shown(true); }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        vertical-stretch: 1;
+                        for d[i] in root.days: DayCell {
+                            horizontal-stretch: 1;
+                            d: d;
+                            week: root.days;
+                            compact: root.height < 600px;
+                            accent: Cal.day[i];
+                            sunday: d.code == "SUN";
+                            selected: i == root.selected;
+                            clicked => { root.selected = i; root.start(i); }
+                        }
+                    }
+                    Text {
+                        text: root.status != "" ? root.status : root.shown-pad-hint != "" ? root.shown-pad-hint : "Any game can be played on any day.";
+                        color: root.status == "" ? Cal.ink : #b00020;
+                        horizontal-alignment: center;
+                        wrap: word-wrap;
+                        min-height: 46px;
+                        vertical-alignment: center;
+                        font-size: 17px;
+                    }
+                }
+            }
+        }
+        for k in root.rings: Rectangle {
+            x: page.x + 24px + k * (page.width - 48px) / (root.rings - 1) - 6px;
+            y: page.y - 9px;
+            width: 12px;
+            height: 30px;
+            Rectangle { x: 0px; y: 17px; width: 12px; height: 12px; border-radius: 6px; background: #5d5548; }
+            Rectangle { x: 3px; y: 0px; width: 6px; height: 25px; border-radius: 3px; background: @linear-gradient(90deg, #8d8d8d, #f0f0f0 50%, #8d8d8d); border-width: 0.5px; border-color: #6d6d6d; }
+        }
+        if root.lobby-open: Rectangle {
+            background: #efefef;
+            TouchArea { }
+            VerticalLayout {
+                padding: 8px;
+                spacing: 8px;
+                LobbyPanel {
+                    vertical-stretch: 1;
+                    d: root.lobby;
+                    port <=> root.lobby-port;
+                    password <=> root.lobby-password;
+                    address <=> root.lobby-address;
+                    join-name <=> root.lobby-join-name;
+                    join-password <=> root.lobby-join-password;
+                    mode-picked(i) => { root.lobby-mode(i); }
+                    who-step(r, d) => { root.lobby-who(r, d); }
+                    sounds: root.lobby-sounds;
+                    layout-text: root.lobby-layout-text;
+                    mode-words: root.lobby-mode-words;
+                    tell: root.lobby-tell;
+                    setup: root.lobby-setup;
+                    setup-act(a, r, v, t) => { root.lobby-setup-act(a, r, v, t); }
+                    layout-focus: root.lobby-layout-focus;
+                    layout-step(d) => { root.lobby-layout(d); }
+                    table-text: root.lobby-table-text;
+                    table-focus: root.lobby-table-focus;
+                    table-step(d) => { root.lobby-table(d); }
+                    sound-step(r, d) => { root.lobby-sound(r, d); }
+                    name-edited(r, t) => { root.lobby-name(r, t); }
+                    pcolour-states: root.lobby-pcolours;
+                    extra-pcolour-states: root.lobby-extra-pcolours;
+                    join-pcolour-states: root.lobby-join-pcolours;
+                    colour-picked(r, k) => { root.lobby-colour(r, k); }
+                    extra-colour-picked(r, k) => { root.lobby-extra-colour(r, k); }
+                    join-colour-picked(k) => { root.lobby-join-colour(k); }
+                    extra-name-edited(r, t) => { root.lobby-extra-name(r, t); }
+                    name-states: root.lobby-name-states;
+                    extra-name-states: root.lobby-extra-name-states;
+                    name-typing: root.lobby-name-typing;
+                    extra-name-typing: root.lobby-extra-name-typing;
+                    join-name-need: root.lobby-join-name-need;
+                    ok-why: root.lobby-ok-why;
+                    board: root.lobby-board;
+                    board-pick(i) => { root.lobby-board-pick(i); }
+                    extra-step(r, d) => { root.lobby-extra(r, d); }
+                    found-picked(i) => { root.lobby-found(i); }
+                    fields-changed() => { root.lobby-fields(); }
+                    ok() => { root.lobby-ok(); }
+                    cancel() => { root.lobby-cancel(); }
+                }
+            }
+        }
+        if root.choice-open: choice-box := Rectangle {
+            background: Cal.paper;
+            TouchArea { }
+            VerticalLayout {
+                padding: 10px;
+                spacing: 8px;
+                alignment: center;
+                Text {
+                    text: root.choice-title;
+                    font-size: 20px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    color: #202020;
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: 16px;
+                    ChoiceButton {
+                        text: "Single player";
+                        sub: "You against the computer";
+                        focused: root.choice-focus == 0;
+                        clicked => { root.choice-focus = 0; root.choice-pick(0); }
+                    }
+                    ChoiceButton {
+                        text: "Multiplayer";
+                        sub: "Join a game, or host one: local network or Tailscale";
+                        focused: root.choice-focus == 1;
+                        clicked => { root.choice-focus = 1; root.choice-pick(1); }
+                    }
+                }
+                Text {
+                    text: root.shown-pad-hint != "" ? "Pad: left and right move, A chooses, B goes back." : "Enter: single player.  M: multiplayer.  Esc: back.";
+                    font-size: 12px;
+                    color: #505050;
+                    horizontal-alignment: center;
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 90px;
+                        height: 26px;
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: #b8b8b8;
+                        background: back-ta.pressed ? #d0d0d0 : #fafafa;
+                        accessible-role: button;
+                        accessible-label: "Back";
+                        accessible-action-default => { root.choice-cancel(); }
+                        Text { text: "Back"; font-size: 13px; color: #202020; horizontal-alignment: center; vertical-alignment: center; }
+                        back-ta := TouchArea { clicked => { root.choice-cancel(); } }
+                    }
+                }
+            }
+        }
+        if root.flight-open: flight-box := Rectangle {
+            background: Cal.paper.with-alpha(0.94);
+            TouchArea { }
+            VerticalLayout {
+                padding: 14px;
+                spacing: 6px;
+                alignment: center;
+                Text {
+                    text: "Combat Flight Sim: which one?";
+                    font-size: 15px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    color: #202020;
+                }
+                for name[k] in root.flight-names: Rectangle {
+                    height: 30px;
+                    if k < root.flight-ok: Rectangle {
+                        border-radius: 4px;
+                        border-width: k == root.flight-selected ? 3px : 1px;
+                        border-color: k == root.flight-selected ? #1d6fb8 : #b8b8b8;
+                        background: k == root.flight-selected ? #dbe9f6 : #fafafa;
+                        accessible-role: button;
+                        accessible-label: name;
+                        accessible-action-default => { root.flight-choose(k); }
+                        Text { text: name; font-size: 13px; color: #202020; horizontal-alignment: center; vertical-alignment: center; }
+                        TouchArea { clicked => { root.flight-selected = k; root.flight-choose(k); } }
+                    }
+                    if k >= root.flight-ok: Rectangle {
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: #c8c8c8;
+                        background: #ececec;
+                        accessible-role: text;
+                        accessible-label: name;
+                        Text { text: name; font-size: 13px; color: #6a6a6a; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Button { text: "Cancel"; clicked => { root.flight-cancel(); } }
+                }
+            }
+        }
+        if root.about-open: about-box := AboutDialog {
+            property <bool> helped: root.help-open;
+            changed helped => { if (!self.helped) { self.focus(); } }
+            background: Cal.paper;
+            title: "Serious Games Week";
+            text: root.about-text;
+            close => { root.about-open = false; root.about-shown(false); }
+        }
+        if root.gs-open: gs-box := GlobalSettingsBox {
+            property <bool> helped: root.help-open;
+            changed helped => { if (!self.helped) { self.focus(); } }
+            background: Cal.paper;
+            tabs: root.gs-tabs;
+            tab <=> root.gs-tab;
+            choice: root.analysis-choice;
+            key-status: root.gs-key-status;
+            summary: root.ht-summary;
+            plugged: root.ht-plugged;
+            access: root.ht-access;
+            firmware: root.ht-firmware;
+            help: root.ht-help;
+            note: root.ht-note;
+            pad: root.shown-pad-hint != "";
+            full-on: root.full-on;
+            launcher-shown: root.launcher-shown;
+            launcher-on: root.launcher-on;
+            launcher-status: root.launcher-status;
+            launcher-set(on) => { root.launcher-set(on); }
+            old-data: root.old-data;
+            old-data-delete => { root.old-data-delete(); }
+            text-size(d) => { root.text-size(d); }
+            toggle-full-screen => { root.toggle-full-screen(); }
+            tab-changed(i) => { if (i == 1) { root.ht-opened(); } }
+            analysis-set(o) => { root.analysis-set(o); }
+            allow => { root.ht-allow(); }
+            get-fw => { root.ht-import(); }
+            close => { root.gs-open = false; root.about-shown(false); }
+        }
+        if root.fb-open: fb-box := FileBrowser {
+            property <bool> helped: root.help-open;
+            changed helped => { if (!self.helped) { self.take-focus(); } }
+            d: root.fb-data;
+            select(i) => { root.fb-select(i); }
+            open(i) => { root.fb-open-row(i); }
+            up => { root.fb-up(); }
+            place(i) => { root.fb-place(i); }
+            navigate(n) => { root.fb-navigate(n); }
+            activate => { root.fb-activate(); }
+            choose => { root.fb-choose(); }
+            name-edited(t) => { root.fb-name-edited(t); }
+            cancel => { root.fb-cancel(); }
+            confirm-yes => { root.fb-confirm-yes(); }
+            confirm-no => { root.fb-confirm-no(); }
+        }
+    }
+    PadRings { width: parent.width; height: parent.height; rings: root.pad-rings; }
+    if root.help-open: help-keys := FocusScope {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        init => { self.focus(); }
+        key-pressed(e) => {
+            if (root.help-key(e.text, e.modifiers.shift, e.modifiers.control)) { return accept; }
+            return reject;
+        }
+        HelpView { width: parent.width; height: parent.height; }
+    }
+}

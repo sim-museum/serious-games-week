@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "biq_py"
+description = "PyO3 module biq_rs: the Rust backend loaded next to the Python one"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "biq_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+biq_core = { path = "../biq_core" }
+pyo3 = { version = "0.30.1", features = ["extension-module", "abi3-py312"] }
+serde_json = "1"
+iq_common = { path = "../../../../rust/crates/iq_common" }

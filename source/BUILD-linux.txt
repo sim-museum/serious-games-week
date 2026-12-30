@@ -1,0 +1,130 @@
+Serious Games Week 261224-1421: how to build the AppImage (Linux x86_64) from this repository
+=========================================================================================
+
+B is the source folder (section 0). The commands are those of the packaging scripts
+(packaging/build_sgw_appimage.sh, packaging/headtracker_build.sh, packaging/opentrack/make-bundle.sh,
+WED/kramnikChess/engine/build_*.sh, bob/packaging/build-appdir.sh). Third-party code is not in this folder: section 2
+says where to get each piece, at the exact version this release was built with (a network is needed for it).
+
+Licence: our code is under the Mozilla Public License 2.0 (LICENSE at the top of this repository; every one of our source files says
+so in its first lines). The flight sim engine's original files keep Empire Interactive's licence (bob/LICENSE.md); the
+other parts keep their own licences: README.txt beside this file, section Licence.
+
+0. The source tree
+   B is a copy of the folder source/ of this repository (or that folder itself): B=$PWD/source
+   It holds sgw/ (packaging, bin), sgw/rust, sgw/TUE/ultimate_rust, sgw/FRI/bridgeIQ, sgw/WED/kramnikChess and sgw/bob (the
+   flight sim engine; Empire Interactive's licence in sgw/bob/LICENSE.md). Tests, notes and tools the build does not need
+   are left out.
+
+1. Tools of the build that made this package (Ubuntu 22.04)
+  rustc                          rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo                          cargo 1.100.1 (3acc79c0c 2026-11-05)
+  cmake                          cmake version 3.22.1
+  ninja                          1.10.1
+  meson                          0.61.2
+  gcc                            gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+  g++                            g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+  x86_64-w64-mingw32-g++-posix   not found
+  x86_64-w64-mingw32-gcc-posix   not found
+  python3                        Python 3.10.12
+  zstd                           *** zstd command line interface 64-bits v1.4.8, by Yann Collet ***
+  git                            git version 2.34.1
+  autoconf                       autoconf (GNU Autoconf) 2.71
+   Ubuntu packages and versions on that PC:
+  libargon2-dev 0~20171227-0.3
+  libasound2-dev 1.2.6.1-1ubuntu1.4
+  libdds-dev 2.9.0-9
+  libdds0 2.9.0-9
+  libeigen3-dev 3.4.0-2ubuntu2
+  libfluidsynth-dev 2.2.5-1
+  libfontconfig1 2.13.1-4.2ubuntu5
+  libfreetype6 2.11.1+dfsg-1ubuntu0.4
+  libmxml-dev 3.3-1
+  libopenblas-dev 0.3.20+ds-1
+  libopenblas0 0.3.20+ds-1
+  libprotobuf-dev 3.12.4-1ubuntu7.22.04.6
+  libudev1 249.11-0ubuntu3.23
+  libusb-1.0-0-dev 2:1.0.25-1ubuntu2
+  libxkbcommon0 1.4.0-1
+  libxss1 1:1.2.3-1build2
+  ocl-icd-libopencl1 2.2.14-3
+  protobuf-compiler 3.12.4-1ubuntu7.22.04.6
+  qtbase5-dev 5.15.3+dfsg-2ubuntu0.2
+  zlib1g-dev 1:1.2.11.dfsg-2ubuntu9.2
+   Rust: rustup, toolchain 1.100.1 (named by each workspace's rust-toolchain.toml).
+   Python: the standard library only (tools/third_party_notices.py).
+
+2. Third-party dependencies: what, which version, where, how to get it
+   Ubuntu packages (headers and the libraries the AppImage bundles):
+     sudo apt-get install build-essential cmake ninja-build meson git curl pkg-config autoconf automake libtool bison \
+       flex protobuf-compiler libprotobuf-dev libopenblas-dev zlib1g-dev libeigen3-dev ocl-icd-libopencl1 \
+       ocl-icd-opencl-dev libdds0 libsdl2-dev libopenal-dev libfluidsynth-dev libgl-dev libx11-dev libxss1 libssl-dev \
+       libasound2-dev libudev-dev libfontconfig-dev libxkbcommon-dev libusb-1.0-0-dev libmxml-dev qtbase5-dev \
+       qtbase5-private-dev libqt5svg5-dev qtwayland5 zstd
+     On Ubuntu 22.04 (the release's base: the programs then start on every system with glibc 2.35
+     or newer) also gcc-12 g++-12 libargon2-dev, and in place of libsdl2-dev and libopenal-dev these two from source,
+     installed under /usr (packaging/old_base/build_engines.sh sdl al):
+       https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz
+       https://github.com/kcat/openal-soft/archive/refs/tags/1.25.2.tar.gz
+   Rust crates (the exact versions are in each Cargo.lock; they come from crates.io):
+     cd $B/sgw/rust && cargo fetch --locked
+     cd $B/sgw/TUE/ultimate_rust/rust && cargo fetch --locked
+     cd $B/sgw/FRI/bridgeIQ/rust && cargo fetch --locked
+     (or `cargo vendor` in each, to keep a copy). Slint 1.19.1 is one of them: each crate's build.rs compiles its .slint
+     files (slint_build::compile_with_config, CompilerConfiguration::new().with_debug_info(true)).
+   Fairy-Stockfish, commit 9f778da667f6e07dae1e85d3e2ea204fc6dee94d (GPL-3.0):
+     git clone https://github.com/fairy-stockfish/Fairy-Stockfish.git $B/sgw/WED/kramnikChess/engine/Fairy-Stockfish
+   Leela Chess Zero v0.32.1 (GPL-3.0), with its submodule and meson subprojects:
+     git clone --branch v0.32.1 --recurse-submodules https://github.com/LeelaChessZero/lc0.git $B/sgw/WED/kramnikChess/engine/lc0
+     (meson downloads abseil-cpp 20240722.0 and Eigen 3.4.0 from the meson WrapDB on the first setup)
+   Khronos OpenCL headers v2025.07.22 (Apache-2.0): fetched by WED/kramnikChess/engine/build_lc0_opencl.sh from
+     https://github.com/KhronosGroup/OpenCL-Headers.git and https://github.com/KhronosGroup/OpenCL-CLHPP.git
+   KataGo v1.16.4 (MIT; commit 4b8de63bea2bd8790db96cd6f8daf86dc87be6f7):
+     git clone --branch v1.16.4 https://github.com/lightvector/KataGo.git $B/src/KataGo
+     and KataGo's own v1.16.4 OpenCL AppImage from https://github.com/lightvector/KataGo/releases/tag/v1.16.4
+   linuxtrack, commit 205f8d65107059061645f9c1a3c7a2c5828383d5 (MIT): packaging/headtracker_build.sh clones
+     https://github.com/uglyDwarf/linuxtrack itself into $OUT/headtrack-src.
+   OpenTrack 2024.1.1 (commit 225c98bab109872e5cd0687a1564c1531744c3cb, ISC), OpenCV 4.12.0 (Apache-2.0), onnxruntime
+     1.23.2 (MIT, Microsoft's linux-x64 release): the URLs, checksums, flags and modules are in
+     sgw/packaging/opentrack/VERSIONS.md; our patch is sgw/packaging/opentrack/sgw-opentrack.patch.
+   Networks and game data are not source and are not here: copy them from the AppImage of this release
+   (./SeriousGamesWeek-*.AppImage --appimage-extract): squashfs-root/usr/share/sgw/{THU,WED,SAT,FRI} into $B/sgw/,
+   the flight sim's game data (usr/share/sgw/SUN/bob.AppDir/usr/share/bob/drive_c: BOB_DATA_DRIVE_C) and terrain
+   (.../usr/share/bob/terrain: BOB_TERRAIN_DIR).
+
+3. The engines (put each result where the AppImage script picks it up)
+   No build path may end up in a program: every C/C++ build below gets
+     export CFLAGS="-ffile-prefix-map=$HOME=/home/user -ffile-prefix-map=$B=/build" CXXFLAGS="$CFLAGS"
+   (make and meson read them from the environment; the AppImage script sets the same for the flight sim and remaps the
+   Rust paths with RUSTFLAGS=--remap-path-prefix itself).
+   cd $B/sgw/WED/kramnikChess/engine && ./build_engine.sh && ./build_lc0.sh && ./build_lc0_opencl.sh
+     (Fairy-Stockfish + kramnik-selfcapture.patch, make build ARCH=x86-64-modern; lc0 + lc0-kramnik.patch, meson
+     -Dcpp_args=-DLC0_KRAMNIK, CPU (OpenBLAS) and OpenCL builds)
+   KataGo CPU: cd $B/src/KataGo/cpp && mkdir build-eigen && cd build-eigen &&
+     cmake .. -DUSE_BACKEND=EIGEN -DUSE_AVX2=1 -DNO_LIBZIP=1 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="$CXXFLAGS" &&
+     make -j"$(nproc)" &&
+     mkdir -p $B/sgw/THU/katago-cpu && cp katago $B/sgw/THU/katago-cpu/
+   KataGo OpenCL: the release AppImage above as $B/sgw/THU/katago/katago.
+
+4. The flight sim engine
+   cmake -S $B/sgw/bob -B $B/sgw/bob/build64 -G Ninja -DBOB_ARCH64=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
+   (stage sun then runs: ninja -C $B/sgw/bob/build64 bob replaylab-live replaylab-facts)
+
+5. The camera head trackers
+   Build OpenTrack and OpenCV as sgw/packaging/opentrack/VERSIONS.md says, in out/opentrack (OPENTRACK_TOP), then
+   sgw/packaging/opentrack/make-bundle.sh writes out/opentrack/bundle (SGW_OPENTRACK_BUNDLE).
+
+6. The AppImage
+   cd $B/sgw && SGW_RELEASE=YYMMDD-HHMM BOB_REPO=$B/sgw/bob packaging/build_sgw_appimage.sh
+   (stages base python mon tue wed thu fri sat sun rustgames rustdoc headtracker opentrack source pack). The Rust
+   programs it builds:
+     cd $B/sgw/rust && cargo build --release -p sgw -p racer_launcher -p racer -p racer_coach
+     cd $B/sgw/rust && cargo build --release -p replay_analyst --bin replay-analyst
+     cd $B/sgw/TUE/ultimate_rust/rust && cargo build --release -p vu_view
+     cd $B/sgw/FRI/bridgeIQ/rust && cargo build --release -p biq_ui --bin biq
+   The stage source is skipped by itself: the source is this repository.
+   APPIMAGETOOL names appimagetool (https://github.com/AppImage/appimagetool).
+   The published release (each file under 2 GB) is cut from the staged AppDir and the staged Windows folder by
+     cd $B/sgw && SGW_RELEASE=YYMMDD-HHMM packaging/build_sgw_release.sh
+   (stages build split data linux windows verify sums): SGW-linux-YYMMDD-HHMM.AppImage holds the
+   programs, SGW-data-YYMMDD-HHMM.zip the game data (in parts -<i>of<n> only past 2,000,000,000 bytes) (packaging/tools/release_pack.py lists what goes where).

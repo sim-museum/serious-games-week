@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_vision"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "The suite's eyes for the analog table: camera capture, table calibration, our own marker dictionary, the playing-card matcher and a synthetic renderer for tests (no game logic, no UI toolkit)"
+
+[dependencies]
+iq_llm = { path = "../iq_llm" }
+png = "0.18"
+zune-jpeg = "0.5"
+zune-core = "0.5"
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Media_MediaFoundation", "Win32_Media_DirectShow", "Win32_System_Com", "Win32_System_LibraryLoader"] }

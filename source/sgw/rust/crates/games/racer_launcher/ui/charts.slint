@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export struct SFill { x: length, y: length, w: length, h: length, c: color }
+export struct SBox { x: length, y: length, w: length, h: length, c1: color, c2: color, horiz: bool, radius: length, bc: color, bw: length }
+export struct SPath { d: string, stroke: color, sw: length, fill: color, round: bool }
+export struct SLabel { x: length, y: length, w: length, h: length, t: string, c: color, fs: length, bold: bool, ha: int, va: int, rot: float }
+export struct SScene { fills: [SFill], boxes: [SBox], paths: [SPath], labels: [SLabel] }
+
+export component Chart inherits Rectangle {
+    in property <SScene> scene;
+    in property <color> page: #0b1218;
+    callback resized(length, length);
+    callback pointer(int, length, length, bool);
+    callback scrolled(length, length, length);
+    callback reset();
+    background: root.page;
+    clip: true;
+    changed width => { root.resized(root.width, root.height); }
+    changed height => { root.resized(root.width, root.height); }
+    Timer { interval: 50ms; running: root.scene.paths.length == 0 && root.width > 0px; triggered => { root.resized(root.width, root.height); } }
+    for f in root.scene.fills: Rectangle { x: f.x; y: f.y; width: f.w; height: f.h; background: f.c; }
+    for b in root.scene.boxes: Rectangle {
+        x: b.x; y: b.y; width: b.w; height: b.h;
+        background: @linear-gradient(b.horiz ? 90deg : 180deg, b.c1 0%, b.c2 100%);
+        border-radius: b.radius;
+        border-color: b.bc;
+        border-width: b.bw;
+    }
+    for p in root.scene.paths: Path {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        viewbox-x: 0;
+        viewbox-y: 0;
+        viewbox-width: root.width / 1px;
+        viewbox-height: root.height / 1px;
+        commands: p.d;
+        stroke: p.stroke;
+        stroke-width: p.sw;
+        fill: p.fill;
+        stroke-line-cap: p.round ? round : butt;
+        stroke-line-join: p.round ? round : miter;
+    }
+    for l in root.scene.labels: Text {
+        x: l.x;
+        y: l.y;
+        width: l.w;
+        height: l.h;
+        text: l.t;
+        color: l.c;
+        font-size: l.fs;
+        font-weight: l.bold ? 700 : 400;
+        horizontal-alignment: l.ha == 0 ? TextHorizontalAlignment.left : l.ha == 1 ? TextHorizontalAlignment.center : TextHorizontalAlignment.right;
+        vertical-alignment: l.va == 0 ? TextVerticalAlignment.top : l.va == 1 ? TextVerticalAlignment.center : TextVerticalAlignment.bottom;
+        rotation-angle: l.rot * 1deg;
+        overflow: clip;
+    }
+    area := TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.move) { root.pointer(0, self.mouse-x, self.mouse-y, self.pressed); }
+            else if (e.kind == PointerEventKind.down) { root.pointer(1, self.mouse-x, self.mouse-y, true); }
+            else if (e.kind == PointerEventKind.up) { root.pointer(2, self.mouse-x, self.mouse-y, false); }
+        }
+        scroll-event(e) => { root.scrolled(self.mouse-x, self.mouse-y, e.delta-y); accept }
+        double-clicked => { root.reset(); }
+    }
+}

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_ai"
+description = "The julia racer's AI drivers in Rust (R3 W2d): the Racecraft driver's decision step, bit-identical to Julia and checked against the tick trace"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+racer_phys = { path = "../racer_phys" }
+racer_sim = { path = "../racer_sim" }
+racer_data = { path = "../racer_data" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"

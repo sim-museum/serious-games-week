@@ -1,0 +1,323 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { InputHints } from "hints.slint";
+
+export struct PaletteRow {
+    label: string,
+    menu: string,
+    key: string,
+    enabled: bool,
+}
+
+export component ZoomHost inherits Rectangle {
+    in property <bool> zoomed: false;
+    in property <length> src-x: 0px;
+    in property <length> src-y: 0px;
+    in property <length> src-w: 0px;
+    in property <length> src-h: 0px;
+    in property <string> caption;
+    in property <brush> backdrop: #202020;
+    in property <length> caption-height: 44px;
+    in-out property <float> mag: 1.0;
+    in-out property <length> pan-x: 0px;
+    in-out property <length> pan-y: 0px;
+    in property <bool> typing: false;
+    in property <length> src-full-h: 0px;
+    in property <bool> pan-input: false;
+    in property <string> scroll-hint: "Page up / Page down = scroll";
+    in property <length> scroll-line: 24px;
+    callback key(string, bool, bool, bool, bool, bool, bool) -> bool;
+    callback key-released(string);
+    out property <bool> active: zoomed && src-w > 0px && src-h > 0px;
+    out property <length> band-h: max(caption-height, cap-text.preferred-height + 8px);
+    out property <float> fit-scale: active ? min(root.width / src-w, (root.height - band-h) / src-h) * 0.97 : 1.0;
+    out property <float> scale: fit-scale * mag;
+    out property <length> full-h: max(src-h, src-full-h);
+    out property <length> view-w: min(src-w, root.width / scale);
+    out property <length> view-h: min(full-h, (root.height - band-h) / scale);
+    out property <length> shown-x: viewport.x;
+    out property <length> shown-y: viewport.y;
+    out property <length> shown-w: viewport.width;
+    out property <length> shown-h: viewport.height;
+    out property <length> max-pan-x: max(0px, src-w - view-w);
+    out property <length> max-pan-y: max(0px, full-h - view-h);
+    out property <length> page-h: max(1px, view-h - min(scroll-line, view-h * 0.5));
+    out property <length> page-w: max(1px, view-w - min(scroll-line, view-w * 0.5));
+
+    clip: true;
+    background: active ? backdrop : transparent;
+    public function take-focus() { scope.focus(); }
+    public function scroll-pages(dx: float, dy: float) {
+        root.pan-x = max(0px, min(root.max-pan-x, root.pan-x + root.page-w * dx));
+        root.pan-y = max(0px, min(root.max-pan-y, root.pan-y + root.page-h * dy));
+    }
+    public function scroll-to(top: bool) { root.pan-y = top ? 0px : root.max-pan-y; }
+    public function scroll-by(dx: length, dy: length) {
+        root.pan-x = max(0px, min(root.max-pan-x, root.pan-x + dx / root.scale));
+        root.pan-y = max(0px, min(root.max-pan-y, root.pan-y + dy / root.scale));
+    }
+    public function change-text(d: int) {
+        let old-mag = root.mag;
+        let new-mag = max(1.0, min(4.0, d > 0 ? old-mag * 1.25 : old-mag / 1.25));
+        let cx = root.pan-x + root.view-w / 2;
+        let cy = root.pan-y + root.view-h / 2;
+        root.mag = new-mag;
+        root.pan-x = max(0px, min(root.max-pan-x, cx - root.view-w / 2));
+        root.pan-y = max(0px, min(root.max-pan-y, cy - root.view-h / 2));
+    }
+    changed src-x => { root.mag = 1.0; root.pan-x = 0px; root.pan-y = 0px; }
+    changed src-y => { root.mag = 1.0; root.pan-x = 0px; root.pan-y = 0px; }
+    changed zoomed => { root.mag = 1.0; root.pan-x = 0px; root.pan-y = 0px; }
+    changed max-pan-y => { if (root.pan-y > root.max-pan-y) { root.pan-y = root.max-pan-y; } }
+    changed max-pan-x => { if (root.pan-x > root.max-pan-x) { root.pan-x = root.max-pan-x; } }
+
+    scope := FocusScope {
+        width: parent.width;
+        height: parent.height;
+        capture-key-pressed(e) => {
+            if (root.active && !e.modifiers.control && !e.modifiers.alt && !e.modifiers.meta && !root.typing) {
+                if (e.text == Key.PageDown) { root.scroll-pages(0, 1); return accept; }
+                if (e.text == Key.PageUp) { root.scroll-pages(0, -1); return accept; }
+                if (e.text == Key.Home) { root.scroll-to(true); return accept; }
+                if (e.text == Key.End) { root.scroll-to(false); return accept; }
+                if (e.text == "+" || e.text == "=") { root.change-text(1); return accept; }
+                if (e.text == "-" || e.text == "_") { root.change-text(-1); return accept; }
+                if (root.pan-input && !e.modifiers.shift) {
+                    if (e.text == Key.DownArrow) { root.scroll-pages(0, 0.15); return accept; }
+                    if (e.text == Key.UpArrow) { root.scroll-pages(0, -0.15); return accept; }
+                    if (e.text == Key.RightArrow) { root.scroll-pages(0.15, 0); return accept; }
+                    if (e.text == Key.LeftArrow) { root.scroll-pages(-0.15, 0); return accept; }
+                }
+            }
+            if (root.key(e.text, e.modifiers.control, e.modifiers.alt, e.modifiers.shift, e.modifiers.meta, e.repeat, root.typing)) {
+                return accept;
+            }
+            return reject;
+        }
+        capture-key-released(e) => {
+            root.key-released(e.text);
+            return reject;
+        }
+
+        viewport := Rectangle {
+            width: root.active ? min(root.src-w * root.scale, root.width) : root.width;
+            height: root.active ? min(root.full-h * root.scale, root.height - root.band-h) : root.height;
+            x: root.active ? round((root.width - self.width) / 2 / 1phx) * 1phx : 0px;
+            y: root.active ? round((root.band-h + (root.height - root.band-h - self.height) / 2) / 1phx) * 1phx : 0px;
+            clip: true;
+
+            if root.active && root.pan-input: TouchArea {
+                property <length> last-x;
+                property <length> last-y;
+                pointer-event(e) => {
+                    if (e.kind == PointerEventKind.down) {
+                        self.last-x = self.mouse-x;
+                        self.last-y = self.mouse-y;
+                    }
+                }
+                moved => {
+                    if (self.pressed) {
+                        root.scroll-by(self.last-x - self.mouse-x, self.last-y - self.mouse-y);
+                        self.last-x = self.mouse-x;
+                        self.last-y = self.mouse-y;
+                    }
+                }
+                scroll-event(e) => {
+                    root.scroll-by(-e.delta-x, -e.delta-y);
+                    accept
+                }
+            }
+
+            content := Rectangle {
+                width: root.width;
+                height: root.height;
+                x: root.active ? round(-(root.src-x + root.pan-x) * root.scale / 1phx) * 1phx : 0px;
+                y: root.active ? round(-(root.src-y + root.pan-y) * root.scale / 1phx) * 1phx : 0px;
+                transform-origin: { x: 0px, y: 0px };
+                transform-scale: root.active ? root.scale : 1.0;
+                @children
+            }
+        }
+    }
+
+    Rectangle {
+        visible: root.active;
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: root.band-h;
+        background: #000000d0;
+        cap-text := Text {
+            x: 10px;
+            y: 0px;
+            width: parent.width - 20px;
+            height: parent.height;
+            text: InputHints.pad ? root.caption : root.caption + "     " + root.scroll-hint + "     + / - = text size";
+            color: #f0f0f0;
+            font-size: 15px;
+            wrap: word-wrap;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component CommandPalette inherits Rectangle {
+    in property <bool> open: false;
+    in property <[PaletteRow]> rows;
+    in property <int> selected: -1;
+    in property <string> placeholder: "Type a command (compare, deal, score, keys…)";
+    out property <string> query: input.text;
+    callback query-edited(string);
+    callback navigate(int);
+    callback activate(int);
+    callback close();
+    out property <length> row-height: 30px;
+
+    visible: open;
+    background: #00000060;
+    TouchArea {
+        clicked => { root.close(); }
+    }
+
+    changed open => {
+        if (root.open) {
+            input.text = "";
+            input.focus();
+        }
+    }
+    changed selected => {
+        if (root.selected >= 0) {
+            let top = root.selected * root.row-height;
+            if (top + flick.content-y < 0px) {
+                flick.content-y = -top;
+            } else if (top + root.row-height + flick.content-y > flick.height) {
+                flick.content-y = flick.height - top - root.row-height;
+            }
+        }
+    }
+
+    panel := Rectangle {
+        width: min(900px, max(560px, root.width * 0.6));
+        height: min(620px, max(360px, root.height * 0.7));
+        x: (root.width - self.width) / 2;
+        y: 60px;
+        background: #1e2530;
+        border-color: #4a90d9;
+        border-width: 2px;
+        border-radius: 8px;
+        TouchArea { }
+
+        FocusScope {
+            width: parent.width;
+            height: parent.height;
+            capture-key-pressed(e) => {
+                if (e.text == Key.UpArrow) { root.navigate(-1); return accept; }
+                if (e.text == Key.DownArrow) { root.navigate(1); return accept; }
+                if (e.text == Key.PageUp) { root.navigate(-8); return accept; }
+                if (e.text == Key.PageDown) { root.navigate(8); return accept; }
+                if (e.text == Key.Return) { root.activate(root.selected); return accept; }
+                if (e.text == Key.Escape) { root.close(); return accept; }
+                return reject;
+            }
+
+            Rectangle {
+                x: 10px;
+                y: 10px;
+                width: parent.width - 20px;
+                height: 40px;
+                background: #10151c;
+                border-color: #3a4a5a;
+                border-width: 1px;
+                border-radius: 5px;
+                input := TextInput {
+                    x: 8px;
+                    width: parent.width - 16px;
+                    height: parent.height;
+                    color: #f0f0f0;
+                    font-size: 16px;
+                    vertical-alignment: center;
+                    edited => { root.query-edited(self.text); }
+                }
+                if input.text == "": Text {
+                    x: 8px;
+                    height: parent.height;
+                    text: root.placeholder;
+                    color: #5a6470;
+                    font-size: 16px;
+                    vertical-alignment: center;
+                }
+            }
+
+            flick := Flickable {
+                x: 10px;
+                y: 58px;
+                width: parent.width - 20px;
+                height: parent.height - 58px - 30px;
+                content-width: self.width;
+                content-height: root.rows.length * root.row-height;
+                for r[i] in root.rows: Rectangle {
+                    y: i * root.row-height;
+                    height: root.row-height;
+                    width: flick.width;
+                    background: i == root.selected ? #2f5f93 : #161c24;
+                    Text {
+                        x: 8px;
+                        width: parent.width * 0.55;
+                        height: parent.height;
+                        text: r.label;
+                        color: !r.enabled ? #5a6470 : i == root.selected ? #ffffff : #e8e8e8;
+                        font-size: 14px;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    Text {
+                        x: parent.width * 0.55 + 8px;
+                        width: parent.width * 0.25;
+                        height: parent.height;
+                        text: r.menu;
+                        color: r.enabled ? #8a9aaa : #5a6470;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    Text {
+                        x: parent.width * 0.8 + 8px;
+                        width: parent.width * 0.2 - 16px;
+                        height: parent.height;
+                        text: r.key;
+                        color: r.enabled ? #ffd27a : #5a6470;
+                        font-size: 12px;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                    }
+                    TouchArea {
+                        clicked => { if (r.enabled) { root.activate(i); } }
+                    }
+                }
+            }
+
+            Text {
+                x: 12px;
+                y: parent.height - 24px;
+                text: "↑ ↓ choose    Enter run    Esc close    — every menu command is here";
+                color: #8a9aaa;
+                font-size: 12px;
+            }
+        }
+    }
+}
+
+export component WindowKeys inherits FocusScope {
+    callback size-key(string, bool, bool) -> bool;
+    x: 0px;
+    y: 0px;
+    width: 100%;
+    height: 100%;
+    focus-on-click: false;
+    focus-on-tab-navigation: false;
+    key-pressed(e) => {
+        if (root.size-key(e.text, e.modifiers.control, e.modifiers.alt)) { return accept; }
+        return reject;
+    }
+}

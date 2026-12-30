@@ -1,0 +1,8 @@
+# Shim: the build PC has only the runtime libfontconfig.so.1 (no -dev package).
+# Linking against it is enough; fontconfig ships on every desktop Ubuntu.
+prefix=/usr
+Name: Fontconfig
+Description: runtime-only shim
+Version: 2.16.1
+Libs: -L${pcfiledir} -lfontconfig
+Cflags:

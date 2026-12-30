@@ -1,0 +1,57 @@
+diff --git a/configure.ac b/configure.ac
+index 6572825..8c8b538 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -228,7 +228,7 @@ x86_64) with_64_bit=yes ;;
+ esac
+ 
+ AS_IF([(test  "x$with_libv4l2" = xyes) || (test  "x$with_darwin" = xyes)],
+-				[webcam_support=yes], [webcam_support=yes])
++				[webcam_support=no], [webcam_support=no])
+ 
+ AS_IF([(test "x$webcam_support" = xyes) &&
+        (((test "x$pkg_cv_OPENCV_CFLAGS" != x) && (test "x$pkg_cv_OPENCV_LIBS" != x)) ||
+diff --git a/src/Makefile.am b/src/Makefile.am
+index d0d5153..86aa8fc 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -253,9 +253,9 @@ distclean-local-check:
+   LTR_MICKEY_TARGET_INST LTR_MICKEY_TARGET_UNINST \
+   LTR_WII_TARGET_INST LTR_WII_TARGET_UNINST
+ 
+-noinst_SCRIPTS = qt_gui/ltr_gui
+-hook_inst_targets = LTR_QT_GUI_TARGET_INST
+-hook_uninst_targets = LTR_QT_GUI_TARGET_UNINST
++noinst_SCRIPTS =
++hook_inst_targets =
++hook_uninst_targets =
+ 
+ if MICKEY
+   noinst_SCRIPTS += mickey/mickey
+diff --git a/src/ltr_srv_master.cpp b/src/ltr_srv_master.cpp
+index 25ead2d..f2d2522 100644
+--- a/src/ltr_srv_master.cpp
++++ b/src/ltr_srv_master.cpp
+@@ -1,5 +1,6 @@
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <pthread.h>
+ #include "ltr_srv_comm.h"
+ #include "ltr_srv_master.h"
+ #include "linuxtrack.h"
+diff --git a/src/utils.c b/src/utils.c
+index ac58f4a..373b964 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -334,7 +334,10 @@ char *ltr_int_get_lib_path(const char *libname)
+       return NULL;
+     }
+   #else
+-    char *app_path = ltr_int_my_strdup(LIB_PATH);
++    char *app_path = ltr_int_get_app_path("/../lib/linuxtrack/");
++    if(app_path == NULL){
++      app_path = ltr_int_my_strdup(LIB_PATH);
++    }
+   #endif
+     char *lib_path1 = ltr_int_my_strcat(app_path, libname);
+     char *lib_path = ltr_int_my_strcat(lib_path1, LIB_SUFFIX);

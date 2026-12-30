@@ -1,0 +1,95 @@
+#ifndef	Dinstr_Included
+#define	Dinstr_Included
+
+enum	AnimSizes {MINANIM=0,
+					AIRCRAFTANIM,
+					SIMPLEAIRCRAFTANIM,
+					BLOKESANIM,
+					POLYPITANIM,   
+					SUNANIM,	   
+					WINDSOCANIM,   
+					MOVEGUNANIM,   
+					BARAGEANIM,	   
+					TANKANIM,	   
+					TRUCKANIM,	   
+					TRAINANIM,	   
+					TROOPANIM,	   
+					BRIDGEANIM,	   
+					LAUNCHERANIM,  
+					CLONEANIM,	   
+					FLAREANIM,	   
+					THUGANIM,	   
+					MISSILEANIM,   
+					DEBRISANIM,	   
+					SMOKETRAILANIM,
+					PARACHUTEANIM,
+					BIRDLAUNCHERANIM,
+					BLASTANIM,
+					BALLOONANIM,
+					WIREANIM,
+					AMBIENCEANIM,
+					TWOGUNANIM
+					};								
+
+enum	LnchrType {LT_BULLET = 0, LT_BULLET_RAF = 0, LT_BULLET_LUF, LT_BULLET_REAR,
+					 LT_CANNON = 0x10,
+					 LT_BOMB = 0x20, LT_BOMB500 = 0x20, LT_BOMBPAIR500, LT_BOMB1000,LT_SMALLBOMB,LT_NAPALM,LT_BOMBB29,LT_BMB1B29,
+					 LT_ROCKET = 0x30,LT_ROCKET4=0x30,LT_ROCKET6,LT_ROCKET8,
+					 LT_WEAPON = 0x40,
+					 LT_MOVEGUN = 0x70,
+						LT_BRIT_CANNON = 0x70, LT_BRIT_BOFORS, LT_BRIT_3IN, LT_BRIT_3_7IN, LT_BRIT_4_5IN, LT_BRIT_PAC,
+						LT_LUF_NOSE, LT_LUF_REARTOP, LT_LUF_REARBOT,
+						LT_RAF_TURRET,
+					 LT_SMKTRAILS = 0x80, LT_FUEL = 0x80, LT_VAPOUR, LT_CONTRAIL, LT_INTFUEL,
+					 LT_DUST,LT_MUDDY,LT_JETDUST,LT_WINGVAP,LT_ENGINE, LT_FUNNEL,
+					 LT_CONTACT = 0xd0, CT_WHLLEFT = 0xd0, CT_WHLRIGHT, CT_WHLFRONT,
+					 CT_WHLBACK, CT_FRONT, CT_BACK, CT_LEFT, CT_RIGHT, CT_BELLY,
+					 CT_EYE,CT_EYEGUN,CT_GRAVITY,CT_PILOT,CT_DUMMY,
+					 LT_ANYWEAPON = 0xe0, LT_AWBULLET = 0xe0,LT_AWCANNON,
+					 LT_MASK = 0xf0
+					};
+
+enum	DialType {DT_RPM = 0, DT_ALT = 1, DT_MPH = 2, DT_FUEL = 3};
+
+enum BitFlags {	BF_LBWing	=	0x00,
+				BF_LTWing	=	0x02,
+				BF_RBWing	=	0x04,
+				BF_RTWing	=	0x06,
+				BF_Tail		=	0x08,
+				BF_Gear		=	0x0A,
+				BF_Nose		=	0x0C,
+				BF_TheRest	=	0x0E,							
+				BF_Pilot	=	0x10,							
+				BF_Engine	=	0x12,							
+				BF_Fuel		=	0x14
+			  };
+
+enum BitStates {BS_ALIVE=0,
+				BS_DAMLV1=85,
+				BS_DAMLV2=170,
+				BS_DEAD = 255};
+
+enum DamageTypes {
+	DMT_BULLET = 0,
+	DMT_FIRE,
+	DMT_SHOCKWAVE,
+	DMT_EXPLOSION
+};
+
+enum	BitFlagsMan
+{
+	BF_LEFTARM = 0,
+	BF_RIGHTARM,
+	BF_LEFTLEG,
+	BF_RIGHTLEG,
+	BF_HEAD,
+	BF_ONFIRE,
+	BF_HELMET,
+	BF_PARACHUTE,
+	BF_GUN,
+	BF_TORSO
+};
+
+
+
+#endif

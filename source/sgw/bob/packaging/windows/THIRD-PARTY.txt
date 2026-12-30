@@ -1,0 +1,17 @@
+Third-party parts of the Windows flight sim (SUN folder)
+=========================================================
+
+SDL2.dll            Simple DirectMedia Layer 2.32.10, official MinGW build. zlib licence: SDL2-LICENSE.txt.
+OpenAL32.dll        OpenAL Soft 1.24.3, official Windows build (soft_oal.dll, renamed as its readme says).
+                    GNU LGPL 2 or later: OpenAL-Soft-COPYING.txt; its source: source/openal-soft-1.24.3-src.tar.gz.
+libfluidsynth-3.dll FluidSynth 2.6.4, official win10-x64 build. GNU LGPL 2.1 or later: FluidSynth-LICENSE.txt;
+                    its source: source/fluidsynth-2.6.4-src.tar.gz.
+sndfile.dll         libsndfile 1.2.2 (comes with that FluidSynth build). GNU LGPL 2.1 or later: libsndfile-COPYING.txt;
+                    its source: source/libsndfile-1.2.2.tar.xz.
+                    These three libraries are used unchanged and loaded as separate DLLs: you may replace them with
+                    other builds of the same libraries.
+bob.exe and the Replay Lab programs contain the MinGW-w64 runtime (winpthreads and the C/C++ runtime support):
+                    MinGW-w64-runtime-copyright.txt; the GCC runtime library exception covers libgcc and libstdc++.
+The game itself: ..\bob\LICENSE.md (the source code licence of the original game), ..\bob\NOTICE.txt (what was
+changed), ..\bob\bob-src-*.tar.zst (the changed source). The 1940 map: ..\bob\TERRAIN-CREDITS.txt, ODbL-1.0.txt.
+replay-analyst.exe and sgw.exe are part of Serious Games Week; their crates' notices are in the release's doc\sgw.

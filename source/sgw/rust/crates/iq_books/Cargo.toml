@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_books"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Distilled book knowledge for the games' AI analysis prompts: framework, reference sections picked by situation, rotating culture entries, and the analysis cache"
+
+[dependencies]
+iq_llm = { path = "../iq_llm" }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

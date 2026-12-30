@@ -1,0 +1,91 @@
+#!/bin/bash
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+set -euo pipefail
+HERE="$(dirname "$(readlink -f "$0")")"
+export APPDIR="${APPDIR:-$HERE}"
+export SGW_USER_HOME="${SGW_USER_HOME:-$HOME}" SGW_USER_DATA="${SGW_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}}"
+export SDL_VIDEO_X11_WMCLASS="${SDL_VIDEO_X11_WMCLASS:-seriousgamesweek}" SDL_VIDEO_WAYLAND_WMCLASS="${SDL_VIDEO_WAYLAND_WMCLASS:-seriousgamesweek}" \
+       SDL_APP_ID="${SDL_APP_ID:-seriousgamesweek}"
+if [ -n "${APPIMAGE:-}" ] && [ -z "${SGW_HOME:-}" ] && [ "${SGW_CARRY_OVER:-0}" != 1 ]; then
+  stamp="$(head -1 "$HERE/usr/share/sgw/.build-stamp" 2>/dev/null | tr -c 'A-Za-z0-9._\n-' _ || true)"
+  fresh="$HOME/SeriousGamesWeek/${stamp:-unstamped}"
+  [ -d "$fresh" ] || said="$fresh"
+  mkdir -p "$fresh"
+  [ -n "${XAUTHORITY:-}" ] || [ ! -f "$HOME/.Xauthority" ] || export XAUTHORITY="$HOME/.Xauthority"
+  [ -n "${PULSE_COOKIE:-}" ] || [ ! -f "$HOME/.config/pulse/cookie" ] || export PULSE_COOKIE="$HOME/.config/pulse/cookie"
+  export HOME="$fresh"
+  unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME
+  export SGW_LOG_DIR="${SGW_LOG_DIR:-$fresh/logs}"
+  [ -z "${said:-}" ] || echo "Serious Games Week: first run of this build; its settings, saved games and logs are in $fresh" >&2
+fi
+W="${SGW_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/sgw}"
+export SGW_HOME="$W" SGW_APPIMAGE=1
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+case "$(/sbin/ldconfig -p 2>/dev/null || true)" in
+  *libxkbcommon-x11.so.0*x86-64*) ;;
+  *) export LD_LIBRARY_PATH="$HERE/usr/lib/fallback-xkb:$LD_LIBRARY_PATH" ;;
+esac
+export PATH="$HERE/usr/bin:$PATH"
+[ -n "${SGW_BUILD:-}" ] || export SGW_BUILD="$(head -1 "$HERE/usr/share/sgw/.build-stamp" 2>/dev/null || echo dev)"
+
+case "${1:-}" in --verbose|-v) shift; export SGW_LOG=verbose ;; esac
+if [ "${1:-}" = sgw ]; then shift; exec "$HERE/usr/bin/sgw" "$@"; fi
+
+I="$HERE/usr/share/sgw"
+case "${1:-}" in --install-launcher|--remove-launcher) exec "$I/bin/sgw-rs" "$@" ;; esac
+if [ ! -d "$I/SAT/jrpkg" ]; then
+  case "${1:-}" in
+    doctor|data|pads|ff-test|cameras|netcheck|headtracker|today|list|url|announce|--help|-h|help)
+      SGW_DATA_DIR="$("$I/bin/sgw-rs" data locate --no-install --no-window 2>/dev/null)" || SGW_DATA_DIR="" ;;
+    *) SGW_DATA_DIR="$("$I/bin/sgw-rs" data locate)" || case $? in
+         4) exit 0 ;;
+         *) exit 3 ;;
+       esac ;;
+  esac
+fi
+D="${SGW_DATA_DIR:-}"
+[ -z "$D" ] || export SGW_DATA_DIR="$D" VU_ASSETS="${VU_ASSETS:-$D/TUE/assets}"
+mkdir -p "$W"
+if ! cmp -s "$I/.build-stamp" "$W/.build-stamp" 2>/dev/null; then
+  if [ -z "${said:-}" ]; then
+    [ -e "$W/.build-stamp" ] && echo "Serious Games Week: updating the games from this AppImage..." >&2 \
+                             || echo "Serious Games Week: first run, setting up in $W ..." >&2
+  fi
+  [ -d "$I/bin" ] && mkdir -p "$W/bin" && cp -a -u "$I/bin/." "$W/bin/" && chmod -R u+w "$W/bin"
+  cp -f "$I/.build-stamp" "$W/.build-stamp"
+fi
+link_union() {
+  local dest="$1" n s e; shift
+  [ -L "$dest" ] && rm -f "$dest"
+  mkdir -p "$dest"
+  find "$dest" -mindepth 1 -maxdepth 1 -type l -delete
+  local -A seen=()
+  for s in "$@"; do
+    [ -d "$s" ] || continue
+    for e in "$s"/* "$s"/.[!.]*; do [ -e "$e" ] && seen["${e##*/}"]+="$e"$'\n'; done
+  done
+  for n in "${!seen[@]}"; do
+    local -a src=(); mapfile -t src <<<"${seen[$n]%$'\n'}"
+    if [ ${#src[@]} -gt 1 ] && [ -d "${src[0]}" ]; then link_union "$dest/$n" "${src[@]}"; continue; fi
+    if [ -e "$dest/$n" ] && [ ! -L "$dest/$n" ]; then mv "$dest/$n" "$dest/.$n.old-$(date +%y%m%d-%H%M%S)-$$"; fi
+    ln -sfn "${src[0]}" "$dest/$n"
+  done
+}
+for d in SAT TUE WED THU FRI SUN; do link_union "$W/$d" "$I/$d" ${D:+"$D/$d"}; done
+export SGW_ROOT="$W"
+export SIM_RACING_DIR="${SIM_RACING_DIR:-$HOME/sgw/Sim Racing}"
+
+export SGW_BIQ="${SGW_BIQ:-$HERE/usr/bin/biq}"
+case "${1:-}" in
+  "") exec "$I/bin/sgw-rs" ;;
+  MON) shift; exec "$I/bin/sgw-rs" poker "$@" ;;
+  TUE) shift; exec "$I/bin/sgw-rs" ultimate "$@" ;;
+  WED) shift; exec "$I/bin/sgw-rs" chess "$@" ;;
+  THU) shift; exec "$I/bin/sgw-rs" go "$@" ;;
+  FRI) shift; exec "$I/bin/sgw-rs" bridge "$@" ;;
+  SAT) shift; exec "$I/bin/sgw-rs" racing "$@" ;;
+  SUN) shift; exec "$I/bin/sgw-rs" flight "$@" ;;
+  *) exec "$I/bin/sgw-rs" "$@" ;;
+esac

@@ -1,0 +1,45 @@
+#if !defined(AFX_TELETYPE_H__AE7C8540_96CB_11D3_8ADC_00A0D21BD395__INCLUDED_)
+#define AFX_TELETYPE_H__AE7C8540_96CB_11D3_8ADC_00A0D21BD395__INCLUDED_
+
+#if _MSC_VER > 1000
+#pragma once
+#endif
+
+class TeleType : public CRToolBar
+{
+public:
+	typedef	 RDialog*	(*MakeRtn)(int msg) ;
+
+	CON	TeleType(MakeRtn maker,CWnd* pParent = NULL);
+	void	FillTextLines( int line,CString str1,CString str2);
+	void Refresh(bool force=false);
+	int messages[4];
+#if defined(BOB_LINUX)
+	void BobOpenMessage(int msg);
+#endif
+
+	enum { IDD = IDDT_TELETYPE };
+	CRButton	m_IDC_LINE1;
+	CRButton	m_IDC_LINE2;
+	CRButton	m_IDC_LINE3;
+	CRButton	m_IDC_ITEM1;
+	CRButton	m_IDC_ITEM2;
+	CRButton	m_IDC_ITEM3;
+
+	protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
+
+public:
+	MakeRtn	makertn;
+	afx_msg void OnClickedLine1();
+	afx_msg void OnClickedLine2();
+	afx_msg void OnClickedLine3();
+	afx_msg void OnClickedName1();
+	afx_msg void OnClickedName2();
+	afx_msg void OnClickedName3();
+	afx_msg void OnInitMenu(CMenu* pMenu);
+	DECLARE_EVENTSINK_MAP()
+	DECLARE_MESSAGE_MAP()
+};
+
+#endif

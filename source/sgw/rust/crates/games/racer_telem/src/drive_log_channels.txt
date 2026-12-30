@@ -1,0 +1,278 @@
+# julia racer drive log channels (FORMAT-1): name | .ld sample type | samples per row | unit
+# The sim's telemetry rows are keyed by these names; DriveLog writes them (a k-sample channel repeats its row value).
+session_time | float64 | 1 | s
+session_tick | int32 | 1 | 
+session_num | int32 | 1 | 
+session_state | int32 | 1 | SessionState
+session_unique_id | int32 | 1 | 
+session_flags | float64 | 1 | Flags
+session_time_remain | float64 | 1 | s
+session_laps_remain | int32 | 1 | 
+session_laps_remain_ex | int32 | 1 | 
+session_time_total | float64 | 1 | s
+session_laps_total | int32 | 1 | 
+session_joker_laps_remain | int32 | 1 | 
+session_on_joker_lap | int16 | 1 | 
+session_time_of_day | float32 | 1 | s
+driver_marker | int16 | 1 | 
+push_to_talk | int16 | 1 | 
+push_to_pass | int16 | 1 | 
+manual_boost | int16 | 1 | 
+manual_no_boost | int16 | 1 | 
+is_on_track | int16 | 1 | 
+frame_rate | float32 | 1 | fps
+cpu_usage_fg | float32 | 1 | %
+gpu_usage | float32 | 1 | %
+chan_avg_latency | float32 | 1 | s
+chan_latency | float32 | 1 | s
+chan_quality | float32 | 1 | %
+chan_partner_quality | float32 | 1 | %
+cpu_usage_bg | float32 | 1 | %
+chan_clock_skew | float32 | 1 | s
+mem_page_fault_sec | float32 | 1 | 
+mem_soft_page_fault_sec | float32 | 1 | 
+player_car_position | int32 | 1 | 
+player_car_class_position | int32 | 1 | 
+player_car_class | int32 | 1 | 
+player_track_surface | int32 | 1 | TrkLoc
+player_track_surface_material | int32 | 1 | TrkSurf
+player_car_idx | int32 | 1 | 
+player_car_team_incident_count | int32 | 1 | 
+player_car_my_incident_count | int32 | 1 | 
+driver_incident_count | int32 | 1 | 
+player_car_weight_penalty | float32 | 1 | kg
+player_car_power_adjust | float32 | 1 | %
+player_car_dry_tyre_set_limit | int32 | 1 | 
+player_car_tow_time | float32 | 1 | s
+player_car_in_pit_stall | int16 | 1 | 
+player_car_pit_sv_status | int32 | 1 | PitSvStatus
+player_tyre_compound | int32 | 1 | 
+player_fast_repairs_used | int32 | 1 | 
+on_pit_road | int16 | 1 | 
+pace_mode | int32 | 1 | PaceMode
+steering_wheel_angle | float32 | 1 | rad
+throttle | float32 | 1 | %
+brake | float32 | 1 | %
+clutch_engaged | float32 | 1 | %
+gear | int32 | 1 | 
+engine_rpm | float32 | 1 | revs/min
+lap | int32 | 1 | 
+lap_completed | int32 | 1 | 
+lap_dist | float32 | 1 | m
+lap_dist_pct | float32 | 1 | %
+car_dist_ahead | float32 | 1 | m
+car_dist_behind | float32 | 1 | m
+lap_best_lap | int32 | 1 | 
+lap_best_lap_time | float32 | 1 | s
+lap_last_lap_time | float32 | 1 | s
+lap_current_lap_time | float32 | 1 | s
+lap_last_n_lap_seq | int32 | 1 | 
+lap_last_n_lap_time | float32 | 1 | s
+lap_best_n_lap_lap | int32 | 1 | 
+lap_best_n_lap_time | float32 | 1 | s
+delta_best_lap | float32 | 1 | s
+delta_best_lap_dd | float32 | 1 | s/s
+delta_best_lap_ok | int16 | 1 | 
+delta_optimal_lap | float32 | 1 | s
+delta_optimal_lap_dd | float32 | 1 | s/s
+delta_optimal_lap_ok | int16 | 1 | 
+delta_session_best_lap | float32 | 1 | s
+delta_session_best_lap_dd | float32 | 1 | s/s
+delta_session_best_lap_ok | int16 | 1 | 
+delta_session_optimal_lap | float32 | 1 | s
+delta_session_optimal_lap_dd | float32 | 1 | s/s
+delta_session_optimal_lap_ok | int16 | 1 | 
+delta_session_last_lap | float32 | 1 | s
+delta_session_last_lap_dd | float32 | 1 | s/s
+delta_session_last_lap_ok | int16 | 1 | 
+speed | float32 | 1 | m/s
+yaw | float32 | 1 | rad
+yaw_north | float32 | 1 | rad
+pitch | float32 | 1 | rad
+roll | float32 | 1 | rad
+enter_exit_reset | int32 | 1 | 
+latitude | float64 | 1 | deg
+longitude | float64 | 1 | deg
+altitude | float32 | 1 | m
+track_temp | float32 | 1 | C
+track_temp_crew | float32 | 1 | C
+air_temp | float32 | 1 | C
+track_wetness | int32 | 1 | TrackWetness
+skies | int32 | 1 | 
+air_density | float32 | 1 | kg/m^3
+air_pressure | float32 | 1 | Pa
+wind_vel | float32 | 1 | m/s
+wind_dir | float32 | 1 | rad
+relative_humidity | float32 | 1 | %
+fog_level | float32 | 1 | %
+precipitation | float32 | 1 | %
+solar_altitude | float32 | 1 | rad
+solar_azimuth | float32 | 1 | rad
+weather_declared_wet | int16 | 1 | 
+pits_open | int16 | 1 | 
+player_incidents | int32 | 1 | IncidentFlags
+pit_repair_left | float32 | 1 | s
+pit_opt_repair_left | float32 | 1 | s
+pitstop_active | int16 | 1 | 
+fast_repair_used | int32 | 1 | 
+fast_repair_available | int32 | 1 | 
+tyre_sets_used_LF | int32 | 1 | 
+tyre_sets_used_RF | int32 | 1 | 
+tyre_sets_used_LR | int32 | 1 | 
+tyre_sets_used_RR | int32 | 1 | 
+left_tyre_sets_used | int32 | 1 | 
+right_tyre_sets_used | int32 | 1 | 
+front_tyre_sets_used | int32 | 1 | 
+rear_tyre_sets_used | int32 | 1 | 
+tyre_sets_used | int32 | 1 | 
+tyre_sets_available_LF | int32 | 1 | 
+tyre_sets_available_RF | int32 | 1 | 
+tyre_sets_available_LR | int32 | 1 | 
+tyre_sets_available_RR | int32 | 1 | 
+left_tyre_sets_available | int32 | 1 | 
+right_tyre_sets_available | int32 | 1 | 
+front_tyre_sets_available | int32 | 1 | 
+rear_tyre_sets_available | int32 | 1 | 
+tyre_sets_available | int32 | 1 | 
+is_on_track_car | int16 | 1 | 
+steering_wheel_angle_max | float32 | 1 | rad
+shift_power_pct | float32 | 1 | %
+shift_grind_rpm | float32 | 1 | RPM
+throttle_raw | float32 | 1 | %
+brake_raw | float32 | 1 | %
+clutch_raw | float32 | 1 | %
+handbrake_raw | float32 | 1 | %
+brake_abs_active | int16 | 1 | 
+brake_abs_cut_pct | float32 | 1 | %
+shifter | int32 | 1 | 
+engine_warnings | float64 | 1 | EngineWarnings
+fuel_level_pct | float32 | 1 | %
+pit_service_flags | float64 | 1 | PitSvFlags
+pit_service_pressure_LF | float32 | 1 | kPa
+pit_service_pressure_RF | float32 | 1 | kPa
+pit_service_pressure_LR | float32 | 1 | kPa
+pit_service_pressure_RR | float32 | 1 | kPa
+pit_service_fuel | float32 | 1 | l or kWh
+pit_service_tyre_compound | int32 | 1 | 
+push_to_pass_status | int16 | 1 | 
+push_to_pass_count | int32 | 1 | 
+steering_pct_torque | float32 | 1 | %
+steering_pct_torque_sign | float32 | 1 | %
+steering_pct_torque_sign_stops | float32 | 1 | %
+steering_pct_intensity | float32 | 1 | %
+steering_pct_smoothing | float32 | 1 | %
+steering_pct_damper | float32 | 1 | %
+steering_wheel_limiter | float32 | 1 | %
+steering_wheel_max_force_nm | float32 | 1 | N*m
+steering_wheel_use_linear | int16 | 1 | 
+shift_indicator_pct | float32 | 1 | %
+rumble_pitch_LF | float32 | 1 | Hz
+rumble_pitch_RF | float32 | 1 | Hz
+rumble_pitch_LR | float32 | 1 | Hz
+rumble_pitch_RR | float32 | 1 | Hz
+steering_wheel_torque_360 | float32 | 6 | N*m
+steering_wheel_torque | float32 | 6 | N*m
+velocity_z | float32 | 6 | m/s
+velocity_y | float32 | 6 | m/s
+velocity_x | float32 | 6 | m/s
+yaw_rate | float32 | 6 | rad/s
+pitch_rate | float32 | 6 | rad/s
+roll_rate | float32 | 6 | rad/s
+vert_accel | float32 | 6 | m/s^2
+lat_accel | float32 | 6 | m/s^2
+long_accel | float32 | 6 | m/s^2
+control_starter | int16 | 1 | 
+control_tear_off_visor | int16 | 1 | 
+pit_tyre_change_RF | float32 | 1 | 
+pit_tyre_change_LF | float32 | 1 | 
+pit_tyre_change_RR | float32 | 1 | 
+pit_tyre_change_LR | float32 | 1 | 
+pit_fuel_fill | float32 | 1 | 
+pit_fuel_auto_fill_enabled | float32 | 1 | 
+pit_fuel_auto_fill_active | float32 | 1 | 
+pit_fuel_add_kg | float32 | 1 | kg
+pit_fast_repair | float32 | 1 | 
+control_brake_bias | float32 | 1 | 
+pit_tyre_cold_press_LF | float32 | 1 | Pa
+pit_tyre_cold_press_RF | float32 | 1 | Pa
+pit_tyre_cold_press_LR | float32 | 1 | Pa
+pit_tyre_cold_press_RR | float32 | 1 | Pa
+brake_line_press_RF | float32 | 1 | bar
+wheel_speed_RF | float32 | 1 | m/s
+tyre_pressure_RF | float32 | 1 | kPa
+tyre_cold_pressure_RF | float32 | 1 | kPa
+wheel_odometer_RF | float32 | 1 | m
+tread_temp_left_RF | float32 | 1 | C
+tread_temp_middle_RF | float32 | 1 | C
+tread_temp_right_RF | float32 | 1 | C
+carcass_temp_left_RF | float32 | 1 | C
+carcass_temp_middle_RF | float32 | 1 | C
+carcass_temp_right_RF | float32 | 1 | C
+tread_wear_left_RF | float32 | 1 | %
+tread_wear_middle_RF | float32 | 1 | %
+tread_wear_right_RF | float32 | 1 | %
+brake_line_press_LF | float32 | 1 | bar
+wheel_speed_LF | float32 | 1 | m/s
+tyre_pressure_LF | float32 | 1 | kPa
+tyre_cold_pressure_LF | float32 | 1 | kPa
+wheel_odometer_LF | float32 | 1 | m
+tread_temp_left_LF | float32 | 1 | C
+tread_temp_middle_LF | float32 | 1 | C
+tread_temp_right_LF | float32 | 1 | C
+carcass_temp_left_LF | float32 | 1 | C
+carcass_temp_middle_LF | float32 | 1 | C
+carcass_temp_right_LF | float32 | 1 | C
+tread_wear_left_LF | float32 | 1 | %
+tread_wear_middle_LF | float32 | 1 | %
+tread_wear_right_LF | float32 | 1 | %
+fuel_use_per_hour | float32 | 1 | kg/h
+voltage | float32 | 1 | V
+water_temp | float32 | 1 | C
+water_level | float32 | 1 | l
+fuel_press | float32 | 1 | bar
+oil_temp | float32 | 1 | C
+oil_press | float32 | 1 | bar
+oil_level | float32 | 1 | l
+manifold_press | float32 | 1 | bar
+fuel_level | float32 | 1 | l
+engine0_rpm | float32 | 1 | revs/min
+brake_line_press_RR | float32 | 1 | bar
+wheel_speed_RR | float32 | 1 | m/s
+tyre_pressure_RR | float32 | 1 | kPa
+tyre_cold_pressure_RR | float32 | 1 | kPa
+wheel_odometer_RR | float32 | 1 | m
+tread_temp_left_RR | float32 | 1 | C
+tread_temp_middle_RR | float32 | 1 | C
+tread_temp_right_RR | float32 | 1 | C
+carcass_temp_left_RR | float32 | 1 | C
+carcass_temp_middle_RR | float32 | 1 | C
+carcass_temp_right_RR | float32 | 1 | C
+tread_wear_left_RR | float32 | 1 | %
+tread_wear_middle_RR | float32 | 1 | %
+tread_wear_right_RR | float32 | 1 | %
+brake_line_press_LR | float32 | 1 | bar
+wheel_speed_LR | float32 | 1 | m/s
+tyre_pressure_LR | float32 | 1 | kPa
+tyre_cold_pressure_LR | float32 | 1 | kPa
+wheel_odometer_LR | float32 | 1 | m
+tread_temp_left_LR | float32 | 1 | C
+tread_temp_middle_LR | float32 | 1 | C
+tread_temp_right_LR | float32 | 1 | C
+carcass_temp_left_LR | float32 | 1 | C
+carcass_temp_middle_LR | float32 | 1 | C
+carcass_temp_right_LR | float32 | 1 | C
+tread_wear_left_LR | float32 | 1 | %
+tread_wear_middle_LR | float32 | 1 | %
+tread_wear_right_LR | float32 | 1 | %
+shock_defl_LR | float32 | 6 | m
+shock_vel_LR | float32 | 6 | m/s
+shock_defl_RR | float32 | 6 | m
+shock_vel_RR | float32 | 6 | m/s
+shock_defl_LF | float32 | 6 | m
+shock_vel_LF | float32 | 6 | m/s
+shock_defl_RF | float32 | 6 | m
+shock_vel_RF | float32 | 6 | m/s
+ride_height_LF | float32 | 1 | m
+ride_height_RF | float32 | 1 | m
+ride_height_LR | float32 | 1 | m
+ride_height_RR | float32 | 1 | m

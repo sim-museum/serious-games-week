@@ -1,0 +1,14 @@
+Kramnik Chess's engines for macOS in Serious Games Week
+=======================================================
+
+WED/kramnikChess/engine/fairy-stockfish-kramnik is Fairy-Stockfish (https://github.com/fairy-stockfish/Fairy-Stockfish,
+commit @FSF@) with our change kramnik-selfcapture.patch, under the GPL-3.0 (LICENSE-Fairy-Stockfish-GPL-3.0.txt).
+WED/kramnikChess/engine/lc0-kramnik and lc0-kramnik-opencl are Leela Chess Zero (https://github.com/LeelaChessZero/lc0,
+@LC0@) with our change lc0-kramnik.patch, under the GPL-3.0 with the lc0 additional permission
+(LICENSE-lc0-GPL-3.0.txt): lc0-kramnik uses the processor (macOS's Accelerate framework), lc0-kramnik-opencl the graphics
+card through macOS's OpenCL framework. Both were built for macOS arm64 with Apple clang.
+The libraries compiled into lc0 (meson subprojects) are under the licences in this folder (LICENSE-<name>.txt).
+The Kramnik and Maia networks (nets/, WED/INSTALL/maia_weights) are GPL-3.0 (the Maia networks: https://github.com/CSSLab/maia-chess).
+
+Our changes are in the source of this release (source/src/WED_kramnikChess-src.tar.zst: engine/*.patch); the complete
+corresponding source is the upstream source at the version named plus those patches (source/README.txt: written offer).

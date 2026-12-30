@@ -1,0 +1,26 @@
+# Ink legend of IGN SCAN 50 "Carte 1950" (zoom 15, ~3 m/px) (France), used by classify.py ink_ign50().
+# Colours are 8-bit RGB as delivered by the tile server; "mean" = (r+g+b)/3, "chroma" = max-min.
+# ink | rule | what it is on the map
+water blue | b > r+32 and b >= g | lakes, rivers, canals, sea; fill (185,209,228), lines (84,154,203)
+wood green | g > r+15 and g > b+12 | woods (156,183,149); orchards are sparse green dots
+grid magenta | r > g+45 and b > g+35 | kilometric grid and grid numbers: ignored
+brown | r > b+35 and r > g+15 | contours (ignored) and dune stipple (sand near the coast)
+black | mean < 105 and chroma < 60 | buildings, hatched built-up blocks; also lettering, road casings, rail
+paper | anything else | open land; the grey hill shading is paper
+# Area classes written (terrlib.CLASSES): id name check-colour meaning
+#  0 none     (0, 0, 0) no source data: the game keeps its own ground
+#  1 keep     (255, 0, 255) the game's own airfield (AT_airField) or a coast mismatch: never overdrawn
+#  2 sea      (40, 70, 160) the game's own sea (AT_sea): never overdrawn
+#  3 water    (70, 130, 230) inland water from the map (lakes, wide rivers, docks)
+#  4 arable   (214, 190, 110) arable field
+#  5 pasture  (140, 190, 90) pasture / meadow
+#  6 woods    (30, 100, 40) woods
+#  7 heath    (150, 120, 90) heath / rough grazing
+#  8 orchard  (110, 160, 60) orchard / garden
+#  9 village  (200, 120, 100) village / scattered buildings
+# 10 town     (170, 60, 60) town
+# 11 city     (110, 20, 30) city
+# 12 marsh    (90, 140, 130) marsh / wet meadow with drains
+# 13 sand     (236, 226, 160) sand / dunes / beach
+# 14 chalk    (245, 245, 240) chalk (cliffs and chalk scars; from the game data)
+# 15 open     (235, 235, 205) open land, arable or pasture not shown by the map (classify output only)

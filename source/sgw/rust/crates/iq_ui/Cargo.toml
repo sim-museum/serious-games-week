@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_ui"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+iq_common = { path = "../iq_common" }
+iq_pad = { path = "../iq_pad" }
+iq_sgwplay = { path = "../iq_sgwplay" }
+iq_vision = { path = "../iq_vision" }
+iq_llm = { path = "../iq_llm" }
+iq_help = { path = "../iq_help" }
+slint = { workspace = true, features = ["unstable-winit-030"] }
+i-slint-backend-testing = "1.19"
+
+[build-dependencies]
+slint-build = { workspace = true }
+
+[dev-dependencies]
+slint = { workspace = true, features = ["unstable-winit-030", "renderer-software", "software-renderer-systemfonts"] }

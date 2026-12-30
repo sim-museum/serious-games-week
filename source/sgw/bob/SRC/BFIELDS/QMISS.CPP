@@ -1,0 +1,793 @@
+/*
+	 Battle of Britain
+	 Copyright (C) 2000, 2001 Empire Interactive (Europe) Ltd,
+	 677 High Road, North Finchley, London N12 0DA
+
+	 Please see the document licence.doc for the full licence agreement
+
+2. LICENCE
+ 2.1 	
+ 	Subject to the provisions of this Agreement we now grant to you the 
+ 	following rights in respect of the Source Code:
+  2.1.1 
+  	the non-exclusive right to Exploit  the Source Code and Executable 
+  	Code on any medium; and 
+  2.1.2 
+  	the non-exclusive right to create and distribute Derivative Works.
+ 2.2 	
+ 	Subject to the provisions of this Agreement we now grant you the
+	following rights in respect of the Object Code:
+  2.2.1 
+	the non-exclusive right to Exploit the Object Code on the same
+	terms and conditions set out in clause 3, provided that any
+	distribution is done so on the terms of this Agreement and is
+	accompanied by the Source Code and Executable Code (as
+	applicable).
+
+3. GENERAL OBLIGATIONS
+ 3.1 
+ 	In consideration of the licence granted in clause 2.1 you now agree:
+  3.1.1 
+	that when you distribute the Source Code or Executable Code or
+	any Derivative Works to Recipients you will also include the
+	terms of this Agreement;
+  3.1.2 
+	that when you make the Source Code, Executable Code or any
+	Derivative Works ("Materials") available to download, you will
+	ensure that Recipients must accept the terms of this Agreement
+	before being allowed to download such Materials;
+  3.1.3 
+	that by Exploiting the Source Code or Executable Code you may
+	not impose any further restrictions on a Recipient's subsequent
+	Exploitation of the Source Code or Executable Code other than
+	those contained in the terms and conditions of this Agreement;
+  3.1.4 
+	not (and not to allow any third party) to profit or make any
+	charge for the Source Code, or Executable Code, any
+	Exploitation of the Source Code or Executable Code, or for any
+	Derivative Works;
+  3.1.5 
+	not to place any restrictions on the operability of the Source 
+	Code;
+  3.1.6 
+	to attach prominent notices to any Derivative Works stating
+	that you have changed the Source Code or Executable Code and to
+	include the details anddate of such change; and
+  3.1.7 
+  	not to Exploit the Source Code or Executable Code otherwise than
+	as expressly permitted by  this Agreement.
+
+questions about this file may be asked at bob@rowansoftware.com a
+better place to ask is http://www.simhq.com/ or even :-
+http://www.simhq.com/cgi-bin/boards/cgi-bin/forumdisplay.cgi?action=topics&forum=Battle+of+Britain&number=40&DaysPrune=20&LastLogin=
+*/
+
+#include	"DOSDEFS.H"
+#include	<stdio.h>
+#define	F_COMMON
+#define F_GRAFIX	
+#include "UNIQUEID.H"
+#include "RANGES.H"
+#include	"FILES.G"
+#include	"FILEMAN.H"
+#include	"NODE.H"
+#include	"MAKEBF.H"
+#include	"BFNUMBER.H"
+#include	"PERSONS2.H"
+#define	QUICKQUICKQUICK
+		#include	"../MFC/RESOURCE.H"
+		#include	"SQUICK1.H"
+
+typedef	 QuickFields	Q;
+typedef	 QuickFields::QFD	QFD;
+#define BLUE	0
+#define	RED		1
+int			CSQuick1::currquickmiss=-1;
+int			CSQuick1::currquickfamily=-1;
+QuickDef	CSQuick1::quickdef;
+
+
+#ifdef	BOB_DEMO_VER
+#define	FILDEMO(arg)	FIL_NULL
+#else
+#define	FILDEMO(arg)	arg
+#endif
+
+#ifdef	STANDALONE
+
+#define	ES_NULL			\0
+#define	ES_HELLOWORLD	\1
+#define	ES_ANDAGAIN		\2
+
+
+#define	ES_MAX			255
+
+#define	ES(name)	TOSTR(\0)TOSTR(ES_##name)
+int lookupspace[ES_MAX]={0};
+char extrastrings[]=
+{	ES(HELLOWORLD) "Hello World"
+	ES(ANDAGAIN)	"And again"
+	ES(NULL)
+};
+#undef ES
+#define _XCHR(x)         #@x
+#define TOCHR(x)        _XCHR(x)
+
+#define ES(name)	TOCHR(ES_##name)
+
+QuickDef	CSQuick1::quickmissions[]=
+{
+
+#ifdef	BOB_DEMO_VER
+
+#pragma message(__HERE__ "Mark:  Add your demo missions here...")
+
+	{
+		IDS_DEMOMISSIONS,IDS_QUICK_30,IDS_QUICK_30_DESC,
+		{
+			{	{	{PT_SPIT_A,4,SKILL_HERO,FT_18000,IDS_UN_CAP,Q::QFD_FIXED_PLAYER} },
+				{	{PT_SPIT_B,4,SKILL_HERO,FT_16000,IDS_UN_CAP,Q::QFD_FIXED_PLAYER+Q::QFD_ALLOW_ZERO_FL} }
+			},
+			{	{	{PT_DO17,2,SKILL_VETERAN,FT_15000,IDS_UN_FB_STRIKE,Q::QFD_FIXED_PLAYER} },
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_FIXED_PLAYER+Q::QFD_ALLOW_ZERO_FL} },
+				{	{PT_DO17,2,SKILL_VETERAN,FT_16000,IDS_UN_FB_STRIKE,Q::QFD_FIXED_PLAYER} },
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_FIXED_PLAYER+Q::QFD_ALLOW_ZERO_FL} }
+			}
+		},
+		BLUE,0,0,0,
+		FIL_QUICKMISSION_33,FIL_QUICKMISSION_33,0,2,
+		{IDS_TT_DOCKS},
+		{	{UID_DK_Southampton}
+		},
+		UID_DK_Southampton
+	},
+
+#endif
+
+	{
+		IDS_MISTYPE_BASICTRAINING,IDS_L_QUICK_1,IDS_QUICK_1_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,0,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_VETERAN,0,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_00),FIL_QUICKMISSION_03,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve}
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_BASICTRAINING,IDS_QUICK_2,IDS_QUICK_2_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_01),FIL_QUICKMISSION_04,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve}
+		},
+		UID_AF_TANGMERE
+	},
+	{
+		IDS_MISTYPE_BASICTRAINING,IDS_QUICK_3,IDS_QUICK_3_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_3000,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_VETERAN,FT_3000,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_02),FIL_QUICKMISSION_05,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_TANGMERE
+	},
+
+	{	
+		IDS_MISTYPE_BASICTRAINING,IDS_QUICK_4,IDS_QUICK_4_DESC,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_VETERAN,0,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_CAP,Q::QFD_GERM_FIGHTER} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_06),FIL_QUICKMISSION_10,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_BASICTRAINING,IDS_QUICK_5,IDS_QUICK_5_DESC,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_VETERAN,FT_3000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_ME109,3,SKILL_VETERAN,FT_3000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER} }	}
+		},
+		BLUE,0,0,2,
+		FILDEMO(FIL_QUICKMISSION_07),FIL_QUICKMISSION_11,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_FAMILIARISATION,IDS_QUICK_8,IDS_QUICK_8_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_ACE,FT_14000,IDS_UN_CAP,Q::QFD_BRIT_LONE}		}	},
+			{	{	{PT_ME109,1,SKILL_ACE,FT_14000,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_14),FIL_QUICKMISSION_17,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_FAMILIARISATION,IDS_QUICK_9,IDS_QUICK_9_DESC,
+		{
+			{	{	{PT_SPIT_A,4,SKILL_REGULAR,FT_15000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	}	},
+			{	{	{PT_ME109,3,SKILL_REGULAR,FT_15000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER}	}	},
+		},
+
+		BLUE,0,0,2,
+		FILDEMO(FIL_QUICKMISSION_15),FIL_QUICKMISSION_18,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{	{UID_AF_NORTHOLT,UID_AF_NORTHWEALD,UID_AF_DEBDEN,UID_AF_HAWKINGE},
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_NORTHOLT
+	},
+
+	{
+		IDS_MISTYPE_FAMILIARISATION,IDS_QUICK_10,IDS_QUICK_10_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_REGULAR,FT_1000,IDS_UN_CAP,Q::QFD_BRIT_LONE}	}},
+			{	{	{PT_ME109,1,SKILL_REGULAR,FT_1000,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_16),FIL_QUICKMISSION_19,0,2,
+		{ IDS_COASTAL,IDS_SOUTHLONDON,IDS_NORTHLONDON},
+		{ 	{UID_AF_TANGMERE,UID_AF_HAWKINGE,UID_AF_WARMWELL,UID_AF_MANSTON},	
+			{UID_AF_KENLEY,UID_AF_BIGGINHILL,UID_AF_GRAVESEND,UID_AF_CROYDON},
+			{UID_AF_HORNCHURCH,UID_AF_NORTHWEALD,UID_AF_DUXFORD,UID_AF_DEBDEN}
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_FAMILIARISATION,IDS_QUICK_6,IDS_QUICK_6_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_08),FIL_QUICKMISSION_12,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_FAMILIARISATION,IDS_QUICK_7,IDS_QUICK_7_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_GERM_LONE} }	}
+		},
+		BLUE,0,0,0 ,
+		FILDEMO(FIL_QUICKMISSION_09),FIL_QUICKMISSION_13,0,2,
+		{ IDS_GROUP11AF,IDS_SUPPLYPOINT},
+		{ 	{UID_AF_TANGMERE,UID_AF_BIGGINHILL,UID_AF_DEBDEN,UID_AF_KENLEY},	
+			{UID_AF_Marck,UID_AF_Abbeville,UID_AF_Wissant,UID_AF_LeHarve},
+		},
+		UID_AF_TANGMERE
+	},
+
+	{
+		IDS_MISTYPE_DOGFIGHTING,IDS_QUICK_11,IDS_QUICK_11_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_POOR,FT_10000,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_POOR,FT_10000,IDS_RED_CAP,Q::QFD_GERM_LONE}	}	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_20),FIL_QUICKMISSION_25,0,2,
+		{ IDS_CIVILIAN},
+		{	{UID_CV_RAMSGATE,UID_CV_WINCHESTER,UID_CV_GUILFORD,UID_CV_OXFORD}
+		},
+		UID_CV_RAMSGATE
+	},
+
+	{
+		IDS_MISTYPE_DOGFIGHTING,IDS_QUICK_12,IDS_QUICK_12_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_ME109,1,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_GERM_LONE}	}	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_21),FIL_QUICKMISSION_21,0,2,
+		{ IDS_CIVILIAN},
+		{	{UID_CV_RAMSGATE,UID_CV_WINCHESTER,UID_CV_GUILFORD,UID_CV_OXFORD}
+		},
+		UID_CV_RAMSGATE
+	},
+
+	{
+		IDS_MISTYPE_DOGFIGHTING,IDS_QUICK_13,IDS_QUICK_13_DESC,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_ACE,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_ME109,3,SKILL_ACE,FT_12000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER}	}	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_22),FIL_QUICKMISSION_22,0,2,
+		{ IDS_CIVILIAN},
+		{	{UID_CV_RAMSGATE,UID_CV_WINCHESTER,UID_CV_GUILFORD,UID_CV_OXFORD}
+		},
+		UID_CV_RAMSGATE
+	},
+
+	{
+		IDS_MISTYPE_DOGFIGHTING,IDS_QUICK_14,IDS_QUICK_14_DESC,
+		{
+			{	{	{PT_SPIT_A,4,SKILL_HERO,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_ME109,2,SKILL_VETERAN,FT_8000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER}	}	}
+		},
+		BLUE,0,0,0 ,
+		FILDEMO(FIL_QUICKMISSION_23),FIL_QUICKMISSION_23,0,2,
+		{ IDS_CIVILIAN},
+		{	{UID_CV_RAMSGATE,UID_CV_WINCHESTER,UID_CV_GUILFORD,UID_CV_OXFORD}
+		},
+		UID_CV_RAMSGATE
+	},
+
+	{
+		IDS_MISTYPE_DOGFIGHTING,IDS_QUICK_15,IDS_QUICK_15_DESC,
+		{
+			{	{	{PT_SPIT_A,3,SKILL_VETERAN,FT_8000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_ME109,3,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER}	}	}
+		},
+		RED,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_24),FIL_QUICKMISSION_24,0,2,
+		{ IDS_CIVILIAN},
+		{	{UID_CV_RAMSGATE,UID_CV_WINCHESTER,UID_CV_GUILFORD,UID_CV_OXFORD}
+		},
+		UID_CV_RAMSGATE
+	},
+
+	{
+		IDS_MISTYPE_BOMBING,IDS_QUICK_17,IDS_QUICK_17_DESC,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_VETERAN,FT_6000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }	},
+			{	{	{PT_JU87,4,SKILL_VETERAN,FT_9000,IDS_UN_FLAK_DUTY,Q::QFD_GERM_BOMBER_PLAYER_ONLY} },	
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }	}
+		},
+		RED,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_26),FIL_QUICKMISSION_26,0,2,
+		{IDS_RADARSTATIONS,IDS_DOCKS,IDS_AIRFIELD},
+		{	{UID_CL_FairLight,UID_CL_Poling,UID_CH_Rye,UID_CL_Foreness},
+			{UID_DK_Dover,UID_DK_Weymouth,UID_DK_Sheerness,UID_NB_Portland},
+			{UID_AF_TANGMERE,UID_AF_HAWKINGE,UID_AF_EASTCHURCH,UID_AF_LYMPNE}
+		},
+		UID_CL_FairLight
+	},
+
+	{
+		IDS_MISTYPE_BOMBING,IDS_QUICK_18,IDS_QUICK_18_DESC,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_VETERAN,FT_7000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }	},
+			{	{	{PT_JU87,4,SKILL_VETERAN,FT_9000,IDS_UN_FLAK_DUTY,Q::QFD_GERM_BOMBER_PLAYER_ONLY} },	
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }	}
+		},
+		RED,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_27),FIL_QUICKMISSION_27,0,2,
+		{IDS_CONVOYS},
+		{	{UID_CVY_G5_A,UID_CVY_G3_A,UID_CVY_G6_A,UID_CVY_G1_C},
+		},
+		UID_CVY_G5_A
+	},
+
+	{
+		IDS_MISTYPE_BOMBING,IDS_QUICK_19,IDS_QUICK_19_DESC,
+		{	
+			{	{	{PT_SPIT_A,2,SKILL_VETERAN,0,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_ME110,2,SKILL_VETERAN,0,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_PLAYER_ONLY} }	}
+		},
+		RED,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_28),FIL_QUICKMISSION_28,0,2,
+		{IDS_AIRFIELD},
+		{	{UID_AF_MANSTON,UID_AF_KENLEY,UID_AF_TANGMERE,UID_AF_LYMPNE}
+		},
+		UID_AF_MANSTON
+	},
+
+	{
+		IDS_MISTYPE_INTERCEPTS,IDS_QUICK_20,IDS_QUICK_20_DESC,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_11000,IDS_RED_CAP,Q::QFD_BRIT_LONE} }	},
+			{	{	{PT_DO17,1,SKILL_VETERAN,FT_10000,IDS_UN_FB_STRIKE,Q::QFD_FIXED_NUM_PLAYER} } }	
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_29),FIL_QUICKMISSION_29,0,2,
+		{IDS_AIRFIELD,IDS_DOCKS,IDS_LONDON},
+		{	{UID_AF_DEBDEN,UID_AF_KENLEY,UID_AF_BIGGINHILL,UID_AF_HORNCHURCH},
+			{UID_DK_Southampton,UID_DK_Dover,UID_DK_Plymouth,UID_NB_Portland},
+			{UID_DK_WestIndia,UID_DK_Limehouse,UID_DK_Millwall,UID_AF_GRAVESEND},
+		},
+		UID_AF_DEBDEN
+	},
+	{
+		IDS_MISTYPE_INTERCEPTS,IDS_QUICK_21,IDS_QUICK_21_DESC,
+		{	
+			{	{	{PT_HURR_A,4,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	},
+				{	{PT_SPIT_A,4,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}	
+			},
+			{	{	{PT_DO17,4,SKILL_VETERAN,FT_10000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}, 
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_30),FIL_QUICKMISSION_30,0,2,
+		{IDS_AIRFIELD,IDS_DOCKS,IDS_LONDON,IDS_FACTORIES},
+		{	{UID_AF_DEBDEN,UID_AF_KENLEY,UID_AF_BIGGINHILL,UID_AF_HORNCHURCH},
+			{UID_DK_Southampton,UID_DK_Dover,UID_DK_Plymouth,UID_NB_Portland},
+			{UID_DK_WestIndia,UID_DK_Limehouse,UID_DK_Millwall,UID_AF_GRAVESEND},
+			{UID_FA_BrooklandsVickers,UID_FA_Westland,UID_FA_LangleyHawker,UID_FA_BoultonPaul},
+		},
+		UID_AF_DEBDEN
+	},
+
+	{
+		IDS_MISTYPE_INTERCEPTS,IDS_QUICK_22,IDS_QUICK_22_DESC,
+		{	
+			{	{	{PT_HURR_A,4,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	},
+				{	{PT_SPIT_A,4,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}	
+			},
+			{	{	{PT_DO17,4,SKILL_VETERAN,FT_10000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}, 
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	} 
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_31),FIL_QUICKMISSION_31,0,2,
+		{IDS_AIRFIELD,IDS_DOCKS,IDS_LONDON,IDS_FACTORIES},
+		{	{UID_AF_DEBDEN,UID_AF_KENLEY,UID_AF_BIGGINHILL,UID_AF_HORNCHURCH},
+			{UID_DK_Southampton,UID_DK_Dover,UID_DK_Plymouth,UID_NB_Portland},
+			{UID_DK_WestIndia,UID_DK_Limehouse,UID_DK_Millwall,UID_AF_GRAVESEND},
+			{UID_FA_BrooklandsVickers,UID_FA_Westland,UID_FA_LangleyHawker,UID_FA_BoultonPaul}
+		},
+		UID_AF_DEBDEN
+	},
+
+	{
+		IDS_MISTYPE_INTERCEPTS,IDS_QUICK_23,IDS_QUICK_23_DESC,
+		{	
+			{	{	{PT_HURR_A,4,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	},
+				{	{PT_SPIT_A,4,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}
+			},
+			{	{	{PT_DO17,4,SKILL_VETERAN,FT_10000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_ME109,3,SKILL_VETERAN,FT_11000,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}, 
+				{	{PT_ME109,3,SKILL_VETERAN,FT_12000,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_32),FIL_QUICKMISSION_32,0,2,
+		{IDS_AIRFIELD,IDS_DOCKS,IDS_LONDON,IDS_FACTORIES},
+		{	{UID_AF_DEBDEN,UID_AF_KENLEY,UID_AF_BIGGINHILL,UID_AF_HORNCHURCH},
+			{UID_DK_Southampton,UID_DK_Dover,UID_DK_Plymouth,UID_NB_Portland},
+			{UID_DK_WestIndia,UID_DK_Limehouse,UID_DK_Millwall,UID_AF_GRAVESEND},
+			{UID_FA_BrooklandsVickers,UID_FA_Westland,UID_FA_LangleyHawker,UID_FA_BoultonPaul}
+		},
+		UID_AF_DEBDEN
+	},
+
+	{
+		IDS_MISTYPE_HISTORIC,IDS_QUICK_26,IDS_QUICK_26_DESC,
+		{	
+			{	{	{PT_HURR_A,4,SKILL_REGULAR,FT_6000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} } 	,			
+				{	{PT_DEFIANT,4,SKILL_REGULAR,FT_5000,IDS_UN_CAP,Q::QFD_BRIT_BOMBER_AUTO_ONLY} } },
+			{	{	{PT_ME109,3,SKILL_VETERAN,FT_7000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER} }	}
+		},
+		RED,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_35),FIL_QUICKMISSION_35,0,2,
+		{IDS_CIVILIAN},
+		{	{UID_CV_FOLKESTONE},
+		},
+		UID_CV_FOLKESTONE
+	},
+
+	{
+		IDS_MISTYPE_HISTORIC,IDS_QUICK_28,IDS_QUICK_28_DESC,
+		{	
+			{	
+				{	{PT_SPIT_A,4,SKILL_VETERAN,FT_12000,IDS_UID_NB_Portland,Q::QFD_BRIT_FIGHTER} },
+				{	{PT_HURR_A,4,SKILL_VETERAN,FT_12000,IDS_UID_NB_Portland,Q::QFD_BRIT_FIGHTER} },
+				{	{PT_SPIT_B,4,SKILL_VETERAN,FT_12000,IDS_UID_AF_MIDDLEWALLOP,Q::QFD_BRIT_FIGHTER} },
+				{	{PT_HURR_B,4,SKILL_VETERAN,FT_12000,IDS_UID_DK_Southampton,Q::QFD_BRIT_FIGHTER} }
+			},
+			{	
+				{	{PT_JU88,3,SKILL_VETERAN,FT_12000,IDS_UID_NB_Portland,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_ME110,3,SKILL_VETERAN,FT_14000,IDS_UID_NB_Portland,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	},
+				{	{PT_JU88,3,SKILL_VETERAN,FT_12000,IDS_UID_DK_Southampton,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_JU87,4,SKILL_VETERAN,FT_8000,IDS_UID_AF_MIDDLEWALLOP,Q::QFD_GERM_BOMBER_PLAYER_ONLY}	}
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_37),FIL_QUICKMISSION_37,0,2,
+		{IDS_DOCKS},
+		{	{UID_DK_Southampton},
+		},
+		UID_DK_Southampton
+	},
+
+	{
+		IDS_MISTYPE_HISTORIC,IDS_QUICK_32,IDS_QUICK_32_DESC,
+		{	
+			{	
+				{	{PT_HURR_A,4,SKILL_REGULAR,FT_5000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} },
+				{	{PT_SPIT_A,4,SKILL_REGULAR,FT_10000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} } 
+			},			
+			{	
+				{	{PT_JU87,3,SKILL_REGULAR,FT_7000,IDS_UN_FLAK_DUTY,Q::QFD_GERM_BOMBER_PLAYER_ONLY} },
+				{	{PT_ME109,3,SKILL_REGULAR,FT_14000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} },
+				{	{PT_JU87,3,SKILL_REGULAR,FT_7000,IDS_UN_FLAK_DUTY,Q::QFD_GERM_BOMBER_PLAYER_ONLY} },
+				{	{PT_ME109,3,SKILL_REGULAR,FT_14000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			},
+		},
+		RED,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_41),FIL_QUICKMISSION_41,0,2,
+		{IDS_AIRFIELD},
+		{	{UID_AF_HAWKINGE},
+		},
+		UID_AF_HAWKINGE
+	},
+
+	{
+		IDS_MISTYPE_HISTORIC,IDS_QUICK_33,IDS_QUICK_33_DESC,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_VETERAN,FT_18000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} },
+				{	{PT_HURR_A,4,SKILL_VETERAN,FT_16000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL} },
+				{	{PT_HURR_B,4,SKILL_VETERAN,FT_16000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			},
+			{	{	{PT_DO17,3,SKILL_VETERAN,FT_15000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY} },
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} },
+				{	{PT_DO17,3,SKILL_VETERAN,FT_16000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY} },
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_42),FIL_QUICKMISSION_42,0,2,
+		{IDS_TT_INDUSTRY},
+		{	{UID_IN_Faversham}
+		},
+		UID_IN_Faversham
+	},
+
+	{
+
+		IDS_MISTYPE_HISTORIC,IDS_QUICK_31,IDS_QUICK_31_DESC,
+		{	
+			{	{	{PT_HURR_A,4,SKILL_VETERAN,FT_12000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	}, 
+				{	{PT_SPIT_A,4,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_BRIT_FIGHTER}	},
+				{	{PT_HURR_B,4,SKILL_VETERAN,FT_15000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	}, 
+				{	{PT_SPIT_B,4,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_BRIT_FIGHTER}	}
+			},
+			{	
+				{	{PT_HE111,3,SKILL_VETERAN,FT_12000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+ 				{	{PT_ME110,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER}	},
+				{	{PT_ME109,3,SKILL_VETERAN,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER}	},
+				{	{PT_JU88,3,SKILL_VETERAN,FT_12000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}}
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_40),FIL_QUICKMISSION_40,0,3,
+		{IDS_TT_INDUSTRY},
+		{	{UID_FA_Farnborough},
+		},
+		UID_FA_Farnborough
+	},
+
+	{
+		IDS_MISTYPE_HISTORIC,IDS_QUICK_29,IDS_QUICK_29_DESC,
+		{	
+			{	
+				{	{PT_HURR_A,4,SKILL_ACE,FT_10000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	},
+				{	{PT_HURR_B,4,SKILL_ACE,FT_14000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER}	},
+				{	{PT_SPIT_B,4,SKILL_ACE,FT_20000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}
+			},
+			{	
+				{	{PT_DO17,3,SKILL_VETERAN,FT_10000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_DO17,3,SKILL_VETERAN,FT_11000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY}	},
+				{	{PT_ME109,3,SKILL_ACE,0,IDS_UN_ESCORT_DUTY,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL}	}	
+
+			}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_38),FIL_QUICKMISSION_38,0,2,
+		{IDS_DOCKS},
+		{	{UID_DK_WestIndia},
+		},
+		UID_DK_WestIndia
+	},
+
+#ifndef NDEBUG
+	{
+		IDS_CONFIGIGNORED,IDS_HOTSHOT,IDS_CONFIGIGNORED,
+		{	
+			{	{	{PT_SPIT_A,4,SKILL_HERO,FT_18000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} },
+				{	{PT_HURR_A,4,SKILL_HERO,FT_16000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			},
+			{	{	{PT_DO17,3,SKILL_VETERAN,FT_15000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY} },
+				{	{PT_DO17,3,SKILL_VETERAN,FT_16000,IDS_UN_FB_STRIKE,Q::QFD_GERM_BOMBER_AUTO_ONLY} },
+				{	{PT_ME109,3,SKILL_VETERAN,FT_17000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} },
+				{	{PT_ME109,3,SKILL_VETERAN,FT_18000,IDS_UN_CAP,Q::QFD_GERM_FIGHTER+Q::QFD_ALLOW_ZERO_FL} }
+			}
+		},
+		BLUE,0,1,0,
+		FILDEMO(FIL_HOTSHOT),FIL_HOTSHOT,0,2,
+		{IDS_AIRFIELD},
+		{	{UID_DK_Southampton,UID_HS_HOUSESPARLIAMENT,UID_DK_Weymouth,UID_AF_PEMBREY}
+		},
+		UID_AF_Abbeville
+	},
+
+	{
+		IDS_CONFIGIGNORED,IDS_QUICK_27,IDS_QUICK_27_DESC,
+		{	
+			{	{	{PT_SPIT_A,2,SKILL_HERO,FT_6000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_DO17,4,SKILL_VETERAN,FT_5000,IDS_UN_FB_STRIKE,Q::QFD_FIXED_AUTO} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_36),FIL_QUICKMISSION_36,0,2,
+		{IDS_AIRFIELD},
+		{	{UID_AF_Abbeville,UID_AF_Abbeville},
+		},
+		UID_AF_Abbeville
+	},
+
+	{
+		IDS_CONFIGIGNORED,IDS_QUICK_30,IDS_QUICK_30_DESC,
+		{	
+			{	{	{PT_SPIT_A,2,SKILL_HERO,FT_6000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+			{	{	{PT_JU88,4,SKILL_VETERAN,FT_5000,IDS_UN_FB_STRIKE,Q::QFD_FIXED_AUTO} }	}
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_QUICKMISSION_39),FIL_QUICKMISSION_39,0,2,
+		{IDS_AIRFIELD},
+		{	{UID_AF_Abbeville,UID_AF_Abbeville},
+		},
+		UID_AF_Abbeville
+	},
+
+	{
+		IDS_CONFIGIGNORED,IDS_QUICK_11,IDS_QUICK_11,
+		{	
+			{	{	{PT_SPIT_A,1,SKILL_VETERAN,FT_2000,IDS_UN_CAP,Q::QFD_BRIT_FIGHTER} }	},
+		},
+		BLUE,0,0,0,
+		FILDEMO(FIL_AFBUZZ00),FIL_AFBUZZ00,0,2,
+		{ IDS_CONFIGIGNORED,IDS_CIVILIAN,IDS_AIRFIELD,IDS_DOCKS},
+		{	{UID_HS_HOUSESPARLIAMENT,UID_AF_GRAVESEND},
+			{UID_AF_NORTHWEALD,UID_AF_GRAVESEND},
+			{UID_HS_HOUSESPARLIAMENT,UID_AF_GRAVESEND}
+		},
+		UID_AF_GRAVESEND
+	},
+
+#endif
+	{NULL,NULL,999}
+};
+
+int	main(int argc,char** argv)
+{
+	int i;
+	for (i=0;CSQuick1::quickmissions[i].titlename;i++)
+	{}
+	FILE* f=fopen(argv[1],"wb");
+	fwrite(CSQuick1::quickmissions,i+1,sizeof(QuickDef),f);
+	fwrite(lookupspace,256,4,f);
+	fwrite(extrastrings,1,sizeof(extrastrings),f);
+	fclose(f);
+	return 0;
+}
+#else
+QuickDef::QuickMissionArray	CSQuick1::quickmissions;
+
+void	QuickDef::MakeDeathMatchMission(int index)
+{
+	currmissnum = FIL_deathmatch0 + index;
+
+}
+void	QuickDef::MakeTeamPlayMission(int index)
+{
+	currmissnum = FIL_teamplay0 + index;
+
+
+}
+void	QuickDef::trans(void* &dataarea,ULong& datasize)
+{
+	QuickDef* qd=(QuickDef*)dataarea;
+	int i;
+	for (i=0;qd[i].titlename;i++)	{}
+	if (qd[i].missiondesc)
+	{
+		qd+=i;
+		qd++;
+		char** tablestart=(char**)qd;
+		extrastrings=tablestart;
+		int* findtext=(int*)tablestart;
+		while (*findtext==0) 
+			findtext++;
+		char* text=(char*)findtext;
+		assert(*text=='\0');
+		while (text[1]!=0)
+		{
+			tablestart[text[1]]=text+2;
+			text+=2;
+			while (*text)	text++;
+		}
+	}
+}
+
+const QuickDef	QuickDef::QuickMissionArray::operator[](int index)const
+{
+#ifdef	BOB_DEMO_VER
+	fileblock fb(FIL_QUICKMISSIONDEMO_DATA,trans);
+#else
+	fileblock fb(FIL_QUICKMISSION_DATA,trans);
+#endif
+	QuickDef* qd=(QuickDef*)fb.getdata();
+#if BOB_LINUX
+	if (getenv("BOB_TRACE_QM")) fprintf(stderr,"[qm] QMArray[%d]: qd=%p filesize=%ld sizeof(QuickDef)=%lu entries=%ld titlename=%d (IGNORED=%d)\n",
+		index,(void*)qd,(long)fb.getsize(),(unsigned long)sizeof(QuickDef),
+		(long)(fb.getsize()/(long)sizeof(QuickDef)), qd?(int)qd[index].titlename:-1, (int)IDS_CONFIGIGNORED);
+	if (!qd) { static QuickDef dummy; memset(&dummy,0,sizeof(dummy)); return dummy; }
+#endif
+#if BOB_LINUX
+	{
+		QuickDef r=qd[index];
+		for (int s=0;s<2;s++) for (int w=0;w<8;w++) for (int g=0;g<4;g++)
+		{	QuickFields& L=r.line[s][w][g];
+			int d=L.duty&QuickFields::QFD_MASK;
+			if (d<QuickFields::QFD_FIXED_PLAYER) continue;
+			int v=L.actype, nv=v;
+			if (v>=64 && v<=119) nv=v-45;
+			else if (v>=160 && v<=231) nv=v-84;
+			if (getenv("BOB_TRACE_QMSPAWN")) fprintf(stderr,"[qmxlat] qm=%d s=%d w=%d g=%d data=%d -> squad=%d\n",index,s,w,g,v,nv);
+			L.actype=(UByte)nv;
+		}
+		if ((int)r.titlename == (int)IDS_MISTYPE_DOGFIGHTING && (int)r.missionname == (int)IDS_QUICK_12 && r.target == UID_CV_RAMSGATE
+			&& !getenv("BOB_QM_ONEONONE_RAMSGATE"))
+		{
+			r.targets[0][0] = UID_Dover; r.targets[0][1] = UID_CV_RAMSGATE; r.targets[0][2] = UID_CV_WINCHESTER; r.targets[0][3] = UID_CV_GUILFORD;
+			r.target = UID_Dover;
+			r.time = 1;
+		}
+		return r;
+	}
+#endif
+	return	(qd[index]);
+}
+char**	QuickDef::extrastrings;
+CString LoadResString(FixString i)
+{
+	if (i<256)
+		return(QuickDef::extrastrings[i]);
+	else
+		return LoadResString(+i);
+
+
+}
+#endif

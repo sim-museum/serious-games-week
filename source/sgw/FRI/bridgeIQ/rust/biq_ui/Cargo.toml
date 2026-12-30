@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "biq_ui"
+description = "bridgeIQ table window (Slint) over the Rust backend: bid and play a board against the computer"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+name = "biq_ui"
+
+[[bin]]
+name = "biq"
+path = "src/main.rs"
+
+[[bin]]
+name = "biq-shot"
+path = "src/bin/shot.rs"
+
+[[bin]]
+name = "biq-shot-u3"
+path = "src/bin/shot_u3.rs"
+
+[dependencies]
+biq_core = { path = "../biq_core" }
+biq_net = { path = "../biq_net" }
+iq_ui = { path = "../../../../rust/crates/iq_ui" }
+iq_common = { path = "../../../../rust/crates/iq_common" }
+iq_sgwplay = { path = "../../../../rust/crates/iq_sgwplay" }
+iq_pad = { path = "../../../../rust/crates/iq_pad" }
+iq_llm = { path = "../../../../rust/crates/iq_llm" }
+iq_vision = { path = "../../../../rust/crates/iq_vision" }
+iq_books = { path = "../../../../rust/crates/iq_books" }
+iq_report = { path = "../../../../rust/crates/iq_report" }
+iq_lobby = { path = "../../../../rust/crates/iq_lobby" }
+i-slint-backend-testing = "1.19.1"
+serde_json = "1"
+slint = { version = "1.19", features = ["renderer-software", "software-renderer-systemfonts"] }
+png = "0.18"
+libloading = "0.9.1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[dev-dependencies]
+i-slint-backend-testing = "1.19.1"
+
+[build-dependencies]
+slint-build = "1.19"

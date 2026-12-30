@@ -1,0 +1,31 @@
+KataGo add-on for Serious Games Week for Windows (release 261216-1050 and later)
+================================================================================
+
+What it adds: the Go engine (KataGo v1.16.4), so Go has a computer player and engine analysis on Windows.
+
+How to add it
+-------------
+Unpack this zip INTO the Serious Games Week folder (the folder that holds sgw.exe and sgw-windows.txt), keeping the
+folders: THU\katago-cpu, THU\katago and doc\katago appear beside the THU\katrain-fork folder that is already there.
+No file of the release is replaced. Then start sgw.exe and open Go (Thursday).
+
+On the build PC (to make one release zip with the engine in it):
+  unzip -o katago-win-add-on.zip -d out/win-1216/SeriousGamesWeek-win-261216-1050/
+  then zip that folder again; or build a new release with the stage 'katago':
+  KATAGO_WIN=out/katago-win-1216/katago-win SGW_RELEASE=... packaging/build_sgw_windows.sh build dds stage katago notices readme zip
+
+What is in it
+-------------
+  THU\katago-cpu\katago.exe          KataGo, CPU (Eigen) with AVX2 and FMA: used on almost every PC
+  THU\katago-cpu\katago-noavx2.exe   KataGo, CPU, for processors without AVX2 (some Pentium/Celeron/Atom)
+  THU\katago\katago.exe              KataGo, OpenCL (graphics card); used when its one-time test works and is faster
+  THU\katago\main_model.bin.gz       the strong network (kata1-b18c384nbt-s9996604416-d4316597426)
+  THU\katago\b18c384nbt-humanv0.bin.gz   the human-style network (human SL v0)
+  THU\katago\analysis_example.cfg    the analysis settings Go uses; default_gtp.cfg for GTP programs
+  doc\katago\                        licences and notices (KataGo, its networks, zlib, Eigen, OpenCL headers)
+
+The programs need only the DLLs that come with Windows (the OpenCL build also the OpenCL.dll of the graphics driver).
+They are not signed. Windows' virus scanner may check them the first time Go starts the engine, which can delay the
+first engine move by a few seconds.
+
+Without the add-on, Go still works for two people and says that the engine is missing.

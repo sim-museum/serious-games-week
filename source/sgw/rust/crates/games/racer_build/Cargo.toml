@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_build"
+description = "The Rust racer's car build from game data (R3 W3b): the session setup, the vehicle model's build parameters, the 1967 chassis table and the AI gearing -- the parameter vector, initials and settings the Julia game builds, bit for bit"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+racer_phys = { path = "../racer_phys" }
+racer_data = { path = "../racer_data" }
+racer_telem = { path = "../racer_telem" }
+
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

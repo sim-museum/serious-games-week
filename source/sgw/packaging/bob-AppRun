@@ -1,0 +1,24 @@
+#!/bin/bash
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+set -euo pipefail
+HERE="$(dirname "$(readlink -f "$0")")"
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+DATA="$HERE/usr/share/bob"
+[ -n "${SGW_DATA_DIR:-}" ] && [ -d "$SGW_DATA_DIR/SUN/drive_c" ] && DATA="$SGW_DATA_DIR/SUN"
+export BOB_RC_DIR="${BOB_RC_DIR:-$DATA/SRC}"
+DEST="${BOB_HOME:-${SGW_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/sgw}/bob}"
+if [ ! -e "$DEST/.installed" ]; then
+  echo "Battle of Britain, first run: installing the game data into $DEST (about 0.8 GB, once)..." >&2
+  mkdir -p "$DEST"
+  cp -a --reflink=auto "$DATA/drive_c" "$DEST/" 2>/dev/null || cp -a "$DATA/drive_c" "$DEST/"
+  chmod -R u+w "$DEST/drive_c"
+  touch "$DEST/.installed"
+fi
+export BOB_DRIVE_C="${BOB_DRIVE_C:-$DEST/drive_c}"
+cd "$BOB_DRIVE_C/Program Files/Rowan Software/Battle Of Britain" || { echo "game dir missing under $BOB_DRIVE_C" >&2; exit 1; }
+export APPDIR="${APPDIR:-$HERE}"
+export BOB_PERIOD_GROUND_FILE="${BOB_PERIOD_GROUND_FILE:-$DATA/terrain/bobluc1.bin}"
+export BOB_RUN_INIT="${BOB_RUN_INIT:-1}" BOB_FRONTEND="${BOB_FRONTEND:-1}" BOB_OLE_DRAW="${BOB_OLE_DRAW:-1}"
+exec "$HERE/usr/bin/bob" "$@"

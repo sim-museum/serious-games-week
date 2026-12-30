@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export global Mn {
+    in property <int> gen: 0;
+    pure callback pre(string, int) -> string;
+    pure callback letter(string, int) -> string;
+}
+
+export component MnLine inherits Rectangle {
+    in property <string> text;
+    in property <bool> on: true;
+    in property <length> font-size: 14px;
+    in property <int> font-weight: 700;
+    in property <color> line-color: #202020;
+    in property <length> full;
+    in property <length> left: (root.width - root.full) / 2;
+    property <string> pre: Mn.pre(root.text, Mn.gen);
+    property <string> mn: Mn.letter(root.text, Mn.gen);
+    mp := Text { x: 0px; y: 0px; text: root.pre; font-size: root.font-size; font-weight: root.font-weight; opacity: 0; accessible-role: none; }
+    mm := Text { x: 0px; y: 0px; text: root.mn; font-size: root.font-size; font-weight: root.font-weight; opacity: 0; accessible-role: none; }
+    if root.on && root.mn != "": Rectangle {
+        x: root.left + mp.preferred-width;
+        y: root.height / 2 + root.font-size * 0.62;
+        width: mm.preferred-width;
+        height: 1px;
+        background: root.line-color;
+    }
+}

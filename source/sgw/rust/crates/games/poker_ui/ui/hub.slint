@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { Slider, SpinBox, LineEdit, ScrollView } from "std-widgets.slint";
+
+export struct HubBtn { text: string, enabled: bool }
+export struct HubBlock { kind: int, cells: [string] }
+export struct HubCol { weight: float, right: bool }
+export struct HubSlider { label: string, value: int, min: int, max: int, text: string }
+
+component HBtn inherits Rectangle {
+    in property <string> text;
+    in property <bool> on: true;
+    in property <bool> pad: false;
+    in property <color> base: #555555;
+    in property <string> key;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-description: root.key;
+    accessible-enabled: root.on;
+    accessible-action-default => { if (root.on) { root.clicked(); } }
+    background: !root.on ? #3d3d3d : (ta.has-hover ? root.base.brighter(0.2) : root.base);
+    border-width: root.pad ? 3px : 1px;
+    border-color: root.pad ? #ffd966 : #777777;
+    border-radius: 5px;
+    Text { text: root.key == "" ? root.text : root.text + "  [" + root.key + "]"; color: root.on ? #ffffff : #888888; font-size: 16px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+    ta := TouchArea { enabled: root.on; clicked => { root.clicked(); } }
+}
+
+export component HubDialog inherits Rectangle {
+    in property <bool> open: false;
+    in property <string> title;
+    in property <string> intro;
+    in property <string> state;
+    in property <string> score;
+    in property <string> body;
+    in property <string> result;
+    in property <bool> mono: false;
+    in property <bool> has-doc: false;
+    in property <[HubBlock]> blocks;
+    in property <[HubCol]> cols;
+    in property <[HubBtn]> btns;
+    in property <int> sel: -1;
+    in property <[HubSlider]> sliders;
+    in property <bool> has-spin: false;
+    in property <string> spin-label;
+    in-out property <int> spin-value;
+    in property <int> spin-min;
+    in property <int> spin-max;
+    in property <string> spin-btn;
+    in property <bool> has-note: false;
+    in property <string> note-label;
+    in-out property <string> note-text;
+    in property <string> note-btn;
+    in property <bool> has-path: false;
+    in-out property <string> path-text;
+    in property <string> path-label: "File:";
+    in property <length> foot: 0px;
+    callback btn(int);
+    callback slider(int, int);
+    callback spin-changed(int);
+    callback spin-pressed();
+    callback note-pressed();
+    callback close();
+
+    property <int> scroll-kind: 0;
+    property <int> scroll-tick: 0;
+    out property <length> doc-scroll-y: 0px;
+    public function scroll(kind: int) {
+        root.scroll-kind = kind;
+        root.scroll-tick += 1;
+    }
+    property <length> scroll-line: 24px;
+    pure function scroll-target(y: length, content: length, page: length) -> length {
+        let off = -y;
+        let end = max(0px, floor(max(0px, content - page) / 1phx) * 1phx);
+        let step = max(root.scroll-line, page - root.scroll-line);
+        let t = root.scroll-kind == 0 ? off - root.scroll-line : root.scroll-kind == 1 ? off + root.scroll-line : root.scroll-kind == 2 ? off - step : root.scroll-kind == 3 ? off + step : root.scroll-kind == 4 ? 0px : end;
+        return -min(end, max(0px, round(t / 1phx) * 1phx));
+    }
+
+    visible: root.open;
+    background: #00000070;
+    TouchArea { }
+    Rectangle {
+        width: min(root.width - 40px, 900px);
+        height: min(root.height - root.foot - 40px, 700px);
+        x: (root.width - self.width) / 2;
+        y: (root.height - root.foot - self.height) / 2;
+        background: #353535;
+        border-width: 1px;
+        border-color: #1a1a1a;
+        VerticalLayout {
+            padding: 20px;
+            spacing: 10px;
+            Text { text: root.title; font-size: 22px; font-weight: 700; color: #00aaff; }
+            if root.intro != "": Text { text: root.intro; font-size: 16px; color: #dddddd; wrap: word-wrap; }
+            if root.state != "": Rectangle {
+                background: #1a1a1a;
+                border-radius: 5px;
+                height: stxt.preferred-height + 20px;
+                stxt := Text { x: 10px; y: 10px; width: parent.width - 20px; text: root.state; font-size: 16px; font-weight: 700; color: #ffd966; wrap: word-wrap; font-family: "monospace"; }
+            }
+            if root.btns.length > 0: HorizontalLayout {
+                spacing: 10px;
+                for b[i] in root.btns: HBtn { text: b.text; key: i < 9 ? "\{i + 1}" : ""; on: b.enabled; pad: i == root.sel; base: (i == 0 && b.text.starts-with("PUSH")) ? #663333 : #555555; height: 38px; clicked => { root.btn(i); } }
+            }
+            for s[i] in root.sliders: HorizontalLayout {
+                spacing: 10px;
+                Text { text: s.label; font-size: 16px; color: #dddddd; vertical-alignment: center; width: 130px; }
+                Slider { minimum: s.min; maximum: s.max; value: s.value; changed(v) => { root.slider(i, v); } }
+                Text { text: s.text; font-size: 16px; font-weight: 700; color: #ffd966; vertical-alignment: center; width: 80px; }
+            }
+            if root.score != "": Text { text: root.score; font-size: 14px; font-weight: 700; color: #dddddd; }
+            if root.has-path: HorizontalLayout {
+                spacing: 8px;
+                Text { text: root.path-label; font-size: 16px; color: #dddddd; vertical-alignment: center; }
+                LineEdit { text <=> root.path-text; font-size: 14px; accepted => { if (root.btns.length > 0 && root.btns[0].enabled) { root.btn(0); } } }
+            }
+            if root.has-spin: HorizontalLayout {
+                spacing: 10px;
+                alignment: start;
+                Text { text: root.spin-label; font-size: 16px; color: #dddddd; vertical-alignment: center; }
+                SpinBox { minimum: root.spin-min; maximum: root.spin-max; value <=> root.spin-value; edited(v) => { root.spin-changed(v); } width: 150px; }
+                HBtn { text: root.spin-btn; key: root.btns.length == 0 ? "Enter" : ""; width: 150px; height: 36px; clicked => { root.spin-pressed(); } }
+            }
+            if root.has-note: VerticalLayout {
+                spacing: 6px;
+                Text { text: root.note-label; font-size: 16px; color: #dddddd; }
+                LineEdit { text <=> root.note-text; font-size: 15px; accepted => { root.note-pressed(); } }
+                HBtn { text: root.note-btn; key: "Enter in the box"; width: 300px; height: 36px; clicked => { root.note-pressed(); } }
+            }
+            if root.has-doc: Rectangle {
+                background: #1a1a1a;
+                border-width: 1px;
+                border-color: #333333;
+                border-radius: 6px;
+                vertical-stretch: 1;
+                doc-sv := ScrollView {
+                    x: 6px; y: 6px; width: parent.width - 12px; height: parent.height - 12px;
+                    property <int> tick: root.scroll-tick;
+                    property <bool> shown: root.open;
+                    changed shown => { self.content-y = 0px; root.doc-scroll-y = 0px; }
+                    changed tick => { self.content-y = root.scroll-target(self.content-y, self.content-height, self.visible-height); root.doc-scroll-y = -self.content-y; }
+                    VerticalLayout {
+                        width: parent.width - 20px;
+                        spacing: 4px;
+                        padding: 6px;
+                        alignment: start;
+                        for b[i] in root.blocks: Rectangle {
+                            background: b.kind == 6 ? #2c2c2c : (b.kind == 7 && mod(i, 2) == 0 ? #212121 : transparent);
+                            VerticalLayout {
+                                padding-left: 6px;
+                                padding-right: 6px;
+                                padding-top: b.kind == 1 ? 12px : 3px;
+                                padding-bottom: 3px;
+                                if b.kind == 0: Text { text: b.cells[0]; font-size: 20px; font-weight: 700; color: #00aaff; wrap: word-wrap; }
+                                if b.kind == 1: Text { text: b.cells[0]; font-size: 18px; font-weight: 700; color: #ffd966; wrap: word-wrap; }
+                                if b.kind == 2: Text { text: b.cells[0] == "" ? b.cells[1] : b.cells[0] + " " + b.cells[1]; font-size: 15px; color: #dddddd; wrap: word-wrap; }
+                                if b.kind == 4: Text { text: "•  " + b.cells[0]; font-size: 15px; color: #dddddd; wrap: word-wrap; }
+                                if b.kind == 5: Text { text: b.cells[0]; font-size: 15px; color: #b8d4b8; wrap: word-wrap; }
+                                if b.kind == 8: HorizontalLayout {
+                                    spacing: 10px;
+                                    alignment: start;
+                                    Text { text: b.cells[0] + ":"; font-size: 17px; font-weight: 700; color: #ffd966; }
+                                    Text { text: b.cells[1]; font-size: 17px; color: #dddddd; }
+                                }
+                                if b.kind == 3 || b.kind == 6 || b.kind == 7: HorizontalLayout {
+                                    spacing: 10px;
+                                    alignment: start;
+                                    for c[j] in b.cells: Text {
+                                        horizontal-stretch: 0;
+                                        width: (parent.width - 10px * (root.cols.length - 1)) * root.cols[j].weight;
+                                        text: c;
+                                        wrap: word-wrap;
+                                        horizontal-alignment: root.cols[j].right ? TextHorizontalAlignment.right : TextHorizontalAlignment.left;
+                                        font-size: 15px;
+                                        font-family: root.mono ? "monospace" : "";
+                                        font-weight: (b.kind == 6 || b.kind == 3) ? 700 : 400;
+                                        color: b.kind == 6 ? #ffd966 : (b.kind == 3 ? #8fcfff : #dddddd);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if !root.has-doc: Rectangle {
+                background: #1a1a1a;
+                border-width: 1px;
+                border-color: #333333;
+                border-radius: 6px;
+                vertical-stretch: 1;
+                body-sv := ScrollView {
+                    x: 6px; y: 6px; width: parent.width - 12px; height: parent.height - 12px;
+                    property <int> tick: root.scroll-tick;
+                    property <bool> shown: root.open;
+                    changed shown => { self.content-y = 0px; root.doc-scroll-y = 0px; }
+                    changed tick => { self.content-y = root.scroll-target(self.content-y, self.content-height, self.visible-height); root.doc-scroll-y = -self.content-y; }
+                    Text { width: parent.width - 20px; text: root.body; font-size: root.mono ? 15px : 16px; color: #dddddd; wrap: word-wrap; font-family: root.mono ? "monospace" : ""; }
+                }
+            }
+            if root.result != "": Text { text: root.result; font-size: 15px; color: #8fcf8f; wrap: word-wrap; }
+            HorizontalLayout {
+                HBtn { text: "Close"; key: "Esc"; height: 30px; clicked => { root.close(); } }
+            }
+        }
+    }
+}

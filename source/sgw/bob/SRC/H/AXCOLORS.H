@@ -1,0 +1,12 @@
+#ifndef	axcolors_Included
+#define	axcolors_Included
+
+enum	FixedActiveXColours {
+	AXC_DARKEDGE=RGB(0,8,49),
+	AXC_LITEDGE=RGB(148,148,206),
+	AXC_DISABLEDDARKEDGE=RGB(179,194,226),
+	AXC_DISABLEDLITEDGE=RGB(179,194,226),
+	AXC_CIRCULARCOMBOBOXCOLOR=RGB(187,216,240)
+
+};
+#endif

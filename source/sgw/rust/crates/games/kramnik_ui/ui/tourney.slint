@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { WindowKeys } from "iq_ui.slint";
+import { Button, ScrollView } from "std-widgets.slint";
+import { HelpLayer } from "help_layer.slint";
+
+export struct TGame { w: string, b: string, res: string }
+export struct TRow { cells: [string], me: bool }
+
+export component TourneyWindow inherits Window {
+    icon: @image-url("../../../sgw/ui/art/icon/sgw-128.png");
+    title: "Tournament";
+    default-font-size: 16.7px;
+    background: #efefef;
+    preferred-width: 720px;
+    preferred-height: 520px;
+    min-width: 520px;
+    min-height: 360px;
+
+    in property <string> title-bold;
+    in property <string> title-rest;
+    in property <[TGame]> games;
+    in property <[string]> cols;
+    in property <[TRow]> rows;
+    in property <bool> can-play: false;
+    in property <bool> can-quick: false;
+    in property <bool> can-next: false;
+    in property <string> quick-text: "Quick results";
+    callback play-mine();
+    callback quick();
+    callback next-round();
+    callback closed();
+
+    function col-x(i: int) -> length {
+        return i == 0 ? 0px : i == 1 ? 190px : i == 2 ? 262px : i == 3 ? 334px : 420px + (i - 4) * 44px;
+    }
+
+    callback size-key(string, bool, bool) -> bool;
+    in property <bool> help-open;
+    callback help-key(string, bool, bool) -> bool;
+    changed help-open => { if (!self.help-open) { wk.focus(); } }
+    forward-focus: wk;
+    wk := WindowKeys {
+        size-key(t, c, a) => { return root.size-key(t, c, a); }
+        VerticalLayout {
+            padding: 9px;
+            spacing: 6px;
+            HorizontalLayout {
+                height: 28px;
+                alignment: start;
+                Text { text: root.title-bold; font-weight: 700; vertical-alignment: center; }
+                Text { text: root.title-rest; vertical-alignment: center; }
+            }
+            Rectangle {
+                background: #ffffff;
+                border-color: #a0a0a0;
+                border-width: 1px;
+                min-height: 120px;
+                vertical-stretch: 1;
+                Rectangle {
+                    height: 26px;
+                    background: #e8ebef;
+                    Text { x: 6px; text: "White"; vertical-alignment: center; }
+                    Text { x: parent.width / 3 + 6px; text: "Black"; vertical-alignment: center; }
+                    Text { x: parent.width * 2 / 3 + 6px; text: "Result"; vertical-alignment: center; }
+                }
+                ScrollView {
+                    y: 26px;
+                    height: parent.height - 26px;
+                    content-height: root.games.length * 26px;
+                    for g[i] in root.games: Rectangle {
+                        y: i * 26px;
+                        height: 26px;
+                        width: parent.width;
+                        Text { x: 6px; width: parent.width / 3 - 8px; text: g.w; vertical-alignment: center; overflow: elide; }
+                        Text { x: parent.width / 3 + 6px; width: parent.width / 3 - 8px; text: g.b; vertical-alignment: center; overflow: elide; }
+                        Text { x: parent.width * 2 / 3 + 6px; text: g.res; vertical-alignment: center; }
+                    }
+                }
+            }
+            HorizontalLayout {
+                height: 32px;
+                spacing: 6px;
+                Button { text: "Play my game"; enabled: root.can-play; clicked => { root.play-mine(); } }
+                Button { text: root.quick-text; enabled: root.can-quick; clicked => { root.quick(); } }
+                Button { text: "Next round"; enabled: root.can-next; clicked => { root.next-round(); } }
+            }
+            Text { text: "Standings"; height: 24px; vertical-alignment: center; }
+            Rectangle {
+                background: #ffffff;
+                border-color: #a0a0a0;
+                border-width: 1px;
+                min-height: 120px;
+                vertical-stretch: 2;
+                Rectangle {
+                    height: 26px;
+                    background: #e8ebef;
+                    for c[j] in root.cols: Text { x: root.col-x(j) + 6px; text: c; vertical-alignment: center; height: 26px; }
+                }
+                ScrollView {
+                    y: 26px;
+                    height: parent.height - 26px;
+                    content-height: root.rows.length * 26px;
+                    content-width: root.col-x(root.cols.length) + 8px;
+                    for r[i] in root.rows: Rectangle {
+                        y: i * 26px;
+                        height: 26px;
+                        width: root.col-x(root.cols.length) + 8px;
+                        background: r.me ? #ffff66 : transparent;
+                        for c[j] in r.cells: Text { x: root.col-x(j) + 6px; text: c; vertical-alignment: center; height: 26px; }
+                    }
+                }
+            }
+        }
+        if root.help-open: HelpLayer { width: root.width; height: root.height; key(t, c, s) => { return root.help-key(t, c, s); } }
+    }
+}

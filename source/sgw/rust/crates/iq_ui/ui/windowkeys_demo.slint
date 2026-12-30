@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { WindowKeys } from "iq_ui.slint";
+
+export component WindowKeysDemo inherits Window {
+    preferred-width: 400px;
+    preferred-height: 300px;
+    in-out property <string> last-key;
+    callback size-key(string, bool, bool) -> bool;
+    forward-focus: wk;
+    wk := WindowKeys {
+        size-key(t, c, a) => { root.last-key = t; return root.size-key(t, c, a); }
+        Text { x: 10px; y: 10px; text: "Secondary window"; }
+    }
+}

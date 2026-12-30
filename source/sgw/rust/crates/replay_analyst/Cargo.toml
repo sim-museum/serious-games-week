@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "replay_analyst"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Battle of Britain Replay Lab fight analysis: renders a facts JSON into a prompt (transcript, framework, reference, culture, narrow questions), asks the model through iq_llm, checks and caches the answer"
+
+[[bin]]
+name = "replay-analyst"
+path = "src/main.rs"
+
+[dependencies]
+iq_llm = { path = "../iq_llm" }
+iq_books = { path = "../iq_books" }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+use serde_json::Value;
+
+pub fn push_str(o: &mut String, s: &str) {
+    o.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""),
+            '\\' => o.push_str("\\\\"),
+            '\n' => o.push_str("\\n"),
+            '\r' => o.push_str("\\r"),
+            '\t' => o.push_str("\\t"),
+            '\u{8}' => o.push_str("\\b"),
+            '\u{c}' => o.push_str("\\f"),
+            c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
+                let mut b = [0u16; 2];
+                for u in c.encode_utf16(&mut b) {
+                    o.push_str(&format!("\\u{:04x}", u));
+                }
+            }
+            c => o.push(c),
+        }
+    }
+    o.push('"');
+}
+
+fn nl(o: &mut String, indent: Option<usize>, level: usize) {
+    if let Some(n) = indent {
+        o.push('\n');
+        o.push_str(&" ".repeat(n * level));
+    }
+}
+
+fn write(o: &mut String, v: &Value, indent: Option<usize>, level: usize) {
+    match v {
+        Value::Null => o.push_str("null"),
+        Value::Bool(b) => o.push_str(if *b { "true" } else { "false" }),
+        Value::Number(n) => o.push_str(&n.to_string()),
+        Value::String(s) => push_str(o, s),
+        Value::Array(a) if a.is_empty() => o.push_str("[]"),
+        Value::Array(a) => {
+            o.push('[');
+            for (i, x) in a.iter().enumerate() {
+                if i > 0 {
+                    o.push_str(if indent.is_some() { "," } else { ", " });
+                }
+                nl(o, indent, level + 1);
+                write(o, x, indent, level + 1);
+            }
+            nl(o, indent, level);
+            o.push(']');
+        }
+        Value::Object(m) if m.is_empty() => o.push_str("{}"),
+        Value::Object(m) => {
+            o.push('{');
+            for (i, (k, x)) in m.iter().enumerate() {
+                if i > 0 {
+                    o.push_str(if indent.is_some() { "," } else { ", " });
+                }
+                nl(o, indent, level + 1);
+                push_str(o, k);
+                o.push_str(": ");
+                write(o, x, indent, level + 1);
+            }
+            nl(o, indent, level);
+            o.push('}');
+        }
+    }
+}
+
+pub fn dumps(v: &Value, indent: Option<usize>) -> String {
+    let mut o = String::new();
+    write(&mut o, v, indent, 0);
+    o
+}

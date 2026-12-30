@@ -1,0 +1,330 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+export struct HelpPart { x: float, y: float, w: float, h: float, r: float, hole: float, label: string, lit: int, tag: int }
+export struct HelpCallout { x1: float, y1: float, x2: float, y2: float, right: bool, text: string, lines: int }
+export struct HelpLegendRow { keys: string, action: string, head: bool, col: int, row: int }
+export struct HelpTreeRow { depth: int, title: string, kids: bool, open: bool }
+
+export global HelpData {
+    in-out property <string> title: "Help";
+    in-out property <int> page;
+    in-out property <string> ctx-title;
+    in-out property <string> ctx-text;
+    in-out property <string> ctx-more;
+    in-out property <[string]> devices;
+    in-out property <int> device;
+    in-out property <float> map-w: 22.5;
+    in-out property <float> map-h: 6.5;
+    in-out property <bool> map-callouts;
+    in-out property <[HelpPart]> parts;
+    in-out property <[HelpCallout]> callouts;
+    in-out property <[HelpLegendRow]> legend;
+    in-out property <int> legend-cols: 3;
+    in-out property <int> legend-rows;
+    in-out property <string> map-note;
+    in-out property <[HelpTreeRow]> rows;
+    in-out property <int> cursor;
+    in-out property <bool> reading;
+    in-out property <string> topic-title;
+    in-out property <string> topic-path;
+    in-out property <string> topic-text;
+    in-out property <int> scroll;
+    in-out property <string> search;
+    in-out property <bool> searching;
+    in-out property <string> hint;
+    in-out property <string> close-text: "Close (Esc)";
+    callback clicked(string, int);
+}
+
+component HelpTab inherits Rectangle {
+    in property <string> text;
+    in property <bool> on;
+    in property <length> fs;
+    callback go();
+    width: t.preferred-width + 24px;
+    height: fs * 2;
+    border-radius: 6px;
+    background: on ? #2f6db5 : ta.has-hover ? #3a4250 : #2a2f38;
+    t := Text { text: root.text; color: on ? #ffffff : #c8d0dc; font-size: root.fs; font-weight: on ? 700 : 400; vertical-alignment: center; }
+    ta := TouchArea { clicked => { root.go(); } }
+}
+
+component HelpScrollText inherits Rectangle {
+    in property <string> text;
+    in property <length> fs;
+    in property <int> scroll;
+    callback wheel(int);
+    clip: true;
+    property <length> lh: fs * 1.45;
+    property <length> overflow: max(0px, body.preferred-height - root.height + lh);
+    body := Text {
+        x: 0px;
+        y: -min(root.scroll * root.lh, root.overflow);
+        width: root.width - 12px;
+        text: root.text;
+        color: #e8ecf2;
+        font-size: root.fs;
+        wrap: word-wrap;
+    }
+    if root.overflow > 0px: Rectangle {
+        x: root.width - 6px;
+        width: 4px;
+        y: root.height * (min(root.scroll * root.lh, root.overflow) / (root.overflow + root.height));
+        height: root.height * (root.height / (root.overflow + root.height));
+        background: #5a6577;
+        border-radius: 2px;
+    }
+    TouchArea {
+        scroll-event(e) => {
+            root.wheel(e.delta-y < 0 ? 3 : -3);
+            accept
+        }
+    }
+}
+
+component HelpMap inherits Rectangle {
+    in property <length> fs;
+    property <bool> legend-below: !HelpData.map-callouts && HelpData.legend-rows > 0;
+    property <length> draw-h: legend-below ? clamp(root.height - HelpData.legend-rows * root.fs * 1.25 - 12px, root.height * 0.36, root.height * 0.55) : root.height;
+    property <length> u: min(root.width / HelpData.map-w, draw-h / HelpData.map-h);
+    property <length> ox: (root.width - HelpData.map-w * u) / 2;
+    property <length> oy: 0px;
+    for p in HelpData.parts: Rectangle {
+        visible: p.lit == 0;
+        x: root.ox + p.x * root.u;
+        y: root.oy + p.y * root.u;
+        width: p.w * root.u;
+        height: p.h * root.u;
+        border-radius: p.r * root.u;
+        background: #39404c;
+    }
+    for c in HelpData.callouts: Path {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        viewbox-width: root.width / 1px;
+        viewbox-height: root.height / 1px;
+        stroke: #f0b429;
+        stroke-width: 1.5px;
+        commands: "M \{(root.ox + c.x1 * root.u) / 1px} \{(root.oy + c.y1 * root.u) / 1px} L \{(root.ox + c.x2 * root.u) / 1px} \{(root.oy + c.y2 * root.u) / 1px}";
+    }
+    for p in HelpData.parts: Rectangle {
+        visible: p.lit != 0;
+        x: root.ox + p.x * root.u;
+        y: root.oy + p.y * root.u;
+        width: p.w * root.u - (p.lit == 0 ? 0px : 2px);
+        height: p.h * root.u - (p.lit == 0 ? 0px : 2px);
+        border-radius: p.r * root.u;
+        background: p.hole > 0 ? transparent : p.lit == 0 ? #39404c : p.lit == 2 ? #f0b429 : p.lit == 3 ? #8fb8e8 : #1d2129;
+        border-width: p.hole > 0 ? p.w * root.u * (1 - p.hole) / 2 : p.lit == 0 ? 0px : 1px;
+        border-color: p.hole > 0 ? (p.lit == 2 ? #f0b429 : #1d2129) : p.lit == 2 ? #ffe08a : #586070;
+        if p.label != "": Text {
+            text: p.label;
+            color: p.lit == 2 ? #1a1a1a : p.lit == 3 ? #10243c : #8a93a3;
+            font-size: min(root.u * 0.36, root.fs);
+            font-weight: p.lit == 2 ? 700 : 400;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+    for c in HelpData.callouts: Text {
+        property <length> ax: root.ox + c.x2 * root.u;
+        x: c.right ? ax + 6px : 0px;
+        width: c.right ? root.width - ax - 6px : ax - 6px;
+        y: root.oy + c.y2 * root.u - root.u * 0.31;
+        text: c.text;
+        color: #f4f6fa;
+        font-size: min(root.u * 0.42, root.fs);
+        horizontal-alignment: c.right ? left : right;
+        wrap: no-wrap;
+        overflow: elide;
+    }
+    if legend-below: Rectangle {
+        property <length> lw: root.width / max(1, HelpData.legend-cols);
+        property <length> rh: min(root.fs * 1.5, (root.height - root.draw-h - 12px) / max(1, HelpData.legend-rows));
+        x: 0px;
+        y: root.draw-h + 12px;
+        width: root.width;
+        height: root.height - root.draw-h - 12px;
+        for r in HelpData.legend: Rectangle {
+            x: r.col * parent.lw;
+            y: r.row * parent.rh;
+            width: parent.lw - 10px;
+            height: parent.rh;
+            if r.head: Text { x: 0px; width: parent.width; text: r.action; color: #8fb8e8; font-size: min(parent.height * 0.7, root.fs); font-weight: 700; vertical-alignment: center; }
+            if !r.head: Text { x: 0px; width: parent.width * 0.4; text: r.keys; color: #f0b429; font-size: min(parent.height * 0.68, root.fs * 0.95); font-weight: 700; vertical-alignment: center; overflow: elide; }
+            if !r.head: Text { x: parent.width * 0.42; width: parent.width * 0.58; text: r.action; color: #e8ecf2; font-size: min(parent.height * 0.68, root.fs * 0.95); vertical-alignment: center; overflow: elide; }
+        }
+    }
+    if HelpData.map-note != "": Text {
+        y: root.height - root.fs * 2;
+        width: root.width;
+        text: HelpData.map-note;
+        color: #c8d0dc;
+        font-size: root.fs;
+        horizontal-alignment: center;
+    }
+}
+
+export component HelpView inherits Rectangle {
+    background: #000000b0;
+    property <length> fs: clamp(root.width / 62, 12px, 20px);
+    TouchArea { }
+    panel := Rectangle {
+        x: root.width * 0.03;
+        y: root.height * 0.03;
+        width: root.width * 0.94;
+        height: root.height * 0.94;
+        background: #15181e;
+        border-radius: 10px;
+        border-width: 2px;
+        border-color: #2f6db5;
+        clip: true;
+        head := Rectangle {
+            x: 16px;
+            y: 12px;
+            width: parent.width - 32px;
+            height: root.fs * 2;
+            HorizontalLayout {
+                spacing: 8px;
+                Text { text: HelpData.title; color: #ffffff; font-size: root.fs * 1.15; font-weight: 700; vertical-alignment: center; }
+                Rectangle { width: 16px; }
+                HelpTab { text: "1  This screen"; on: HelpData.page == 0; fs: root.fs; go => { HelpData.clicked("page", 0); } }
+                HelpTab { text: "2  Commands"; on: HelpData.page == 1; fs: root.fs; go => { HelpData.clicked("page", 1); } }
+                HelpTab { text: "3  All help"; on: HelpData.page == 2; fs: root.fs; go => { HelpData.clicked("page", 2); } }
+                Rectangle { horizontal-stretch: 1; }
+                HelpTab { text: HelpData.close-text; on: false; fs: root.fs; go => { HelpData.clicked("close", 0); } }
+            }
+        }
+        body := Rectangle {
+            x: 16px;
+            y: head.y + head.height + 12px;
+            width: parent.width - 32px;
+            height: parent.height - self.y - root.fs * 2.4;
+            if HelpData.page == 0: Rectangle {
+                Text { x: 0px; y: 0px; text: HelpData.ctx-title; color: #8fb8e8; font-size: root.fs * 1.5; font-weight: 700; }
+                HelpScrollText {
+                    x: 0px;
+                    y: root.fs * 2.6;
+                    width: min(parent.width, root.fs * 48);
+                    height: parent.height - self.y - root.fs * 3;
+                    text: HelpData.ctx-text;
+                    fs: root.fs * 1.1;
+                    scroll: HelpData.scroll;
+                    wheel(d) => { HelpData.clicked("scroll", d); }
+                }
+                if HelpData.ctx-more != "": HelpTab {
+                    x: 0px;
+                    y: parent.height - root.fs * 2;
+                    text: "Read more (Enter): " + HelpData.ctx-more;
+                    on: false;
+                    fs: root.fs;
+                    go => { HelpData.clicked("more", 0); }
+                }
+            }
+            if HelpData.page == 1: Rectangle {
+                tabs := HorizontalLayout {
+                    x: 0px;
+                    y: 0px;
+                    height: root.fs * 2;
+                    spacing: 6px;
+                    alignment: start;
+                    for d[i] in HelpData.devices: HelpTab { text: d; on: i == HelpData.device; fs: root.fs; go => { HelpData.clicked("device", i); } }
+                }
+                HelpMap {
+                    x: 0px;
+                    y: root.fs * 2.8;
+                    width: parent.width;
+                    height: parent.height - self.y;
+                    fs: root.fs;
+                }
+            }
+            if HelpData.page == 2: Rectangle {
+                property <length> rh: root.fs * 1.6;
+                property <length> tree-w: parent.width * 0.36;
+                property <bool> show-search: HelpData.searching || HelpData.search != "";
+                if show-search: Text {
+                    x: 0px;
+                    y: 0px;
+                    width: parent.tree-w;
+                    text: "Search: " + HelpData.search + (HelpData.searching ? "_" : "");
+                    color: #f0b429;
+                    font-size: root.fs;
+                }
+                tree := Rectangle {
+                    x: 0px;
+                    y: show-search ? root.fs * 1.8 : 0px;
+                    width: parent.tree-w;
+                    height: parent.height - self.y;
+                    clip: true;
+                    border-width: HelpData.reading ? 0px : 1px;
+                    border-color: #2f6db5;
+                    border-radius: 6px;
+                    property <int> vis: max(1, floor(self.height / rh));
+                    property <int> first: max(0, min(HelpData.cursor - floor(vis / 2), HelpData.rows.length - vis));
+                    for r[i] in HelpData.rows: Rectangle {
+                        x: 4px;
+                        y: 4px + (i - tree.first) * rh;
+                        width: tree.width - 8px;
+                        height: rh;
+                        visible: i >= tree.first && i < tree.first + tree.vis;
+                        border-radius: 4px;
+                        background: i == HelpData.cursor ? (HelpData.reading ? #2a3546 : #2f6db5) : rta.has-hover ? #262c36 : transparent;
+                        Text {
+                            x: 6px + r.depth * root.fs * 1.2;
+                            width: parent.width - self.x - 4px;
+                            text: (r.kids ? (r.open ? "\u{25be} " : "\u{25b8} ") : "   ") + r.title;
+                            color: i == HelpData.cursor ? #ffffff : #d6dce6;
+                            font-size: root.fs;
+                            font-weight: r.depth == 0 ? 700 : 400;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                        rta := TouchArea { clicked => { HelpData.clicked("row", i); } }
+                    }
+                }
+                reader := Rectangle {
+                    x: parent.tree-w + 16px;
+                    y: 0px;
+                    width: parent.width - self.x;
+                    height: parent.height;
+                    border-width: HelpData.reading ? 1px : 0px;
+                    border-color: #2f6db5;
+                    border-radius: 6px;
+                    Text { x: 10px; y: 6px; width: parent.width - 20px; text: HelpData.topic-path; color: #8a93a3; font-size: root.fs * 0.85; overflow: elide; }
+                    Text { x: 10px; y: 6px + root.fs * 1.3; width: parent.width - 20px; text: HelpData.topic-title; color: #8fb8e8; font-size: root.fs * 1.35; font-weight: 700; overflow: elide; }
+                    HelpScrollText {
+                        x: 10px;
+                        y: 10px + root.fs * 3.3;
+                        width: parent.width - 20px;
+                        height: parent.height - self.y - 6px;
+                        text: HelpData.topic-text;
+                        fs: root.fs;
+                        scroll: HelpData.reading ? HelpData.scroll : 0;
+                        wheel(d) => { HelpData.clicked("scroll", d); }
+                    }
+                    TouchArea { clicked => { HelpData.clicked("reader", 0); } }
+                }
+            }
+        }
+        Text {
+            x: 16px;
+            y: parent.height - root.fs * 1.9;
+            width: parent.width - 32px;
+            text: HelpData.hint;
+            color: #9aa4b4;
+            font-size: root.fs * 0.9;
+            overflow: elide;
+        }
+    }
+}
+
+export component HelpDemo inherits Window {
+    width: 1280px;
+    height: 800px;
+    background: #303846;
+    Text { x: 40px; y: 40px; text: "A game's window under the help"; color: #ffffff; font-size: 28px; }
+    HelpView { }
+}

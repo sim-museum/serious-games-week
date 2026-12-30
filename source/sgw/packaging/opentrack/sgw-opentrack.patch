@@ -1,0 +1,121 @@
+diff --git a/cmake/opentrack-hier.cmake b/cmake/opentrack-hier.cmake
+index 0d558d0..f65a553 100644
+--- a/cmake/opentrack-hier.cmake
++++ b/cmake/opentrack-hier.cmake
+@@ -34,7 +34,7 @@ else()
+     set(opentrack-runtime-doc "/../share/doc/opentrack/")         # MUST HAVE A TRAILING BACKSLASH
+     set(opentrack-bin "bin")
+     set(opentrack-doc "./share/doc/opentrack")
+-    set(opentrack-install-rpath "${CMAKE_INSTALL_PREFIX}/${opentrack-libexec}")
++    set(opentrack-install-rpath "\$ORIGIN;\$ORIGIN/../lib;\$ORIGIN/../${opentrack-libexec};\$ORIGIN/../../lib")
+     set(opentrack-i18n "./share/opentrack/i18n")
+     set(opentrack-runtime-i18n "../share/opentrack/i18n")
+ endif()
+diff --git a/cmake/opentrack-platform.cmake b/cmake/opentrack-platform.cmake
+index 638260f..d4ffcfe 100644
+--- a/cmake/opentrack-platform.cmake
++++ b/cmake/opentrack-platform.cmake
+@@ -42,7 +42,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
+ set(CMAKE_CXX_EXTENSIONS FALSE)
+ 
+ set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+-set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
++set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+ set(CMAKE_SKIP_INSTALL_RPATH FALSE)
+ set(CMAKE_SKIP_RPATH FALSE)
+ set(CMAKE_INCLUDE_CURRENT_DIR ON)
+diff --git a/compat/process-list.hpp b/compat/process-list.hpp
+index 6d96061..204a5e7 100644
+--- a/compat/process-list.hpp
++++ b/compat/process-list.hpp
+@@ -133,7 +133,36 @@ static QStringList get_all_executable_names()
+ 
+ #include <cerrno>
+ 
+-#ifdef OTR_HAS_LIBPROC2
++#if defined OTR_PROC_FS
++#include <QDir>
++#include <QFile>
++template<typename = void>
++QStringList get_all_executable_names()
++{
++    QStringList ret;
++    const QStringList pids = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
++    for (QString const& pid : pids)
++    {
++        bool ok = false;
++        (void)pid.toUInt(&ok);
++        if (!ok)
++            continue;
++        QFile f(QStringLiteral("/proc/%1/cmdline").arg(pid));
++        if (!f.open(QIODevice::ReadOnly))
++            continue;
++        const QByteArray raw = f.read(4096);
++        const int nul = raw.indexOf('\0');
++        QString tmp = QString::fromLocal8Bit(nul == -1 ? raw : raw.left(nul));
++        if (tmp.isEmpty() || tmp == QStringLiteral("-"))
++            continue;
++        const int idx = std::max(tmp.lastIndexOf('\\'), tmp.lastIndexOf('/'));
++        if (idx != -1)
++            tmp = tmp.mid(idx+1);
++        ret.append(tmp);
++    }
++    return ret;
++}
++#elif defined OTR_HAS_LIBPROC2
+ #include <libproc2/pids.h>
+ template<typename = void>
+ QStringList get_all_executable_names()
+diff --git a/gui/CMakeLists.txt b/gui/CMakeLists.txt
+index 8c57221..259ba95 100644
+--- a/gui/CMakeLists.txt
++++ b/gui/CMakeLists.txt
+@@ -15,7 +15,10 @@ elseif(LINUX)
+     if(has-libproc2)
+         target_compile_definitions(${self} PRIVATE -DOTR_HAS_LIBPROC2)
+     else()
+-        otr_pkgconfig(${self} libprocps)
++        otr_pkgconfig_(has-libprocps ${self} libprocps)
++        if(NOT has-libprocps)
++            target_compile_definitions(${self} PRIVATE -DOTR_PROC_FS)
++        endif()
+     endif()
+ endif()
+ 
+diff --git a/opentrack/main-window.cpp b/opentrack/main-window.cpp
+index 20506d8..aae0c60 100644
+--- a/opentrack/main-window.cpp
++++ b/opentrack/main-window.cpp
+@@ -61,7 +61,7 @@ main_window::main_window() : State(OPENTRACK_BASE_PATH + OPENTRACK_LIBRARY_PATH)
+     init_shortcuts();
+ 
+     init_tray_menu();
+-    setVisible(!start_in_tray());
++    setVisible(!start_in_tray() && !qEnvironmentVariableIsSet("OPENTRACK_START_HIDDEN"));
+     ensure_tray();
+ 
+     connect(&pose_update_timer, &QTimer::timeout,
+diff --git a/qxt-mini/qxtglobalshortcut_x11.cpp b/qxt-mini/qxtglobalshortcut_x11.cpp
+index 01894cf..9fe24cd 100644
+--- a/qxt-mini/qxtglobalshortcut_x11.cpp
++++ b/qxt-mini/qxtglobalshortcut_x11.cpp
+@@ -37,7 +37,6 @@
+ #include <QPair>
+ #include <QKeyEvent>
+ #include <QApplication>
+-#include <qpa/qplatformnativeinterface.h>
+ 
+ #include "x11-keymap.hpp"
+ 
+@@ -130,10 +129,7 @@ class QxtX11Data {
+ public:
+     QxtX11Data()
+     {
+-        QPlatformNativeInterface *native = qApp->platformNativeInterface();
+-        void *display = native->nativeResourceForScreen(QByteArray("display"),
+-                                                        QGuiApplication::primaryScreen());
+-        m_display = reinterpret_cast<Display *>(display);
++        m_display = nullptr;
+     }
+ 
+     bool isValid()

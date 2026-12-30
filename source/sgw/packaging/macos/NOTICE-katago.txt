@@ -1,0 +1,17 @@
+KataGo for macOS in Serious Games Week
+======================================
+
+THU/katago-cpu/katago and THU/katago/katago are KataGo v1.16.4 (https://github.com/lightvector/KataGo, git revision
+@REV@) by David J Wu ("lightvector") and the other authors in CONTRIBUTORS.txt, under the licence in LICENSE-KataGo.txt.
+They were built unchanged from that source for macOS arm64 with Apple clang:
+  katago (in katago-cpu)  the Eigen (processor) backend
+  katago (in katago)      the OpenCL backend; it uses macOS's OpenCL framework
+
+The neural networks main_model.bin.gz and b18c384nbt-humanv0.bin.gz are KataGo networks under the licence in
+LICENSE-KataGo-networks.txt.
+
+Parts of other software are compiled into the programs, each under its own licence in this folder:
+  Eigen 3.4 headers (Mozilla Public License 2.0; processor build only)
+    The source code of Eigen is available at https://gitlab.com/libeigen/eigen.
+  KataGo's bundled externals: CLBlast kernels (Apache-2.0), filesystem, half, tclap (MIT), mozilla-cacerts (MPL-2.0)
+  zlib (macOS's own library)

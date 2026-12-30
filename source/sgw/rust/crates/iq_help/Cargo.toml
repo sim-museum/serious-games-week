@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "iq_help"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Context help for every game of the suite: topics and their tree, screens' contexts, the live command maps (keyboard, mouse, pad, wheel, stick) as plain data, the help's own navigation (no UI toolkit)"
+
+[dependencies]
+iq_common = { path = "../iq_common" }

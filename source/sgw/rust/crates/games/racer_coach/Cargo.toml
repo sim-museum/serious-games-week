@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_coach"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Post-session driving analysis for the julia racer: reads its data-logger .ld/.ldx logs, computes the facts, asks the local LLM narrow questions"
+
+[dependencies]
+iq_llm = { path = "../../iq_llm" }
+serde_json = { workspace = true }
+iq_books = { path = "../../iq_books" }

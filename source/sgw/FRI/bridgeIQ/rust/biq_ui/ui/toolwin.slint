@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { SuitText } from "suit.slint";
+import { ScrollView } from "std-widgets.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { PNode, PEdge, PlBtn, PlanDiagram } from "plan.slint";
+
+export component ToolWindow inherits Window {
+    icon: @image-url("../../../../../rust/crates/sgw/ui/art/icon/sgw-128.png");
+    in property <string> win-title;
+    title: root.win-title;
+    preferred-width: 900px;
+    preferred-height: 700px;
+    min-width: 420px;
+    min-height: 320px;
+    background: #f2f2f2;
+    in property <string> heading;
+    in property <string> made-for;
+    in property <string> header;
+    in property <string> goal;
+    in property <string> takeaway;
+    in property <string> text;
+    in property <bool> has-diagram: false;
+    in property <[PNode]> nodes;
+    in property <[PEdge]> edges;
+    in property <length> cw;
+    in property <length> ch;
+    in property <string> foot;
+    in-out property <bool> as-text: false;
+    in-out property <float> zoom: 1.0;
+    in property <float> f: 1.0;
+    callback text-size(int);
+    in property <[PadRing]> pad-rings;
+    in property <string> pad-hint;
+    out property <bool> active: fs.has-focus;
+    out property <bool> showing-text: !root.has-diagram || root.as-text;
+    out property <length> view-h: root.showing-text ? txt.visible-height : dia.visible-height;
+    out property <length> content-h: root.showing-text ? txt.content-height : dia.content-height;
+    out property <length> content-w: root.showing-text ? txt.content-width : dia.content-width;
+    out property <length> view-w: root.showing-text ? txt.visible-width : dia.visible-width;
+    out property <length> scroll-y: root.showing-text ? -txt.content-y : -dia.content-y;
+    callback close-window();
+    in property <bool> can-save: false;
+    in property <string> saved-text;
+    callback save-annotation();
+    callback open-folder();
+    callback copy-hand();
+    public function copy-text(t: string) { clip.text = t; clip.select-all(); clip.copy(); }
+
+    public function fit() {
+        if (root.showing-text || root.cw <= 0px || root.ch <= 0px) {
+            root.zoom = 1.0;
+        } else {
+            root.zoom = max(0.2, min(1.25, min(dia.visible-width / root.cw, dia.visible-height / root.ch)));
+        }
+        dia.content-x = 0px;
+        dia.content-y = 0px;
+        txt.content-y = 0px;
+    }
+    public function top() {
+        dia.content-x = 0px;
+        dia.content-y = 0px;
+        txt.content-y = 0px;
+    }
+    public function zoom-step(d: int) {
+        root.zoom = d > 0 ? min(2.5, root.zoom * 1.2) : max(0.3, root.zoom / 1.2);
+    }
+    public function toggle() {
+        if (root.has-diagram) {
+            root.as-text = !root.as-text;
+        }
+    }
+    public function scroll-by(dy: length) {
+        if (root.showing-text) {
+            txt.content-y = max(min(0px, txt.visible-height - txt.content-height), min(0px, txt.content-y - dy));
+        } else {
+            dia.content-y = max(min(0px, dia.visible-height - dia.content-height), min(0px, dia.content-y - dy));
+        }
+    }
+
+    forward-focus: fs;
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.modifiers.control && !e.modifiers.alt) {
+                if (e.text == "+" || e.text == "=") { root.text-size(1); return accept; }
+                if (e.text == "-" || e.text == "_") { root.text-size(-1); return accept; }
+                if (e.text == "0") { root.text-size(0); return accept; }
+            }
+            if (e.modifiers.control || e.modifiers.alt) { return reject; }
+            if (e.text == Key.Escape) { root.close-window(); return accept; }
+            if (e.text == "+" || e.text == "=") { root.zoom-step(1); return accept; }
+            if (e.text == "-") { root.zoom-step(-1); return accept; }
+            if (e.text == "f" || e.text == "F" || e.text == "0") { root.fit(); return accept; }
+            if (e.text == "t" || e.text == "T") { root.toggle(); return accept; }
+            if (e.text == Key.DownArrow) { root.scroll-by(40px); return accept; }
+            if (e.text == Key.UpArrow) { root.scroll-by(-40px); return accept; }
+            if (e.text == Key.PageDown || e.text == " ") { root.scroll-by(root.view-h * 0.9); return accept; }
+            if (e.text == Key.PageUp) { root.scroll-by(-root.view-h * 0.9); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 14px;
+            spacing: 8px;
+            HorizontalLayout {
+                spacing: 6px;
+                vertical-stretch: 0;
+                Text { text: root.heading; font-size: 20px * root.f; font-weight: 700; color: #202020; horizontal-alignment: center; vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; }
+                PlBtn { text: "Text \u{2212}"; clicked => { root.text-size(-1); fs.focus(); } }
+                PlBtn { text: "Text +"; clicked => { root.text-size(1); fs.focus(); } }
+            }
+            if root.made-for != "": Text { text: root.made-for; font-size: 13px * root.f; color: #7a4a00; wrap: word-wrap; vertical-stretch: 0; }
+            if root.header != "": SuitText { plain: root.header; default-font-size: 14px * root.f; bold: true; default-color: #1a5e1a; vertical-stretch: 0; }
+            if root.goal != "": SuitText { plain: root.goal; default-font-size: 14px * root.f; default-color: #202020; vertical-stretch: 0; }
+            Rectangle {
+                vertical-stretch: 1;
+                min-height: 80px;
+                dia := ScrollView {
+                    width: parent.width;
+                    height: parent.height;
+                    visible: !root.showing-text;
+                    content-width: max(root.cw * root.zoom, self.visible-width);
+                    content-height: root.ch * root.zoom;
+                    PlanDiagram {
+                        x: max(0px, (dia.visible-width - self.width) / 2);
+                        y: 0px;
+                        nodes: root.nodes;
+                        edges: root.edges;
+                        cw: root.cw;
+                        ch: root.ch;
+                        zoom: root.zoom;
+                    }
+                }
+                txt := ScrollView {
+                    width: parent.width;
+                    height: parent.height;
+                    visible: root.showing-text;
+                    content-width: self.visible-width;
+                    content-height: max(body.preferred-height, self.visible-height);
+                    body := SuitText { x: 0px; y: 0px; width: txt.visible-width - 6px; plain: root.text; default-font-size: 14px * root.zoom * root.f; default-color: #202020; }
+                }
+            }
+            if !root.showing-text && root.takeaway != "": SuitText { plain: root.takeaway; default-font-size: 14px * root.f; default-color: #202020; vertical-stretch: 0; }
+            if root.saved-text != "": Text { text: root.saved-text; font-size: 12px * root.f; color: #1a4a1a; wrap: word-wrap; vertical-stretch: 0; }
+            HorizontalLayout {
+                alignment: center;
+                spacing: 10px;
+                vertical-stretch: 0;
+                if root.has-diagram: PlBtn { text: root.as-text ? "Show diagram" : "Show as text"; clicked => { root.toggle(); fs.focus(); } }
+                PlBtn { text: "Smaller"; clicked => { root.zoom-step(-1); fs.focus(); } }
+                PlBtn { text: "Fit"; clicked => { root.fit(); fs.focus(); } }
+                PlBtn { text: "Larger"; clicked => { root.zoom-step(1); fs.focus(); } }
+                if root.can-save: PlBtn { text: "Save annotation"; clicked => { root.save-annotation(); fs.focus(); } }
+                if root.saved-text != "": PlBtn { text: "Open folder"; clicked => { root.open-folder(); fs.focus(); } }
+                if root.saved-text != "": PlBtn { text: "Copy hand string"; clicked => { root.copy-hand(); fs.focus(); } }
+                PlBtn { text: "Close"; primary: true; clicked => { root.close-window(); } }
+            }
+            if root.foot != "": Text { text: root.foot; font-size: 11px * root.f; color: #5a5a5a; horizontal-alignment: center; wrap: word-wrap; vertical-stretch: 0; }
+            if root.pad-hint != "": Text { text: root.pad-hint; font-size: 12px * root.f; color: #404040; vertical-stretch: 0; }
+        }
+    }
+    clip := TextInput { x: 0px; y: 0px; width: 1px; height: 1px; opacity: 0; read-only: true; single-line: true; }
+    PadRings { rings: root.pad-rings; }
+}

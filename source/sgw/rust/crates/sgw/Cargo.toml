@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "sgw"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+name = "sgw"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sgw"
+path = "src/main.rs"
+
+[dependencies]
+kramnik = { path = "../games/kramnik" }
+kramnik_ui = { path = "../games/kramnik_ui" }
+poker = { path = "../games/poker" }
+poker_ui = { path = "../games/poker_ui" }
+go = { path = "../games/go" }
+go_ui = { path = "../games/go_ui" }
+bob = { path = "../games/bob" }
+bob_launcher = { path = "../games/bob_launcher" }
+bob_screens = { path = "../games/bob_screens" }
+racer_net = { path = "../games/racer_net" }
+iq_engine = { path = "../iq_engine" }
+iq_sgwplay = { path = "../iq_sgwplay" }
+iq_lobby = { path = "../iq_lobby" }
+iq_common = { path = "../iq_common" }
+iq_help = { path = "../iq_help" }
+iq_ui = { path = "../iq_ui" }
+iq_pad = { path = "../iq_pad" }
+iq_llm = { path = "../iq_llm" }
+iq_vision = { path = "../iq_vision" }
+slint = { workspace = true, features = ["renderer-software", "software-renderer-systemfonts"] }
+serde_json = { workspace = true }
+png = "0.18"
+libc = "0.2"
+sha2 = { workspace = true }
+flate2 = "1"
+
+[build-dependencies]
+slint-build = { workspace = true }
+
+[dev-dependencies]
+i-slint-backend-testing = "1.19"

@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { AltButton, AnalogButton } from "analog.slint";
+import { PadRings, PadRing } from "pad.slint";
+import { LineEdit } from "std-widgets.slint";
+
+export struct LiveChoice { b: AnalogButton, col: int, row: int }
+
+export struct LiveZone { seat: string, text: string, state: int }
+
+component ZoneBox inherits Rectangle {
+    in property <LiveZone> place;
+    in property <float> f: 1.0;
+    width: 150px * root.f;
+    height: 58px * root.f;
+    border-width: place.state == 0 ? 1px : 3px;
+    border-radius: 6px;
+    border-color: place.state == 1 ? #1d7a30 : place.state == 2 ? #c07a00 : place.state == 3 ? #b01818 : place.state == 4 ? #1f4fa0 : #909090;
+    background: #ffffff;
+    VerticalLayout {
+        padding: 4px;
+        Text { text: place.seat; font-size: 12px * root.f; color: #404040; horizontal-alignment: center; }
+        Text { text: place.text; font-size: 15px * root.f; font-weight: 600; color: #101010; horizontal-alignment: center; wrap: word-wrap; }
+    }
+}
+
+export component AnalogLiveWindow inherits Window {
+    icon: @image-url("../../../../../rust/crates/sgw/ui/art/icon/sgw-128.png");
+    title: "Analog table";
+    preferred-width: 980px;
+    preferred-height: 700px;
+    min-width: 640px;
+    min-height: 480px;
+    background: #efefef;
+    in property <string> heading;
+    in property <string> status-line;
+    in property <string> prompt;
+    in property <string> message;
+    in property <bool> message-bad;
+    in property <image> preview;
+    in property <bool> has-preview;
+    in property <[AnalogButton]> buttons;
+    in property <[LiveChoice]> choices;
+    in property <int> choice-rows;
+    in property <bool> entry-shown;
+    in property <string> entry-hint;
+    in property <[PadRing]> pad-rings;
+    in property <string> pad-hint;
+    in property <[LiveZone]> zones;
+    in property <string> centre-text;
+    in property <string> record;
+    callback pressed(string);
+    callback key(string, bool, bool) -> bool;
+    callback typed(string);
+    in property <float> f: 1.0;
+    callback text-size(int);
+
+    forward-focus: fs;
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (root.key(e.text, e.modifiers.control, e.modifiers.alt)) { return accept; }
+            return reject;
+        }
+        VerticalLayout {
+            padding: 10px;
+            spacing: 8px;
+            HorizontalLayout {
+                spacing: 6px;
+                vertical-stretch: 0;
+                Text { text: root.heading; font-size: 18px * root.f; font-weight: 700; color: #202020; horizontal-stretch: 1; vertical-alignment: center; wrap: word-wrap; }
+                AltButton { b: { id: "text-", label: "Text \u{2212}", pre: "Text \u{2212}", mn: "", post: "", enabled: root.f > 0.71, primary: false }; pressed(id) => { root.text-size(-1); } }
+                AltButton { b: { id: "text+", label: "Text +", pre: "Text +", mn: "", post: "", enabled: root.f < 1.99, primary: false }; pressed(id) => { root.text-size(1); } }
+            }
+            Text { text: root.status-line; font-size: 14px * root.f; color: #202020; wrap: word-wrap; vertical-stretch: 0; }
+            HorizontalLayout {
+                spacing: 10px;
+                vertical-stretch: 1;
+                Rectangle {
+                    width: 360px;
+                    min-height: 200px;
+                    background: #303030;
+                    if root.has-preview: Image { width: parent.width; height: parent.height; source: root.preview; image-fit: contain; }
+                    if !root.has-preview: Text { text: "No picture yet"; color: #c0c0c0; horizontal-alignment: center; vertical-alignment: center; }
+                }
+                VerticalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    Text { text: root.prompt; font-size: 16px * root.f; font-weight: 600; wrap: word-wrap; color: #102a50; }
+                    if root.message != "": Text { text: root.message; font-size: 14px * root.f; wrap: word-wrap; color: root.message-bad ? #a01010 : #1d5020; }
+                    if root.zones.length == 4: Rectangle {
+                        height: 200px * root.f;
+                        max-width: 520px * root.f;
+                        ZoneBox { f: root.f; place: root.zones[0]; x: (parent.width - self.width) / 2; y: 0px; }
+                        ZoneBox { f: root.f; place: root.zones[3]; x: 0px; y: 70px * root.f; }
+                        ZoneBox { f: root.f; place: root.zones[1]; x: parent.width - self.width; y: 70px * root.f; }
+                        ZoneBox { f: root.f; place: root.zones[2]; x: (parent.width - self.width) / 2; y: 140px * root.f; }
+                        Text {
+                            x: (parent.width - 120px * root.f) / 2; y: 78px * root.f; width: 120px * root.f;
+                            text: root.centre-text; font-size: 13px * root.f; color: #303030; horizontal-alignment: center; wrap: word-wrap;
+                        }
+                    }
+                    if root.record != "": Text { text: root.record; font-size: 13px * root.f; color: #202020; wrap: word-wrap; }
+                    if root.entry-shown: LineEdit {
+                        placeholder-text: root.entry-hint;
+                        accepted(t) => {
+                            root.typed(t);
+                            self.text = "";
+                        }
+                    }
+                }
+            }
+            Rectangle {
+                height: root.choice-rows * 40px;
+                vertical-stretch: 0;
+                for c in root.choices: AltButton {
+                    x: c.col * 58px;
+                    y: c.row * 40px;
+                    width: 54px;
+                    height: 34px;
+                    b: c.b;
+                    pressed(id) => { root.pressed(id); }
+                }
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                vertical-stretch: 0;
+                for b in root.buttons: AltButton {
+                    b: b;
+                    pressed(id) => { root.pressed(id); }
+                }
+            }
+            if root.pad-hint != "": Text { text: root.pad-hint; font-size: 12px * root.f; color: #404040; vertical-stretch: 0; }
+        }
+    }
+    PadRings { rings: root.pad-rings; }
+}

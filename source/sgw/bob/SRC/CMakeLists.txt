@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+add_subdirectory(compat)
+add_subdirectory(MATH)
+add_subdirectory(LIB3D)
+add_subdirectory(AIRCRAFT)
+add_subdirectory(GENERAL)
+add_subdirectory(FILES)
+add_subdirectory(INPUT)
+add_subdirectory(MISSMAN)
+add_subdirectory(3D)
+add_subdirectory(AI)
+add_subdirectory(MOVECODE)
+add_subdirectory(MODEL)
+add_subdirectory(HARDWARE)
+add_subdirectory(COMMS)
+add_subdirectory(MFC)
+add_subdirectory(BFIELDS)
+add_subdirectory(RLISTBOX)

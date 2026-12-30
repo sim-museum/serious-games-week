@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "bob_launcher"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+description = "The plain Battle of Britain launcher: lists and choosers on the shared pad layer, in place of the engine's picture menus"
+
+[dependencies]
+bob = { path = "../bob" }
+serde_json = { workspace = true }
+bob_screens = { path = "../bob_screens" }
+iq_common = { path = "../../iq_common" }
+iq_ui = { path = "../../iq_ui" }
+iq_help = { path = "../../iq_help" }
+iq_pad = { path = "../../iq_pad" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_lobby = { path = "../../iq_lobby" }
+slint = { workspace = true, features = ["renderer-software", "software-renderer-systemfonts"] }
+png = "0.18"
+
+[build-dependencies]
+slint-build = { workspace = true }
+
+[dev-dependencies]
+i-slint-backend-testing = "1.19"

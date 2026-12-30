@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "bob"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "sgw bob: starts Battle of Britain (the C++ engine, ~/bob) from the suite, with the lobby's plan"
+
+[dependencies]
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_common = { path = "../../iq_common" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_Security"] }

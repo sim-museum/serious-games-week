@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+// distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+import { RoomButton } from "iq_lobby.slint";
+
+export component LeftPrompt inherits Rectangle {
+    in property <string> title;
+    in property <string> text;
+    in property <string> keys;
+    in property <string> continue-text: "Continue against a computer player (C)";
+    in property <string> quit-text: "Quit to the menu (Q)";
+    in property <int> sel: 0;
+    callback choose(int);
+    background: #000000b0;
+    TouchArea { }
+    Rectangle {
+        width: min(780px, root.width - 40px);
+        height: min(max(320px, body.preferred-height + 170px), root.height - 40px);
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        background: #f4f2ec;
+        border-radius: 8px;
+        border-width: 2px;
+        border-color: #b06a20;
+        TouchArea { }
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+            Text { text: root.title; font-size: 21px; font-weight: 700; color: #6a3a08; horizontal-alignment: center; wrap: word-wrap; }
+            body := Text { text: root.text; font-size: 15px; color: #202020; wrap: word-wrap; vertical-stretch: 1; vertical-alignment: top; }
+            HorizontalLayout { alignment: center; spacing: 18px;
+                Rectangle {
+                    width: b0.width + 8px; height: b0.height + 8px; border-radius: 6px; border-width: 3px; background: transparent;
+                    border-color: root.sel == 0 ? #b06a20 : transparent;
+                    b0 := RoomButton { x: 4px; y: 4px; text: root.continue-text; primary: root.sel == 0; clicked => { root.choose(0); } }
+                }
+                Rectangle {
+                    width: b1.width + 8px; height: b1.height + 8px; border-radius: 6px; border-width: 3px; background: transparent;
+                    border-color: root.sel == 1 ? #b06a20 : transparent;
+                    b1 := RoomButton { x: 4px; y: 4px; text: root.quit-text; primary: root.sel == 1; clicked => { root.choose(1); } }
+                }
+            }
+            Text { text: root.keys; font-size: 12px; color: #505050; horizontal-alignment: center; wrap: word-wrap; }
+        }
+    }
+}

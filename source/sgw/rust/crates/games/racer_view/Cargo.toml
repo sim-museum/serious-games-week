@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_view"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "The Rust racer's 3D view (R3 W3a): the track, the cars and the cameras of the Julia racer in Bevy, drawn from a tick trace"
+
+[[bin]]
+name = "racer_view"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["3d", "2d", "ui", "default_font", "png"] }
+racer_data = { path = "../racer_data" }
+racer_sim = { path = "../racer_sim" }
+racer_glue = { path = "../racer_glue" }
+racer_launcher = { path = "../racer_launcher" }
+iq_sgwplay = { path = "../../iq_sgwplay" }
+iq_common = { path = "../../iq_common" }
+iq_pad = { path = "../../iq_pad" }
+
+[dev-dependencies]
+png = "0.18"
+
+[features]
+trace_chrome = ["bevy/trace_chrome"]

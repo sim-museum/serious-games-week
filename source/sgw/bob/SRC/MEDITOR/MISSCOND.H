@@ -1,0 +1,45 @@
+#ifndef missionconditionsH
+#define missionconditionsH
+#include <vcl/Classes.hpp>
+#include <vcl/Controls.hpp>
+#include <vcl/StdCtrls.hpp>
+#include <vcl/Forms.hpp>
+#include <vcl/Buttons.hpp>
+#include <vcl/Mask.hpp>
+#include "sampreg.h"
+
+#include <DOSDEFS.H>
+
+class TMissionConditionsForm : public TForm
+{
+__published:
+	TBitBtn *ConditionsOk;
+	TBitBtn *ConditionsCancel;
+	TLabel *DateLabel;
+	TLabel *TimeLabel;
+	TLabel *WeatherLabel;
+	TLabel *WindDirectionLabel;
+	TLabel *WindSpeedLabel;
+	TComboBox *MonthComboBox;
+	TLabel *ColonLabel;
+	TComboBox *WeatherComboBox;
+	TComboBox *WindDirComboBox;
+	TLabel *Label1;
+	TLabel *Label2;
+	TLabel *Label3;
+	TComboBox *FormationComboBox;
+	void __fastcall MonthComboBoxChange(TObject *Sender);
+	void __fastcall YearSpinEditChange(TObject *Sender);
+	
+	
+private:
+void __fastcall TMissionConditionsForm::ResetMaxDay();
+SLong __fastcall TMissionConditionsForm::SecsFromDate (SWord day,SWord month,SWord year);
+
+public:
+	__fastcall TMissionConditionsForm(TComponent* Owner);
+	void __fastcall TMissionConditionsForm::OpenForm();
+};
+extern TMissionConditionsForm *MissionConditionsForm;
+#endif
+ 

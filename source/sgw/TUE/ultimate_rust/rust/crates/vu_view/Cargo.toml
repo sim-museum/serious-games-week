@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "vu_view"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vancouver-ultimate"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["3d", "2d", "ui"] }
+serde_json = "1"
+ttf-parser = "0.25"
+vu_gd = { path = "../vu_gd" }
+vu_sim = { path = "../vu_sim", features = ["match"] }
+vu_net = { path = "../vu_net" }
+iq_sgwplay = { path = "../../../../../rust/crates/iq_sgwplay" }
+iq_pad = { path = "../../../../../rust/crates/iq_pad" }
+iq_lobby = { path = "../../../../../rust/crates/iq_lobby" }
+iq_common = { path = "../../../../../rust/crates/iq_common" }
+iq_llm = { path = "../../../../../rust/crates/iq_llm" }
+iq_books = { path = "../../../../../rust/crates/iq_books" }

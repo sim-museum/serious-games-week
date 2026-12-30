@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+# distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+[package]
+name = "racer_glue"
+description = "The julia racer's per-car glue in Rust (R3 W2c): car-v-car contacts, the damage ledger (and, later, ground, walls, wrecks, tyre temperatures), checked against the tick trace's gl.* records"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+racer_phys = { path = "../racer_phys" }
+racer_data = { path = "../racer_data" }
+racer_ai = { path = "../racer_ai" }
+
+[dev-dependencies]
+racer_sim = { path = "../racer_sim" }
