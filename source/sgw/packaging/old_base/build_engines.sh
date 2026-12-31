@@ -4,7 +4,7 @@
 . /b/env.sh; J=4; mkdir -p /b/log /b/inst; git config --global --add safe.directory '*' 2>/dev/null || { export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'; }
 p_fsf(){ cd /third/fsf/src && make -j$J build ARCH=x86-64-modern COMP=gcc COMPCXX=g++-12 && strip --strip-debug -o /b/inst/fairy-stockfish-kramnik stockfish; }
 p_lc0o(){ rm -rf /b/lc0-ocl; p_lc0; }
-p_lc0(){ rm -rf /b/lc0-cpu; cd /third/lc0; local a="-DLC0_KRAMNIK,-march=x86-64-v3,-mtune=generic"
+p_lc0(){ rm -rf /b/lc0-cpu; cd /third/lc0; local a="['-DLC0_KRAMNIK','-march=x86-64-v3','-mtune=generic']"
   mkdir -p /third/ocl-sdk/lib; ln -sf /usr/lib/x86_64-linux-gnu/libOpenCL.so.1 /third/ocl-sdk/lib/libOpenCL.so
   CXXFLAGS="$PM" meson setup /b/lc0-cpu --wrap-mode=nodownload --buildtype release -Dgtest=false -Dnative_arch=false "-Dcpp_args=$a" -Dopencl=false -Dcudnn=false -Dplain_cuda=false -Ddx=false -Donednn=false &&
   ninja -C /b/lc0-cpu -j$J && cp /b/lc0-cpu/lc0 /b/inst/lc0-kramnik &&

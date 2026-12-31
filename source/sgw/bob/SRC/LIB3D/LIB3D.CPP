@@ -3046,7 +3046,9 @@ HRESULT Lib3D::ScreenSwap()
 	}
 #endif
 	static DWORD lastTime = 0;
+	static bool lastTimeSet = false;
 	DWORD time = timeGetTime();
+	if ( !lastTimeSet ) { lastTime = time; lastTimeSet = true; }
 	int frameTime = time - lastTime;
 
 	if ( frameTime<minFrameTime )
